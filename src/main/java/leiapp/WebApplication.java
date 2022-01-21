@@ -1,0 +1,72 @@
+package leiapp;
+
+import leiapp.auth.SignInPage;
+import leiapp.auth.WebSession;
+
+import org.apache.wicket.Page;
+import org.apache.wicket.RuntimeConfigurationType;
+import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSession;
+import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AnnotationsRoleAuthorizationStrategy;
+import org.apache.wicket.markup.html.SecurePackageResourceGuard;
+import org.apache.wicket.markup.html.WebPage;
+import org.apache.wicket.settings.ExceptionSettings;
+
+import java.util.List;
+import java.util.logging.Logger;
+
+/**
+ * A web application that does role-based authentication.
+ */
+public class WebApplication extends AuthenticatedWebApplication {
+
+    /**
+     * Provides a custom initialization for this app.
+     */
+    @Override
+    protected void init() {
+        super.init();
+        SecurePackageResourceGuard packageResourceGuard = (SecurePackageResourceGuard) getResourceSettings()
+                .getPackageResourceGuard();
+
+        packageResourceGuard.addPattern("+*.css.map");
+        packageResourceGuard.addPattern("+*.dtd");
+        packageResourceGuard.addPattern("+*.xsd");
+        getSecuritySettings().setAuthorizationStrategy(new AnnotationsRoleAuthorizationStrategy(this));
+
+        if (AuthenticatedWebApplication.get().getConfigurationType().equals(RuntimeConfigurationType.DEPLOYMENT)) {
+            // don’t show an exception page when an unexpected exception is thrown
+            getExceptionSettings().setUnexpectedExceptionDisplay(ExceptionSettings.SHOW_NO_EXCEPTION_PAGE);
+        }
+    }
+
+    /**
+     * Creates a home page class for this application.
+     *
+     * @return A home page class.
+     */
+    @Override
+    public Class<? extends Page> getHomePage() {
+        return HomePage.class;
+    }
+
+    /**
+     * Creates a sign-in page class for this application.
+     *
+     * @return A sign-in page class.
+     */
+    @Override
+    protected Class<? extends WebPage> getSignInPageClass() {
+        return SignInPage.class;
+    }
+
+    /**
+     * Creates a web session class for this application.
+     *
+     * @return A web session class.
+     */
+    @Override
+    protected Class<? extends AbstractAuthenticatedWebSession> getWebSessionClass() {
+        return WebSession.class;
+    }
+}
