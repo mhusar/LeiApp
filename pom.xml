@@ -36,7 +36,7 @@
                 <environment>deployment</environment>
                 <wicket.configuration>deployment</wicket.configuration>
                 <db.username>leiapp</db.username>
-                <db.password></db.password>
+                <db.password>leiapp</db.password>
                 <db.url>jdbc:postgresql://localhost:5432/leiapp</db.url>
                 <db.hbm2ddl.auto>validate</db.hbm2ddl.auto>
                 <db.dialect>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect>
@@ -56,7 +56,7 @@
                 <environment>development</environment>
                 <wicket.configuration>development</wicket.configuration>
                 <db.username>leiapp</db.username>
-                <db.password></db.password>
+                <db.password>leiapp</db.password>
                 <db.url>jdbc:postgresql://localhost:5432/leiapp</db.url>
                 <db.hbm2ddl.auto>update</db.hbm2ddl.auto>
                 <db.dialect>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect>
@@ -113,6 +113,13 @@
     </build>
 
     <dependencies>
+
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>${javax.servlet.api.version}</version>
+            <scope>provided</scope>
+        </dependency>
 
         <dependency>
             <groupId>org.apache.wicket</groupId>
