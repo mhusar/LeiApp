@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+    <div class="modal" wicket:id="modalWindow" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <span wicket:id="modalMessage"></span>
+                </div>
+                <div class="modal-footer">
+                    <div wicket:id="fragment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</wicket:panel>
+<wicket:fragment wicket:id="yesNoDialog">
+    <button type="button" wicket:id="confirmButton" class="btn btn-danger float-end ms-2">
+        <span wicket:id="modalConfirm"></span>
+    </button>
+    <button type="button" wicket:id="cancelButton" class="btn btn-default float-end">
+        <wicket:message key="Action.cancel"></wicket:message>
+    </button>
+</wicket:fragment>
+<wicket:fragment wicket:id="okayDialog">
+    <button type="button" wicket:id="confirmButton" class="btn btn-primary float-end">
+        <span wicket:id="modalConfirm"></span>
+    </button>
+</wicket:fragment>
+</body>
+</html>
