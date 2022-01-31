@@ -1,0 +1,163 @@
+package leiapp.auth;
+
+import leiapp.user.User;
+import leiapp.user.UserDao;
+import org.apache.wicket.request.cycle.RequestCycle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+import javax.xml.bind.DatatypeConverter;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.security.spec.InvalidKeySpecException;
+
+public class AuthHelper {
+    /**
+     * A logger named corresponding to this class.
+     */
+    private static final Logger logger = LoggerFactory.getLogger(AuthHelper.class);
+
+    /**
+     * Number of iterations to generate a secret key.
+     */
+    private static final int ITERATIONS = 1024000;
+
+    /**
+     * Key length for variable key size ciphers.
+     */
+    private static final int KEY_LENGTH = 160;
+
+    /**
+     * Hashing algorithm used to create a hashed password.
+     */
+    private static final String ALGORITHM = "PBKDF2WithHmacSHA1";
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws InvalidKeySpecException
+     * @throws NoSuchAlgorithmException
+     */
+    public static Boolean authenticate(User user, String password)
+            throws NoSuchAlgorithmException, InvalidKeySpecException {
+        if (user != null) {
+            String hashedPassword = hashPassword(password, user.getSalt());
+            Boolean isPasswordEqual = MessageDigest.isEqual(user.getPassword().getBytes(), hashedPassword.getBytes());
+
+            if (user.getEnabled() && isPasswordEqual) {
+                logger.info("User #" + user.getId() + " [" + user.getRole().toString() + "] has logged in.");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws RuntimeException
+     */
+    public static Boolean isDefaultUserNeeded() throws RuntimeException {
+        return new UserDao().getAll().isEmpty();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public static Boolean isTransient(User user) {
+        return user.getId() == null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public static void logout() {
+        User user = WebSession.get().getUser();
+
+        if (user != null) {
+            logger.info("User #" + user.getId() + " [" + user.getRole().toString() + "] has logged out.");
+        }
+
+        WebSession.get().invalidate();
+        RequestCycle.get().setResponsePage(SignInPage.class);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public static byte[] createRandomSaltBytes() {
+        SecureRandom random = new SecureRandom();
+        byte[] saltBytes = new byte[20];
+
+        random.nextBytes(saltBytes);
+        return saltBytes;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws InvalidKeySpecException
+     * @throws NoSuchAlgorithmException
+     */
+    public static String hashPassword(String password, byte[] saltBytes)
+            throws InvalidKeySpecException, NoSuchAlgorithmException {
+        PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), saltBytes, ITERATIONS, KEY_LENGTH);
+        SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(ALGORITHM);
+        byte[] hash = secretKeyFactory.generateSecret(keySpec).getEncoded();
+
+        return DatatypeConverter.printBase64Binary(hash);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @throws InvalidKeySpecException
+     * @throws NoSuchAlgorithmException
+     * @throws RuntimeException
+     */
+    public static void createDefaultUser() throws InvalidKeySpecException, NoSuchAlgorithmException, RuntimeException {
+        User defaultUser = new User();
+        byte[] saltBytes = createRandomSaltBytes();
+        String hashedPassword = hashPassword(DefaultUser.PASSWORD, saltBytes);
+
+        if (hashedPassword != null) {
+            defaultUser.setRealName(DefaultUser.REAL_NAME);
+            defaultUser.setUsername(DefaultUser.USERNAME);
+            defaultUser.setPassword(hashedPassword);
+            defaultUser.setSalt(saltBytes);
+            defaultUser.setEnabled(true);
+            defaultUser.setRole(DefaultUser.ROLE);
+            new UserDao().persist(defaultUser);
+            logger.info("Default user created");
+        }
+    }
+
+    /**
+     * Definition of a default user.
+     */
+    private static abstract class DefaultUser {
+        /**
+         * Real name of default user.
+         */
+        public static final String REAL_NAME = "Admin User";
+
+        /**
+         * Username of default user.
+         */
+        public static final String USERNAME = "admin";
+
+        /**
+         * Password of default user.
+         */
+        public static final String PASSWORD = "admin";
+
+        /**
+         * Role of default user.
+         */
+        public static final UserRoles.Role ROLE = UserRoles.Role.ADMIN;
+    }
+}
