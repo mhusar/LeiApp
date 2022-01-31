@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div wicket:id="userDeleteDeniedPanel"></div>
+    <div class="container mb-4">
+        <h1>
+            <wicket:message key="UserEditPage.header"></wicket:message>
+        </h1>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div wicket:id="userViewPanel" class="mb-3"></div>
+                <button wicket:id="addUserButton" class="btn btn-secondary">
+                    <wicket:message key="UserEditPage.addUser"></wicket:message>
+                </button>
+            </div>
+            <div class="col-md-9">
+                <div wicket:id="feedbackPanel"></div>
+                <div wicket:id="userEditPanel"></div>
+            </div>
+        </div>
+    </div>
+</wicket:extend>
+</body>
+</html>
