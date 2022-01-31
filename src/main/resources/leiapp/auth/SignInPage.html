@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body class="bg-info vh-100">
+<div class="feedbackPanelContainer">
+    <div class="container d-flex h-25">
+        <div class="row justify-content-md-center align-self-center w-100">
+            <div class="col-md-4">
+                <div wicket:id="feedbackPanel" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container d-flex h-75">
+    <div class="row justify-content-md-center align-self-center w-100">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <wicket:message key="SignInPage.header"></wicket:message>
+                </div>
+                <div class="card-body">
+                    <form wicket:id="signInForm" role="form">
+                        <div class="mb-3">
+                            <input wicket:id="username" type="text" class="form-control"
+                                   wicket:message="placeholder:SignInPage.username"
+                                   required="required" autofocus="autofocus"/>
+                        </div>
+                        <div class="mb-3">
+                            <input wicket:id="password" type="password" class="form-control"
+                                   wicket:message="placeholder:SignInPage.password"
+                                   required="required"/>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <wicket:message key="SignInPage.signIn"></wicket:message>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
