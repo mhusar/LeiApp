@@ -11,6 +11,7 @@
         <java.version>11</java.version>
         <javax.servlet.api.version>4.0.1</javax.servlet.api.version>
         <jetty.version>10.0.7</jetty.version>
+        <log4j.version>2.17.1</log4j.version>
         <maven.compiler.plugin.version>3.9.0</maven.compiler.plugin.version>
         <maven.war.plugin.version>3.3.2</maven.war.plugin.version>
         <postgresql.version>42.3.1</postgresql.version>
@@ -119,6 +120,17 @@
             <artifactId>javax.servlet-api</artifactId>
             <version>${javax.servlet.api.version}</version>
             <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j-impl</artifactId>
+            <version>${log4j.version}</version>
         </dependency>
 
         <dependency>
