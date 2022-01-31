@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="Action.cancel">Cancel</entry>
+    <entry key="Action.delete">Delete</entry>
+    <entry key="Action.save">Save</entry>
+    <entry key="HeaderPanel.logout">Logout</entry>
+    <entry key="HeaderPanel.overview">Dashboard</entry>
+    <entry key="HeaderPanel.userManagement">User management</entry>
+    <entry key="HomePage.overview">Dashboard</entry>
+    <entry key="HomePage.userManagement">User management</entry>
+    <entry key="Role.STUDENT">Student</entry>
+    <entry key="Role.USER">User</entry>
+    <entry key="Role.ADMIN">Administrator</entry>
+    <entry key="SignInPage.header">Please sign in</entry>
+    <entry key="SignInPage.passwordWrongMessage">This password is wrong.</entry>
+    <entry key="SignInPage.password">Password</entry>
+    <entry key="SignInPage.signIn">Sign in</entry>
+    <entry key="SignInPage.userNotEnabledMessage">This user is in-active.</entry>
+    <entry key="SignInPage.username">Username</entry>
+    <entry key="SignInPage.userUnknownMessage">This user is unknown.</entry>
+    <entry key="TitleLabel.branding"> - LeiApp</entry>
+    <entry key="User.enabled">Activated</entry>
+    <entry key="User.password">Password</entry>
+    <entry key="User.realName">Real name</entry>
+    <entry key="User.role">Role</entry>
+    <entry key="User.username">Username</entry>
+    <entry key="UserDeleteDeniedPanel.confirm">Close</entry>
+    <entry key="UserDeleteDeniedPanel.message">The user {0} owns at least one lemma.</entry>
+    <entry key="UserDeleteDeniedPanel.title">Deletion not possible</entry>
+    <entry key="UserEditForm.realName-is-non-unique">A user with this name already exists.</entry>
+    <entry key="UserEditForm.role-is-required">Please select a user role.</entry>
+    <entry key="UserEditForm.username-is-non-unique">A user with this username already exists.</entry>
+    <entry key="UserEditPage.addUser">Add user</entry>
+    <entry key="UserEditPage.header">User management</entry>
+</properties>
