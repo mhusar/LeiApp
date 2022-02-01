@@ -68,13 +68,6 @@ public class AuthHelper {
     /**
      * {@inheritDoc}
      */
-    public static Boolean isTransient(User user) {
-        return user.getId() == null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
     public static void logout() {
         User user = WebSession.get().getUser();
 

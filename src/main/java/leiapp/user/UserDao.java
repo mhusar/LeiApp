@@ -68,4 +68,11 @@ public class UserDao extends GenericDao<User> {
             entityManager.close();
         }
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public Boolean isTransient(User user) {
+        return user.getId() == null;
+    }
 }
