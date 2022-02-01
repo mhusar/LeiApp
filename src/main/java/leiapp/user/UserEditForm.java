@@ -55,7 +55,7 @@ class UserEditForm extends Form<User> {
 
         if (WebSession.get().getUser().getRole().equals(UserRoles.Role.ADMIN)) {
             CheckBox enabledCheckBox = new CheckBox("enabled");
-            boolean isUserTransient = AuthHelper.isTransient(getModelObject());
+            boolean isUserTransient = new UserDao().isTransient(getModelObject());
 
             add(roleListChoice);
             add(enabledCheckBox);
@@ -101,7 +101,7 @@ class UserEditForm extends Form<User> {
             }
         }
 
-        if (AuthHelper.isTransient(user)) {
+        if (userDao.isTransient(user)) {
             userDao.persist(user);
         } else {
             userDao.merge(user);
@@ -221,9 +221,10 @@ class UserEditForm extends Form<User> {
         @Override
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
-            User user = new UserDao().findByRealName(validatable.getValue());
+            UserDao userDao = new UserDao();
+            User user = userDao.findByRealName(validatable.getValue());
 
-            if (AuthHelper.isTransient(userModel.getObject())) {
+            if (userDao.isTransient(userModel.getObject())) {
                 if (user != null) {
                     error.addKey("UserEditForm.realName-is-non-unique");
                 }
@@ -265,9 +266,10 @@ class UserEditForm extends Form<User> {
         @Override
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
-            User user = new UserDao().findByUsername(validatable.getValue());
+            UserDao userDao = new UserDao();
+            User user = userDao.findByUsername(validatable.getValue());
 
-            if (AuthHelper.isTransient(userModel.getObject())) {
+            if (userDao.isTransient(userModel.getObject())) {
                 if (user != null) {
                     error.addKey("UserEditForm.username-is-non-unique");
                 }

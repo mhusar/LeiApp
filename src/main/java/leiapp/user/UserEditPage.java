@@ -44,7 +44,6 @@ public class UserEditPage extends BasePage {
         MarkupContainer feedbackPanel = new FeedbackPanel();
 
         add(new TitleLabel(getString("UserEditPage.header")));
-        add(new UserDeleteDeniedPanel());
         add(feedbackPanel);
         add(new UserEditPanel(userModel));
         add(new UserViewPanel(userModel));

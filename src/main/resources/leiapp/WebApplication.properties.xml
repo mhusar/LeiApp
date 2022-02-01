@@ -25,9 +25,6 @@
     <entry key="User.realName">Real name</entry>
     <entry key="User.role">Role</entry>
     <entry key="User.username">Username</entry>
-    <entry key="UserDeleteDeniedPanel.confirm">Close</entry>
-    <entry key="UserDeleteDeniedPanel.message">The user {0} owns at least one lemma.</entry>
-    <entry key="UserDeleteDeniedPanel.title">Deletion not possible</entry>
     <entry key="UserEditForm.realName-is-non-unique">A user with this name already exists.</entry>
     <entry key="UserEditForm.role-is-required">Please select a user role.</entry>
     <entry key="UserEditForm.username-is-non-unique">A user with this username already exists.</entry>
