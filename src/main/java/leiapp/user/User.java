@@ -13,7 +13,7 @@ import java.util.StringJoiner;
 import java.util.UUID;
 
 /**
- * Represents a user with one role.
+ * Represents a user.
  */
 @Entity
 @Table(name = "\"user\"")
