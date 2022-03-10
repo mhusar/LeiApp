@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div wicket:id="authorDeleteConfirmPanel"></div>
+    <div class="container mb-4">
+        <h1>
+            <wicket:message key="AuthorIndexPage.header"></wicket:message>
+        </h1>
+    </div>
+    <div class="container">
+        <div wicket:id="feedbackPanel"></div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="input-group">
+                    <input wicket:id="filterTextField" class="form-control" autofocus="autofocus"
+                        wicket:message="placeholder:Action.filter"/>
+                    <select wicket:id="filterPropertyChoice" class="form-select">
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="btn-group">
+                    <a wicket:id="new" class="btn btn-secondary">
+                        <wicket:message key="AuthorIndexPage.create"></wicket:message>
+                    </a>
+                    <a wicket:id="batchProcessing" class="btn btn-secondary">
+                        <wicket:message key="Action.batchProcessing"></wicket:message>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div wicket:id="container" class="container">
+        <div wicket:id="fragment"></div>
+    </div>
+    <wicket:fragment wicket:id="withoutFilterForm">
+        <table wicket:id="authorDataTable"></table>
+    </wicket:fragment>
+    <wicket:fragment wicket:id="withFilterForm">
+        <form wicket:id="filterForm" role="form">
+            <table wicket:id="authorDataTable"></table>
+        </form>
+    </wicket:fragment>
+</wicket:extend>
+</body>
+</html>

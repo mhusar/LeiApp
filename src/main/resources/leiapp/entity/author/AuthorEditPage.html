@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8" />
+</head>
+<body>
+<wicket:extend>
+    <div wicket:id="authorDeleteConfirmPanel"></div>
+    <div class="container mb-4">
+        <h1>
+            <wicket:label wicket:id="header"></wicket:label>
+        </h1>
+    </div>
+    <div class="container">
+        <div wicket:id="feedbackPanel"></div>
+    </div>
+    <div class="container">
+        <form wicket:id="authorEditForm">
+            <div class="mb-3">
+                <label for="firstName" class="form-label">
+                    <wicket:message key="Author.firstName"></wicket:message>
+                </label>
+                <input type="text" wicket:id="firstName" id="firstName" class="form-control" required="required"
+                       maxlength="100" autofocus="autofocus"/>
+            </div>
+            <div class="mb-3">
+                <label for="lastName" class="form-label">
+                    <wicket:message key="Author.lastName"></wicket:message>
+                </label>
+                <input type="text" wicket:id="lastName" id="lastName" class="form-control" required="required"
+                       maxlength="100"/>
+            </div>
+            <div class="mb-3">
+                <label for="fullName" class="form-label">
+                    <wicket:message key="Author.fullName"></wicket:message>
+                </label>
+                <input type="text" wicket:id="fullName" id="fullName" class="form-control" required="required"
+                       maxlength="100"/>
+            </div>
+            <button type="submit" class="btn btn-primary float-end ms-2">
+                <wicket:message key="Action.save"></wicket:message>
+            </button>
+            <button type="button" wicket:id="cancelButton" class="btn btn-secondary float-end">
+                <wicket:message key="Action.cancel"></wicket:message>
+            </button>
+            <button type="button" wicket:id="deleteButton" class="btn btn-danger">
+                <wicket:message key="Action.delete"></wicket:message>
+            </button>
+        </form>
+    </div>
+</wicket:extend>
+</body>
+</html>

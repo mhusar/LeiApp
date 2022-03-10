@@ -1,0 +1,84 @@
+package leiapp.entity.author;
+
+import leiapp.auth.SignInPage;
+import leiapp.auth.WebSession;
+import leiapp.ui.table.FilterPanelColumn;
+import leiapp.ui.panel.ModalMessagePanel;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
+import org.apache.wicket.markup.html.link.Link;
+import org.apache.wicket.markup.html.panel.Panel;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.model.IModel;
+
+/**
+ * A custom column with actions for parts of speech and a filter panel as filter.
+ */
+public class AuthorActionPanelColumn extends FilterPanelColumn<Author> {
+    /**
+     * Creates a column.
+     *
+     * @param displayModel title of the column
+     */
+    public AuthorActionPanelColumn(IModel<String> displayModel) {
+        super(displayModel, Author.class);
+    }
+
+    /**
+     * Returns the CSS class of this type of column.
+     *
+     * @return A string representing a CSS class.
+     */
+    @Override
+    public String getCssClass() {
+        return "actionColumn";
+    }
+
+    /**
+     * Populates cell items with components.
+     *
+     * @param cellItem    cell item that is populated
+     * @param componentId ID of the child component
+     * @param rowModel    model of the row
+     */
+    @Override
+    public void populateItem(Item<ICellPopulator<Author>> cellItem, String componentId, IModel<Author> rowModel) {
+        cellItem.add(new ActionPanel(componentId, rowModel));
+    }
+
+    /**
+     * A panel with actions for part of speech objects.
+     */
+    private static class ActionPanel extends Panel {
+        /**
+         * Creates an action panel.
+         *
+         * @param id    ID of the panel
+         * @param model part of speech model of a cell item
+         */
+        public ActionPanel(String id, final IModel<Author> model) {
+            super(id, model);
+
+            if (WebSession.get().getUser() == null) {
+                setResponsePage(SignInPage.class);
+            }
+
+            add(new Link<Void>("editLink") {
+                @Override
+                public void onClick() {
+                    setResponsePage(new AuthorEditPage(model, getPage().getPageClass()));
+                }
+            });
+            add(new AjaxLink<Void>("deleteLink") {
+                @Override
+                public void onClick(AjaxRequestTarget target) {
+                    ModalMessagePanel AuthorDeleteConfirmPanel = (ModalMessagePanel) getPage()
+                            .get("authorDeleteConfirmPanel");
+
+                    AuthorDeleteConfirmPanel.show(target, model);
+                }
+            });
+        }
+    }
+}
