@@ -64,6 +64,7 @@ class AuthorEditForm extends Form<Author> {
 
         if (nextPageClass != null) {
             setResponsePage(nextPageClass);
+            return;
         }
 
         setResponsePage(AuthorEditPage.class);
@@ -89,6 +90,7 @@ class AuthorEditForm extends Form<Author> {
         public void onClick(AjaxRequestTarget target) {
             if (nextPageClass != null) {
                 setResponsePage(nextPageClass);
+                return;
             }
 
             setResponsePage(AuthorIndexPage.class);

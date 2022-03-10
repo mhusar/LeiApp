@@ -71,15 +71,15 @@ public class AuthorEditPage extends BasePage {
 
         // check if the session is expired
         WebSession.get().checkSessionExpired();
-        ModalMessagePanel AuthorDeleteConfirmPanel;
+        ModalMessagePanel authorDeleteConfirmPanel;
 
-        AuthorDeleteConfirmPanel = new AuthorDeleteConfirmPanel(Objects.requireNonNullElse(nextPageClass,
-                AuthorIndexPage.class));
+        authorDeleteConfirmPanel = new AuthorDeleteConfirmPanel(Objects
+                .requireNonNullElse(nextPageClass, AuthorIndexPage.class));
 
-        add(AuthorDeleteConfirmPanel);
+        add(authorDeleteConfirmPanel);
 
         if (new AuthorDao().isTransient(authorModel.getObject())) {
-            AuthorDeleteConfirmPanel.setVisible(false);
+            authorDeleteConfirmPanel.setVisible(false);
             add(new TitleLabel(getString("AuthorEditPage.createHeader")));
             add(new Label("header", getString("AuthorEditPage.createHeader")));
         } else {
