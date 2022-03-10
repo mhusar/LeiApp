@@ -1,0 +1,79 @@
+package leiapp.ui.table;
+
+import leiapp.util.Pair;
+import leiapp.data.GenericDataProvider;
+import org.apache.wicket.ajax.AjaxChannel;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
+import org.apache.wicket.ajax.attributes.ThrottlingSettings;
+import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
+import org.apache.wicket.markup.html.form.DropDownChoice;
+import org.apache.wicket.markup.html.form.TextField;
+
+import java.time.Duration;
+
+/**
+ * Implementation of a form component updating behavior for a filter text field.
+ */
+public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior {
+    /**
+     * The text field used as value filter component.
+     */
+    final TextField<String> filterTextField;
+
+    /**
+     * The dropdown choice used as property filter component.
+     */
+    final DropDownChoice<Pair<String, String>> filterPropertyChoice;
+
+    /**
+     * Data table displaying filtered data.
+     */
+    final GenericDataTable<T> dataTable;
+
+    /**
+     * Data provider which delivers data for the table.
+     */
+    final GenericDataProvider<T> dataProvider;
+
+    /**
+     * Creates a behavior.
+     *
+     * @param filterTextField    text field used a value filter component
+     * @param filterPropertyChoice dropdown choice used a property filter component
+     * @param dataTable         data table displaying filtered data
+     * @param dataProvider      data provider which delivers data for the table.
+     */
+    public FilterUpdatingBehavior(TextField<String> filterTextField,
+                                  DropDownChoice<Pair<String, String>> filterPropertyChoice,
+                                  GenericDataTable<T> dataTable, GenericDataProvider<T> dataProvider) {
+        super("input");
+        this.filterTextField = filterTextField;
+        this.filterPropertyChoice = filterPropertyChoice;
+        this.dataTable = dataTable;
+        this.dataProvider = dataProvider;
+    }
+
+    /**
+     * Called when the text field content changes.
+     *
+     * @param target target that produces an Ajax response
+     */
+    @Override
+    protected void onUpdate(AjaxRequestTarget target) {
+        dataProvider.updateFilter(filterTextField.getModelObject(), filterPropertyChoice.getModelObject().getKey());
+        target.add(dataTable);
+    }
+
+    /**
+     * Modifies Ajax request attributes.
+     *
+     * @param attributes Ajax request attributes
+     */
+    @Override
+    protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
+        super.updateAjaxAttributes(attributes);
+        attributes.setChannel(new AjaxChannel(getComponent().getId(), AjaxChannel.Type.DROP));
+        attributes.setThrottlingSettings(new ThrottlingSettings(Duration.ofMillis(200)));
+    }
+}
