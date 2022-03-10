@@ -42,7 +42,7 @@ public class SignInPage extends EmptyBasePage {
     }
 
     /**
-     * Called when a sign in page is initialized.
+     * Called when a sign-in page is initialized.
      */
     @Override
     protected void onInitialize() {

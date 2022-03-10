@@ -5,7 +5,7 @@ package leiapp.auth;
  */
 public abstract class UserRoles {
     /**
-     * An artificial role for signed in users.
+     * An artificial role for signed-in users.
      */
     public static final String SIGNED_IN = "SIGNED_IN";
 

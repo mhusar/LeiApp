@@ -43,7 +43,7 @@ public class WebSession extends AuthenticatedWebSession {
     }
 
     /**
-     * Clears all rendered and unrendered feedback messages.
+     * Clears all rendered and un-rendered feedback messages.
      */
     public void clearFeedbackMessages() {
         getApplication().getApplicationSettings()
