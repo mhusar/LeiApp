@@ -3,6 +3,9 @@ package leiapp;
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
 
+import leiapp.entity.author.AuthorEditPage;
+import leiapp.entity.author.AuthorIndexPage;
+import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSession;
@@ -11,9 +14,6 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Ann
 import org.apache.wicket.markup.html.SecurePackageResourceGuard;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.settings.ExceptionSettings;
-
-import java.util.List;
-import java.util.logging.Logger;
 
 /**
  * A web application that does role-based authentication.
@@ -38,6 +38,11 @@ public class WebApplication extends AuthenticatedWebApplication {
             // don’t show an exception page when an unexpected exception is thrown
             getExceptionSettings().setUnexpectedExceptionDisplay(ExceptionSettings.SHOW_NO_EXCEPTION_PAGE);
         }
+
+        mountPage("/SignInPage", SignInPage.class);
+        mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
+        mountPage("/author/AuthorEditPage", AuthorEditPage.class);
+        mountPage("/user/UserEditPage", UserEditPage.class);
     }
 
     /**
