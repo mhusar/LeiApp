@@ -122,7 +122,7 @@ class UserViewPanel extends Panel {
         /**
          * An Ajax link that sets the selected user.
          */
-        private final class UserLink extends AjaxLink<User> {
+        private static final class UserLink extends AjaxLink<User> {
             /**
              * Creates a user link.
              *

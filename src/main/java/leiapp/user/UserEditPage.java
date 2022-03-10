@@ -77,7 +77,7 @@ public class UserEditPage extends BasePage {
     @AuthorizeAction(action = "RENDER", roles = {UserRoles.ADMIN})
     private static final class AddUserButton extends AjaxLink<Void> {
         /**
-         * Creates a add user button.
+         * Creates an add user button.
          */
         private AddUserButton() {
             super("addUserButton");

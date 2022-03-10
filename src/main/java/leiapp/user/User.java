@@ -5,8 +5,6 @@ import leiapp.auth.UserRoles;
 import leiapp.data.DatedEntity;
 
 import javax.persistence.*;
-import javax.persistence.Entity;
-import javax.persistence.Table;
 import java.io.Serializable;
 import java.security.Principal;
 import java.util.StringJoiner;

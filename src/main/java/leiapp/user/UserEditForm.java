@@ -196,7 +196,7 @@ class UserEditForm extends Form<User> {
     }
 
     /**
-     * Validates a users’s realName against other existent users.
+     * Validates a user’s realName against other existent users.
      */
     private static class UniqueRealNameValidator implements IValidator<String> {
         /**
@@ -241,7 +241,7 @@ class UserEditForm extends Form<User> {
     }
 
     /**
-     * Validates a users’s username against other existent users.
+     * Validates a user’s username against other existent users.
      */
     private static class UniqueUsernameValidator implements IValidator<String> {
         /**

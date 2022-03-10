@@ -36,11 +36,11 @@ public class UserTextField extends TextField<User> {
      */
     @Override
     public <C> IConverter<C> getConverter(Class<C> type) {
-        return new IConverter<C>() {
+        return new IConverter<>() {
             /**
-             * Converts an name string to a user object.
+             * Converts a name string to a user object.
              *
-             * @param name name that is converted
+             * @param name   name that is converted
              * @param locale locale used to convert the name
              * @return The converted object, or null.
              * @throws ConversionException
@@ -58,9 +58,9 @@ public class UserTextField extends TextField<User> {
             }
 
             /**
-             * Converts a user object to an name string.
+             * Converts a user object to a name string.
              *
-             * @param user user that is converted
+             * @param user   user that is converted
              * @param locale locale used to convert the user
              * @return The converted name, or null.
              */
