@@ -12,7 +12,7 @@ import java.io.Serializable;
  * A label for title tags of pages.
  */
 public class TitleLabel extends Label {
-    /*
+    /**
      * Creates a title label.
      */
     private TitleLabel(IModel<?> model) {

@@ -27,7 +27,7 @@ public class HeaderPanel extends Panel {
 
         BookmarkablePageLink<Void> homePageLink = new BookmarkablePageLink<>("homePageLink", HomePage.class);
         BookmarkablePageLink<Void> userEditLink = new BookmarkablePageLink<>("userEditLink", UserEditPage.class);
-        Link<Void> logoutLink = new Link<Void>("logoutLink") {
+        Link<Void> logoutLink = new Link<>("logoutLink") {
             public void onClick() {
                 AuthHelper.logout();
             }

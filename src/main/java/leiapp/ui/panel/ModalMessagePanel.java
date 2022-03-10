@@ -84,7 +84,7 @@ public abstract class ModalMessagePanel extends Panel {
      * Creates a modal window.
      *
      * @param id                ID of the panel
-     * @param responsePageClass
+     * @param responsePageClass class of response page
      */
     protected ModalMessagePanel(String id, Class<? extends Page> responsePageClass) {
         super(id);
