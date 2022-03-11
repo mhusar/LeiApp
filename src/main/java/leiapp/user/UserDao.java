@@ -1,5 +1,6 @@
 package leiapp.user;
 
+import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericDao;
 
 import javax.persistence.EntityManager;
@@ -7,9 +8,17 @@ import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import java.util.List;
 
+/**
+ * A user data access object.
+ */
 public class UserDao extends GenericDao<User> {
-
-    public User findByRealName(String realName) {
+    /**
+     * Finds a user by its real name.
+     *
+     * @param realName real name
+     * @return A User object or null.
+     */
+    public User findByRealName(String realName) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -33,13 +42,20 @@ public class UserDao extends GenericDao<User> {
                 transaction.rollback();
             }
 
-            throw e;
+            ExceptionHandler.handleException(e);
+            return null;
         } finally {
             entityManager.close();
         }
     }
 
-    public User findByUsername(String username) {
+    /**
+     * Finds a user by username.
+     *
+     * @param username username
+     * @return A User object or null.
+     */
+    public User findByUsername(String username) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -63,14 +79,15 @@ public class UserDao extends GenericDao<User> {
                 transaction.rollback();
             }
 
-            throw e;
+            ExceptionHandler.handleException(e);
+            return null;
         } finally {
             entityManager.close();
         }
     }
 
     /**
-     * {@inheritDoc}
+     * Checks if an object is transient.
      */
     public Boolean isTransient(User user) {
         return user.getId() == null;
