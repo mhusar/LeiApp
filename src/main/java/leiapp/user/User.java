@@ -3,6 +3,8 @@ package leiapp.user;
 import leiapp.auth.AuthHelper;
 import leiapp.auth.UserRoles;
 import leiapp.data.DatedEntity;
+import org.hibernate.annotations.OptimisticLockType;
+import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
@@ -14,6 +16,7 @@ import java.util.UUID;
  * Represents a user.
  */
 @Entity
+@OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "\"user\"")
 public class User extends DatedEntity implements Principal, Serializable {
     /**

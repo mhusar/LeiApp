@@ -1,6 +1,8 @@
 package leiapp.entity.author;
 
 import leiapp.data.DatedEntity;
+import org.hibernate.annotations.OptimisticLockType;
+import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
@@ -11,6 +13,7 @@ import java.util.UUID;
  * Represents an author.
  */
 @Entity
+@OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "author")
 public class Author extends DatedEntity implements Serializable {
     /**
