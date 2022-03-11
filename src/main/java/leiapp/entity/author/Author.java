@@ -4,6 +4,7 @@ import leiapp.data.DatedEntity;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.util.StringJoiner;
 import java.util.UUID;
 
 /**
@@ -128,5 +129,58 @@ public class Author extends DatedEntity implements Serializable {
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
+    }
+
+    /**
+     * Indicates if some other object is equal to this one.
+     *
+     * @param object the reference object with which to compare
+     * @return True if this object is the same as the object argument; false otherwise.
+     */
+    @Override
+    public boolean equals(Object object) {
+        if (this == object)
+            return true;
+        if (!(object instanceof Author))
+            return false;
+
+        Author author = (Author) object;
+
+        if (uuid == null) {
+            uuid = UUID.randomUUID().toString();
+        }
+
+        return uuid.equals(author.getUuid());
+    }
+
+    /**
+     * Returns a hash code value for an author.
+     *
+     * @return A hash code value for an author.
+     */
+    @Override
+    public int hashCode() {
+        if (uuid == null) {
+            uuid = UUID.randomUUID().toString();
+        }
+
+        return uuid.hashCode();
+    }
+
+    /**
+     * Returns a string representation of an Author object.
+     *
+     * @return A string value for an author.
+     */
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", Author.class.getSimpleName() + "[", "]")
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("firstName='" + firstName + "'")
+                .add("lastName='" + lastName + "'")
+                .add("fullName='" + fullName + "'")
+                .toString();
     }
 }
