@@ -11,6 +11,7 @@ import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSession;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AnnotationsRoleAuthorizationStrategy;
+import org.apache.wicket.csp.CSPDirective;
 import org.apache.wicket.markup.html.SecurePackageResourceGuard;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.settings.ExceptionSettings;
@@ -38,6 +39,10 @@ public class WebApplication extends AuthenticatedWebApplication {
             // don’t show an exception page when an unexpected exception is thrown
             getExceptionSettings().setUnexpectedExceptionDisplay(ExceptionSettings.SHOW_NO_EXCEPTION_PAGE);
         }
+
+        // configure Content Security Policy (CSP)
+        getCspSettings().blocking().add(CSPDirective.IMG_SRC, "'self'", "data:")
+                .add(CSPDirective.STYLE_SRC, "'self'");
 
         mountPage("/SignInPage", SignInPage.class);
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
