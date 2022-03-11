@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body class="bg-danger vh-100">
+<div class="container d-flex align-items-center h-75">
+    <div class="row justify-content-md-center align-self-center">
+        <div class="col-md-8">
+            <div class="p-5 bg-light rounded-3">
+                <p class="h1 mb-3">
+                    <wicket:label wicket:id="header"></wicket:label>
+                </p>
+                <p class="fs-5">
+                    <wicket:label wicket:id="message"></wicket:label>
+                </p>
+                <dl class="row">
+                    <dt class="col-sm-3">Exception type</dt>
+                    <dd class="col-sm-9"><wicket:label wicket:id="exceptionType"></wicket:label></dd>
+                    <dt class="col-sm-3">Exception message</dt>
+                    <dd class="col-sm-9"><wicket:label wicket:id="exceptionMessage"></wicket:label></dd>
+                    <wicket:enclosure child="entityType">
+                        <dt class="col-sm-3">Entity name</dt>
+                        <dd class="col-sm-9"><wicket:label wicket:id="entityType"></wicket:label></dd>
+                    </wicket:enclosure>
+                    <wicket:enclosure child="identifier">
+                        <dt class="col-sm-3">Identifier</dt>
+                        <dd class="col-sm-9"><wicket:label wicket:id="identifier"></wicket:label></dd>
+                    </wicket:enclosure>
+                    <dt class="col-sm-3">Timestamp</dt>
+                    <dd class="col-sm-9"><wicket:label wicket:id="timestamp"></wicket:label></dd>
+                </dl>
+                <a wicket:id="homepageLink" class="btn btn-primary" role="button">
+                    <wicket:message key="ExceptionErrorPage.toHomepage"></wicket:message>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

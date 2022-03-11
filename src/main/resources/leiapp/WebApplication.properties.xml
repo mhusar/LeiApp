@@ -17,6 +17,9 @@
     <entry key="AuthorEditPage.createHeader">Create author</entry>
     <entry key="AuthorIndexPage.header">Authors</entry>
     <entry key="AuthorIndexPage.create">Create author</entry>
+    <entry key="ExceptionErrorPage.message">An exception occurred inside the persistence layer.</entry>
+    <entry key="ExceptionErrorPage.header">Action not possible</entry>
+    <entry key="ExceptionErrorPage.toHomepage">Got to Dashboard</entry>
     <entry key="FilterPanelColumn.clear">Clear</entry>
     <entry key="FilterPanelColumn.go">Go</entry>
     <entry key="HeaderPanel.logout">Logout</entry>
