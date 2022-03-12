@@ -126,19 +126,16 @@ public class GenericService<E> {
      * Merges the state of the given entity into the current persistence context.
      *
      * @param entity entity instance
-     * @return The managed instance the state was merged to.
      */
-    public E merge(E entity) throws RuntimeException {
+    public void merge(E entity) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
-        E mergedObject;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            mergedObject = entityManager.merge(entity);
+            entityManager.merge(entity);
             transaction.commit();
-            return mergedObject;
         } catch (RuntimeException e) {
             e.printStackTrace();
 
@@ -147,7 +144,6 @@ public class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e, entity);
-            return null;
         } finally {
             entityManager.close();
         }
