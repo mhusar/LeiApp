@@ -17,7 +17,7 @@ import java.util.UUID;
 @Table(name = "author")
 public class Author extends DatedEntity implements Serializable {
     /**
-     * ID associated with anm author.
+     * ID associated with an author.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,12 +36,21 @@ public class Author extends DatedEntity implements Serializable {
     @Version
     private Long version;
 
+    /**
+     * First name of a user.
+     */
     @Column(name = "first_name")
     private String firstName;
 
+    /**
+     * Last name of a user.
+     */
     @Column(name = "last_name")
     private String lastName;
 
+    /**
+     * Full name of a user.
+     */
     @Column(name = "full_name")
     private String fullName;
 
@@ -110,26 +119,61 @@ public class Author extends DatedEntity implements Serializable {
         this.version = version;
     }
 
+    /**
+     * Returns the first name of a user.
+     *
+     * @return First name of a user.
+     */
+    @SuppressWarnings("unused")
     public String getFirstName() {
         return firstName;
     }
 
+    /**
+     * Sets the first name of a user.
+     *
+     * @param firstName first name
+     */
+    @SuppressWarnings("unused")
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
 
+    /**
+     * Returns the last name of a user.
+     *
+     * @return Last name of a user.
+     */
+    @SuppressWarnings("unused")
     public String getLastName() {
         return lastName;
     }
 
+    /**
+     * Sets the last name of a user.
+     *
+     * @param lastName last name
+     */
+    @SuppressWarnings("unused")
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
+    /**
+     * Returns the full name of a user.
+     *
+     * @return Full name of a user.
+     */
     public String getFullName() {
         return fullName;
     }
 
+    /**
+     * Sets the full name of a user.
+     *
+     * @param fullName full name
+     */
+    @SuppressWarnings("unused")
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
