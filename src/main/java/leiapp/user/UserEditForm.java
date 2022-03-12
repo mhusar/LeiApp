@@ -55,7 +55,7 @@ class UserEditForm extends Form<User> {
 
         if (WebSession.get().getUser().getRole().equals(UserRoles.Role.ADMIN)) {
             CheckBox enabledCheckBox = new CheckBox("enabled");
-            boolean isUserTransient = new UserDao().isTransient(getModelObject());
+            boolean isUserTransient = new UserService().isTransient(getModelObject());
 
             add(roleListChoice);
             add(enabledCheckBox);
@@ -77,13 +77,13 @@ class UserEditForm extends Form<User> {
      */
     @Override
     protected void onSubmit() {
-        UserDao userDao = new UserDao();
+        UserService userService = new UserService();
         User user = getModelObject();
         Integer userId = user.getId();
         boolean passwordChanged = true;
 
         if (userId != null) {
-            User persistentUser = userDao.find(userId);
+            User persistentUser = userService.find(userId);
 
             if (persistentUser != null) {
                 passwordChanged = !user.getPassword().equals(persistentUser.getPassword());
@@ -101,10 +101,10 @@ class UserEditForm extends Form<User> {
             }
         }
 
-        if (userDao.isTransient(user)) {
-            userDao.persist(user);
+        if (userService.isTransient(user)) {
+            userService.persist(user);
         } else {
-            userDao.merge(user);
+            userService.merge(user);
         }
 
         if (WebSession.get().getUser().getRole().equals(UserRoles.Role.ADMIN)) {
@@ -161,11 +161,11 @@ class UserEditForm extends Form<User> {
         @Override
         public void onClick(AjaxRequestTarget target) {
             if (getModelObject().equals(WebSession.get().getUser())) {
-                new UserDao().remove(getModelObject());
+                new UserService().remove(getModelObject());
                 WebSession.get().invalidate();
                 setResponsePage(SignInPage.class);
             } else {
-                new UserDao().remove(getModelObject());
+                new UserService().remove(getModelObject());
                 setResponsePage(UserEditPage.class);
             }
         }
@@ -221,10 +221,10 @@ class UserEditForm extends Form<User> {
         @Override
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
-            UserDao userDao = new UserDao();
-            User user = userDao.findByRealName(validatable.getValue());
+            UserService userService = new UserService();
+            User user = userService.findByRealName(validatable.getValue());
 
-            if (userDao.isTransient(userModel.getObject())) {
+            if (userService.isTransient(userModel.getObject())) {
                 if (user != null) {
                     error.addKey("UserEditForm.realName-is-non-unique");
                 }
@@ -266,10 +266,10 @@ class UserEditForm extends Form<User> {
         @Override
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
-            UserDao userDao = new UserDao();
-            User user = userDao.findByUsername(validatable.getValue());
+            UserService userService = new UserService();
+            User user = userService.findByUsername(validatable.getValue());
 
-            if (userDao.isTransient(userModel.getObject())) {
+            if (userService.isTransient(userModel.getObject())) {
                 if (user != null) {
                     error.addKey("UserEditForm.username-is-non-unique");
                 }

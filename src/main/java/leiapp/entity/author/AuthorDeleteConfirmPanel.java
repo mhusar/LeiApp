@@ -82,6 +82,6 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public void onConfirm(AjaxRequestTarget target) {
-        new AuthorDao().remove((Author) getDefaultModelObject());
+        new AuthorService().remove((Author) getDefaultModelObject());
     }
 }

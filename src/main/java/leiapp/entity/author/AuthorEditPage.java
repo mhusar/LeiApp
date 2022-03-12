@@ -58,7 +58,7 @@ public class AuthorEditPage extends BasePage {
         if (AuthorModel != null) {
             Author Author = AuthorModel.getObject();
             this.authorModel = new CompoundPropertyModel<>(AuthorModel);
-            new AuthorDao().refresh(Author);
+            new AuthorService().refresh(Author);
         }
     }
 
@@ -78,7 +78,7 @@ public class AuthorEditPage extends BasePage {
 
         add(authorDeleteConfirmPanel);
 
-        if (new AuthorDao().isTransient(authorModel.getObject())) {
+        if (new AuthorService().isTransient(authorModel.getObject())) {
             authorDeleteConfirmPanel.setVisible(false);
             add(new TitleLabel(getString("AuthorEditPage.createHeader")));
             add(new Label("header", getString("AuthorEditPage.createHeader")));

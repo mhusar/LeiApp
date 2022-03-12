@@ -1,7 +1,7 @@
 package leiapp.user;
 
 import leiapp.data.ExceptionHandler;
-import leiapp.data.GenericDao;
+import leiapp.data.GenericService;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -9,9 +9,9 @@ import javax.persistence.TypedQuery;
 import java.util.List;
 
 /**
- * A user data access object.
+ * A user service for data access.
  */
-public class UserDao extends GenericDao<User> {
+public class UserService extends GenericService<User> {
     /**
      * Finds a user by its real name.
      *

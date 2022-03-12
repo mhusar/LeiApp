@@ -45,7 +45,7 @@ class AuthorEditForm extends Form<Author> {
      * @return True if a part of speech model is transient; false otherwise.
      */
     private Boolean isAuthorTransient(IModel<Author> model) {
-        return new AuthorDao().isTransient(model.getObject());
+        return new AuthorService().isTransient(model.getObject());
     }
 
     /**
@@ -53,13 +53,13 @@ class AuthorEditForm extends Form<Author> {
      */
     @Override
     protected void onSubmit() {
-        AuthorDao authorDao = new AuthorDao();
+        AuthorService authorService = new AuthorService();
         Author Author = getModelObject();
 
-        if (authorDao.isTransient(Author)) {
-            authorDao.persist(Author);
+        if (authorService.isTransient(Author)) {
+            authorService.persist(Author);
         } else {
-            authorDao.merge(Author);
+            authorService.merge(Author);
         }
 
         if (nextPageClass != null) {

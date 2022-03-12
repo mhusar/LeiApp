@@ -1,7 +1,7 @@
 package leiapp.auth;
 
 import leiapp.user.User;
-import leiapp.user.UserDao;
+import leiapp.user.UserService;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,7 +62,7 @@ public class AuthHelper {
      * @throws RuntimeException
      */
     public static Boolean isDefaultUserNeeded() throws RuntimeException {
-        return new UserDao().getAll().isEmpty();
+        return new UserService().getAll().isEmpty();
     }
 
     /**
@@ -124,7 +124,7 @@ public class AuthHelper {
             defaultUser.setSalt(saltBytes);
             defaultUser.setEnabled(true);
             defaultUser.setRole(DefaultUser.ROLE);
-            new UserDao().persist(defaultUser);
+            new UserService().persist(defaultUser);
             logger.info("Default user created");
         }
     }

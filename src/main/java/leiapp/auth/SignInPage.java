@@ -5,7 +5,7 @@ import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.user.User;
-import leiapp.user.UserDao;
+import leiapp.user.UserService;
 import org.apache.wicket.markup.html.form.PasswordTextField;
 import org.apache.wicket.markup.html.form.StatelessForm;
 import org.apache.wicket.markup.html.form.TextField;
@@ -94,7 +94,7 @@ public class SignInPage extends EmptyBasePage {
                 continueToOriginalDestination();
                 setResponsePage(HomePage.class);
             } else {
-                User matchingUser = new UserDao().findByUsername(getUsername());
+                User matchingUser = new UserService().findByUsername(getUsername());
 
                 if (matchingUser != null) {
                     if (matchingUser.getEnabled()) {

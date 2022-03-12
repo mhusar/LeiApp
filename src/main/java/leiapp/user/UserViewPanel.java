@@ -112,7 +112,7 @@ class UserViewPanel extends Panel {
         protected Iterator<IModel<User>> getItemModels() {
             List<IModel<User>> userModels = new ArrayList<>();
 
-            for (User user : new UserDao().getAll()) {
+            for (User user : new UserService().getAll()) {
                 userModels.add(new Model<>(user));
             }
 

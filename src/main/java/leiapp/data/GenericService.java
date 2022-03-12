@@ -7,21 +7,21 @@ import java.lang.reflect.ParameterizedType;
 import java.util.List;
 
 /**
- * A generic data access object.
+ * A generic service for data access.
  *
  * @param <E> entity type
  */
-public class GenericDao<E> {
+public class GenericService<E> {
     /**
      * The object class.
      */
     private final Class<E> entityClass;
 
     /**
-     * Creates a GenericDao.
+     * Creates a GenericService.
      */
     @SuppressWarnings("unchecked")
-    public GenericDao() {
+    public GenericService() {
         ParameterizedType genericSuperclass = (ParameterizedType) getClass().getGenericSuperclass();
         entityClass = (Class<E>) genericSuperclass.getActualTypeArguments()[0];
     }

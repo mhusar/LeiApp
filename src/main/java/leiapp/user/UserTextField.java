@@ -48,7 +48,7 @@ public class UserTextField extends TextField<User> {
             @Override
             @SuppressWarnings("unchecked")
             public C convertToObject(String name, Locale locale) throws ConversionException {
-                User user = new UserDao().findByRealName(name);
+                User user = new UserService().findByRealName(name);
 
                 if (user != null) {
                     return (C) user;

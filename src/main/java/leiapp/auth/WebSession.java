@@ -1,7 +1,7 @@
 package leiapp.auth;
 
 import leiapp.user.User;
-import leiapp.user.UserDao;
+import leiapp.user.UserService;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebSession;
 import org.apache.wicket.authroles.authorization.strategies.role.Roles;
@@ -96,7 +96,7 @@ public class WebSession extends AuthenticatedWebSession {
             }
         }
 
-        User user = new UserDao().findByUsername(username);
+        User user = new UserService().findByUsername(username);
 
         if (user != null) {
             try {

@@ -20,7 +20,7 @@ class UserEditPanel extends Panel {
 
         // refresh User object to prevent concurrency problems
         // this happens if the edited user is the WebSession user
-        new UserDao().refresh(model.getObject());
+        new UserService().refresh(model.getObject());
         add(new UserEditForm(model));
     }
 

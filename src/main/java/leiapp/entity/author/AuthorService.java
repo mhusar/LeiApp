@@ -1,11 +1,11 @@
 package leiapp.entity.author;
 
-import leiapp.data.GenericDao;
+import leiapp.data.GenericService;
 
 /**
- * An author data access object.
+ * An author service for data access.
  */
-public class AuthorDao extends GenericDao<Author> {
+public class AuthorService extends GenericService<Author> {
     /**
      * Checks if an object is transient.
      */
