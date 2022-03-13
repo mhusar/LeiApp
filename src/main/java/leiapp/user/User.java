@@ -29,7 +29,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * A UUID used to distinguish users.
      */
-    @Column(name = "uuid", nullable = false)
+    @Column(name = "uuid", nullable = false, unique = true)
     private String uuid;
 
     /**
@@ -42,13 +42,13 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * Real name of a user.
      */
-    @Column(name = "real_name", nullable = false)
+    @Column(name = "real_name", nullable = false, unique = true)
     private String realName;
 
     /**
      * The username associated with a user.
      */
-    @Column(name = "username", nullable = false)
+    @Column(name = "username", nullable = false, unique = true)
     private String username;
 
     /**

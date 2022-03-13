@@ -26,7 +26,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * A UUID used to distinguish users.
      */
-    @Column(name = "uuid", nullable = false)
+    @Column(name = "uuid", nullable = false, unique = true)
     private String uuid;
 
     /**
