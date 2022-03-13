@@ -1,11 +1,15 @@
 package leiapp.user;
 
+import leiapp.auth.AuthHelper;
+import leiapp.auth.UserRoles;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
+import java.security.NoSuchAlgorithmException;
+import java.security.spec.InvalidKeySpecException;
 import java.util.List;
 
 /**
@@ -17,6 +21,36 @@ public class UserService extends GenericService<User> {
      */
     public UserService() {
         super(User.class);
+    }
+
+    /**
+     * Convenience method to create a user.
+     *
+     * @param realName real name
+     * @param username username
+     * @param password password
+     * @param role role
+     *
+     * @return An User object.
+     */
+    public User createUser(String realName, String username, String password, UserRoles.Role role) {
+        User user = new User();
+
+        user.setRealName(realName);
+        user.setUsername(username);
+        user.setRole(role);
+        user.setEnabled(true);
+
+        try {
+            byte[] saltBytes = AuthHelper.createRandomSaltBytes();
+            String hashedPassword = AuthHelper.hashPassword(password, saltBytes);
+
+            user.setPassword(hashedPassword);
+            user.setSalt(saltBytes);
+        } catch (NoSuchAlgorithmException | InvalidKeySpecException ignored) {
+        }
+
+        return user;
     }
 
     /**

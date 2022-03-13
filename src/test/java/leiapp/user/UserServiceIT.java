@@ -1,6 +1,5 @@
 package leiapp.user;
 
-import leiapp.auth.AuthHelper;
 import leiapp.auth.UserRoles;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -68,7 +67,7 @@ public class UserServiceIT {
     public void testIsTransient() {
         UserService userService = new UserService();
         User user1 = new User();
-        User user2 = AuthHelper.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user2 = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         assertTrue(userService.isTransient(user1));
         userService.persist(user2);
