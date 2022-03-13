@@ -1,11 +1,17 @@
 package leiapp.user;
 
+import leiapp.auth.AuthHelper;
+import leiapp.auth.UserRoles;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
+import javax.persistence.EntityTransaction;
 import javax.persistence.Persistence;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -31,6 +37,28 @@ public class UserServiceIT {
         }
     }
 
+    /***
+     * Executed after all tests.
+     */
+    @AfterAll
+    public static void teardown() {
+        entityManagerFactory.close();
+    }
+
+    /**
+     * Executed after each test.
+     */
+    @AfterEach
+    public void cleanup() {
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        transaction.begin();
+        entityManager.createQuery("DELETE FROM User").executeUpdate();
+        transaction.commit();
+        entityManager.close();
+    }
+
     /**
      * Tests method isTransient(User).
      *
@@ -38,6 +66,12 @@ public class UserServiceIT {
      */
     @Test
     public void testIsTransient() {
-        assertTrue(new UserService().isTransient(new User()));
+        UserService userService = new UserService();
+        User user1 = new User();
+        User user2 = AuthHelper.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        assertTrue(userService.isTransient(user1));
+        userService.persist(user2);
+        assertFalse(userService.isTransient(user2));
     }
 }

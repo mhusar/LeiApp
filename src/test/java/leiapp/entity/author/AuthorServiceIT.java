@@ -1,11 +1,15 @@
 package leiapp.entity.author;
 
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
+import javax.persistence.EntityTransaction;
 import javax.persistence.Persistence;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -31,6 +35,28 @@ public class AuthorServiceIT {
         }
     }
 
+    /***
+     * Executed after all tests.
+     */
+    @AfterAll
+    public static void teardown() {
+        entityManagerFactory.close();
+    }
+
+    /**
+     * Executed after each test.
+     */
+    @AfterEach
+    public void cleanup() {
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        transaction.begin();
+        entityManager.createQuery("DELETE FROM Author").executeUpdate();
+        transaction.commit();
+        entityManager.close();
+    }
+
     /**
      * Tests method isTransient(Author).
      * 
@@ -38,6 +64,12 @@ public class AuthorServiceIT {
      */
     @Test
     public void testIsTransient() {
-        assertTrue(new AuthorService().isTransient(new Author()));
+        AuthorService authorService = new AuthorService();
+        Author author1 = new Author();
+        Author author2 = new Author();
+
+        assertTrue(authorService.isTransient(author1));
+        authorService.persist(author2);
+        assertFalse(authorService.isTransient(author2));
     }
 }
