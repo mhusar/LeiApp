@@ -106,6 +106,35 @@ public class AuthHelper {
     }
 
     /**
+     * Convenience method to create a user.
+     *
+     * @param realName real name
+     * @param username username
+     * @param password password
+     * @param role role
+     *
+     * @return An User object.
+     */
+    public static User createUser(String realName, String username, String password, UserRoles.Role role) {
+        User user = new User();
+
+        user.setRealName(realName);
+        user.setUsername(username);
+        user.setRole(role);
+
+        try {
+            byte[] saltBytes = AuthHelper.createRandomSaltBytes();
+            String hashedPassword = AuthHelper.hashPassword(password, saltBytes);
+
+            user.setPassword(hashedPassword);
+            user.setSalt(saltBytes);
+        } catch (NoSuchAlgorithmException | InvalidKeySpecException ignored) {
+        }
+
+        return user;
+    }
+
+    /**
      * {@inheritDoc}
      *
      * @throws InvalidKeySpecException
