@@ -1,4 +1,5 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <name>LeiApp</name>
     <groupId>leiapp</groupId>
@@ -12,12 +13,22 @@
         <java.version>11</java.version>
         <javax.servlet.api.version>4.0.1</javax.servlet.api.version>
         <jetty.version>10.0.7</jetty.version>
+        <junit.version>5.8.2</junit.version>
         <logback.version>1.2.11</logback.version>
         <maven.compiler.plugin.version>3.9.0</maven.compiler.plugin.version>
+        <maven.failsafe.plugin.version>2.22.2</maven.failsafe.plugin.version>
+        <maven.surefire.plugin.version>2.22.2</maven.surefire.plugin.version>
         <maven.war.plugin.version>3.3.2</maven.war.plugin.version>
         <postgresql.version>42.3.3</postgresql.version>
         <slf4j.version>1.7.36</slf4j.version>
         <wicket.version>9.8.0</wicket.version>
+        <!-- properties for src/test/resources/META-INF/persistence.xml -->
+        <db.username.test>leiapp</db.username.test>
+        <db.password.test>leiapp</db.password.test>
+        <db.url.test>jdbc:postgresql://localhost:5432/leiapp_test</db.url.test>
+        <db.hbm2ddl.auto.test>create-drop</db.hbm2ddl.auto.test>
+        <db.dialect.test>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect.test>
+        <db.driver.test>org.postgresql.Driver</db.driver.test>
     </properties>
 
     <repositories>
@@ -34,29 +45,8 @@
 
     <profiles>
         <profile>
-            <id>deployment</id>
+            <id>dev</id>
             <properties>
-                <environment>deployment</environment>
-                <wicket.configuration>deployment</wicket.configuration>
-                <db.username>leiapp</db.username>
-                <db.password>leiapp</db.password>
-                <db.url>jdbc:postgresql://localhost:5432/leiapp</db.url>
-                <db.hbm2ddl.auto>validate</db.hbm2ddl.auto>
-                <db.dialect>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect>
-                <db.driver>org.postgresql.Driver</db.driver>
-            </properties>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-                <property>
-                    <name>environment</name>
-                    <value>deployment</value>
-                </property>
-            </activation>
-        </profile>
-        <profile>
-            <id>development</id>
-            <properties>
-                <environment>development</environment>
                 <wicket.configuration>development</wicket.configuration>
                 <db.username>leiapp</db.username>
                 <db.password>leiapp</db.password>
@@ -66,11 +56,21 @@
                 <db.driver>org.postgresql.Driver</db.driver>
             </properties>
             <activation>
-                <property>
-                    <name>environment</name>
-                    <value>development</value>
-                </property>
+                <activeByDefault>true</activeByDefault>
             </activation>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <wicket.configuration>deployment</wicket.configuration>
+                <db.username>leiapp</db.username>
+                <db.password>leiapp</db.password>
+                <db.url>jdbc:postgresql://localhost:5432/leiapp</db.url>
+                <db.hbm2ddl.auto>validate</db.hbm2ddl.auto>
+                <db.dialect>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect>
+                <db.driver>org.postgresql.Driver</db.driver>
+                <skipITs>true</skipITs>
+            </properties>
         </profile>
     </profiles>
 
@@ -86,6 +86,26 @@
                     <encoding>UTF-8</encoding>
                 </configuration>
                 <inherited>true</inherited>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>${maven.failsafe.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <!-- skips unit tests if the value of skipITs or skip.integration.tests property is true -->
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven.surefire.plugin.version}</version>
+                <!-- skips unit tests if the value of skipTests or skip.unit.tests property is true -->
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -113,6 +133,12 @@
                 </configuration>
             </plugin>
         </plugins>
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+                <filtering>true</filtering>
+            </testResource>
+        </testResources>
     </build>
 
     <dependencies>
@@ -177,6 +203,13 @@
             <groupId>org.webjars</groupId>
             <artifactId>bootstrap</artifactId>
             <version>${bootstrap.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>
