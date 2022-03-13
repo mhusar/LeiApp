@@ -64,7 +64,6 @@ public class User extends DatedEntity implements Principal, Serializable {
      *
      * @see AuthHelper#createRandomSaltBytes()
      */
-    @Lob
     @Column(name = "salt", nullable = false)
     private byte[] salt;
 
