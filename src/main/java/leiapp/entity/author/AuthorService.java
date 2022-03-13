@@ -7,6 +7,13 @@ import leiapp.data.GenericService;
  */
 public class AuthorService extends GenericService<Author> {
     /**
+     * Creates an author service.
+     */
+    public AuthorService() {
+        super(Author.class);
+    }
+
+    /**
      * Checks if an object is transient.
      */
     public Boolean isTransient(Author author) {

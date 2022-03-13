@@ -13,6 +13,13 @@ import java.util.List;
  */
 public class UserService extends GenericService<User> {
     /**
+     * Creates a user service.
+     */
+    public UserService() {
+        super(User.class);
+    }
+
+    /**
      * Finds a user by its real name.
      *
      * @param realName real name

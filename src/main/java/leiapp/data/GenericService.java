@@ -3,7 +3,6 @@ package leiapp.data;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
-import java.lang.reflect.ParameterizedType;
 import java.util.List;
 
 /**
@@ -13,17 +12,17 @@ import java.util.List;
  */
 public class GenericService<E> {
     /**
-     * The object class.
+     * The entity class.
      */
     private final Class<E> entityClass;
 
     /**
      * Creates a GenericService.
+     *
+     * @param entityClass entity class
      */
-    @SuppressWarnings("unchecked")
-    public GenericService() {
-        ParameterizedType genericSuperclass = (ParameterizedType) getClass().getGenericSuperclass();
-        entityClass = (Class<E>) genericSuperclass.getActualTypeArguments()[0];
+    public GenericService(Class<E> entityClass) {
+        this.entityClass =  entityClass;
     }
 
     /**
