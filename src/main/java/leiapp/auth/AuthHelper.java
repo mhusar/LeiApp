@@ -121,6 +121,7 @@ public class AuthHelper {
         user.setRealName(realName);
         user.setUsername(username);
         user.setRole(role);
+        user.setEnabled(true);
 
         try {
             byte[] saltBytes = AuthHelper.createRandomSaltBytes();

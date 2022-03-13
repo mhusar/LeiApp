@@ -26,7 +26,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * A UUID used to distinguish users.
      */
-    @Column(name = "uuid")
+    @Column(name = "uuid", nullable = false)
     private String uuid;
 
     /**
@@ -39,20 +39,20 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * First name of a user.
      */
-    @Column(name = "first_name")
+    @Column(name = "first_name", nullable = false)
     private String firstName;
-
-    /**
-     * Last name of a user.
-     */
-    @Column(name = "last_name")
-    private String lastName;
 
     /**
      * Full name of a user.
      */
-    @Column(name = "full_name")
+    @Column(name = "full_name", nullable = false)
     private String fullName;
+
+    /**
+     * Last name of a user.
+     */
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
 
     /**
      * Creates an instance of a user.
@@ -140,6 +140,25 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the full name of a user.
+     *
+     * @return Full name of a user.
+     */
+    public String getFullName() {
+        return fullName;
+    }
+
+    /**
+     * Sets the full name of a user.
+     *
+     * @param fullName full name
+     */
+    @SuppressWarnings("unused")
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    /**
      * Returns the last name of a user.
      *
      * @return Last name of a user.
@@ -160,25 +179,6 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the full name of a user.
-     *
-     * @return Full name of a user.
-     */
-    public String getFullName() {
-        return fullName;
-    }
-
-    /**
-     * Sets the full name of a user.
-     *
-     * @param fullName full name
-     */
-    @SuppressWarnings("unused")
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -192,11 +192,6 @@ public class Author extends DatedEntity implements Serializable {
             return false;
 
         Author author = (Author) object;
-
-        if (uuid == null) {
-            uuid = UUID.randomUUID().toString();
-        }
-
         return uuid.equals(author.getUuid());
     }
 
@@ -207,10 +202,6 @@ public class Author extends DatedEntity implements Serializable {
      */
     @Override
     public int hashCode() {
-        if (uuid == null) {
-            uuid = UUID.randomUUID().toString();
-        }
-
         return uuid.hashCode();
     }
 

@@ -68,6 +68,10 @@ public class AuthorServiceIT {
         Author author1 = new Author();
         Author author2 = new Author();
 
+        author2.setFirstName("John");
+        author2.setFullName("John Doe");
+        author2.setLastName("Doe");
+
         assertTrue(authorService.isTransient(author1));
         authorService.persist(author2);
         assertFalse(authorService.isTransient(author2));

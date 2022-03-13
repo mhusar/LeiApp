@@ -29,7 +29,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * A UUID used to distinguish users.
      */
-    @Column(name = "uuid")
+    @Column(name = "uuid", nullable = false)
     private String uuid;
 
     /**
@@ -77,7 +77,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * Defines if a user is able to log in.
      */
-    @Column(name = "is_enabled")
+    @Column(name = "is_enabled", nullable = false)
     private Boolean enabled;
 
     /**
@@ -284,11 +284,6 @@ public class User extends DatedEntity implements Principal, Serializable {
             return false;
 
         User user = (User) object;
-
-        if (uuid == null) {
-            uuid = UUID.randomUUID().toString();
-        }
-
         return uuid.equals(user.getUuid());
     }
 
@@ -299,10 +294,6 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Override
     public int hashCode() {
-        if (uuid == null) {
-            uuid = UUID.randomUUID().toString();
-        }
-
         return uuid.hashCode();
     }
 
