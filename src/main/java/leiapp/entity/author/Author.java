@@ -1,11 +1,13 @@
 package leiapp.entity.author;
 
 import leiapp.data.DatedEntity;
+import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
 
@@ -26,6 +28,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * A UUID used to distinguish users.
      */
+    @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
     private String uuid;
 
@@ -185,14 +188,14 @@ public class Author extends DatedEntity implements Serializable {
      * @return True if this object is the same as the object argument; false otherwise.
      */
     @Override
-    public boolean equals(Object object) {
+    public final boolean equals(Object object) {
         if (this == object)
             return true;
         if (!(object instanceof Author))
             return false;
 
         Author author = (Author) object;
-        return uuid.equals(author.getUuid());
+        return Objects.equals(uuid, author.getUuid());
     }
 
     /**
@@ -201,7 +204,7 @@ public class Author extends DatedEntity implements Serializable {
      * @return A hash code value for an author.
      */
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         return uuid.hashCode();
     }
 

@@ -3,12 +3,14 @@ package leiapp.user;
 import leiapp.auth.AuthHelper;
 import leiapp.auth.UserRoles;
 import leiapp.data.DatedEntity;
+import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
 import java.security.Principal;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
 
@@ -29,6 +31,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * A UUID used to distinguish users.
      */
+    @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
     private String uuid;
 
@@ -277,14 +280,14 @@ public class User extends DatedEntity implements Principal, Serializable {
      * @return True if this object is the same as the object argument; false otherwise.
      */
     @Override
-    public boolean equals(Object object) {
+    public final boolean equals(Object object) {
         if (this == object)
             return true;
         if (!(object instanceof User))
             return false;
 
         User user = (User) object;
-        return uuid.equals(user.getUuid());
+        return Objects.equals(uuid, user.getUuid());
     }
 
     /**
@@ -293,7 +296,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      * @return A hash code value for a user.
      */
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         return uuid.hashCode();
     }
 
