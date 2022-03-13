@@ -26,7 +26,7 @@
         <db.username.test>leiapp</db.username.test>
         <db.password.test>leiapp</db.password.test>
         <db.url.test>jdbc:postgresql://localhost:5432/leiapp_test</db.url.test>
-        <db.hbm2ddl.auto.test>create-drop</db.hbm2ddl.auto.test>
+        <db.hbm2ddl.auto.test>create</db.hbm2ddl.auto.test>
         <db.dialect.test>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect.test>
         <db.driver.test>org.postgresql.Driver</db.driver.test>
     </properties>
