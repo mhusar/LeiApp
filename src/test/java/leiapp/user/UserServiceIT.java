@@ -1,22 +1,23 @@
 package leiapp.user;
 
+import leiapp.TestCase;
 import leiapp.auth.UserRoles;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.EntityTransaction;
-import javax.persistence.Persistence;
+import javax.persistence.*;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Integration tests for class UserService.
  */
-public class UserServiceIT {
+public class UserServiceIT extends TestCase {
     /**
      * The entity manager factory.
      */
@@ -59,9 +60,122 @@ public class UserServiceIT {
     }
 
     /**
+     * A method source for User objects with non-allowed properties.
+     *
+     * @return A stream of User objects.
+     */
+    static Stream<User> userMethodSource() {
+        UserService userService = new UserService();
+        User user5 = userService.createUser("5", "5", "password", UserRoles.Role.STUDENT);
+        User user6 = userService.createUser("6", "6", "password", UserRoles.Role.STUDENT);
+        User user7 = userService.createUser("7", "7", "password", UserRoles.Role.STUDENT);
+        User user8 = userService.createUser("8", "8", "password", UserRoles.Role.STUDENT);
+
+        user5.setUuid(null);
+        user6.setPassword(null);
+        user7.setSalt(null);
+        user8.setEnabled(null);
+
+        return Stream.of(
+                userService.createUser("John Doe", "unique", "password", UserRoles.Role.STUDENT),
+                userService.createUser("1", "john", "password", UserRoles.Role.STUDENT),
+                userService.createUser("2", null, "password", UserRoles.Role.STUDENT),
+                userService.createUser(null, "3", "password", UserRoles.Role.STUDENT),
+                userService.createUser("4", "4", "password", null),
+                user5,
+                user6,
+                user7,
+                user8
+        );
+    }
+
+    /**
+     * Tests method createUser(String, String, String, UserRoles.Role).
+     *
+     * @see leiapp.user.UserService#createUser(String, String, String, UserRoles.Role)
+     */
+    @Test
+    public void testCreateUser() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        assertNotNull(user.getUuid());
+        assertEquals(user.getRealName(), "John Doe");
+        assertEquals(user.getUsername(), "john");
+        assertNotNull(user.getPassword());
+        assertNotSame(user.getPassword(), "password");
+        assertEquals(user.getRole(), UserRoles.Role.STUDENT);
+        assertNotNull(user.getSalt());
+        assertTrue(user.getEnabled());
+    }
+
+    /**
+     * Tests method find(Integer).
+     *
+     * @see leiapp.user.UserService#find(Integer)
+     */
+    @Test
+    public void testFind() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        userService.persist(user);
+        assertEquals(userService.find(user.getId()), user);
+        assertNull(userService.find(-1));
+    }
+
+    /**
+     * Tests method findByRealName(String).
+     *
+     * @see leiapp.user.UserService#findByRealName(String)
+     */
+    @Test
+    public void testFindByRealName() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        userService.persist(user);
+        assertEquals(userService.findByRealName("John Doe"), user);
+        assertNull(userService.findByRealName("Not Existent"));
+    }
+
+    /**
+     * Tests method findByUsername(String).
+     *
+     * @see leiapp.user.UserService#findByUsername(String)
+     */
+    @Test
+    public void testFindByUsername() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        userService.persist(user);
+        assertEquals(userService.findByUsername("john"), user);
+        assertNull(userService.findByRealName("nobody"));
+    }
+
+    /**
+     * Tests method #getAll().
+     *
+     * @see leiapp.user.UserService#getAll()
+     */
+    @Test
+    public void testGetAll() {
+        UserService userService = new UserService();
+        User user1 = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user2 = userService.createUser("Jane Doe", "jane", "password", UserRoles.Role.STUDENT);
+
+        assertEquals(userService.getAll().size(), 0);
+        userService.persist(user1);
+        assertEquals(userService.getAll().size(), 1);
+        userService.persist(user2);
+        assertEquals(userService.getAll().size(), 2);
+    }
+
+    /**
      * Tests method isTransient(User).
      *
-     * @see leiapp.user.UserService#isTransient(User) 
+     * @see leiapp.user.UserService#isTransient(User)
      */
     @Test
     public void testIsTransient() {
@@ -72,5 +186,69 @@ public class UserServiceIT {
         assertTrue(userService.isTransient(user1));
         userService.persist(user2);
         assertFalse(userService.isTransient(user2));
+    }
+
+    /**
+     * Tests method merge(User).
+     *
+     * @param user a user object
+     * @see leiapp.user.UserService#merge(User)
+     */
+    @MethodSource("userMethodSource")
+    @ParameterizedTest
+    public void testMerge(User user) {
+        UserService userService = new UserService();
+        User johnDoe = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User mergedJohnDoe = userService.merge(johnDoe);
+
+        assertNull(johnDoe.getId());
+        assertNotNull(mergedJohnDoe.getId());
+        loggingOff();
+
+        try {
+            assertThrows(PersistenceException.class, () -> userService.merge(user));
+        } catch (Exception ignored) {
+        }
+
+        loggingOn();
+    }
+
+    /**
+     * Tests method persist(User).
+     * 
+     * @param user a user object
+     * @see leiapp.user.UserService#persist(User)
+     */
+    @MethodSource("userMethodSource")
+    @ParameterizedTest
+    public void testPersist(User user) {
+        UserService userService = new UserService();
+        User johnDoe = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        userService.persist(johnDoe);
+
+        assertNotNull(johnDoe.getId());
+        loggingOff();
+
+        try {
+            assertThrows(PersistenceException.class, () -> userService.persist(user));
+        } catch (Exception ignored) {
+        }
+
+        loggingOn();
+    }
+
+    /**
+     * Tests method refresh(User).
+     *
+     * @see leiapp.user.UserService#refresh(User)
+     */
+    @Test
+    public void testRefresh() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        assertThrows(IllegalArgumentException.class, () -> userService.refresh(user));
+        userService.persist(user);
+        assertDoesNotThrow(() -> userService.refresh(user));
     }
 }
