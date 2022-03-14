@@ -23,6 +23,7 @@ public class TextFilterColumn<T, F, S> extends TextFilteredPropertyColumn<T, F, 
      * @param displayModel       title of a column
      * @param propertyExpression property expression of a column
      */
+    @SuppressWarnings("unused")
     protected TextFilterColumn(IModel<String> displayModel, String propertyExpression) {
         super(displayModel, propertyExpression);
     }

@@ -61,6 +61,7 @@ public abstract class ModalMessagePanel extends Panel {
      * @param id         ID of the panel
      * @param dialogType dialog type of the modal window
      */
+    @SuppressWarnings("unused")
     protected ModalMessagePanel(String id, DialogType dialogType) {
         this(id, dialogType, (Page) null);
     }
@@ -86,6 +87,7 @@ public abstract class ModalMessagePanel extends Panel {
      * @param id                ID of the panel
      * @param responsePageClass class of response page
      */
+    @SuppressWarnings("SameParameterValue")
     protected ModalMessagePanel(String id, Class<? extends Page> responsePageClass) {
         super(id);
 
@@ -101,6 +103,7 @@ public abstract class ModalMessagePanel extends Panel {
      * @param dialogType dialog type of the modal window
      * @param dataTable  data table that is refreshed
      */
+    @SuppressWarnings("SameParameterValue")
     protected ModalMessagePanel(String id, DialogType dialogType, DataTable<?, String> dataTable) {
         super(id);
 
@@ -164,6 +167,7 @@ public abstract class ModalMessagePanel extends Panel {
      * @param model        model of the default object model
      * @param messageModel custom message model which overrides the model from method getMessageModel()
      */
+    @SuppressWarnings("unused")
     public void show(AjaxRequestTarget target, IModel<?> model, StringResourceModel messageModel) {
         setDefaultModel(model);
         Label label = new Label("modalMessage", messageModel);
@@ -203,6 +207,7 @@ public abstract class ModalMessagePanel extends Panel {
      * @return A component markup id.
      * @see ConfirmButton#getAjaxIndicatorMarkupId
      */
+    @SuppressWarnings("SameReturnValue")
     protected String getAjaxIndicatorMarkupId() {
         return null;
     }
@@ -218,6 +223,7 @@ public abstract class ModalMessagePanel extends Panel {
      *
      * @param target target that produces an Ajax response
      */
+    @SuppressWarnings("unused")
     protected abstract void onConfirm(AjaxRequestTarget target);
 
     /**

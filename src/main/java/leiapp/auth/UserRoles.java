@@ -3,6 +3,7 @@ package leiapp.auth;
 /**
  * Class defining allowed roles for users.
  */
+@SuppressWarnings("unused")
 public abstract class UserRoles {
     /**
      * An artificial role for signed-in users.

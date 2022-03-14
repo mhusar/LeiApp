@@ -36,6 +36,7 @@ final class CriteriaHelper {
      * @param typeClass       data type
      * @return An expression of type boolean, or null.
      */
+    @SuppressWarnings("unused")
     public static Expression<Boolean> getFilterStringRestriction(CriteriaBuilder criteriaBuilder, Root<?> root,
                                                                  Map<String, Join<?, ?>> joins, String filter,
                                                                  String property, Class<?> typeClass) {
@@ -53,7 +54,7 @@ final class CriteriaHelper {
      * @param typeClass data type
      * @return A map of joins, or null.
      */
-    @SuppressWarnings("SameReturnValue")
+    @SuppressWarnings({"SameReturnValue", "unused"})
     public static Map<String, Join<?, ?>> getJoins(Root<?> root, Class<?> typeClass) {
         return null;
     }
@@ -69,6 +70,7 @@ final class CriteriaHelper {
      * @param typeClass       data type
      * @return A list of order objects.
      */
+    @SuppressWarnings("unused")
     public static List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<?> root, Map<String, Join<?, ?>> joins,
                                        String property, Boolean isAscending, Class<?> typeClass) {
         List<Order> orderList = new ArrayList<>();

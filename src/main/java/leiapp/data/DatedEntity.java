@@ -14,6 +14,7 @@ import javax.persistence.TemporalType;
  * A base entity class with created and modified fields.
  */
 @MappedSuperclass
+@SuppressWarnings("unused")
 public class DatedEntity {
     /**
      * Creation timestamp of the containing entity.

@@ -4,7 +4,6 @@ import leiapp.ui.panel.HeaderPanel;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.WebMarkupContainer;
-import org.apache.wicket.model.IModel;
 
 /**
  * A base page with a header panel.
@@ -15,15 +14,6 @@ public class BasePage extends EmptyBasePage {
      */
     protected BasePage() {
         super();
-    }
-
-    /**
-     * Creates a base page.
-     *
-     * @param model the page model
-     */
-    BasePage(IModel<?> model) {
-        super(model);
     }
 
     /**

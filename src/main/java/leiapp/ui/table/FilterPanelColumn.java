@@ -35,6 +35,7 @@ public class FilterPanelColumn<T> extends FilteredAbstractColumn<T, String> {
      * @param displayModel title of a column
      * @param typeClass    class type that is filtered
      */
+    @SuppressWarnings("SameParameterValue")
     protected FilterPanelColumn(IModel<String> displayModel, Class<T> typeClass) {
         super(displayModel);
         this.typeClass = typeClass;
@@ -47,8 +48,8 @@ public class FilterPanelColumn<T> extends FilteredAbstractColumn<T, String> {
      * @param form        form the panel is attached to
      * @return A panel with a go and clear filter.
      */
-    @SuppressWarnings("unchecked")
     @Override
+    @SuppressWarnings("unchecked")
     public Component getFilter(String componentId, FilterForm<?> form) {
         ResourceModel goModel = new ResourceModel(FilterPanelColumn.class.getSimpleName() + ".go");
         ResourceModel clearModel = new ResourceModel(FilterPanelColumn.class.getSimpleName() + ".clear");

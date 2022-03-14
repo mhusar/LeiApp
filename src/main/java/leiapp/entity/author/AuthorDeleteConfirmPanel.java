@@ -16,16 +16,6 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
     /**
      * Creates a panel.
      *
-     * @param id           ID of the panel
-     * @param responsePage page loaded on confirmation
-     */
-    public AuthorDeleteConfirmPanel(String id, Page responsePage) {
-        super(id, DialogType.YES_NO, responsePage);
-    }
-
-    /**
-     * Creates a panel.
-     *
      * @param responsePageClass class of page loaded on confirmation
      */
     public AuthorDeleteConfirmPanel(Class<? extends Page> responsePageClass) {
@@ -81,6 +71,7 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
      * @param target target that produces an Ajax response
      */
     @Override
+    @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target) {
         new AuthorService().remove((Author) getDefaultModelObject());
     }

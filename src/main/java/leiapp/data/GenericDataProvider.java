@@ -253,6 +253,7 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
      *
      * @param filter string filter
      */
+    @SuppressWarnings("unused")
     public void updateFilter(String filter) {
         this.filter = filter;
         this.property = null;
