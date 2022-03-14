@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @param <E> entity type
  */
-public class GenericService<E> {
+public abstract class GenericService<E> {
     /**
      * The entity class.
      */
@@ -35,19 +35,21 @@ public class GenericService<E> {
     }
 
     /**
-     * Removes the entity instance.
+     * Finds an entity by its primary key.
      *
-     * @param entity entity instance
+     * @param id ID
+     * @return The found entity instance or null.
      */
-    public void remove(E entity) throws RuntimeException {
+    public E find(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            entityManager.remove(entityManager.merge(entity));
+            E entity = entityManager.find(entityClass, id);
             transaction.commit();
+            return entity;
         } catch (RuntimeException e) {
             e.printStackTrace();
 
@@ -55,7 +57,8 @@ public class GenericService<E> {
                 transaction.rollback();
             }
 
-            ExceptionHandler.handleException(e, entity);
+            ExceptionHandler.handleException(e);
+            return null;
         } finally {
             entityManager.close();
         }
@@ -92,49 +95,25 @@ public class GenericService<E> {
     }
 
     /**
-     * Finds an entity by its primary key.
-     *
-     * @param id ID
-     * @return The found entity instance or null.
+     * Checks if an object is transient.
      */
-    public E find(Integer id) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            E entity = entityManager.find(entityClass, id);
-            transaction.commit();
-            return entity;
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            return null;
-        } finally {
-            entityManager.close();
-        }
-    }
+    public abstract Boolean isTransient(E entity);
 
     /**
      * Merges the state of the given entity into the current persistence context.
      *
      * @param entity entity instance
      */
-    public void merge(E entity) throws RuntimeException {
+    public E merge(E entity) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            entityManager.merge(entity);
+            E mergedEntity = entityManager.merge(entity);
             transaction.commit();
+            return mergedEntity;
         } catch (RuntimeException e) {
             e.printStackTrace();
 
@@ -143,6 +122,7 @@ public class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e, entity);
+            return null;
         } finally {
             entityManager.close();
         }
@@ -184,10 +164,41 @@ public class GenericService<E> {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
+        if (isTransient(entity)) {
+            throw new IllegalArgumentException("Refreshing a transient entity is not allowed.");
+        }
+
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
             entityManager.refresh(entityManager.merge(entity));
+            transaction.commit();
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, entity);
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Removes the entity instance.
+     *
+     * @param entity entity instance
+     */
+    public void remove(E entity) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            entityManager.remove(entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
             e.printStackTrace();
