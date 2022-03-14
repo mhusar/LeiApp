@@ -8,6 +8,9 @@
       </list>
     </option>
   </component>
+  <component name="ProjectResources">
+    <resource url="http://wicket.apache.org" location="$MAVEN_REPOSITORY$/org/apache/wicket/wicket-core/9.8.0/wicket-core-9.8.0.jar!/META-INF/wicket.xsd" />
+  </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="11 (2)" project-jdk-type="JavaSDK" />
   <component name="ProjectType">
     <option name="id" value="jpab" />
