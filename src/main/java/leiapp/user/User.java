@@ -172,7 +172,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      *
      * @return The user’s username.
      */
-    private String getUsername() {
+    public String getUsername() {
         return username;
     }
 
