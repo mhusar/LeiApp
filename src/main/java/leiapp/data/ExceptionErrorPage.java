@@ -3,6 +3,7 @@ package leiapp.data;
 import leiapp.HomePage;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 
@@ -13,6 +14,7 @@ import java.time.temporal.ChronoUnit;
 /**
  * An error page displaying useful information for an exception.
  */
+@AuthorizeInstantiation({"SIGNED_IN"})
 public class ExceptionErrorPage extends EmptyBasePage {
     /**
      * An exception.
@@ -69,7 +71,7 @@ public class ExceptionErrorPage extends EmptyBasePage {
         if (entityName != null) {
             add(new Label("entityType", entityName));
         } else {
-            add(new Label("entityName", "").setVisible(false));
+            add(new Label("entityType", "").setVisible(false));
         }
 
         if (identifier != null) {
