@@ -66,6 +66,24 @@ public class WicketTestCase {
     }
 
     /**
+     * Signs-in a user.
+     *
+     * @param user a user
+     */
+    protected void signIn(User user) {
+        switch (user.getUsername()) {
+            case "admin":
+                WebSession.get().signIn("admin", "admin");
+            case "student":
+                WebSession.get().signIn("student", "student");
+            case "user":
+                WebSession.get().signIn("user", "user");
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+
+    /**
      * Executed before all tests.
      */
     @BeforeAll
@@ -129,21 +147,5 @@ public class WicketTestCase {
     @SuppressWarnings("unused")
     static Stream<User> userRoleMethodSource() {
         return users.stream();
-    }
-
-    /**
-     * Signs-in a user.
-     *
-     * @param user a user
-     */
-    protected void signIn(User user) {
-        switch (user.getUsername()) {
-            case "admin":
-                WebSession.get().signIn("admin", "admin");
-            case "student":
-                WebSession.get().signIn("student", "student");
-            case "user":
-                WebSession.get().signIn("user", "user");
-        }
     }
 }
