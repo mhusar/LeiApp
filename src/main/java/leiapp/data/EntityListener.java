@@ -17,10 +17,18 @@ public class EntityListener {
      */
     private static Logger logger;
 
+    /**
+     * Creates an entity listener.
+     */
     public EntityListener() {
         logger = LoggerFactory.getLogger(EntityListener.class);
     }
 
+    /**
+     * Creates an entity listener.
+     *
+     * @param logger a custom logger
+     */
     public EntityListener(Logger logger) {
         EntityListener.logger = logger;
     }
