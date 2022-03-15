@@ -3,7 +3,6 @@ package leiapp.entity.author;
 import leiapp.auth.SignInPage;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
-import leiapp.user.UserService;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
