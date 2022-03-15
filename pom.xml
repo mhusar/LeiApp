@@ -13,7 +13,8 @@
         <hibernate.version>5.6.5.Final</hibernate.version>
         <java.version>11</java.version>
         <javax.servlet.api.version>4.0.1</javax.servlet.api.version>
-        <jetty.version>10.0.7</jetty.version>
+        <jetty.version>10.0.8</jetty.version>
+        <jetty.maven.plugin.version>10.0.7</jetty.maven.plugin.version>
         <junit.version>5.8.2</junit.version>
         <logback.version>1.2.11</logback.version>
         <maven.compiler.plugin.version>3.9.0</maven.compiler.plugin.version>
@@ -126,7 +127,7 @@
             <plugin>
                 <groupId>org.eclipse.jetty</groupId>
                 <artifactId>jetty-maven-plugin</artifactId>
-                <version>${jetty.version}</version>
+                <version>${jetty.maven.plugin.version}</version>
                 <configuration>
                     <webApp>
                         <contextPath>/</contextPath>
@@ -225,13 +226,13 @@
         <dependency>
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-server</artifactId>
-            <version>10.0.8</version>
+            <version>${jetty.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-webapp</artifactId>
-            <version>10.0.8</version>
+            <version>${jetty.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
