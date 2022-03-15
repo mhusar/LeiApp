@@ -103,7 +103,12 @@ public class WicketTestCase {
      */
     @AfterAll
     static void teardown() throws Exception {
-        RequestCycle.get().detach();
+        RequestCycle requestCycle = RequestCycle.get();
+
+        if (requestCycle != null) {
+            requestCycle.detach();
+        }
+
         server.stop();
     }
 
