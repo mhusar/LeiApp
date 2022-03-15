@@ -43,6 +43,25 @@ public class EntityListenerIT extends WicketTestCase {
     }
 
     /**
+     * Setup logging test.
+     */
+    private void setupLoggingTest() {
+        UserService userService = new UserService();
+        User realUser = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        userService.persist(realUser);
+        new WicketTester(getWebApplication());
+        WebSession.get().signIn("john", "password");
+    }
+
+    /**
+     * Teardown logging test.
+     */
+    private void teardownLoggingTest() {
+        new UserService().remove(WebSession.get().getUser());
+    }
+
+    /**
      * Tests method getEntityName(Object).
      *
      * @see EntityListener#getEntityName(Object)
@@ -72,25 +91,6 @@ public class EntityListenerIT extends WicketTestCase {
     }
 
     /**
-     * Setup logger test.
-     */
-    private void setupLoggerTest() {
-        UserService userService = new UserService();
-        User realUser = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
-
-        userService.persist(realUser);
-        new WicketTester(getWebApplication());
-        WebSession.get().signIn("john", "password");
-    }
-
-    /**
-     * Teardown logger test.
-     */
-    private void teardownLoggerTest() {
-        new UserService().remove(WebSession.get().getUser());
-    }
-
-    /**
      * Tests method prePersist(Object)
      *
      * @see EntityListener#prePersist(Object)
@@ -100,7 +100,7 @@ public class EntityListenerIT extends WicketTestCase {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         Logger mockedLogger = mock(Logger.class);
 
-        setupLoggerTest();
+        setupLoggingTest();
 
         new EntityListener(mockedLogger).prePersist(new TestObject());
         verify(mockedLogger).info(argument.capture());
@@ -109,7 +109,7 @@ public class EntityListenerIT extends WicketTestCase {
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), null);
         assertEquals(expected, argument.getValue());
 
-        teardownLoggerTest();
+        teardownLoggingTest();
     }
 
     /**
@@ -122,7 +122,7 @@ public class EntityListenerIT extends WicketTestCase {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         Logger mockedLogger = mock(Logger.class);
 
-        setupLoggerTest();
+        setupLoggingTest();
 
         new EntityListener(mockedLogger).preRemove(new TestObject());
         verify(mockedLogger).info(argument.capture());
@@ -131,7 +131,7 @@ public class EntityListenerIT extends WicketTestCase {
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), null);
         assertEquals(expected, argument.getValue());
 
-        teardownLoggerTest();
+        teardownLoggingTest();
     }
 
     /**
@@ -144,7 +144,7 @@ public class EntityListenerIT extends WicketTestCase {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         Logger mockedLogger = mock(Logger.class);
 
-        setupLoggerTest();
+        setupLoggingTest();
 
         new EntityListener(mockedLogger).preUpdate(new TestObject(1));
         verify(mockedLogger).info(argument.capture());
@@ -153,7 +153,7 @@ public class EntityListenerIT extends WicketTestCase {
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), 1);
         assertEquals(expected, argument.getValue());
 
-        teardownLoggerTest();
+        teardownLoggingTest();
     }
 
     /**
@@ -166,7 +166,7 @@ public class EntityListenerIT extends WicketTestCase {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         Logger mockedLogger = mock(Logger.class);
 
-        setupLoggerTest();
+        setupLoggingTest();
 
         new EntityListener(mockedLogger).postPersist(new TestObject(1));
         verify(mockedLogger).info(argument.capture());
@@ -175,7 +175,7 @@ public class EntityListenerIT extends WicketTestCase {
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), 1);
         assertEquals(expected, argument.getValue());
 
-        teardownLoggerTest();
+        teardownLoggingTest();
     }
 
     /**
@@ -188,7 +188,7 @@ public class EntityListenerIT extends WicketTestCase {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         Logger mockedLogger = mock(Logger.class);
 
-        setupLoggerTest();
+        setupLoggingTest();
 
         new EntityListener(mockedLogger).postRemove(new TestObject(1));
         verify(mockedLogger).info(argument.capture());
@@ -197,7 +197,7 @@ public class EntityListenerIT extends WicketTestCase {
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), 1);
         assertEquals(expected, argument.getValue());
 
-        teardownLoggerTest();
+        teardownLoggingTest();
     }
 
     /**
@@ -210,7 +210,7 @@ public class EntityListenerIT extends WicketTestCase {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         Logger mockedLogger = mock(Logger.class);
 
-        setupLoggerTest();
+        setupLoggingTest();
 
         new EntityListener(mockedLogger).postUpdate(new TestObject(1));
         verify(mockedLogger).info(argument.capture());
@@ -219,17 +219,18 @@ public class EntityListenerIT extends WicketTestCase {
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), 1);
         assertEquals(expected, argument.getValue());
 
-        teardownLoggerTest();
+        teardownLoggingTest();
     }
 
     /**
-     * A test object just for logger tests.
+     * A test object just for logging tests.
      */
     public static class TestObject {
         @SuppressWarnings("unused")
         public Integer id = null;
 
-        public TestObject() {}
+        public TestObject() {
+        }
 
         public TestObject(int id) {
             this.id = id;
