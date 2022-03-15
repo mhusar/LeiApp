@@ -14,6 +14,9 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.spec.InvalidKeySpecException;
 
+/**
+ * A helper class for authentication.
+ */
 public class AuthHelper {
     /**
      * A logger named corresponding to this class.
@@ -36,10 +39,11 @@ public class AuthHelper {
     private static final String ALGORITHM = "PBKDF2WithHmacSHA1";
 
     /**
-     * {@inheritDoc}
+     * Authenticates a user by username and password.
      *
-     * @throws InvalidKeySpecException
-     * @throws NoSuchAlgorithmException
+     * @param user a user
+     * @param password the password of a user
+     * @return True if the user could be authenticated, false otherwise.
      */
     public static Boolean authenticate(User user, String password)
             throws NoSuchAlgorithmException, InvalidKeySpecException {
@@ -57,16 +61,14 @@ public class AuthHelper {
     }
 
     /**
-     * {@inheritDoc}
-     *
-     * @throws RuntimeException
+     * Checks if a default user is needed.
      */
     public static Boolean isDefaultUserNeeded() throws RuntimeException {
         return new UserService().getAll().isEmpty();
     }
 
     /**
-     * {@inheritDoc}
+     * Logs out the currently logged-in user.
      */
     public static void logout() {
         User user = WebSession.get().getUser();
@@ -80,7 +82,7 @@ public class AuthHelper {
     }
 
     /**
-     * {@inheritDoc}
+     * Creates random bytes.
      */
     public static byte[] createRandomSaltBytes() {
         SecureRandom random = new SecureRandom();
@@ -91,13 +93,14 @@ public class AuthHelper {
     }
 
     /**
-     * {@inheritDoc}
+     * Hashes a password.
      *
-     * @throws InvalidKeySpecException
-     * @throws NoSuchAlgorithmException
+     * @param password a password
+     * @param saltBytes random bytes
+     * @return A hashed password.
      */
-    public static String hashPassword(String password, byte[] saltBytes)
-            throws InvalidKeySpecException, NoSuchAlgorithmException {
+    public static String hashPassword(String password, byte[] saltBytes) throws InvalidKeySpecException,
+            NoSuchAlgorithmException {
         PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), saltBytes, ITERATIONS, KEY_LENGTH);
         SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(ALGORITHM);
         byte[] hash = secretKeyFactory.generateSecret(keySpec).getEncoded();
@@ -106,13 +109,11 @@ public class AuthHelper {
     }
 
     /**
-     * {@inheritDoc}
+     * Creates a default user.
      *
-     * @throws InvalidKeySpecException
-     * @throws NoSuchAlgorithmException
-     * @throws RuntimeException
+     * @return A User object or null.
      */
-    public static void createDefaultUser() throws InvalidKeySpecException, NoSuchAlgorithmException, RuntimeException {
+    public static User createDefaultUser() throws InvalidKeySpecException, NoSuchAlgorithmException, RuntimeException {
         User defaultUser = new User();
         byte[] saltBytes = createRandomSaltBytes();
         String hashedPassword = hashPassword(DefaultUser.PASSWORD, saltBytes);
@@ -124,15 +125,17 @@ public class AuthHelper {
             defaultUser.setSalt(saltBytes);
             defaultUser.setEnabled(true);
             defaultUser.setRole(DefaultUser.ROLE);
-            new UserService().persist(defaultUser);
             logger.info("Default user created");
+            return defaultUser;
         }
+
+        return null;
     }
 
     /**
      * Definition of a default user.
      */
-    private static abstract class DefaultUser {
+    protected static abstract class DefaultUser {
         /**
          * Real name of default user.
          */

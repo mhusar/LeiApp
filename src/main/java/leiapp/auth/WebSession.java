@@ -80,15 +80,19 @@ public class WebSession extends AuthenticatedWebSession {
      *
      * @param username the username of a user
      * @param password the password of a user
-     * @return True if the user could be authenticated, false if username and password don’t match or no matching user
-     * could be found.
-     * @see AuthenticatedWebSession#authenticate(String,
-     * String)
+     * @return True if the user could be authenticated, false otherwise.
+     * @see AuthenticatedWebSession#authenticate(String, String) 
      */
     public boolean authenticate(String username, String password) {
         if (AuthHelper.isDefaultUserNeeded()) {
             try {
-                AuthHelper.createDefaultUser();
+                User defaultUser = AuthHelper.createDefaultUser();
+
+                if (defaultUser != null) {
+                    new UserService().persist(defaultUser);
+                } else {
+                    throw new IllegalStateException();
+                }
             } catch (Exception e) {
                 logger.error("Default user creation failed");
                 e.printStackTrace();
