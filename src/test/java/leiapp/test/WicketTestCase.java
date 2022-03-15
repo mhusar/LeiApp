@@ -13,12 +13,24 @@ import org.eclipse.jetty.webapp.WebAppContext;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.EntityTransaction;
+import javax.persistence.Persistence;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 /**
  * Parent convenience class for Wicket test cases.
  */
 public class WicketTestCase {
+    /**
+     * The entity manager factory.
+     */
+    private static final EntityManagerFactory entityManagerFactory = Persistence.
+            createEntityManagerFactory("persistence-test-unit");
+
     /**
      * Application server.
      */
@@ -29,7 +41,31 @@ public class WicketTestCase {
      */
     private static WebApplication webApplication;
 
-    /***
+    /**
+     * A list of users.
+     */
+    private static List<User> users;
+
+    /**
+     * Creates users for each role.
+     */
+    static void createUsers() {
+        users = new ArrayList<>();
+        UserService userService = new UserService();
+
+        User admin = userService.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
+        User student = userService.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
+        User user = userService.createUser("User User", "user", "user", UserRoles.Role.USER);
+
+        userService.persist(admin);
+        userService.persist(student);
+        userService.persist(user);
+        users.add(admin);
+        users.add(student);
+        users.add(user);
+    }
+
+    /**
      * Executed before all tests.
      */
     @BeforeAll
@@ -44,6 +80,22 @@ public class WicketTestCase {
         server.setHandler(webAppContext);
         server.start();
         webApplication.setConfigurationType(RuntimeConfigurationType.DEVELOPMENT);
+
+        createUsers();
+    }
+
+    /**
+     * Executed after each test.
+     */
+    @AfterAll
+    static void deleteAllUsers() {
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        transaction.begin();
+        entityManager.createQuery("DELETE FROM User").executeUpdate();
+        transaction.commit();
+        entityManager.close();
     }
 
     /***
@@ -71,17 +123,7 @@ public class WicketTestCase {
      */
     @SuppressWarnings("unused")
     static Stream<User> userRoleMethodSource() {
-        UserService userService = new UserService();
-
-        User admin = userService.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
-        User student = userService.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
-        User user = userService.createUser("User User", "user", "user", UserRoles.Role.USER);
-
-        userService.persist(admin);
-        userService.persist(student);
-        userService.persist(user);
-
-        return Stream.of(admin, student, user);
+        return users.stream();
     }
 
     /**
