@@ -18,18 +18,6 @@ import org.slf4j.LoggerFactory;
  */
 public class SignInPage extends EmptyBasePage {
     /**
-     * Username string.
-     */
-    @SuppressWarnings("unused")
-    private String username;
-
-    /**
-     * Password string.
-     */
-    @SuppressWarnings("unused")
-    private String password;
-
-    /**
      * A logger named corresponding to this class.
      */
     private static final Logger logger = LoggerFactory.getLogger(SignInPage.class);
@@ -39,7 +27,7 @@ public class SignInPage extends EmptyBasePage {
      */
     public SignInPage() {
         add(new FeedbackPanel());
-        add(new SignInForm().setDefaultModel(new CompoundPropertyModel<>(this)));
+        add(new SignInForm().setDefaultModel(new CompoundPropertyModel<>(new User())));
         setStatelessHint(true);
     }
 
@@ -53,27 +41,9 @@ public class SignInPage extends EmptyBasePage {
     }
 
     /**
-     * Returns the username string.
-     *
-     * @return A string.
-     */
-    private String getUsername() {
-        return username;
-    }
-
-    /**
-     * Returns the password string.
-     *
-     * @return A string.
-     */
-    private String getPassword() {
-        return password;
-    }
-
-    /**
      * A stateless form which authenticates a user.
      */
-    private class SignInForm extends StatelessForm<Void> {
+    private static class SignInForm extends StatelessForm<Void> {
         /**
          * Creates a sign-in form.
          */
@@ -88,27 +58,30 @@ public class SignInPage extends EmptyBasePage {
          */
         @Override
         protected void onSubmit() {
+            String username = ((User) getDefaultModelObject()).getUsername();
+            String password = ((User) getDefaultModelObject()).getPassword();
+
             if (WebSession.get().isTemporary()) {
                 WebSession.get().bind();
             }
 
-            if (WebSession.get().signIn(getUsername(), getPassword())) {
+            if (WebSession.get().signIn(username, password)) {
                 continueToOriginalDestination();
                 setResponsePage(HomePage.class);
             } else {
-                User matchingUser = new UserService().findByUsername(getUsername());
+                User matchingUser = new UserService().findByUsername(username);
 
                 if (matchingUser != null) {
                     if (matchingUser.getEnabled()) {
                         error(getString("SignInPage.passwordWrongMessage"));
-                        logger.info("Password wrong for user " + getUsername() + ".");
+                        logger.info("Password wrong for user " + username + ".");
                     } else {
                         error(getString("SignInPage.userNotEnabledMessage"));
-                        logger.info("User not enabled: " + getUsername() + ".");
+                        logger.info("User not enabled: " + username + ".");
                     }
                 } else {
                     error(getString("SignInPage.userUnknownMessage"));
-                    logger.info("User unknown: " + getUsername() + ".");
+                    logger.info("User unknown: " + username + ".");
                 }
             }
         }
