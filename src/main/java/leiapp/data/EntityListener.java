@@ -22,7 +22,7 @@ public class EntityListener {
      * @param entity entity
      * @return A name string or null.
      */
-    private String getEntityName(Object entity) {
+    protected String getEntityName(Object entity) {
         return entity.getClass().getCanonicalName();
     }
 
@@ -30,9 +30,9 @@ public class EntityListener {
      * Extracts the identifier of an entity.
      *
      * @param entity entity
-     * @return A number string or null.
+     * @return A number string or "null" or null.
      */
-    private String getEntityIdentifier(Object entity) {
+    protected String getEntityIdentifier(Object entity) {
         try {
             Field field = entity.getClass().getDeclaredField("id");
 
