@@ -251,6 +251,8 @@ public class UserServiceIT extends TestCase {
         userService.persist(johnDoe);
 
         assertNotNull(johnDoe.getId());
+        assertNotNull(johnDoe.getCreated());
+        assertNotNull(johnDoe.getModified());
         loggingOff();
 
         try {
