@@ -1,5 +1,6 @@
 package leiapp.data;
 
+import leiapp.WebApplication;
 import leiapp.auth.WebSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,7 +15,15 @@ public class EntityListener {
     /**
      * A logger named corresponding to this class.
      */
-    private static final Logger logger = LoggerFactory.getLogger(EntityListener.class);
+    private static Logger logger;
+
+    public EntityListener() {
+        logger = LoggerFactory.getLogger(EntityListener.class);
+    }
+
+    public EntityListener(Logger logger) {
+        EntityListener.logger = logger;
+    }
 
     /**
      * Extracts the name of an entity.
@@ -82,7 +91,7 @@ public class EntityListener {
      * @return The ID of a user.
      */
     private Integer getUserId() {
-        if (WebSession.get().isSignedIn()) {
+        if (WebApplication.exists() && WebSession.get().isSignedIn()) {
             return WebSession.get().getUser().getId();
         }
 
