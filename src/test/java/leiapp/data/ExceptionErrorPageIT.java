@@ -1,9 +1,10 @@
 package leiapp.data;
 
-import leiapp.auth.WebSession;
 import leiapp.test.WicketTestCase;
+import leiapp.user.User;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * Integration tests for page ExceptionErrorPage.
@@ -12,11 +13,12 @@ public class ExceptionErrorPageIT extends WicketTestCase {
     /**
      * Tests rendering page ExceptionErrorPage.
      */
-    @Test
-    public void testRenderExceptionErrorPage() {
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderExceptionErrorPage(User user) {
         WicketTester tester = new WicketTester(getWebApplication());
 
-        WebSession.get().signIn("admin", "admin");
+        signIn(user);
 
         tester.startPage(new ExceptionErrorPage(new IllegalStateException("Exception message.")));
         tester.assertRenderedPage(ExceptionErrorPage.class);
