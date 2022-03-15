@@ -74,10 +74,13 @@ public class WicketTestCase {
         switch (user.getUsername()) {
             case "admin":
                 WebSession.get().signIn("admin", "admin");
+                break;
             case "student":
                 WebSession.get().signIn("student", "student");
+                break;
             case "user":
                 WebSession.get().signIn("user", "user");
+                break;
             default:
                 throw new IllegalArgumentException();
         }
