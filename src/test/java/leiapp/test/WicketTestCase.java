@@ -1,5 +1,6 @@
-package leiapp;
+package leiapp.test;
 
+import leiapp.WebApplication;
 import leiapp.data.EntityManagerListener;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.request.cycle.RequestCycle;

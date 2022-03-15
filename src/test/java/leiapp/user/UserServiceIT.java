@@ -1,6 +1,6 @@
 package leiapp.user;
 
-import leiapp.TestCase;
+import leiapp.test.TestCase;
 import leiapp.auth.UserRoles;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;

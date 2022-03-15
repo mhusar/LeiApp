@@ -1,6 +1,7 @@
 package leiapp;
 
 import leiapp.auth.WebSession;
+import leiapp.test.WicketTestCase;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
 
