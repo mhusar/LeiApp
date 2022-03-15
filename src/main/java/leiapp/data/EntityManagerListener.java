@@ -17,13 +17,32 @@ public class EntityManagerListener implements ServletContextListener {
      */
     private static EntityManagerFactory entityManagerFactory;
 
+    private static String persistenceUnitName;
+
+    /**
+     * Default constructor setting default persistence unit name.
+     */
+    @SuppressWarnings("unused")
+    public EntityManagerListener() {
+        EntityManagerListener.persistenceUnitName = "persistence-unit";
+    }
+
+    /**
+     * Constructor setting custom persistence unit name.
+     *
+     * @param persistenceUnitName persistence unit name
+     */
+    public EntityManagerListener(String persistenceUnitName) {
+        EntityManagerListener.persistenceUnitName = persistenceUnitName;
+    }
+
     /**
      * Initializes the entity manager factory.
      *
      * @param servletContextEvent event containing the ServletContext that is being initialized
      */
     public void contextInitialized(ServletContextEvent servletContextEvent) {
-        entityManagerFactory = Persistence.createEntityManagerFactory("persistence-unit");
+        entityManagerFactory = Persistence.createEntityManagerFactory(persistenceUnitName);
     }
 
     /**
