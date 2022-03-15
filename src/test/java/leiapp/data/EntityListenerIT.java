@@ -16,8 +16,7 @@ import javax.persistence.Persistence;
 import static leiapp.data.EntityListener.Event.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.*;
 
 /**
  * Integration tests for class EntityListener.
@@ -150,6 +149,29 @@ public class EntityListenerIT extends WicketTestCase {
         verify(mockedLogger).info(argument.capture());
 
         String expected = String.format("%s [userId=%d, entityName=%s, entityId=%s]", PRE_UPDATE,
+                WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), 1);
+        assertEquals(expected, argument.getValue());
+
+        teardownLoggingTest();
+    }
+
+    /**
+     * Tests method postLoad(Object).
+     *
+     * @see EntityListener#postLoad(Object)
+     */
+    @Test
+    public void testPostLoad() {
+        ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
+        Logger mockedLogger = mock(Logger.class);
+
+        setupLoggingTest();
+
+        when(mockedLogger.isDebugEnabled()).thenReturn(true);
+        new EntityListener(mockedLogger).postLoad(new TestObject(1));
+        verify(mockedLogger).debug(argument.capture());
+
+        String expected = String.format("%s [userId=%d, entityName=%s, entityId=%s]", POST_LOAD,
                 WebSession.get().getUser().getId(), TestObject.class.getCanonicalName(), 1);
         assertEquals(expected, argument.getValue());
 
