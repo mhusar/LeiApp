@@ -1,5 +1,6 @@
 package leiapp.entity.author;
 
+import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
 import leiapp.test.WicketTestCase;
 import org.apache.wicket.util.tester.WicketTester;
@@ -15,6 +16,9 @@ public class AuthorIndexPageIT extends WicketTestCase {
     @Test
     public void testRenderAuthorIndexPage() {
         WicketTester tester = new WicketTester(getWebApplication());
+
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(SignInPage.class);
 
         WebSession.get().signIn("admin", "admin");
         tester.startPage(AuthorIndexPage.class);
