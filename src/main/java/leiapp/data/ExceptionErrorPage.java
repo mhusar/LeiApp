@@ -40,7 +40,7 @@ public class ExceptionErrorPage extends EmptyBasePage {
      * Creates an error page.
      *
      * @param exception exception
-     * @param entity entity
+     * @param entity    entity
      */
     public ExceptionErrorPage(Exception exception, Object entity) {
         this.exception = exception;

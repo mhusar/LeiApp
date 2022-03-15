@@ -5,16 +5,16 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 /**
- *  A filter performs filtering tasks on either the request to a resource (a servlet or static content),
- *  or on the response from a resource, or both.
+ * A filter performs filtering tasks on either the request to a resource (a servlet or static content),
+ * or on the response from a resource, or both.
  */
 public class UnicodeFilter implements Filter {
     /**
      * The doFilter method of the Filter is called by the container each time a request/response pair is passed
      * through the chain due to a client request for a resource at the end of the chain.
      *
-     * @param request servlet request
-     * @param response servlet response
+     * @param request     servlet request
+     * @param response    servlet response
      * @param filterChain filter chain
      */
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain filterChain)

@@ -58,7 +58,7 @@ public class ExceptionHandler {
      * Handles an exception by displaying an error page.
      *
      * @param exception exception
-     * @param entity entity
+     * @param entity    entity
      */
     public static void handleException(RuntimeException exception, Object entity) throws RuntimeException {
         if (RequestCycle.get() != null) {

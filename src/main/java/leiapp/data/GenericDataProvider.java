@@ -263,7 +263,7 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
     /**
      * Updates the string filter and filter property of the DataProvider.
      *
-     * @param filter string filter
+     * @param filter   string filter
      * @param property filter property
      */
     public void updateFilter(String filter, String property) {

@@ -1,7 +1,7 @@
 package leiapp.user;
 
-import leiapp.test.TestCase;
 import leiapp.auth.UserRoles;
+import leiapp.test.TestCase;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -9,7 +9,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import javax.persistence.*;
-
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -239,7 +238,7 @@ public class UserServiceIT extends TestCase {
 
     /**
      * Tests method persist(User).
-     * 
+     *
      * @param user a user object
      * @see leiapp.user.UserService#persist(User)
      */

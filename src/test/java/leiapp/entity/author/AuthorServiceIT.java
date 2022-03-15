@@ -61,8 +61,8 @@ public class AuthorServiceIT extends TestCase {
      * Creates an Author object.
      *
      * @param firstName first Name
-     * @param fullName full Name
-     * @param lastName last Name
+     * @param fullName  full Name
+     * @param lastName  last Name
      * @return An Author object.
      */
     private static Author createAuthor(String firstName, String fullName, String lastName) {
@@ -93,7 +93,7 @@ public class AuthorServiceIT extends TestCase {
     /**
      * Tests method find(Integer).
      *
-     * @see leiapp.entity.author.AuthorService#find(Integer) 
+     * @see leiapp.entity.author.AuthorService#find(Integer)
      */
     @Test
     public void testFind() {
@@ -125,8 +125,8 @@ public class AuthorServiceIT extends TestCase {
 
     /**
      * Tests method isTransient(Author).
-     * 
-     * @see leiapp.entity.author.AuthorService#isTransient(Author) 
+     *
+     * @see leiapp.entity.author.AuthorService#isTransient(Author)
      */
     @Test
     public void testIsTransient() {

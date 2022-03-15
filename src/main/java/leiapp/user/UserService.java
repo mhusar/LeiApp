@@ -29,8 +29,7 @@ public class UserService extends GenericService<User> {
      * @param realName real name
      * @param username username
      * @param password password
-     * @param role role
-     *
+     * @param role     role
      * @return An User object.
      */
     public User createUser(String realName, String username, String password, UserRoles.Role role) {

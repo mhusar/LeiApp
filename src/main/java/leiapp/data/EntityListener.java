@@ -51,7 +51,7 @@ public class EntityListener {
     /**
      * Logs an event.
      *
-     * @param event an event
+     * @param event  an event
      * @param userId ID of a user
      * @param entity an entity
      */
@@ -73,7 +73,7 @@ public class EntityListener {
         String entityId = getEntityIdentifier(entity);
 
         logger.debug(String.format("%s [userId=%d, entityName=%s, entityId=%s]",
-                Event.POST_LOAD, userId, entityName,entityId));
+                Event.POST_LOAD, userId, entityName, entityId));
     }
 
     /**

@@ -19,7 +19,7 @@ public class FilterPropertyChoiceBuilder {
      * Creates a list of choices based a list of columns.
      *
      * @param columns list of columns
-     * @param <T> class of entity used in columns
+     * @param <T>     class of entity used in columns
      * @return A list of choices.
      */
     public static <T> List<Pair<String, String>> getChoices(List<IColumn<T, String>> columns) {
@@ -42,7 +42,7 @@ public class FilterPropertyChoiceBuilder {
      * Creates a default model based on a list of columns.
      *
      * @param columns list of columns
-     * @param <T> class of entity used in columns
+     * @param <T>     class of entity used in columns
      * @return The default model for a choice.
      */
     public static <T> IModel<Pair<String, String>> getModel(List<IColumn<T, String>> columns) {
@@ -57,7 +57,7 @@ public class FilterPropertyChoiceBuilder {
      * Creates a dropdown choice from a list of data table columns.
      *
      * @param columns list of columns
-     * @param <T> class of entity used in columns
+     * @param <T>     class of entity used in columns
      * @return A DropDownChoice component.
      */
     public static <T> DropDownChoice<Pair<String, String>> fromColumns(List<IColumn<T, String>> columns) {
@@ -86,7 +86,7 @@ public class FilterPropertyChoiceBuilder {
          * Returns an ID value for a object.
          *
          * @param object a Pair object
-         * @param index index in dropdown choice
+         * @param index  index in dropdown choice
          * @return An ID value.
          */
         @Override
@@ -97,7 +97,7 @@ public class FilterPropertyChoiceBuilder {
         /**
          * Returns a pair object from a list of choices for an ID.
          *
-         * @param id ID of the object
+         * @param id      ID of the object
          * @param choices a list of choices
          * @return A pair object.
          */
@@ -105,9 +105,9 @@ public class FilterPropertyChoiceBuilder {
         public Pair<String, String> getObject(String id,
                                               IModel<? extends List<? extends Pair<String, String>>> choices) {
             for (Pair<String, String> object : choices.getObject()) {
-               if (id.equals(object.getKey())) {
-                   return object;
-               }
+                if (id.equals(object.getKey())) {
+                    return object;
+                }
             }
 
             return null;

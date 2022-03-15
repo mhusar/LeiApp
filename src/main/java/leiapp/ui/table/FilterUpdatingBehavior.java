@@ -1,7 +1,7 @@
 package leiapp.ui.table;
 
-import leiapp.util.Pair;
 import leiapp.data.GenericDataProvider;
+import leiapp.util.Pair;
 import org.apache.wicket.ajax.AjaxChannel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
@@ -39,10 +39,10 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
     /**
      * Creates a behavior.
      *
-     * @param filterTextField    text field used a value filter component
+     * @param filterTextField      text field used a value filter component
      * @param filterPropertyChoice dropdown choice used a property filter component
-     * @param dataTable         data table displaying filtered data
-     * @param dataProvider      data provider which delivers data for the table.
+     * @param dataTable            data table displaying filtered data
+     * @param dataProvider         data provider which delivers data for the table.
      */
     public FilterUpdatingBehavior(TextField<String> filterTextField,
                                   DropDownChoice<Pair<String, String>> filterPropertyChoice,

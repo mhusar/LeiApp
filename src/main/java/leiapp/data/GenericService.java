@@ -22,7 +22,7 @@ public abstract class GenericService<E> {
      * @param entityClass entity class
      */
     public GenericService(Class<E> entityClass) {
-        this.entityClass =  entityClass;
+        this.entityClass = entityClass;
     }
 
     /**
@@ -30,7 +30,7 @@ public abstract class GenericService<E> {
      *
      * @return An entity manager.
      */
-    protected EntityManager getEntityManager()  {
+    protected EntityManager getEntityManager() {
         return EntityManagerListener.createEntityManager();
     }
 

@@ -25,7 +25,10 @@ public class TestCase {
         // disable logging
         rootLogger.setLevel(Level.OFF);
         // ignore e.printStackTrace();
-        System.setErr(new PrintStream(new OutputStream() { public void write(int i) {} }));
+        System.setErr(new PrintStream(new OutputStream() {
+            public void write(int i) {
+            }
+        }));
     }
 
     /**

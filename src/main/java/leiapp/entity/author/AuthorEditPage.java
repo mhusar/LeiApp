@@ -49,7 +49,7 @@ public class AuthorEditPage extends BasePage {
     /**
      * Creates an author edit page.
      *
-     * @param AuthorModel      model of the edited Author object
+     * @param AuthorModel   model of the edited Author object
      * @param nextPageClass class of the next page
      */
     public AuthorEditPage(IModel<Author> AuthorModel, Class<? extends Page> nextPageClass) {
