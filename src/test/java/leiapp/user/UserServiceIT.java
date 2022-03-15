@@ -214,6 +214,30 @@ public class UserServiceIT extends TestCase {
     }
 
     /**
+     * Tests method merge(User) for the appearance of a OptimisticLockException.
+     *
+     * @see leiapp.user.UserService#merge(User)
+     */
+    @Test
+    public void testMergeOptimisticLockException() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        userService.persist(user);
+        loggingOff();
+
+        try {
+            user.setUsername("john2");
+            assertDoesNotThrow(() -> userService.merge(user));
+            user.setUsername("john3");
+            assertThrows(OptimisticLockException.class, () -> userService.merge(user));
+        } catch (Exception ignored) {
+        }
+
+        loggingOn();
+    }
+
+    /**
      * Tests method persist(User).
      * 
      * @param user a user object
@@ -227,6 +251,27 @@ public class UserServiceIT extends TestCase {
         userService.persist(johnDoe);
 
         assertNotNull(johnDoe.getId());
+        loggingOff();
+
+        try {
+            assertThrows(PersistenceException.class, () -> userService.persist(user));
+        } catch (Exception ignored) {
+        }
+
+        loggingOn();
+    }
+
+    /**
+     * Tests method persist(User) for the appearance of a PersistenceException.
+     *
+     * @see leiapp.user.UserService#persist(User)
+     */
+    @Test
+    public void testPersistPersistenceException() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        userService.persist(user);
         loggingOff();
 
         try {
