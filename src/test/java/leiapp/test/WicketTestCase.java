@@ -9,6 +9,9 @@ import org.eclipse.jetty.webapp.WebAppContext;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 
+/**
+ * Parent convenience class for Wicket test cases.
+ */
 public class WicketTestCase {
     /**
      * Application server.
