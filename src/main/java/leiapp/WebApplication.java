@@ -37,6 +37,8 @@ public class WebApplication extends AuthenticatedWebApplication {
         if (AuthenticatedWebApplication.get().getConfigurationType().equals(RuntimeConfigurationType.DEPLOYMENT)) {
             // don’t show an exception page when an unexpected exception is thrown
             getExceptionSettings().setUnexpectedExceptionDisplay(ExceptionSettings.SHOW_NO_EXCEPTION_PAGE);
+        } else {
+            getDebugSettings().setComponentPathAttributeName("data-wicket-path");
         }
 
         // configure Content Security Policy (CSP)
