@@ -17,6 +17,9 @@ public class EntityManagerListener implements ServletContextListener {
      */
     private static EntityManagerFactory entityManagerFactory;
 
+    /**
+     * Name of the persistence unit.
+     */
     private static String persistenceUnitName;
 
     /**
