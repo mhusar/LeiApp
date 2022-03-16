@@ -1,7 +1,11 @@
 package leiapp.data;
 
+import leiapp.WebApplication;
+import leiapp.auth.WebSession;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
 
@@ -9,6 +13,11 @@ import java.lang.reflect.Field;
  * Handles exceptions by displaying an error page with useful information.
  */
 public class ExceptionHandler {
+    /**
+     * A logger named corresponding to this class.
+     */
+    private static final Logger logger = LoggerFactory.getLogger(ExceptionHandler.class);
+
     /**
      * Extracts the name of an entity.
      *
@@ -25,7 +34,7 @@ public class ExceptionHandler {
      * @param entity entity
      * @return A number string or null.
      */
-    public static String getIdentifier(Object entity) {
+    public static String getEntityIdentifier(Object entity) {
         try {
             Field field = entity.getClass().getDeclaredField("id");
 
@@ -39,6 +48,47 @@ public class ExceptionHandler {
         }
 
         return null;
+    }
+
+    /**
+     * Returns the ID of the user in action.
+     *
+     * @return The ID of a user.
+     */
+    private static Integer getUserId() {
+        if (WebApplication.exists() && WebSession.get().isSignedIn()) {
+            return WebSession.get().getUser().getId();
+        }
+
+        return null;
+    }
+
+    /**
+     * Logs an exception with extra information.
+     *
+     * @param exception an exception
+     */
+    public static void logException(RuntimeException exception) {
+        Integer userId = getUserId();
+        String message = String.format("%s [userId=%s]", exception.getClass().getCanonicalName(), userId);
+
+        logger.error(message, exception);
+    }
+
+    /**
+     * Logs an exception with extra information.
+     *
+     * @param exception an exception
+     * @param entity an involved entity
+     */
+    public static void logException(RuntimeException exception, Object entity) {
+        Integer userId = getUserId();
+        String entityName = getEntityName(entity);
+        String entityId = getEntityIdentifier(entity);
+        String message = String.format("%s [userId=%s, entityName=%s, entityId=%s]",
+                exception.getClass().getCanonicalName(), userId, entityName, entityId);
+
+        logger.error(message, exception);
     }
 
     /**

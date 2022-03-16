@@ -51,7 +51,7 @@ public abstract class GenericService<E> {
             transaction.commit();
             return entity;
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
@@ -81,7 +81,7 @@ public abstract class GenericService<E> {
             transaction.commit();
             return resultList;
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
@@ -115,7 +115,7 @@ public abstract class GenericService<E> {
             transaction.commit();
             return mergedEntity;
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e, entity);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
@@ -143,7 +143,7 @@ public abstract class GenericService<E> {
             entityManager.persist(entity);
             transaction.commit();
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e, entity);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
@@ -174,7 +174,7 @@ public abstract class GenericService<E> {
             entityManager.refresh(entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e, entity);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
@@ -201,7 +201,7 @@ public abstract class GenericService<E> {
             entityManager.remove(entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e, entity);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();

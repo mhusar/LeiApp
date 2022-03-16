@@ -76,7 +76,7 @@ public class UserService extends GenericService<User> {
                 return resultList.get(0);
             }
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
@@ -113,7 +113,7 @@ public class UserService extends GenericService<User> {
                 return resultList.get(0);
             }
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();

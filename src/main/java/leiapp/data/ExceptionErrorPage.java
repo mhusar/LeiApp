@@ -65,7 +65,7 @@ public class ExceptionErrorPage extends EmptyBasePage {
 
         if (entity != null) {
             entityName = ExceptionHandler.getEntityName(entity);
-            identifier = ExceptionHandler.getIdentifier(entity);
+            identifier = ExceptionHandler.getEntityIdentifier(entity);
         }
 
         if (entityName != null) {
