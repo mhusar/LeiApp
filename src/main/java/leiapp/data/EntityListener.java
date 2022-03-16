@@ -76,7 +76,7 @@ public class EntityListener {
         String entityName = getEntityName(entity);
         String entityId = getEntityIdentifier(entity);
 
-        logger.info(String.format("%s [userId=%d, entityName=%s, entityId=%s]", event, userId, entityName, entityId));
+        logger.info(String.format("%s [userId=%s, entityName=%s, entityId=%s]", event, userId, entityName, entityId));
     }
 
     /**
@@ -88,9 +88,9 @@ public class EntityListener {
     private void logPostLoadEvent(int userId, Object entity) {
         String entityName = getEntityName(entity);
         String entityId = getEntityIdentifier(entity);
+        String event = Event.POST_LOAD;
 
-        logger.debug(String.format("%s [userId=%d, entityName=%s, entityId=%s]",
-                Event.POST_LOAD, userId, entityName, entityId));
+        logger.debug(String.format("%s [userId=%s, entityName=%s, entityId=%s]", event, userId, entityName, entityId));
     }
 
     /**
