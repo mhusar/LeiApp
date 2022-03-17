@@ -229,6 +229,10 @@ public abstract class GenericService<E> {
             transaction = entityManager.getTransaction();
             transaction.begin();
 
+            if (isRemoved(entityManager, entity)) {
+                throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
+            }
+
             entityManager.remove(entityManager.contains(entity) ? entity : entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
