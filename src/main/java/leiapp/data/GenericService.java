@@ -122,13 +122,16 @@ public abstract class GenericService<E> {
 
         if (isTransient(entity)) {
             throw new IllegalArgumentException("Merging a transient entity is not allowed.");
-        } else if (isRemoved(entityManager, entity)) {
-            throw new IllegalArgumentException("Merging a removed entity is not allowed.");
         }
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
+            if (isRemoved(entityManager, entity)) {
+                throw new IllegalArgumentException("Merging a removed entity is not allowed.");
+            }
+
             E mergedEntity = entityManager.merge(entity);
             transaction.commit();
             return mergedEntity;
@@ -184,13 +187,16 @@ public abstract class GenericService<E> {
 
         if (isTransient(entity)) {
             throw new IllegalArgumentException("Refreshing a transient entity is not allowed.");
-        } else if (isRemoved(entityManager, entity)) {
-            throw new IllegalArgumentException("Refreshing a removed entity is not allowed.");
         }
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
+            if (isRemoved(entityManager, entity)) {
+                throw new IllegalArgumentException("Refreshing a removed entity is not allowed.");
+            }
+
             entityManager.refresh(entityManager.contains(entity) ? entity : entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
@@ -217,8 +223,6 @@ public abstract class GenericService<E> {
 
         if (isTransient(entity)) {
             throw new IllegalArgumentException("Removing a transient entity is not allowed.");
-        } else if (isRemoved(entityManager, entity)) {
-            throw new IllegalArgumentException("Removing a already removed entity is not allowed.");
         }
 
         try {
