@@ -11,6 +11,7 @@ import javax.persistence.*;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Integration tests for class AuthorService.
@@ -106,7 +107,25 @@ public class AuthorServiceIT extends TestCase {
     }
 
     /**
-     * Tests method #getAll().
+     * Tests method find().
+     *
+     * @see leiapp.entity.author.AuthorService#find(Integer)
+     */
+    @Test
+    public void testFind2() {
+        AuthorService spyAuthorService = spy(new AuthorService());
+        Author author = createAuthor("John", "John Doe", "Doe");
+        EntityManager spyEntityManager = spy(spyAuthorService.getEntityManager());
+
+        spyAuthorService.persist(author);
+        // will throw IllegalArgumentException
+        doThrow(IllegalArgumentException.class).when(spyEntityManager).find(eq(Author.class), anyInt());
+        when(spyAuthorService.getEntityManager()).thenReturn(spyEntityManager);
+        assertThrows(IllegalArgumentException.class, () -> spyAuthorService.find(author.getId()));
+    }
+
+    /**
+     * Tests method getAll().
      *
      * @see leiapp.entity.author.AuthorService#getAll()
      */
@@ -121,6 +140,22 @@ public class AuthorServiceIT extends TestCase {
         assertEquals(authorService.getAll().size(), 1);
         authorService.persist(author2);
         assertEquals(authorService.getAll().size(), 2);
+    }
+
+    /**
+     * Tests method getAll().
+     *
+     * @see leiapp.entity.author.AuthorService#getAll()
+     */
+    @Test
+    public void testGetAll2() {
+        AuthorService spyAuthorService = spy(new AuthorService());
+        EntityManager spyEntityManager = spy(spyAuthorService.getEntityManager());
+
+        // will throw IllegalArgumentException
+        doThrow(IllegalArgumentException.class).when(spyEntityManager).createQuery(anyString(), eq(Author.class));
+        when(spyAuthorService.getEntityManager()).thenReturn(spyEntityManager);
+        assertThrows(IllegalArgumentException.class, spyAuthorService::getAll);
     }
 
     /**
@@ -150,16 +185,20 @@ public class AuthorServiceIT extends TestCase {
     public void testMerge(Author author) {
         AuthorService authorService = new AuthorService();
         Author johnDoe = createAuthor("John", "John Doe", "Doe");
+
         assertNull(johnDoe.getId());
         authorService.persist(johnDoe);
 
         Author mergedJohnDoe = authorService.merge(johnDoe);
 
         assertEquals(mergedJohnDoe.getId(), johnDoe.getId());
+        authorService.remove(mergedJohnDoe);
         loggingOff();
 
         try {
+            assertThrows(IllegalArgumentException.class, () -> authorService.merge(mergedJohnDoe));
             assertThrows(IllegalArgumentException.class, () -> authorService.merge(author));
+            assertNull(authorService.merge(author));
         } catch (Exception ignored) {
         }
 
@@ -247,8 +286,50 @@ public class AuthorServiceIT extends TestCase {
         AuthorService authorService = new AuthorService();
         Author author = createAuthor("John", "John Doe", "Doe");
 
-        assertThrows(IllegalArgumentException.class, () -> authorService.refresh(author));
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> authorService.refresh(author));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
+
         authorService.persist(author);
         assertDoesNotThrow(() -> authorService.refresh(author));
+        authorService.remove(author);
+
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> authorService.refresh(author));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
+    }
+
+    /**
+     * Tests method remove(Author).
+     *
+     * @see leiapp.entity.author.AuthorService#remove(Author)
+     */
+    @Test
+    public void testRemove() {
+        AuthorService authorService = new AuthorService();
+        Author author = createAuthor("John", "John Doe", "Doe");
+
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> authorService.remove(author));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
+
+        authorService.persist(author);
+        assertDoesNotThrow(() -> authorService.remove(author));
+
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> authorService.remove(author));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
     }
 }

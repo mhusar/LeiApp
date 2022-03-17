@@ -12,6 +12,7 @@ import javax.persistence.*;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Integration tests for class UserService.
@@ -124,6 +125,24 @@ public class UserServiceIT extends TestCase {
     }
 
     /**
+     * Tests method find().
+     *
+     * @see leiapp.user.UserService#find(Integer)
+     */
+    @Test
+    public void testFind2() {
+        UserService spyUserService = spy(new UserService());
+        User user = spyUserService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
+
+        spyUserService.persist(user);
+        // will throw IllegalArgumentException
+        doThrow(IllegalArgumentException.class).when(spyEntityManager).find(eq(User.class), anyInt());
+        when(spyUserService.getEntityManager()).thenReturn(spyEntityManager);
+        assertThrows(IllegalArgumentException.class, () -> spyUserService.find(user.getId()));
+    }
+
+    /**
      * Tests method findByRealName(String).
      *
      * @see leiapp.user.UserService#findByRealName(String)
@@ -136,6 +155,24 @@ public class UserServiceIT extends TestCase {
         userService.persist(user);
         assertEquals(userService.findByRealName("John Doe"), user);
         assertNull(userService.findByRealName("Not Existent"));
+    }
+
+    /**
+     * Tests method findByRealName(String).
+     *
+     * @see leiapp.user.UserService#findByRealName(String)
+     */
+    @Test
+    public void testFindByRealName2() {
+        UserService spyUserService = spy(new UserService());
+        User user = spyUserService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
+
+        spyUserService.persist(user);
+        // will throw IllegalArgumentException
+        doThrow(IllegalArgumentException.class).when(spyEntityManager).createQuery(anyString(), eq(User.class));
+        when(spyUserService.getEntityManager()).thenReturn(spyEntityManager);
+        assertThrows(IllegalArgumentException.class, () -> spyUserService.findByRealName(user.getRealName()));
     }
 
     /**
@@ -154,6 +191,24 @@ public class UserServiceIT extends TestCase {
     }
 
     /**
+     * Tests method findByUsername(String).
+     *
+     * @see leiapp.user.UserService#findByUsername(String)
+     */
+    @Test
+    public void testFindByUsername2() {
+        UserService spyUserService = spy(new UserService());
+        User user = spyUserService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
+
+        spyUserService.persist(user);
+        // will throw IllegalArgumentException
+        doThrow(IllegalArgumentException.class).when(spyEntityManager).createQuery(anyString(), eq(User.class));
+        when(spyUserService.getEntityManager()).thenReturn(spyEntityManager);
+        assertThrows(IllegalArgumentException.class, () -> spyUserService.findByUsername(user.getUsername()));
+    }
+
+    /**
      * Tests method #getAll().
      *
      * @see leiapp.user.UserService#getAll()
@@ -169,6 +224,22 @@ public class UserServiceIT extends TestCase {
         assertEquals(userService.getAll().size(), 1);
         userService.persist(user2);
         assertEquals(userService.getAll().size(), 2);
+    }
+
+    /**
+     * Tests method getAll().
+     *
+     * @see leiapp.user.UserService#getAll()
+     */
+    @Test
+    public void testGetAll2() {
+        UserService spyUserService = spy(new UserService());
+        EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
+
+        // will throw IllegalArgumentException
+        doThrow(IllegalArgumentException.class).when(spyEntityManager).createQuery(anyString(), eq(User.class));
+        when(spyUserService.getEntityManager()).thenReturn(spyEntityManager);
+        assertThrows(IllegalArgumentException.class, spyUserService::getAll);
     }
 
     /**
@@ -205,10 +276,13 @@ public class UserServiceIT extends TestCase {
         User mergedJohnDoe = userService.merge(johnDoe);
 
         assertEquals(mergedJohnDoe.getId(), johnDoe.getId());
+        userService.remove(mergedJohnDoe);
         loggingOff();
 
         try {
+            assertThrows(IllegalArgumentException.class, () -> userService.merge(mergedJohnDoe));
             assertThrows(IllegalArgumentException.class, () -> userService.merge(user));
+            assertNull(userService.merge(user));
         } catch (Exception ignored) {
         }
 
@@ -296,8 +370,50 @@ public class UserServiceIT extends TestCase {
         UserService userService = new UserService();
         User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
-        assertThrows(IllegalArgumentException.class, () -> userService.refresh(user));
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> userService.refresh(user));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
+
         userService.persist(user);
         assertDoesNotThrow(() -> userService.refresh(user));
+        userService.remove(user);
+
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> userService.refresh(user));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
+    }
+
+    /**
+     * Tests method remove(User).
+     *
+     * @see leiapp.user.UserService#remove(User)
+     */
+    @Test
+    public void testRemove() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> userService.remove(user));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
+
+        userService.persist(user);
+        assertDoesNotThrow(() -> userService.remove(user));
+
+        loggingOff();
+        try {
+            assertThrows(IllegalArgumentException.class, () -> userService.remove(user));
+        } catch (Exception ignored) {
+        }
+        loggingOn();
     }
 }
