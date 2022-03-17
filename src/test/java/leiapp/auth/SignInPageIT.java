@@ -58,7 +58,6 @@ public class SignInPageIT extends WicketTestCase {
     @Test
     public void testRenderSignInPage2() {
         WicketTester tester = new WicketTester(getWebApplication());
-        tester.debugComponentTrees();
 
         tester.startPage(SignInPage.class);
         tester.assertRenderedPage(SignInPage.class);
@@ -78,7 +77,6 @@ public class SignInPageIT extends WicketTestCase {
     @Test
     public void testRenderSignInPage3() {
         WicketTester tester = new WicketTester(getWebApplication());
-        tester.debugComponentTrees();
 
         tester.startPage(SignInPage.class);
         tester.assertRenderedPage(SignInPage.class);
@@ -104,7 +102,6 @@ public class SignInPageIT extends WicketTestCase {
     @Test
     public void testRenderSignInPage4() {
         WicketTester tester = new WicketTester(getWebApplication());
-        tester.debugComponentTrees();
 
         tester.startPage(SignInPage.class);
         tester.assertRenderedPage(SignInPage.class);
@@ -130,7 +127,6 @@ public class SignInPageIT extends WicketTestCase {
     @Test
     public void testRenderSignInPage5() {
         WicketTester tester = new WicketTester(getWebApplication());
-        tester.debugComponentTrees();
 
         tester.startPage(SignInPage.class);
         tester.assertRenderedPage(SignInPage.class);
@@ -154,7 +150,6 @@ public class SignInPageIT extends WicketTestCase {
     @Test
     public void testRenderSignInPage6() {
         WicketTester tester = new WicketTester(getWebApplication());
-        tester.debugComponentTrees();
 
         tester.startPage(SignInPage.class);
         tester.assertRenderedPage(SignInPage.class);
