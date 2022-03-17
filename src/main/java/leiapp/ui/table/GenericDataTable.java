@@ -56,20 +56,6 @@ public class GenericDataTable<T> extends DataTable<T, String> {
      * @param columns      list of columns
      * @param dataProvider provides data for a table
      * @param filterForm   form that filters data of a table
-     */
-    public GenericDataTable(String id, List<IColumn<T, String>> columns, GenericDataProvider<T> dataProvider,
-                            FilterForm<T> filterForm) {
-        super(id, columns, dataProvider, DEFAULT_ROWS_PER_PAGE);
-        createTable(dataProvider, filterForm);
-    }
-
-    /**
-     * Creates a data table with toolbars.
-     *
-     * @param id           ID of a data table
-     * @param columns      list of columns
-     * @param dataProvider provides data for a table
-     * @param filterForm   form that filters data of a table
      * @param rowsPerPage  rows per page
      */
     @SuppressWarnings("unused")
