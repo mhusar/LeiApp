@@ -1,16 +1,46 @@
 package leiapp.entity.author;
 
 import leiapp.auth.SignInPage;
+import leiapp.data.EntityManagerListener;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import org.apache.wicket.util.tester.WicketTester;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Integration tests for page AuthorIndexPage.
  */
 public class AuthorIndexPageIT extends WicketTestCase {
+    /**
+     * Creates an author for testing.
+     */
+    private void createAuthor() {
+        Author author = new Author();
+
+        author.setFirstName("Test");
+        author.setFullName("Test Author");
+        author.setLastName("Author");
+        new AuthorService().persist(author);
+    }
+
+    @AfterEach
+    public void cleanup() {
+        EntityManager entityManager = EntityManagerListener.createEntityManager();
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        transaction.begin();
+        entityManager.createQuery("DELETE FROM Author").executeUpdate();
+        transaction.commit();
+        entityManager.close();
+    }
+
     /**
      * Tests rendering page AuthorIndexPage (without any authors).
      */
@@ -33,15 +63,9 @@ public class AuthorIndexPageIT extends WicketTestCase {
     @MethodSource("userRoleMethodSource")
     @ParameterizedTest
     public void testRenderAuthorIndexPage2(User user) {
-        Author author = new Author();
-
-        author.setFirstName("Test");
-        author.setFullName("Test Author");
-        author.setLastName("Author");
-        new AuthorService().persist(author);
-
         WicketTester tester = new WicketTester(getWebApplication());
 
+        createAuthor();
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
@@ -51,7 +75,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page AuthorIndexPage.
+     * Tests rendering page AuthorIndexPage and clicking links.
      */
     @MethodSource("userRoleMethodSource")
     @ParameterizedTest
@@ -71,7 +95,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page AuthorIndexPage.
+     * Tests rendering page AuthorIndexPage and clicking links.
      */
     @MethodSource("userRoleMethodSource")
     @ParameterizedTest
@@ -88,5 +112,72 @@ public class AuthorIndexPageIT extends WicketTestCase {
         // click on batchProcessing link
         tester.clickLink("batchProcessing");
         tester.assertRenderedPage(AuthorEditPage.class);
+    }
+
+    /**
+     * Tests rendering page AuthorIndexPage and clicking links.
+     */
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorIndexPag5(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+
+        createAuthor();
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(SignInPage.class);
+
+        signIn(user);
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(AuthorIndexPage.class);
+
+        // click on edit link
+        tester.clickLink("container:fragment:authorDataTable:body:rows:1:cells:4:cell:editLink");
+        tester.assertRenderedPage(AuthorEditPage.class);
+    }
+
+    /**
+     * Tests rendering page AuthorIndexPage and clicking links.
+     */
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorIndexPag6(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+
+        createAuthor();
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(SignInPage.class);
+
+        signIn(user);
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(AuthorIndexPage.class);
+
+        // click on delete link
+        tester.clickLink("container:fragment:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
+        // click on cancel button
+        tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:cancelButton", "click");
+        assertEquals(new AuthorService().getAll().size(), 1);
+    }
+
+    /**
+     * Tests rendering page AuthorIndexPage and clicking links.
+     */
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorIndexPage7(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+
+        createAuthor();
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(SignInPage.class);
+
+        signIn(user);
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(AuthorIndexPage.class);
+
+        // click on delete link
+        tester.clickLink("container:fragment:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
+        // click on confirm button
+        tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:confirmButton", "click");
+        assertEquals(new AuthorService().getAll().size(), 0);
     }
 }
