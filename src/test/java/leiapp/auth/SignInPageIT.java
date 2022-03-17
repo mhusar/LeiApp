@@ -35,7 +35,7 @@ public class SignInPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page SignInPage.
+     * Tests rendering page SignInPage and signing in.
      */
     @Test
     public void testRenderSignInPage1() {
@@ -53,7 +53,7 @@ public class SignInPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page SignInPage.
+     * Tests rendering page SignInPage and signing in.
      */
     @Test
     public void testRenderSignInPage2() {
@@ -73,7 +73,7 @@ public class SignInPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page SignInPage.
+     * Tests rendering page SignInPage and signing in.
      */
     @Test
     public void testRenderSignInPage3() {
@@ -99,7 +99,7 @@ public class SignInPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page SignInPage.
+     * Tests rendering page SignInPage and signing in.
      */
     @Test
     public void testRenderSignInPage4() {
@@ -125,7 +125,7 @@ public class SignInPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page SignInPage.
+     * Tests rendering page SignInPage and signing in.
      */
     @Test
     public void testRenderSignInPage5() {
@@ -149,7 +149,7 @@ public class SignInPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests rendering page SignInPage.
+     * Tests rendering page SignInPage and signing in.
      */
     @Test
     public void testRenderSignInPage6() {
