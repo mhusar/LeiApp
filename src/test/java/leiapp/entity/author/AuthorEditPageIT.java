@@ -189,7 +189,6 @@ public class AuthorEditPageIT extends WicketTestCase {
         // delete edited author
         tester.executeAjaxEvent("authorEditForm:deleteButton", "click");
         // click on confirm button
-
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:confirmButton", "click");
         tester.assertRenderedPage(AuthorIndexPage.class);
     }
