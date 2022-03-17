@@ -54,12 +54,12 @@ class AuthorEditForm extends Form<Author> {
     @Override
     protected void onSubmit() {
         AuthorService authorService = new AuthorService();
-        Author Author = getModelObject();
+        Author author = getModelObject();
 
-        if (authorService.isTransient(Author)) {
-            authorService.persist(Author);
+        if (authorService.isTransient(author)) {
+            authorService.persist(author);
         } else {
-            authorService.merge(Author);
+            authorService.merge(author);
         }
 
         if (nextPageClass != null) {
