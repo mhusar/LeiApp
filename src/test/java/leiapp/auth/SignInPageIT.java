@@ -1,6 +1,5 @@
 package leiapp.auth;
 
-import leiapp.HomePage;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import org.apache.wicket.util.tester.FormTester;
