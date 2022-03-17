@@ -17,9 +17,12 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.EntityTransaction;
 import javax.persistence.Persistence;
+import javax.servlet.ServletContextEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+
+import static org.mockito.Mockito.mock;
 
 /**
  * Parent convenience class for Wicket test cases.
@@ -94,10 +97,14 @@ public class WicketTestCase {
         server = new Server();
         WebAppContext webAppContext = new WebAppContext();
         webApplication = new WebApplication();
+        EntityManagerListener entityManagerListener = new EntityManagerListener("persistence-test-unit");
 
         webAppContext.setContextPath("/");
         webAppContext.setWar("target/classes/WEB-INF/web.xml");
-        webAppContext.addEventListener(new EntityManagerListener("persistence-test-unit"));
+        webAppContext.addEventListener(entityManagerListener);
+        // make sure class EntityManagerListener works correctly
+        entityManagerListener.contextInitialized(mock(ServletContextEvent.class));
+
         server.setHandler(webAppContext);
         server.start();
         webApplication.setConfigurationType(RuntimeConfigurationType.DEVELOPMENT);
