@@ -16,7 +16,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
      */
     @MethodSource("userRoleMethodSource")
     @ParameterizedTest
-    public void testRenderAuthorIndexPage(User user) {
+    public void testRenderAuthorIndexPage1(User user) {
         WicketTester tester = new WicketTester(getWebApplication());
 
         tester.startPage(AuthorIndexPage.class);
@@ -48,5 +48,45 @@ public class AuthorIndexPageIT extends WicketTestCase {
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
+    }
+
+    /**
+     * Tests rendering page AuthorIndexPage.
+     */
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorIndexPag3(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(SignInPage.class);
+
+        signIn(user);
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(AuthorIndexPage.class);
+
+        // click on new link
+        tester.clickLink("new");
+        tester.assertRenderedPage(AuthorEditPage.class);
+    }
+
+    /**
+     * Tests rendering page AuthorIndexPage.
+     */
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorIndexPag4(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(SignInPage.class);
+
+        signIn(user);
+        tester.startPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(AuthorIndexPage.class);
+
+        // click on batchProcessing link
+        tester.clickLink("batchProcessing");
+        tester.assertRenderedPage(AuthorEditPage.class);
     }
 }
