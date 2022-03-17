@@ -123,7 +123,7 @@ public class AuthorIndexPage extends IndexBasePage {
          */
         @Override
         public void onClick() {
-            setResponsePage(new AuthorEditPage(getPage().getPageClass()));
+            setResponsePage(new AuthorEditPage(AuthorIndexPage.class));
         }
     }
 
