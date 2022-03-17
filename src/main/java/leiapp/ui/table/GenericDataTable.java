@@ -6,8 +6,6 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.HeadersToolbar;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NoRecordsToolbar;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.filter.FilterForm;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.filter.FilterToolbar;
 
 import java.util.List;
 
@@ -31,55 +29,19 @@ public class GenericDataTable<T> extends DataTable<T, String> {
      */
     public GenericDataTable(String id, List<IColumn<T, String>> columns, GenericDataProvider<T> dataProvider) {
         super(id, columns, dataProvider, DEFAULT_ROWS_PER_PAGE);
-        createTable(dataProvider, null);
-    }
-
-    /**
-     * Creates a data table with toolbars.
-     *
-     * @param id           ID of a data table
-     * @param columns      list of columns
-     * @param dataProvider provides data for a table
-     * @param rowsPerPage  rows per page
-     */
-    @SuppressWarnings("unused")
-    public GenericDataTable(String id, List<IColumn<T, String>> columns, GenericDataProvider<T> dataProvider,
-                            Long rowsPerPage) {
-        super(id, columns, dataProvider, rowsPerPage);
-        createTable(dataProvider, null);
-    }
-
-    /**
-     * Creates a data table with toolbars.
-     *
-     * @param id           ID of a data table
-     * @param columns      list of columns
-     * @param dataProvider provides data for a table
-     * @param filterForm   form that filters data of a table
-     * @param rowsPerPage  rows per page
-     */
-    @SuppressWarnings("unused")
-    public GenericDataTable(String id, List<IColumn<T, String>> columns, GenericDataProvider<T> dataProvider,
-                            FilterForm<T> filterForm, Long rowsPerPage) {
-        super(id, columns, dataProvider, rowsPerPage);
-        createTable(dataProvider, filterForm);
+        createTable(dataProvider);
     }
 
     /**
      * Builds a new data table with toolbars.
      *
      * @param dataProvider provides data for a table
-     * @param filterForm   form that filters data of a table
      */
-    private void createTable(GenericDataProvider<T> dataProvider, FilterForm<T> filterForm) {
+    private void createTable(GenericDataProvider<T> dataProvider) {
         setOutputMarkupId(true);
         add(AttributeModifier.append("class", "table table-hover table-striped"));
         addTopToolbar(new NavigationToolbar<>(this));
         addTopToolbar(new HeadersToolbar<>(this, dataProvider));
         addBottomToolbar(new NoRecordsToolbar(this));
-
-        if (filterForm != null) {
-            addTopToolbar(new FilterToolbar(this, filterForm));
-        }
     }
 }
