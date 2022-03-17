@@ -127,7 +127,15 @@ public class UserService extends GenericService<User> {
     }
 
     /**
-     * Checks if an object is transient.
+     * {@inheritDoc}
+     */
+    @Override
+    public Boolean isRemoved(EntityManager entityManager, User user) {
+        return user.getId() != null && entityManager.find(User.class, user.getId()) == null;
+    }
+
+    /**
+     * {@inheritDoc}
      */
     public Boolean isTransient(User user) {
         return user.getId() == null;

@@ -95,7 +95,19 @@ public abstract class GenericService<E> {
     }
 
     /**
+     * Checks if an object is removed.
+     *
+     * @param entityManager entityManager
+     * @param entity entity
+     * @return True or false.
+     */
+    public abstract Boolean isRemoved(EntityManager entityManager ,E entity);
+
+    /**
      * Checks if an object is transient.
+     *
+     * @param entity entity
+     * @return True or false
      */
     public abstract Boolean isTransient(E entity);
 
@@ -107,6 +119,12 @@ public abstract class GenericService<E> {
     public E merge(E entity) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
+
+        if (isTransient(entity)) {
+            throw new IllegalArgumentException("Merging a transient entity is not allowed.");
+        } else if (isRemoved(entityManager, entity)) {
+            throw new IllegalArgumentException("Merging a removed entity is not allowed.");
+        }
 
         try {
             transaction = entityManager.getTransaction();
@@ -166,12 +184,14 @@ public abstract class GenericService<E> {
 
         if (isTransient(entity)) {
             throw new IllegalArgumentException("Refreshing a transient entity is not allowed.");
+        } else if (isRemoved(entityManager, entity)) {
+            throw new IllegalArgumentException("Refreshing a removed entity is not allowed.");
         }
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            entityManager.refresh(entityManager.merge(entity));
+            entityManager.refresh(entityManager.contains(entity) ? entity : entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e, entity);
@@ -195,10 +215,17 @@ public abstract class GenericService<E> {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
+        if (isTransient(entity)) {
+            throw new IllegalArgumentException("Removing a transient entity is not allowed.");
+        } else if (isRemoved(entityManager, entity)) {
+            throw new IllegalArgumentException("Removing a already removed entity is not allowed.");
+        }
+
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            entityManager.remove(entityManager.merge(entity));
+
+            entityManager.remove(entityManager.contains(entity) ? entity : entityManager.merge(entity));
             transaction.commit();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e, entity);

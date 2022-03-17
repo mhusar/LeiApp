@@ -198,14 +198,17 @@ public class UserServiceIT extends TestCase {
     public void testMerge(User user) {
         UserService userService = new UserService();
         User johnDoe = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
-        User mergedJohnDoe = userService.merge(johnDoe);
 
         assertNull(johnDoe.getId());
-        assertNotNull(mergedJohnDoe.getId());
+        userService.persist(johnDoe);
+
+        User mergedJohnDoe = userService.merge(johnDoe);
+
+        assertEquals(mergedJohnDoe.getId(), johnDoe.getId());
         loggingOff();
 
         try {
-            assertThrows(PersistenceException.class, () -> userService.merge(user));
+            assertThrows(IllegalArgumentException.class, () -> userService.merge(user));
         } catch (Exception ignored) {
         }
 

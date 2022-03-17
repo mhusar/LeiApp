@@ -150,14 +150,16 @@ public class AuthorServiceIT extends TestCase {
     public void testMerge(Author author) {
         AuthorService authorService = new AuthorService();
         Author johnDoe = createAuthor("John", "John Doe", "Doe");
+        assertNull(johnDoe.getId());
+        authorService.persist(johnDoe);
+
         Author mergedJohnDoe = authorService.merge(johnDoe);
 
-        assertNull(johnDoe.getId());
-        assertNotNull(mergedJohnDoe.getId());
+        assertEquals(mergedJohnDoe.getId(), johnDoe.getId());
         loggingOff();
 
         try {
-            assertThrows(PersistenceException.class, () -> authorService.merge(author));
+            assertThrows(IllegalArgumentException.class, () -> authorService.merge(author));
         } catch (Exception ignored) {
         }
 
