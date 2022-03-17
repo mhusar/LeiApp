@@ -1,5 +1,6 @@
 package leiapp.entity.author;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
@@ -30,6 +31,7 @@ public class Author extends DatedEntity implements Serializable {
      */
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
+    @JsonIgnore
     private String uuid;
 
     /**
