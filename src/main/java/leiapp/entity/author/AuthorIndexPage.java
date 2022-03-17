@@ -12,7 +12,6 @@ import leiapp.ui.table.TextFilterColumn;
 import leiapp.util.Pair;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.filter.FilterForm;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
@@ -30,17 +29,11 @@ import java.util.List;
 @AuthorizeInstantiation({"SIGNED_IN"})
 public class AuthorIndexPage extends IndexBasePage {
     /**
-     * True if the filter form shall be enabled.
-     */
-    private static final Boolean FILTER_FORM_ENABLED = false;
-
-    /**
      * Creates an author index page.
      */
     public AuthorIndexPage() {
         GenericDataProvider<Author> dataProvider = new GenericDataProvider<>(Author.class,
                 new SortParam<>("firstName", true));
-        FilterForm<Author> filterForm = new FilterForm<>("filterForm", dataProvider);
         TextField<String> filterTextField = new TextField<>("filterTextField", Model.of(""));
         DropDownChoice<Pair<String, String>> filterPropertyChoice = FilterPropertyChoiceBuilder
                 .fromColumns(getColumns());
@@ -51,19 +44,10 @@ public class AuthorIndexPage extends IndexBasePage {
         // check if the session is expired
         WebSession.get().checkSessionExpired();
 
-        if (FILTER_FORM_ENABLED) {
-            fragment = new Fragment("fragment", "withFilterForm", this);
-            dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider, filterForm);
+        fragment = new Fragment("fragment", "withoutFilterForm", this);
+        dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
 
-            filterForm.add(dataTable);
-            fragment.add(filterForm);
-        } else {
-            fragment = new Fragment("fragment", "withoutFilterForm", this);
-            dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
-
-            fragment.add(dataTable);
-        }
-
+        fragment.add(dataTable);
         filterTextField.add(new FilterUpdatingBehavior<>(filterTextField, filterPropertyChoice, dataTable,
                 dataProvider));
         filterPropertyChoice.add(new FilterUpdatingBehavior<>(filterTextField, filterPropertyChoice, dataTable,
