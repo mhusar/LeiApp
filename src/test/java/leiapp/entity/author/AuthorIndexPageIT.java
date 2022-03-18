@@ -4,6 +4,7 @@ import leiapp.auth.SignInPage;
 import leiapp.data.EntityManagerListener;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
+import leiapp.user.UserService;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -52,6 +53,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
@@ -69,6 +71,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
@@ -85,6 +88,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
@@ -105,6 +109,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
@@ -126,12 +131,13 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on edit link
-        tester.clickLink("container:fragment:authorDataTable:body:rows:1:cells:4:cell:editLink");
+        tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:editLink");
         tester.assertRenderedPage(AuthorEditPage.class);
     }
 
@@ -147,12 +153,13 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on delete link
-        tester.clickLink("container:fragment:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
+        tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
         // click on cancel button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:cancelButton", "click");
         assertEquals(new AuthorService().getAll().size(), 1);
@@ -170,12 +177,13 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(AuthorIndexPage.class);
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on delete link
-        tester.clickLink("container:fragment:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
+        tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
         // click on confirm button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:confirmButton", "click");
         assertEquals(new AuthorService().getAll().size(), 0);

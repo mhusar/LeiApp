@@ -11,6 +11,7 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.webapp.WebAppContext;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 
 import javax.persistence.EntityManager;
@@ -43,30 +44,6 @@ public class WicketTestCase {
      * Web application.
      */
     private static WebApplication webApplication;
-
-    /**
-     * A list of users.
-     */
-    private static List<User> users;
-
-    /**
-     * Creates users for each role.
-     */
-    static void createUsers() {
-        users = new ArrayList<>();
-        UserService userService = new UserService();
-
-        User admin = userService.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
-        User student = userService.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
-        User user = userService.createUser("User User", "user", "user", UserRoles.Role.USER);
-
-        userService.persist(admin);
-        userService.persist(student);
-        userService.persist(user);
-        users.add(admin);
-        users.add(student);
-        users.add(user);
-    }
 
     /**
      * Signs-in a user.
@@ -108,15 +85,13 @@ public class WicketTestCase {
         server.setHandler(webAppContext);
         server.start();
         webApplication.setConfigurationType(RuntimeConfigurationType.DEVELOPMENT);
-
-        createUsers();
     }
 
     /**
      * Executed after each test.
      */
-    @AfterAll
-    static void deleteAllUsers() {
+    @AfterEach
+    public void deleteAllUsers() {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
         EntityTransaction transaction = entityManager.getTransaction();
 
@@ -156,6 +131,16 @@ public class WicketTestCase {
      */
     @SuppressWarnings("unused")
     static Stream<User> userRoleMethodSource() {
+        List<User> users = new ArrayList<>();
+        UserService userService = new UserService();
+
+        User admin = userService.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
+        User student = userService.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
+        User user = userService.createUser("User User", "user", "user", UserRoles.Role.USER);
+
+        users.add(admin);
+        users.add(student);
+        users.add(user);
         return users.stream();
     }
 }

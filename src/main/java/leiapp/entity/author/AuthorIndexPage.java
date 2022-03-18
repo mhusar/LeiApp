@@ -1,6 +1,5 @@
 package leiapp.entity.author;
 
-import leiapp.auth.WebSession;
 import leiapp.data.GenericDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.IndexBasePage;
@@ -17,7 +16,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.link.Link;
-import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.model.Model;
 
 import java.util.ArrayList;
@@ -38,16 +36,8 @@ public class AuthorIndexPage extends IndexBasePage {
         DropDownChoice<Pair<String, String>> filterPropertyChoice = FilterPropertyChoiceBuilder
                 .fromColumns(getColumns());
         WebMarkupContainer container = new WebMarkupContainer("container");
-        Fragment fragment;
-        GenericDataTable<Author> dataTable;
+        GenericDataTable<Author> dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
 
-        // check if the session is expired
-        WebSession.get().checkSessionExpired();
-
-        fragment = new Fragment("fragment", "withoutFilterForm", this);
-        dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
-
-        fragment.add(dataTable);
         filterTextField.add(new FilterUpdatingBehavior<>(filterTextField, filterPropertyChoice, dataTable,
                 dataProvider));
         filterPropertyChoice.add(new FilterUpdatingBehavior<>(filterTextField, filterPropertyChoice, dataTable,
@@ -60,7 +50,7 @@ public class AuthorIndexPage extends IndexBasePage {
         add(new NewButton());
         add(new BatchProcessingButton());
         add(container);
-        container.add(fragment);
+        container.add(dataTable);
     }
 
     /**
