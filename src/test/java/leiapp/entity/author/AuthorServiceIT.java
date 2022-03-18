@@ -35,16 +35,19 @@ public class AuthorServiceIT extends TestCase {
      * Creates an Author object.
      *
      * @param firstName first Name
-     * @param fullName  full Name
      * @param lastName  last Name
      * @return An Author object.
      */
-    private static Author createAuthor(String firstName, String fullName, String lastName) {
+    private static Author createAuthor(String firstName, String lastName) {
         Author author = new Author();
 
         author.setFirstName(firstName);
-        author.setFullName(fullName);
         author.setLastName(lastName);
+        author.setIsAuthor(Boolean.FALSE);
+        author.setIsDictionaryAuthor(Boolean.FALSE);
+        author.setIsLeiAuthor(Boolean.FALSE);
+        author.setIsEditor(Boolean.FALSE);
+        author.setIsEditorOfRecords(Boolean.FALSE);
 
         return author;
     }
@@ -55,12 +58,11 @@ public class AuthorServiceIT extends TestCase {
      * @return A stream of Author objects.
      */
     static Stream<Author> authorMethodSource() {
-        Author author1 = createAuthor(null, "John Doe", "Doe");
-        Author author2 = createAuthor("John", null, "Doe");
-        Author author3 = createAuthor("John", "John Doe", null);
-        Author author4 = createAuthor("John", "John Doe", "Doe");
+        Author author1 = createAuthor(null, "Doe");
+        Author author2 = createAuthor("John", null);
+        Author author3 = createAuthor("John", "Doe");
 
-        author4.setUuid(null);
+        author3.setUuid(null);
         return Stream.of(author1, author2, author3);
     }
 
@@ -72,7 +74,7 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testFind() {
         AuthorService authorService = new AuthorService();
-        Author author = createAuthor("John", "John Doe", "Doe");
+        Author author = createAuthor("John", "Doe");
 
         authorService.persist(author);
         assertEquals(author, authorService.find(author.getId()));
@@ -87,7 +89,7 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testFind2() {
         AuthorService spyAuthorService = spy(new AuthorService());
-        Author author = createAuthor("John", "John Doe", "Doe");
+        Author author = createAuthor("John", "Doe");
         EntityManager spyEntityManager = spy(spyAuthorService.getEntityManager());
 
         spyAuthorService.persist(author);
@@ -105,8 +107,8 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testGetAll() {
         AuthorService authorService = new AuthorService();
-        Author author1 = createAuthor("John", "John Doe", "Doe");
-        Author author2 = createAuthor("Jane", "Jane Doe", "Doe");
+        Author author1 = createAuthor("John", "Doe");
+        Author author2 = createAuthor("Jane", "Doe");
 
         assertEquals(0, authorService.getAll().size());
         authorService.persist(author1);
@@ -140,7 +142,7 @@ public class AuthorServiceIT extends TestCase {
     public void testIsTransient() {
         AuthorService authorService = new AuthorService();
         Author author1 = new Author();
-        Author author2 = createAuthor("John", "John Doe", "Doe");
+        Author author2 = createAuthor("John", "Doe");
 
         assertTrue(authorService.isTransient(author1));
         authorService.persist(author2);
@@ -157,7 +159,7 @@ public class AuthorServiceIT extends TestCase {
     @ParameterizedTest
     public void testMerge(Author author) {
         AuthorService authorService = new AuthorService();
-        Author johnDoe = createAuthor("John", "John Doe", "Doe");
+        Author johnDoe = createAuthor("John", "Doe");
 
         assertNull(johnDoe.getId());
         authorService.persist(johnDoe);
@@ -186,7 +188,7 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testMergeOptimisticLockException() {
         AuthorService authorService = new AuthorService();
-        Author author = createAuthor("John", "John Doe", "Doe");
+        Author author = createAuthor("John", "Doe");
 
         authorService.persist(author);
         loggingOff();
@@ -195,6 +197,7 @@ public class AuthorServiceIT extends TestCase {
             author.setFirstName("John 2");
             assertDoesNotThrow(() -> authorService.merge(author));
             author.setFirstName("John 3");
+
             assertThrows(OptimisticLockException.class, () -> authorService.merge(author));
         } catch (Exception ignored) {
         }
@@ -212,7 +215,7 @@ public class AuthorServiceIT extends TestCase {
     @ParameterizedTest
     public void testPersist(Author author) {
         AuthorService authorService = new AuthorService();
-        Author johnDoe = createAuthor("John", "John Doe", "Doe");
+        Author johnDoe = createAuthor("John", "Doe");
         authorService.persist(johnDoe);
 
         assertNotNull(johnDoe.getId());
@@ -236,7 +239,7 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testPersistPersistenceException() {
         AuthorService authorService = new AuthorService();
-        Author author = createAuthor("John", "John Doe", "Doe");
+        Author author = createAuthor("John", "Doe");
 
         authorService.persist(author);
         loggingOff();
@@ -257,7 +260,7 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testRefresh() {
         AuthorService authorService = new AuthorService();
-        Author author = createAuthor("John", "John Doe", "Doe");
+        Author author = createAuthor("John", "Doe");
 
         loggingOff();
         try {
@@ -286,7 +289,7 @@ public class AuthorServiceIT extends TestCase {
     @Test
     public void testRemove() {
         AuthorService authorService = new AuthorService();
-        Author author = createAuthor("John", "John Doe", "Doe");
+        Author author = createAuthor("John", "Doe");
 
         loggingOff();
         try {

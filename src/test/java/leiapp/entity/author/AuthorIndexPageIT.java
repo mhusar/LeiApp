@@ -26,8 +26,13 @@ public class AuthorIndexPageIT extends WicketTestCase {
         Author author = new Author();
 
         author.setFirstName("Test");
-        author.setFullName("Test Author");
         author.setLastName("Author");
+        author.setIsAuthor(Boolean.FALSE);
+        author.setIsDictionaryAuthor(Boolean.FALSE);
+        author.setIsLeiAuthor(Boolean.FALSE);
+        author.setIsEditor(Boolean.FALSE);
+        author.setIsEditorOfRecords(Boolean.FALSE);
+
         new AuthorService().persist(author);
     }
 
@@ -137,7 +142,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on edit link
-        tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:editLink");
+        tester.clickLink("container:authorDataTable:body:rows:1:cells:3:cell:editLink");
         tester.assertRenderedPage(AuthorEditPage.class);
     }
 
@@ -159,7 +164,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on delete link
-        tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
+        tester.clickLink("container:authorDataTable:body:rows:1:cells:3:cell:deleteLink");
         // click on cancel button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:cancelButton", "click");
         assertEquals(1, new AuthorService().getAll().size());
@@ -183,7 +188,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on delete link
-        tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
+        tester.clickLink("container:authorDataTable:body:rows:1:cells:3:cell:deleteLink");
         // click on confirm button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:confirmButton", "click");
         assertEquals(0, new AuthorService().getAll().size());
