@@ -29,9 +29,6 @@ public class UserEditPage extends BasePage {
      */
     public UserEditPage() {
         User sessionUser = WebSession.get().getUser();
-
-        // check if the session is expired
-        WebSession.get().checkSessionExpired();
         userModel = new CompoundPropertyModel<>(sessionUser);
     }
 

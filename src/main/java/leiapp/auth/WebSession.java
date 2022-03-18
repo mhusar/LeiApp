@@ -66,7 +66,10 @@ public class WebSession extends AuthenticatedWebSession {
     /**
      * Checks if the session is expired. Throws a RestartResponseException to
      * send the user to the sign-in page if the session user is invalid.
+     *
+     * TODO: Remove, but first make sure it isn’t needed.
      */
+    @SuppressWarnings("unused")
     public void checkSessionExpired() {
         if (!isSignedIn()) {
             logger.error("Session is expired. Redirect to sign-in page.");

@@ -1,6 +1,5 @@
 package leiapp.entity.author;
 
-import leiapp.auth.WebSession;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -69,8 +68,6 @@ public class AuthorEditPage extends BasePage {
     protected void onInitialize() {
         super.onInitialize();
 
-        // check if the session is expired
-        WebSession.get().checkSessionExpired();
         ModalMessagePanel authorDeleteConfirmPanel;
 
         authorDeleteConfirmPanel = new AuthorDeleteConfirmPanel(Objects
