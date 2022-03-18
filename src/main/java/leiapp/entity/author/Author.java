@@ -2,6 +2,7 @@ package leiapp.entity.author;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.util.ToStringBuilder;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -9,7 +10,6 @@ import org.hibernate.annotations.OptimisticLocking;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
-import java.util.StringJoiner;
 import java.util.UUID;
 
 /**
@@ -152,10 +152,11 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the firts byname.
+     * Returns the first byname.
      *
      * @return A byname.
      */
+    @SuppressWarnings("unused")
     public String getByname1() {
         return byname1;
     }
@@ -165,6 +166,7 @@ public class Author extends DatedEntity implements Serializable {
      *
      * @param byname1 a byname
      */
+    @SuppressWarnings("unused")
     public void setByname1(String byname1) {
         this.byname1 = byname1;
     }
@@ -174,6 +176,7 @@ public class Author extends DatedEntity implements Serializable {
      *
      * @return A byname.
      */
+    @SuppressWarnings("unused")
     public String getByname2() {
         return byname2;
     }
@@ -183,6 +186,7 @@ public class Author extends DatedEntity implements Serializable {
      *
      * @param byname2 a byname
      */
+    @SuppressWarnings("unused")
     public void setByname2(String byname2) {
         this.byname2 = byname2;
     }
@@ -575,27 +579,6 @@ public class Author extends DatedEntity implements Serializable {
      */
     @Override
     public String toString() {
-        return new StringJoiner(", ", Author.class.getSimpleName() + "[", "]")
-                .add("id=" + id)
-                .add("uuid='" + uuid + "'")
-                .add("version=" + version)
-                .add("byname1='" + byname1 + "'")
-                .add("byname2='" + byname2 + "'")
-                .add("comment='" + comment + "'")
-                .add("firstName='" + firstName + "'")
-                .add("lastName='" + lastName + "'")
-                .add("dateOfBirth='" + dateOfBirth + "'")
-                .add("placeOfBirth='" + placeOfBirth + "'")
-                .add("dateOfBirth='" + dateOfDeath + "'")
-                .add("placeOfDeath='" + placeOfDeath + "'")
-                .add("link='" + link + "'")
-                .add("information='" + information + "'")
-                .add("sources='" + sources)
-                .add("isAuthor=" + isAuthor)
-                .add("isEditor=" + isEditor)
-                .add("isDictionaryAuthor=" + isDictionaryAuthor)
-                .add("isEditorOfRecords=" + isEditorOfRecords)
-                .add("isLeiAuthor=" + isLeiAuthor)
-                .toString();
+        return ToStringBuilder.build(this, getId());
     }
 }
