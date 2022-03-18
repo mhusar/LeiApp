@@ -2,7 +2,6 @@ package leiapp.util;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 
 /**
  * A string builder for objects.
@@ -11,7 +10,7 @@ public class ToStringBuilder {
     /**
      * An object mapper.
      */
-    private static final ObjectMapper mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+    private static final ObjectMapper mapper = new ObjectMapper();
 
     /**
      * Returns a string representation of an object.
