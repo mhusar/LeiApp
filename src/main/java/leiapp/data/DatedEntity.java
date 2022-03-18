@@ -1,5 +1,6 @@
 package leiapp.data;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -21,6 +22,7 @@ public class DatedEntity {
     @Column(name = "created")
     @Temporal(TemporalType.TIMESTAMP)
     @CreationTimestamp
+    @JsonIgnore
     private Date created;
 
     /**
@@ -29,6 +31,7 @@ public class DatedEntity {
     @Column(name = "modified")
     @Temporal(TemporalType.TIMESTAMP)
     @UpdateTimestamp
+    @JsonIgnore
     private Date modified;
 
     /**
