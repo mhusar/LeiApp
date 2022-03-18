@@ -135,7 +135,7 @@ public class WicketTestCase {
      * @return A stream of User objects.
      */
     @SuppressWarnings("unused")
-    static Stream<User> userRoleMethodSource() {
+    protected static Stream<User> userRoleMethodSource() {
         List<User> users = new ArrayList<>();
         UserService userService = new UserService();
 
