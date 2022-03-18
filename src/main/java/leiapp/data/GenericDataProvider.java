@@ -9,18 +9,14 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.*;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Provides data for data table views.
  *
  * @param <T> data type that is provided
  */
-public final class GenericDataProvider<T> extends SortableDataProvider<T, String> implements IFilterStateLocator<T> {
+public class GenericDataProvider<T> extends SortableDataProvider<T, String> implements IFilterStateLocator<T> {
     /**
      * The data type that is provided.
      */
@@ -58,6 +54,15 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
     }
 
     /**
+     * Creates an entity manager.
+     *
+     * @return An entity manager.
+     */
+    public EntityManager getEntityManager() {
+        return EntityManagerListener.createEntityManager();
+    }
+
+    /**
      * Returns an iterator for a subset of total data.
      *
      * @param first first row of data
@@ -66,7 +71,7 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
      */
     @Override
     public Iterator<T> iterator(long first, long count) {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
+        EntityManager entityManager = getEntityManager();
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<T> criteriaQuery = criteriaBuilder.createQuery(typeClass);
         Root<T> root = criteriaQuery.from(typeClass);
@@ -135,7 +140,7 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
      */
     @Override
     public long size() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
+        EntityManager entityManager = getEntityManager();
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Long> criteriaQuery = criteriaBuilder.createQuery(Long.class);
         Root<T> root = criteriaQuery.from(typeClass);
@@ -145,11 +150,17 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
             setSort(defaultSortParam);
         }
 
-        TypedQuery<Long> typedQuery = entityManager.createQuery(criteriaQuery.select(criteriaBuilder.count(root)));
+        Map<String, Join<?, ?>> joins = CriteriaHelper.getJoins(root, typeClass);
+        Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
+        criteriaQuery.select(criteriaBuilder.count(criteriaQuery.from(typeClass)));
+
+        if (restriction != null) {
+            criteriaQuery.where(restriction);
+        }
 
         try {
             transaction.begin();
-            Long size = typedQuery.getSingleResult();
+            Long size = entityManager.createQuery(criteriaQuery).getSingleResult();
             transaction.commit();
             return size;
         } catch (RuntimeException e) {
@@ -183,53 +194,6 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
     @Override
     public void setFilterState(T state) {
         this.state = state;
-        this.filter = null;
-        this.property = null;
-    }
-
-    /**
-     * Returns automatically created restrictions for a filter state.
-     *
-     * @param criteriaBuilder constructor for criteria queries
-     * @param root            query root referencing entities
-     * @return An expression of type boolean, or null.
-     */
-    private Expression<Boolean> getFilterStateRestriction(CriteriaBuilder criteriaBuilder, Root<T> root) {
-        if (state != null) {
-            List<Predicate> predicateList = new ArrayList<>();
-
-            for (Field field : state.getClass().getDeclaredFields()) {
-                field.setAccessible(true);
-
-                if (field.getName().equals("serialVersionUID") || field.getName().equals("id")
-                        || field.getName().equals("uuid")) {
-                    continue;
-                }
-
-                try {
-                    Object value = field.get(state);
-
-                    if (value != null) {
-                        Expression<String> expression = root.get(field.getName());
-
-                        if (value instanceof String) {
-                            String filter = value + "%";
-                            predicateList.add(criteriaBuilder.like(expression, filter));
-                        } else {
-                            predicateList.add(criteriaBuilder.equal(expression, value));
-                        }
-                    }
-                } catch (IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-            }
-
-            if (!predicateList.isEmpty()) {
-                return criteriaBuilder.or(predicateList.toArray(new Predicate[0]));
-            }
-        }
-
-        return null;
     }
 
     /**
@@ -246,18 +210,6 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
         }
 
         return null;
-    }
-
-    /**
-     * Updates the string filter of the DataProvider.
-     *
-     * @param filter string filter
-     */
-    @SuppressWarnings("unused")
-    public void updateFilter(String filter) {
-        this.filter = filter;
-        this.property = null;
-        this.state = null;
     }
 
     /**
@@ -291,14 +243,7 @@ public final class GenericDataProvider<T> extends SortableDataProvider<T, String
      */
     private Expression<Boolean> getRestriction(CriteriaBuilder criteriaBuilder, Root<T> root,
                                                Map<String, Join<?, ?>> joins) {
-        Expression<Boolean> filterStateRestriction = getFilterStateRestriction(criteriaBuilder, root);
-        Expression<Boolean> filterStringRestriction = getFilterStringRestriction(criteriaBuilder, root, joins);
-
-        if (filterStateRestriction != null) {
-            return filterStateRestriction;
-        } else {
-            return filterStringRestriction;
-        }
+        return getFilterStringRestriction(criteriaBuilder, root, joins);
     }
 
     /**
