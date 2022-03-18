@@ -57,11 +57,7 @@ public class UserEditPage extends BasePage {
     public String getVariation() {
         User sessionUser = WebSession.get().getUser();
 
-        if (sessionUser == null) {
-            return "user";
-        }
-
-        if (sessionUser.getRole().equals(UserRoles.Role.ADMIN)) {
+        if (sessionUser != null && sessionUser.getRole().equals(UserRoles.Role.ADMIN)) {
             return super.getVariation();
         } else {
             return "user";

@@ -174,8 +174,7 @@ class UserEditForm extends Form<User> {
     /**
      * Checks if a user has a role.
      */
-    private static class RequiredRoleValidator implements
-            INullAcceptingValidator<UserRoles.Role> {
+    private static class RequiredRoleValidator implements INullAcceptingValidator<UserRoles.Role> {
         /**
          * Validates value of a form component.
          *
