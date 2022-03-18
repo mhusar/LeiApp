@@ -1,6 +1,7 @@
 package leiapp.data;
 
 import leiapp.entity.author.Author;
+import leiapp.user.User;
 
 import javax.persistence.criteria.*;
 import java.lang.reflect.Array;
@@ -27,6 +28,20 @@ final class CriteriaHelper {
     }
 
     /**
+     * Returns automatically created author restrictions for a string filter with property.
+     *
+     * @param criteriaBuilder constructor for criteria queries
+     * @param root            query root referencing entities
+     * @param filter          string filter
+     * @param property        property filter
+     * @return An expression of type boolean, or null.
+     */
+    private static Expression<Boolean> getUserFilterStringRestriction(CriteriaBuilder criteriaBuilder,
+                                                                      Root<?> root, String filter, String property) {
+        return criteriaBuilder.like(root.get(property), filter + "%");
+    }
+
+    /**
      * Returns automatically created restrictions for a string filter.
      *
      * @param criteriaBuilder constructor for criteria queries
@@ -42,6 +57,8 @@ final class CriteriaHelper {
                                                                  String property, Class<?> typeClass) {
         if (typeClass.equals(Author.class)) {
             return getAuthorFilterStringRestriction(criteriaBuilder, root, filter, property);
+        } else if (typeClass.equals(User.class)) {
+            return getUserFilterStringRestriction(criteriaBuilder, root, filter, property);
         }
 
         return null;
