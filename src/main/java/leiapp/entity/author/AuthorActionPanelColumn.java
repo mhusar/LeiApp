@@ -3,10 +3,10 @@ package leiapp.entity.author;
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
 import leiapp.ui.panel.ModalMessagePanel;
-import leiapp.ui.table.FilterPanelColumn;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.AbstractColumn;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
@@ -15,14 +15,14 @@ import org.apache.wicket.model.IModel;
 /**
  * A custom column with actions for parts of speech and a filter panel as filter.
  */
-public class AuthorActionPanelColumn extends FilterPanelColumn<Author> {
+public class AuthorActionPanelColumn extends AbstractColumn<Author, String> {
     /**
      * Creates a column.
      *
      * @param displayModel title of the column
      */
     public AuthorActionPanelColumn(IModel<String> displayModel) {
-        super(displayModel, Author.class);
+        super(displayModel);
     }
 
     /**
