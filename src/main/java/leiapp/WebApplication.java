@@ -6,13 +6,16 @@ import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
+import org.apache.wicket.RestartResponseAtInterceptPageException;
 import org.apache.wicket.RuntimeConfigurationType;
+import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSession;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AnnotationsRoleAuthorizationStrategy;
 import org.apache.wicket.csp.CSPDirective;
 import org.apache.wicket.markup.html.SecurePackageResourceGuard;
 import org.apache.wicket.markup.html.WebPage;
+import org.apache.wicket.markup.html.pages.AccessDeniedPage;
 import org.apache.wicket.settings.ExceptionSettings;
 
 /**
@@ -41,8 +44,22 @@ public class WebApplication extends AuthenticatedWebApplication {
             getDebugSettings().setComponentPathAttributeName("data-wicket-path");
         }
 
-        // configure Content Security Policy (CSP)
-        getCspSettings().blocking().add(CSPDirective.IMG_SRC, "'self'", "data:")
+        getSecuritySettings().setUnauthorizedComponentInstantiationListener(
+                component -> {
+                    if (component instanceof Page) {
+                        if (WebSession.get().getUser() != null) {
+                            throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
+                        } else {
+                            if (component instanceof AuthorEditPage) {
+                                component.setResponsePage(SignInPage.class);
+                            } else {
+                                throw new RestartResponseAtInterceptPageException(SignInPage.class);
+                            }
+                        }
+                    }
+                });
+
+        getCspSettings().blocking().unsafeInline().add(CSPDirective.IMG_SRC, "'self'", "data:")
                 .add(CSPDirective.STYLE_SRC, "'self'");
 
         mountPage("/SignInPage", SignInPage.class);
