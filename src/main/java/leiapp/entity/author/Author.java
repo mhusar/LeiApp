@@ -24,6 +24,7 @@ public class Author extends DatedEntity implements Serializable {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonIgnore
     private Integer id;
 
     /**
@@ -40,6 +41,18 @@ public class Author extends DatedEntity implements Serializable {
     @Column(name = "version")
     @Version
     private Long version;
+
+    /**
+     * First byname.
+     */
+    @Column(name = "byname_1")
+    private String byname1;
+
+    /**
+     * Second byname.
+     */
+    @Column(name = "byname_2")
+    private String byname2;
 
     /**
      * Comment on the author (only visible for devs).
@@ -136,6 +149,42 @@ public class Author extends DatedEntity implements Serializable {
      */
     public Author() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Returns the firts byname.
+     *
+     * @return A byname.
+     */
+    public String getByname1() {
+        return byname1;
+    }
+
+    /**
+     * Sets the first byname.
+     *
+     * @param byname1 a byname
+     */
+    public void setByname1(String byname1) {
+        this.byname1 = byname1;
+    }
+
+    /**
+     * Returns the second byname.
+     *
+     * @return A byname.
+     */
+    public String getByname2() {
+        return byname2;
+    }
+
+    /**
+     * Sets the second byname.
+     *
+     * @param byname2 a byname
+     */
+    public void setByname2(String byname2) {
+        this.byname2 = byname2;
     }
 
     /**
@@ -530,6 +579,9 @@ public class Author extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("byname1='" + byname1 + "'")
+                .add("byname2='" + byname2 + "'")
+                .add("comment='" + comment + "'")
                 .add("firstName='" + firstName + "'")
                 .add("lastName='" + lastName + "'")
                 .add("dateOfBirth='" + dateOfBirth + "'")
@@ -538,12 +590,12 @@ public class Author extends DatedEntity implements Serializable {
                 .add("placeOfDeath='" + placeOfDeath + "'")
                 .add("link='" + link + "'")
                 .add("information='" + information + "'")
-                .add("sources='" + sources + "'")
-                .add("isAuthor='" + isAuthor + "'")
-                .add("isEditor='" + isEditor + "'")
-                .add("isDictionaryAuthor='" + isDictionaryAuthor + "'")
-                .add("isEditorOfRecords='" + isEditorOfRecords + "'")
-                .add("isLeiAuthor='" + isLeiAuthor + "'")
+                .add("sources='" + sources)
+                .add("isAuthor=" + isAuthor)
+                .add("isEditor=" + isEditor)
+                .add("isDictionaryAuthor=" + isDictionaryAuthor)
+                .add("isEditorOfRecords=" + isEditorOfRecords)
+                .add("isLeiAuthor=" + isLeiAuthor)
                 .toString();
     }
 }
