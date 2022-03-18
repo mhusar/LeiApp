@@ -7,10 +7,10 @@ import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.FilterPropertyChoiceBuilder;
 import leiapp.ui.table.FilterUpdatingBehavior;
 import leiapp.ui.table.GenericDataTable;
-import leiapp.ui.table.TextFilterColumn;
 import leiapp.util.Pair;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
@@ -70,11 +70,11 @@ public class AuthorIndexPage extends IndexBasePage {
     private List<IColumn<Author, String>> getColumns() {
         List<IColumn<Author, String>> columns = new ArrayList<>();
 
-        columns.add(new TextFilterColumn<Author, Author, String>(Model.of(getString("Author.firstName")),
+        columns.add(new PropertyColumn<>(Model.of(getString("Author.firstName")),
                 "firstName", "firstName"));
-        columns.add(new TextFilterColumn<Author, Author, String>(Model.of(getString("Author.lastName")),
+        columns.add(new PropertyColumn<>(Model.of(getString("Author.lastName")),
                 "lastName", "lastName"));
-        columns.add(new TextFilterColumn<Author, Author, String>(Model.of(getString("Author.fullName")),
+        columns.add(new PropertyColumn<>(Model.of(getString("Author.fullName")),
                 "fullName", "fullName"));
         columns.add(new AuthorActionPanelColumn(Model.of("")));
 
