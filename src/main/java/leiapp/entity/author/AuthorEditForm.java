@@ -29,11 +29,9 @@ class AuthorEditForm extends Form<Author> {
         this.nextPageClass = nextPageClass;
         RequiredTextField<String> firstNameTextField = new RequiredTextField<>("firstName");
         RequiredTextField<String> lastNameTextField = new RequiredTextField<>("lastName");
-        RequiredTextField<String> fullNameTextField = new RequiredTextField<>("fullName");
 
         add(firstNameTextField);
         add(lastNameTextField);
-        add(fullNameTextField);
         add(new CancelButton());
         add(new DeleteButton(model).setVisible(!(isAuthorTransient(model))));
     }
