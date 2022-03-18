@@ -23,9 +23,9 @@ public class AuthHelperIT extends TestCase {
         User defaultUser = AuthHelper.createDefaultUser();
 
         assertNotNull(defaultUser);
-        assertEquals(defaultUser.getRealName(), AuthHelper.DefaultUser.REAL_NAME);
-        assertEquals(defaultUser.getUsername(), AuthHelper.DefaultUser.USERNAME);
-        assertEquals(defaultUser.getRole(), AuthHelper.DefaultUser.ROLE);
+        assertEquals(AuthHelper.DefaultUser.REAL_NAME, defaultUser.getRealName());
+        assertEquals(AuthHelper.DefaultUser.USERNAME, defaultUser.getUsername());
+        assertEquals(AuthHelper.DefaultUser.ROLE, defaultUser.getRole());
         assertTrue(defaultUser.getEnabled());
         assertNotNull(defaultUser.getUuid());
         assertNotNull(defaultUser.getPassword());

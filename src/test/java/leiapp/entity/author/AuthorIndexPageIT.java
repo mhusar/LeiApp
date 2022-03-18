@@ -162,7 +162,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
         // click on cancel button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:cancelButton", "click");
-        assertEquals(new AuthorService().getAll().size(), 1);
+        assertEquals(1, new AuthorService().getAll().size());
     }
 
     /**
@@ -186,6 +186,6 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.clickLink("container:authorDataTable:body:rows:1:cells:4:cell:deleteLink");
         // click on confirm button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:confirmButton", "click");
-        assertEquals(new AuthorService().getAll().size(), 0);
+        assertEquals(0, new AuthorService().getAll().size());
     }
 }

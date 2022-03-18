@@ -45,7 +45,7 @@ public class EntityListenerIT extends WicketTestCase {
      */
     @Test
     public void testGetEntityName() {
-        assertEquals(new EntityListener().getEntityName(new Object()), "java.lang.Object");
+        assertEquals("java.lang.Object", new EntityListener().getEntityName(new Object()));
     }
 
     /**
@@ -60,10 +60,10 @@ public class EntityListenerIT extends WicketTestCase {
         EntityListener entityListener = new EntityListener();
 
         assertNull(entityListener.getEntityIdentifier(new Object()));
-        assertEquals(entityListener.getEntityIdentifier(user), "null");
+        assertEquals("null", entityListener.getEntityIdentifier(user));
 
         userService.persist(user);
-        assertEquals(entityListener.getEntityIdentifier(user), String.valueOf(user.getId()));
+        assertEquals(String.valueOf(user.getId()), entityListener.getEntityIdentifier(user));
         userService.remove(user);
     }
 

@@ -73,11 +73,11 @@ public class UserServiceIT extends TestCase {
         User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         assertNotNull(user.getUuid());
-        assertEquals(user.getRealName(), "John Doe");
-        assertEquals(user.getUsername(), "john");
+        assertEquals("John Doe", user.getRealName());
+        assertEquals("john", user.getUsername());
         assertNotNull(user.getPassword());
-        assertNotSame(user.getPassword(), "password");
-        assertEquals(user.getRole(), UserRoles.Role.STUDENT);
+        assertNotSame("password", user.getPassword());
+        assertEquals(UserRoles.Role.STUDENT, user.getRole());
         assertNotNull(user.getSalt());
         assertTrue(user.getEnabled());
     }
@@ -93,7 +93,7 @@ public class UserServiceIT extends TestCase {
         User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
-        assertEquals(userService.find(user.getId()), user);
+        assertEquals(user, userService.find(user.getId()));
         assertNull(userService.find(-1));
     }
 
@@ -126,7 +126,7 @@ public class UserServiceIT extends TestCase {
         User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
-        assertEquals(userService.findByRealName("John Doe"), user);
+        assertEquals(user, userService.findByRealName("John Doe"));
         assertNull(userService.findByRealName("Not Existent"));
     }
 
@@ -159,7 +159,7 @@ public class UserServiceIT extends TestCase {
         User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
-        assertEquals(userService.findByUsername("john"), user);
+        assertEquals(user, userService.findByUsername("john"));
         assertNull(userService.findByRealName("nobody"));
     }
 
@@ -192,11 +192,11 @@ public class UserServiceIT extends TestCase {
         User user1 = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         User user2 = userService.createUser("Jane Doe", "jane", "password", UserRoles.Role.STUDENT);
 
-        assertEquals(userService.getAll().size(), 0);
+        assertEquals(0, userService.getAll().size());
         userService.persist(user1);
-        assertEquals(userService.getAll().size(), 1);
+        assertEquals(1, userService.getAll().size());
         userService.persist(user2);
-        assertEquals(userService.getAll().size(), 2);
+        assertEquals(2, userService.getAll().size());
     }
 
     /**
@@ -248,7 +248,7 @@ public class UserServiceIT extends TestCase {
 
         User mergedJohnDoe = userService.merge(johnDoe);
 
-        assertEquals(mergedJohnDoe.getId(), johnDoe.getId());
+        assertEquals(johnDoe.getId(), mergedJohnDoe.getId());
         userService.remove(mergedJohnDoe);
         loggingOff();
 

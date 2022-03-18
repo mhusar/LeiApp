@@ -75,7 +75,7 @@ public class AuthorServiceIT extends TestCase {
         Author author = createAuthor("John", "John Doe", "Doe");
 
         authorService.persist(author);
-        assertEquals(authorService.find(author.getId()), author);
+        assertEquals(author, authorService.find(author.getId()));
         assertNull(authorService.find(-1));
     }
 
@@ -108,11 +108,11 @@ public class AuthorServiceIT extends TestCase {
         Author author1 = createAuthor("John", "John Doe", "Doe");
         Author author2 = createAuthor("Jane", "Jane Doe", "Doe");
 
-        assertEquals(authorService.getAll().size(), 0);
+        assertEquals(0, authorService.getAll().size());
         authorService.persist(author1);
-        assertEquals(authorService.getAll().size(), 1);
+        assertEquals(1, authorService.getAll().size());
         authorService.persist(author2);
-        assertEquals(authorService.getAll().size(), 2);
+        assertEquals(2, authorService.getAll().size());
     }
 
     /**
@@ -164,7 +164,7 @@ public class AuthorServiceIT extends TestCase {
 
         Author mergedJohnDoe = authorService.merge(johnDoe);
 
-        assertEquals(mergedJohnDoe.getId(), johnDoe.getId());
+        assertEquals(johnDoe.getId(), mergedJohnDoe.getId());
         authorService.remove(mergedJohnDoe);
         loggingOff();
 

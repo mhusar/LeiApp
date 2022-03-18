@@ -27,8 +27,8 @@ public class GenericDataProviderIT extends TestCase {
 
         userService.persist(user);
         dataProvider.updateFilter(user.getUsername(), "username");
-        assertEquals(dataProvider.size(), 1L);
+        assertEquals(1L, dataProvider.size());
         dataProvider.updateFilter("nobody", "username");
-        assertEquals(dataProvider.size(), 0L);
+        assertEquals(0L, dataProvider.size());
     }
 }
