@@ -18,33 +18,12 @@ public class EntityManagerListener implements ServletContextListener {
     private static EntityManagerFactory entityManagerFactory;
 
     /**
-     * Name of the persistence unit.
-     */
-    private static String persistenceUnitName;
-
-    /**
-     * Default constructor setting default persistence unit name.
-     */
-    @SuppressWarnings("unused")
-    public EntityManagerListener() {
-        EntityManagerListener.persistenceUnitName = "persistence-unit";
-    }
-
-    /**
-     * Constructor setting custom persistence unit name.
-     *
-     * @param persistenceUnitName persistence unit name
-     */
-    public EntityManagerListener(String persistenceUnitName) {
-        EntityManagerListener.persistenceUnitName = persistenceUnitName;
-    }
-
-    /**
      * Initializes the entity manager factory.
      *
      * @param servletContextEvent event containing the ServletContext that is being initialized
      */
     public void contextInitialized(ServletContextEvent servletContextEvent) {
+        String persistenceUnitName = servletContextEvent.getServletContext().getInitParameter("persistenceUnitName");
         entityManagerFactory = Persistence.createEntityManagerFactory(persistenceUnitName);
     }
 
@@ -54,6 +33,22 @@ public class EntityManagerListener implements ServletContextListener {
      * @param servletContextEvent event containing the ServletContext that is being destroyed
      */
     public void contextDestroyed(ServletContextEvent servletContextEvent) {
+        entityManagerFactory.close();
+    }
+
+    /**
+     * This is just for integration tests. Don’t ever use it in production code!
+     *
+     * @param persistenceUnitName the name of the persistence unit
+     */
+    public static void create(String persistenceUnitName) {
+        entityManagerFactory = Persistence.createEntityManagerFactory(persistenceUnitName);
+    }
+
+    /**
+     * This is just for integration tests. Don’t ever use it in production code!
+     */
+    public static void destroy() {
         entityManagerFactory.close();
     }
 

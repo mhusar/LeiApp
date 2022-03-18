@@ -2,37 +2,15 @@ package leiapp.auth;
 
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
+import leiapp.user.UserService;
 import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.Persistence;
 
 /**
  * Integration tests for page SignInPage.
  */
 public class SignInPageIT extends WicketTestCase {
-    /**
-     * The entity manager factory.
-     */
-    private static final EntityManagerFactory entityManagerFactory = Persistence.
-            createEntityManagerFactory("persistence-test-unit");
-
-    /**
-     * Extended UserService class to use a different EntityManagerFactory.
-     */
-    private static class UserService extends leiapp.user.UserService {
-        /**
-         * {@inheritDoc}
-         */
-        @Override
-        public EntityManager getEntityManager() {
-            return entityManagerFactory.createEntityManager();
-        }
-    }
-
     /**
      * Tests rendering page SignInPage and signing in.
      */

@@ -30,7 +30,7 @@ public abstract class GenericService<E> {
      *
      * @return An entity manager.
      */
-    protected EntityManager getEntityManager() {
+    public EntityManager getEntityManager() {
         return EntityManagerListener.createEntityManager();
     }
 

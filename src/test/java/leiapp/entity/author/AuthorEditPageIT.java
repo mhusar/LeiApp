@@ -2,20 +2,19 @@ package leiapp.entity.author;
 
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
+import leiapp.data.EntityManagerListener;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
+import leiapp.user.UserService;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
 import javax.persistence.EntityTransaction;
-import javax.persistence.Persistence;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -24,38 +23,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class AuthorEditPageIT extends WicketTestCase {
     /**
-     * The entity manager factory.
-     */
-    private static final EntityManagerFactory entityManagerFactory = Persistence.
-            createEntityManagerFactory("persistence-test-unit");
-
-    /**
-     * Extended UserService class to use a different EntityManagerFactory.
-     */
-    private static class UserService extends leiapp.user.UserService {
-        /**
-         * {@inheritDoc}
-         */
-        @Override
-        public EntityManager getEntityManager() {
-            return entityManagerFactory.createEntityManager();
-        }
-    }
-
-    /**
-     * Executed after all tests.
-     */
-    @AfterAll
-    public static void teardown() {
-        entityManagerFactory.close();
-    }
-
-    /**
      * Executed after each test.
      */
     @BeforeEach
     public void cleanup() {
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        EntityManager entityManager = EntityManagerListener.createEntityManager();
         EntityTransaction transaction = entityManager.getTransaction();
 
         transaction.begin();

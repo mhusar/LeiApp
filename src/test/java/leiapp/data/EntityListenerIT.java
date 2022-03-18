@@ -4,14 +4,11 @@ import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
+import leiapp.user.UserService;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.slf4j.Logger;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.Persistence;
 
 import static leiapp.data.EntityListener.Event.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,25 +19,6 @@ import static org.mockito.Mockito.*;
  * Integration tests for class EntityListener.
  */
 public class EntityListenerIT extends WicketTestCase {
-    /**
-     * The entity manager factory.
-     */
-    private static final EntityManagerFactory entityManagerFactory = Persistence.
-            createEntityManagerFactory("persistence-test-unit");
-
-    /**
-     * Extended UserService class to use a different EntityManagerFactory.
-     */
-    private static class UserService extends leiapp.user.UserService {
-        /**
-         * {@inheritDoc}
-         */
-        @Override
-        public EntityManager getEntityManager() {
-            return entityManagerFactory.createEntityManager();
-        }
-    }
-
     /**
      * Setup logging test.
      */

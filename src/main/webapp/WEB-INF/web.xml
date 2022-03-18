@@ -13,6 +13,10 @@
             <param-value>leiapp.WebApplication</param-value>
         </init-param>
         <init-param>
+            <param-name>persistenceUnitName</param-name>
+            <param-value>persistence-unit</param-value>
+        </init-param>
+        <init-param>
             <param-name>wicket.configuration</param-name>
             <param-value>${wicket.configuration}</param-value>
         </init-param>
@@ -35,9 +39,6 @@
         <filter-name>UnicodeFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-    <listener>
-        <listener-class>leiapp.data.EntityManagerListener</listener-class>
-    </listener>
     <session-config>
         <session-timeout>120</session-timeout>
         <cookie-config>

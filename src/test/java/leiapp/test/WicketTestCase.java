@@ -15,25 +15,30 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 
 import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
 import javax.persistence.EntityTransaction;
-import javax.persistence.Persistence;
-import javax.servlet.ServletContextEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
-
-import static org.mockito.Mockito.mock;
 
 /**
  * Parent convenience class for Wicket test cases.
  */
 public class WicketTestCase {
     /**
-     * The entity manager factory.
+     * Creates an entity manager factory for testing.
      */
-    private static final EntityManagerFactory entityManagerFactory = Persistence.
-            createEntityManagerFactory("persistence-test-unit");
+    @BeforeAll
+    static void setup() {
+        EntityManagerListener.create("persistence-test-unit");
+    }
+
+    /**
+     * Destroys an entity manager factory.
+     */
+    @AfterAll
+    static void teardown() {
+        EntityManagerListener.destroy();
+    }
 
     /**
      * Application server.
@@ -70,42 +75,28 @@ public class WicketTestCase {
      * Executed before all tests.
      */
     @BeforeAll
-    static void setup() throws Exception {
+    static void startWicket() throws Exception {
         server = new Server();
         WebAppContext webAppContext = new WebAppContext();
         webApplication = new WebApplication();
-        EntityManagerListener entityManagerListener = new EntityManagerListener("persistence-test-unit");
+        EntityManagerListener entityManagerListener = new EntityManagerListener();
 
+        EntityManagerListener.create("persistence-test-unit");
         webAppContext.setContextPath("/");
         webAppContext.setWar("target/classes/WEB-INF/web.xml");
+        webAppContext.setInitParameter("persistenceUnitName", "persistence-test-unit");
         webAppContext.addEventListener(entityManagerListener);
-        // make sure class EntityManagerListener works correctly
-        entityManagerListener.contextInitialized(mock(ServletContextEvent.class));
 
         server.setHandler(webAppContext);
         server.start();
         webApplication.setConfigurationType(RuntimeConfigurationType.DEVELOPMENT);
     }
 
-    /**
-     * Executed after each test.
-     */
-    @AfterEach
-    public void deleteAllUsers() {
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM User").executeUpdate();
-        transaction.commit();
-        entityManager.close();
-    }
-
     /***
      * Executed after all tests.
      */
     @AfterAll
-    static void teardown() throws Exception {
+    static void stopWicket() throws Exception {
         RequestCycle requestCycle = RequestCycle.get();
 
         if (requestCycle != null) {
@@ -113,6 +104,20 @@ public class WicketTestCase {
         }
 
         server.stop();
+    }
+
+    /**
+     * Executed after each test.
+     */
+    @AfterEach
+    public void deleteAllUsers() {
+        EntityManager entityManager = EntityManagerListener.createEntityManager();
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        transaction.begin();
+        entityManager.createQuery("DELETE FROM User").executeUpdate();
+        transaction.commit();
+        entityManager.close();
     }
 
     /**

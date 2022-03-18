@@ -1,7 +1,7 @@
 package leiapp.entity.author;
 
+import leiapp.data.EntityManagerListener;
 import leiapp.test.TestCase;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -18,38 +18,11 @@ import static org.mockito.Mockito.*;
  */
 public class AuthorServiceIT extends TestCase {
     /**
-     * The entity manager factory.
-     */
-    private static final EntityManagerFactory entityManagerFactory = Persistence.
-            createEntityManagerFactory("persistence-test-unit");
-
-    /**
-     * Extended AuthorService class to use a different EntityManagerFactory.
-     */
-    private static class AuthorService extends leiapp.entity.author.AuthorService {
-        /**
-         * {@inheritDoc}
-         */
-        @Override
-        public EntityManager getEntityManager() {
-            return entityManagerFactory.createEntityManager();
-        }
-    }
-
-    /***
-     * Executed after all tests.
-     */
-    @AfterAll
-    public static void teardown() {
-        entityManagerFactory.close();
-    }
-
-    /**
      * Executed after each test.
      */
     @AfterEach
     public void cleanup() {
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        EntityManager entityManager = EntityManagerListener.createEntityManager();
         EntityTransaction transaction = entityManager.getTransaction();
 
         transaction.begin();
