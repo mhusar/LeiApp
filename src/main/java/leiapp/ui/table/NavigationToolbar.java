@@ -48,7 +48,7 @@ public class NavigationToolbar<T> extends AjaxNavigationToolbar {
      *
      * @param navigatorId id of the paging navigator
      * @param table       table a paging navigator is attached to
-     * @return A new paging navigator.
+     * @return A paging navigator.
      */
     @Override
     protected PagingNavigator newPagingNavigator(String navigatorId, DataTable<?, ?> table) {

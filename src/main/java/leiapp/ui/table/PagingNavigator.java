@@ -7,7 +7,6 @@ import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigation
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigator;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.link.AbstractLink;
-import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.markup.html.list.LoopItem;
 import org.apache.wicket.markup.html.navigation.paging.IPageable;
 import org.apache.wicket.markup.html.navigation.paging.IPagingLabelProvider;
@@ -74,23 +73,18 @@ class PagingNavigator extends AjaxPagingNavigator {
      */
     @Override
     protected AbstractLink newPagingNavigationIncrementLink(String id, IPageable pageable, int increment) {
-        ExternalLink container = new ExternalLink(id + "Item", (String) null);
-
-        container.add(new AttributeModifier("class", new PagingLinkIncrementModel(pageable,
-                pageable.getCurrentPage() + increment)));
-        container.add(new AjaxPagingNavigationIncrementLink(id, pageable, increment) {
+        return new AjaxPagingNavigationIncrementLink(id, pageable, increment) {
             /**
              * Always generate a href attribute.
              *
-             * @param tag
-             *            The component tag.
+             * @param tag the component tag
              */
             @Override
             protected void disableLink(ComponentTag tag) {
+                tag.put("class", new PagingLinkIncrementModel(pageable, pageable.getCurrentPage() + increment)
+                        .toString());
             }
-        });
-
-        return container;
+        };
     }
 
     /**
@@ -102,23 +96,18 @@ class PagingNavigator extends AjaxPagingNavigator {
      * @return A page link.
      */
     protected AbstractLink newPagingNavigationLink(String id, IPageable pageable, int pageNumber) {
-        ExternalLink container = new ExternalLink(id + "Item", (String) null);
-
-        container.add(new AttributeModifier("class",
-                new PagingLinkModel(pageable, pageable.getCurrentPage() + pageNumber, "disabled")));
-        container.add(new AjaxPagingNavigationLink(id, pageable, pageNumber) {
+        return new AjaxPagingNavigationLink(id, pageable, pageNumber) {
             /**
              * Always generate a href attribute.
              *
-             * @param tag
-             *            The component tag.
+             * @param tag the component tag
              */
             @Override
             protected void disableLink(ComponentTag tag) {
+                tag.put("class", new PagingLinkModel(pageable, pageable.getCurrentPage() + pageNumber, "disabled")
+                        .toString());
             }
-        });
-
-        return container;
+        };
     }
 
     /**

@@ -21,6 +21,7 @@ public class UserEditPageIT extends WicketTestCase {
         tester.startPage(UserEditPage.class);
         tester.assertRenderedPage(SignInPage.class);
 
+        new UserService().persist(user);
         signIn(user);
         tester.startPage(UserEditPage.class);
         tester.assertRenderedPage(UserEditPage.class);
