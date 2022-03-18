@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+    <ul class="pagination">
+        <li>
+            <a wicket:id="first" href="#">
+                <wicket:message key="PagingNavigator.firstItem"/>
+            </a>
+        </li>
+        <li>
+            <a wicket:id="prev" href="#">
+                <wicket:message key="PagingNavigator.prevItem"/>
+            </a>
+        </li>
+        <li>
+            <a wicket:id="pageLink" href="#">
+                <span wicket:id="pageNumber">1</span>
+            </a>
+        </li>
+        <li>
+            <a wicket:id="next" href="#">
+                <wicket:message key="PagingNavigator.nextItem"/>
+            </a>
+        </li>
+        <li>
+            <a wicket:id="last" href="#">
+                <wicket:message key="PagingNavigator.lastItem"/>
+            </a>
+        </li>
+    </ul>
+</wicket:panel>
+</body>
+</html>
