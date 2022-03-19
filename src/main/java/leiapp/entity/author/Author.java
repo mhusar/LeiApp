@@ -151,8 +151,8 @@ public class Author extends DatedEntity implements Serializable {
      *
      * @param id the ID of a user
      */
-    @SuppressWarnings("unused")
-    private void setId(Integer id) {
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setId(Integer id) {
         this.id = id;
     }
 
@@ -181,7 +181,7 @@ public class Author extends DatedEntity implements Serializable {
      * @return Version number of a user.
      */
     @SuppressWarnings("unused")
-    private Long getVersion() {
+    Long getVersion() {
         return version;
     }
 
@@ -190,8 +190,8 @@ public class Author extends DatedEntity implements Serializable {
      *
      * @param version version number of a user
      */
-    @SuppressWarnings("unused")
-    private void setVersion(Long version) {
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setVersion(Long version) {
         this.version = version;
     }
 

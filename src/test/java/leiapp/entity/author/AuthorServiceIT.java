@@ -308,4 +308,53 @@ public class AuthorServiceIT extends TestCase {
         }
         loggingOn();
     }
+
+    /**
+     * Tests getters and setters before/after persisting data.
+     */
+    @Test
+    public void testGettersAndSetters() {
+        AuthorService authorService = new AuthorService();
+        Author author = new Author();
+
+        author.setByname1("Johnny");
+        author.setByname2("Jigsaw");
+        author.setComment("No comment");
+        author.setDateOfBirth("1.1.1970");
+        author.setDateOfDeath(null);
+        author.setFirstName("John");
+        author.setInformation("No information");
+        author.setLastName("Doe");
+        author.setLink("https://www.google.com");
+        author.setPlaceOfBirth("Berlin");
+        author.setPlaceOfDeath("Berlin");
+        author.setSources("Wikipedia");
+        author.setIsAuthor(Boolean.TRUE);
+        author.setIsDictionaryAuthor(Boolean.FALSE);
+        author.setIsEditor(Boolean.FALSE);
+        author.setIsEditorOfRecords(Boolean.FALSE);
+        author.setIsLeiAuthor(Boolean.TRUE);
+
+        authorService.persist(author);
+        Author databaseAuthor = authorService.find(author.getId());
+
+        assertEquals("Johnny", databaseAuthor.getByname1());
+        assertEquals("Johnny", databaseAuthor.getByname1());
+        assertEquals("Jigsaw", databaseAuthor.getByname2());
+        assertEquals("No comment", databaseAuthor.getComment());
+        assertEquals("1.1.1970", databaseAuthor.getDateOfBirth());
+        assertNull(databaseAuthor.getDateOfDeath());
+        assertEquals("John", databaseAuthor.getFirstName());
+        assertEquals("No information", databaseAuthor.getInformation());
+        assertEquals("Doe", databaseAuthor.getLastName());
+        assertEquals("https://www.google.com", databaseAuthor.getLink());
+        assertEquals("Berlin", databaseAuthor.getPlaceOfBirth());
+        assertEquals("Berlin", databaseAuthor.getPlaceOfDeath());
+        assertEquals("Wikipedia", databaseAuthor.getSources());
+        assertEquals(Boolean.TRUE, databaseAuthor.getIsAuthor());
+        assertEquals(Boolean.FALSE, databaseAuthor.getIsDictionaryAuthor());
+        assertEquals(Boolean.FALSE, databaseAuthor.getIsEditor());
+        assertEquals(Boolean.FALSE, databaseAuthor.getIsEditorOfRecords());
+        assertEquals(Boolean.TRUE, databaseAuthor.getIsLeiAuthor());
+    }
 }
