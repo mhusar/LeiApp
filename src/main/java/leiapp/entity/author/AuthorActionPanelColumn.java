@@ -1,7 +1,5 @@
 package leiapp.entity.author;
 
-import leiapp.auth.SignInPage;
-import leiapp.auth.WebSession;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -59,10 +57,6 @@ public class AuthorActionPanelColumn extends AbstractColumn<Author, String> {
          */
         public ActionPanel(String id, final IModel<Author> model) {
             super(id, model);
-
-            if (WebSession.get().getUser() == null) {
-                setResponsePage(SignInPage.class);
-            }
 
             add(new Link<Void>("editLink") {
                 @Override
