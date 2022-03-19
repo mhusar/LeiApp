@@ -43,17 +43,10 @@ public class User extends DatedEntity implements Principal, Serializable {
     private Long version;
 
     /**
-     * Real name of a user.
+     * Defines if a user is able to log in.
      */
-    @Column(name = "real_name", nullable = false, unique = true)
-    private String realName;
-
-    /**
-     * The username associated with a user.
-     */
-    @Column(name = "username", nullable = false, unique = true)
-    private String username;
-
+    @Column(name = "is_enabled", nullable = false)
+    private Boolean enabled;
     /**
      * Hashed password of a user.
      *
@@ -61,7 +54,17 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Column(name = "password", nullable = false)
     private String password;
-
+    /**
+     * Real name of a user.
+     */
+    @Column(name = "real_name", nullable = false, unique = true)
+    private String realName;
+    /**
+     * Role of a user.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false)
+    private UserRoles.Role role;
     /**
      * Salt bytes used to hash a user’s password.
      *
@@ -69,19 +72,11 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Column(name = "salt", nullable = false)
     private byte[] salt;
-
     /**
-     * Role of a user.
+     * The username associated with a user.
      */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", nullable = false)
-    private UserRoles.Role role;
-
-    /**
-     * Defines if a user is able to log in.
-     */
-    @Column(name = "is_enabled", nullable = false)
-    private Boolean enabled;
+    @Column(name = "username", nullable = false, unique = true)
+    private String username;
 
     /**
      * Creates an instance of a user.
@@ -149,21 +144,32 @@ public class User extends DatedEntity implements Principal, Serializable {
     }
 
     /**
-     * Returns the real name of a user.
+     * Returns the enabled status of a user.
      *
-     * @return A user’s real name.
+     * @return True if the user is enabled; false otherwise.
      */
-    public String getRealName() {
-        return realName;
+    public Boolean getEnabled() {
+        return enabled;
     }
 
     /**
-     * Sets the real name of a user.
+     * Sets the enabled status of the user.
      *
-     * @param realName a real name
+     * @param enabled true or false
      */
-    public void setRealName(String realName) {
-        this.realName = realName;
+    public void setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    /**
+     * Returns the username of the user.
+     *
+     * @return A string with the user’s username.
+     * @see java.security.Principal
+     */
+    @Override
+    public String getName() {
+        return getUsername();
     }
 
     /**
@@ -204,22 +210,21 @@ public class User extends DatedEntity implements Principal, Serializable {
     }
 
     /**
-     * Salt bytes used to hash a user’s password.
+     * Returns the real name of a user.
      *
-     * @return A salt byte array.
+     * @return A user’s real name.
      */
-    public byte[] getSalt() {
-        return salt;
+    public String getRealName() {
+        return realName;
     }
 
     /**
-     * Sets the salt used to hash a user’s password.
+     * Sets the real name of a user.
      *
-     * @param salt a byte array
-     * @see AuthHelper#createRandomSaltBytes()
+     * @param realName a real name
      */
-    public void setSalt(byte[] salt) {
-        this.salt = salt;
+    public void setRealName(String realName) {
+        this.realName = realName;
     }
 
     /**
@@ -241,32 +246,22 @@ public class User extends DatedEntity implements Principal, Serializable {
     }
 
     /**
-     * Returns the enabled status of a user.
+     * Salt bytes used to hash a user’s password.
      *
-     * @return True if the user is enabled; false otherwise.
+     * @return A salt byte array.
      */
-    public Boolean getEnabled() {
-        return enabled;
+    public byte[] getSalt() {
+        return salt;
     }
 
     /**
-     * Sets the enabled status of the user.
+     * Sets the salt used to hash a user’s password.
      *
-     * @param enabled true or false
+     * @param salt a byte array
+     * @see AuthHelper#createRandomSaltBytes()
      */
-    public void setEnabled(Boolean enabled) {
-        this.enabled = enabled;
-    }
-
-    /**
-     * Returns the username of the user.
-     *
-     * @return A string with the user’s username.
-     * @see java.security.Principal
-     */
-    @Override
-    public String getName() {
-        return getUsername();
+    public void setSalt(byte[] salt) {
+        this.salt = salt;
     }
 
     /**

@@ -59,55 +59,71 @@ public class Author extends DatedEntity implements Serializable {
      */
     @Column(name = "comment")
     private String comment;
-
-    /**
-     * First name of a user.
-     */
-    @Column(name = "first_name", nullable = false)
-    private String firstName;
-
-    /**
-     * Last name of a user.
-     */
-    @Column(name = "last_name", nullable = false)
-    private String lastName;
-
     /**
      * date of birth of the author.
      */
     @Column(name = "date_of_birth")
     private String dateOfBirth;
-
-    /**
-     * place of birth of the author.
-     */
-    @Column(name = "place_of_birth")
-    private String placeOfBirth;
-
     /**
      * date of death of the author.
      */
     @Column(name = "date_of_death")
     private String dateOfDeath;
-
     /**
-     * place of death of the author.
+     * First name of a user.
      */
-    @Column(name = "place_of_death")
-    private String placeOfDeath;
-
-    /**
-     * link of the author (external source of information).
-     */
-    @Column(name = "link")
-    private String link;
-
+    @Column(name = "first_name", nullable = false)
+    private String firstName;
     /**
      * information of the author (added by users or database).
      */
     @Column(name = "information")
     private String information;
-
+    /**
+     * Boolean that indicates if the author is an author (?).
+     */
+    @Column(name = "is_author", nullable = false)
+    private Boolean isAuthor;
+    /**
+     * Boolean that indicates if the author is an Editor (s/he adapted a text).
+     */
+    @Column(name = "is_dictionary_author", nullable = false)
+    private Boolean isDictionaryAuthor;
+    /**
+     * Boolean that indicates if the author is an Editor (s/he adapted a text).
+     */
+    @Column(name = "is_editor", nullable = false)
+    private Boolean isEditor;
+    /**
+     * Boolean that indicates if the author is an Editor (s/he adapted a text).
+     */
+    @Column(name = "is_editor_of_records", nullable = false)
+    private Boolean isEditorOfRecords;
+    /**
+     * Boolean that indicates if the author is LEI author.
+     */
+    @Column(name = "is_lei_author", nullable = false)
+    private Boolean isLeiAuthor;
+    /**
+     * Last name of a user.
+     */
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
+    /**
+     * link of the author (external source of information).
+     */
+    @Column(name = "link")
+    private String link;
+    /**
+     * place of birth of the author.
+     */
+    @Column(name = "place_of_birth")
+    private String placeOfBirth;
+    /**
+     * place of death of the author.
+     */
+    @Column(name = "place_of_death")
+    private String placeOfDeath;
     /**
      * sources where we can find the author.
      */
@@ -115,40 +131,68 @@ public class Author extends DatedEntity implements Serializable {
     private String sources;
 
     /**
-     * Boolean that indicates if the author is an author (?).
-     */
-    @Column(name = "is_author", nullable = false)
-    private Boolean isAuthor;
-
-    /**
-     * Boolean that indicates if the author is an Editor (s/he adapted a text).
-     */
-    @Column(name = "is_editor", nullable = false)
-    private Boolean isEditor;
-
-    /**
-     * Boolean that indicates if the author is an Editor (s/he adapted a text).
-     */
-    @Column(name = "is_dictionary_author", nullable = false)
-    private Boolean isDictionaryAuthor;
-
-    /**
-     * Boolean that indicates if the author is an Editor (s/he adapted a text).
-     */
-    @Column(name = "is_editor_of_records", nullable = false)
-    private Boolean isEditorOfRecords;
-
-    /**
-     * Boolean that indicates if the author is LEI author.
-     */
-    @Column(name = "is_lei_author", nullable = false)
-    private Boolean isLeiAuthor;
-
-    /**
      * Creates an instance of a user.
      */
     public Author() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Returns the ID associated with a user.
+     *
+     * @return Primary key of a user.
+     */
+    public Integer getId() {
+        return id;
+    }
+
+    /**
+     * Sets the ID of a user.
+     *
+     * @param id the ID of a user
+     */
+    @SuppressWarnings("unused")
+    private void setId(Integer id) {
+        this.id = id;
+    }
+
+    /**
+     * Returns the UUID of a user.
+     *
+     * @return UUID of a user.
+     */
+    public String getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Sets the UUID of a user.
+     *
+     * @param uuid the UUID of a user
+     */
+    @SuppressWarnings("unused")
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
+
+    /**
+     * Returns the version of a user.
+     *
+     * @return Version number of a user.
+     */
+    @SuppressWarnings("unused")
+    private Long getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the version number of a user.
+     *
+     * @param version version number of a user
+     */
+    @SuppressWarnings("unused")
+    private void setVersion(Long version) {
+        this.version = version;
     }
 
     /**
@@ -212,104 +256,6 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the ID associated with a user.
-     *
-     * @return Primary key of a user.
-     */
-    public Integer getId() {
-        return id;
-    }
-
-    /**
-     * Sets the ID of a user.
-     *
-     * @param id the ID of a user
-     */
-    @SuppressWarnings("unused")
-    private void setId(Integer id) {
-        this.id = id;
-    }
-
-    /**
-     * Returns the UUID of a user.
-     *
-     * @return UUID of a user.
-     */
-    public String getUuid() {
-        return uuid;
-    }
-
-    /**
-     * Sets the UUID of a user.
-     *
-     * @param uuid the UUID of a user
-     */
-    @SuppressWarnings("unused")
-    public void setUuid(String uuid) {
-        this.uuid = uuid;
-    }
-
-    /**
-     * Returns the version of a user.
-     *
-     * @return Version number of a user.
-     */
-    @SuppressWarnings("unused")
-    private Long getVersion() {
-        return version;
-    }
-
-    /**
-     * Sets the version number of a user.
-     *
-     * @param version version number of a user
-     */
-    @SuppressWarnings("unused")
-    private void setVersion(Long version) {
-        this.version = version;
-    }
-
-    /**
-     * Returns the first name of a user.
-     *
-     * @return First name of a user.
-     */
-    @SuppressWarnings("unused")
-    public String getFirstName() {
-        return firstName;
-    }
-
-    /**
-     * Sets the first name of a user.
-     *
-     * @param firstName first name
-     */
-    @SuppressWarnings("unused")
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    /**
-     * Returns the last name of a user.
-     *
-     * @return Last name of a user.
-     */
-    @SuppressWarnings("unused")
-    public String getLastName() {
-        return lastName;
-    }
-
-    /**
-     * Sets the last name of a user.
-     *
-     * @param lastName last name
-     */
-    @SuppressWarnings("unused")
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    /**
      * Returns the date of birth of the author.
      *
      * @return date of birth of the user.
@@ -327,26 +273,6 @@ public class Author extends DatedEntity implements Serializable {
     @SuppressWarnings("unused")
     public void setDateOfBirth(String date_of_birth) {
         this.dateOfBirth = date_of_birth;
-    }
-
-    /**
-     * Returns the date of death of the author.
-     *
-     * @return date of death of the user.
-     */
-    @SuppressWarnings("unused")
-    public String getPlaceOfBirth() {
-        return placeOfBirth;
-    }
-
-    /**
-     * Sets the place of birth of the user.
-     *
-     * @param place_of_birth place of birth on the user.
-     */
-    @SuppressWarnings("unused")
-    public void setPlaceOfBirth(String place_of_birth) {
-        this.placeOfBirth = place_of_birth;
     }
 
     /**
@@ -370,43 +296,23 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the place of death of the author.
+     * Returns the first name of a user.
      *
-     * @return place of death of the user.
+     * @return First name of a user.
      */
     @SuppressWarnings("unused")
-    public String getPlaceOfDeath() {
-        return placeOfDeath;
+    public String getFirstName() {
+        return firstName;
     }
 
     /**
-     * Sets the place of birth of the user.
+     * Sets the first name of a user.
      *
-     * @param place_of_death place of birth on the user.
+     * @param firstName first name
      */
     @SuppressWarnings("unused")
-    public void setPlaceOfDeath(String place_of_death) {
-        this.placeOfDeath = place_of_death;
-    }
-
-    /**
-     * Returns the link of the author to external sources.
-     *
-     * @return link of the author to external sources.
-     */
-    @SuppressWarnings("unused")
-    public String getLink() {
-        return link;
-    }
-
-    /**
-     * Sets the link of the author to external sources.
-     *
-     * @param link of the author to external sources.
-     */
-    @SuppressWarnings("unused")
-    public void setLink(String link) {
-        this.link = link;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
     /**
@@ -430,26 +336,6 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the sources of the author.
-     *
-     * @return sources of the author.
-     */
-    @SuppressWarnings("unused")
-    public String getSources() {
-        return sources;
-    }
-
-    /**
-     * Sets the sources of the author.
-     *
-     * @param sources of the author.
-     */
-    @SuppressWarnings("unused")
-    public void setSources(String sources) {
-        this.sources = sources;
-    }
-
-    /**
      * Returns the is_author boolean.
      *
      * @return is_author of the author.
@@ -470,26 +356,6 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the is_editor boolean.
-     *
-     * @return is_editor of the author.
-     */
-    @SuppressWarnings("unused")
-    public Boolean getIsEditor() {
-        return isEditor;
-    }
-
-    /**
-     * Sets the isEditor of the author.
-     *
-     * @param isEditor of the author.
-     */
-    @SuppressWarnings("unused")
-    public void setIsEditor(Boolean isEditor) {
-        this.isEditor = isEditor;
-    }
-
-    /**
      * Returns the is_dictionary_author boolean.
      *
      * @return is_dictionary_author of the author.
@@ -507,6 +373,26 @@ public class Author extends DatedEntity implements Serializable {
     @SuppressWarnings("unused")
     public void setIsDictionaryAuthor(Boolean is_dictionary_author) {
         this.isDictionaryAuthor = is_dictionary_author;
+    }
+
+    /**
+     * Returns the is_editor boolean.
+     *
+     * @return is_editor of the author.
+     */
+    @SuppressWarnings("unused")
+    public Boolean getIsEditor() {
+        return isEditor;
+    }
+
+    /**
+     * Sets the isEditor of the author.
+     *
+     * @param isEditor of the author.
+     */
+    @SuppressWarnings("unused")
+    public void setIsEditor(Boolean isEditor) {
+        this.isEditor = isEditor;
     }
 
     /**
@@ -544,6 +430,106 @@ public class Author extends DatedEntity implements Serializable {
      */
     @SuppressWarnings("unused")
     public void setIsLeiAuthor(Boolean is_lei_author) {this.isLeiAuthor = is_lei_author; }
+
+    /**
+     * Returns the last name of a user.
+     *
+     * @return Last name of a user.
+     */
+    @SuppressWarnings("unused")
+    public String getLastName() {
+        return lastName;
+    }
+
+    /**
+     * Sets the last name of a user.
+     *
+     * @param lastName last name
+     */
+    @SuppressWarnings("unused")
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    /**
+     * Returns the link of the author to external sources.
+     *
+     * @return link of the author to external sources.
+     */
+    @SuppressWarnings("unused")
+    public String getLink() {
+        return link;
+    }
+
+    /**
+     * Sets the link of the author to external sources.
+     *
+     * @param link of the author to external sources.
+     */
+    @SuppressWarnings("unused")
+    public void setLink(String link) {
+        this.link = link;
+    }
+
+    /**
+     * Returns the date of death of the author.
+     *
+     * @return date of death of the user.
+     */
+    @SuppressWarnings("unused")
+    public String getPlaceOfBirth() {
+        return placeOfBirth;
+    }
+
+    /**
+     * Sets the place of birth of the user.
+     *
+     * @param place_of_birth place of birth on the user.
+     */
+    @SuppressWarnings("unused")
+    public void setPlaceOfBirth(String place_of_birth) {
+        this.placeOfBirth = place_of_birth;
+    }
+
+    /**
+     * Returns the place of death of the author.
+     *
+     * @return place of death of the user.
+     */
+    @SuppressWarnings("unused")
+    public String getPlaceOfDeath() {
+        return placeOfDeath;
+    }
+
+    /**
+     * Sets the place of birth of the user.
+     *
+     * @param place_of_death place of birth on the user.
+     */
+    @SuppressWarnings("unused")
+    public void setPlaceOfDeath(String place_of_death) {
+        this.placeOfDeath = place_of_death;
+    }
+
+    /**
+     * Returns the sources of the author.
+     *
+     * @return sources of the author.
+     */
+    @SuppressWarnings("unused")
+    public String getSources() {
+        return sources;
+    }
+
+    /**
+     * Sets the sources of the author.
+     *
+     * @param sources of the author.
+     */
+    @SuppressWarnings("unused")
+    public void setSources(String sources) {
+        this.sources = sources;
+    }
 
     /**
      * Indicates if some other object is equal to this one.
