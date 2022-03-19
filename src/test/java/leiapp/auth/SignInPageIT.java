@@ -59,7 +59,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         user.setEnabled(false);
@@ -84,7 +84,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         user.setEnabled(false);
@@ -109,7 +109,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         // with filled form and wrong username
@@ -132,7 +132,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         // with filled form and wrong password

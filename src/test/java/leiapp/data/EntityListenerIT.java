@@ -1,5 +1,6 @@
 package leiapp.data;
 
+import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
 import leiapp.test.WicketTestCase;
@@ -11,8 +12,7 @@ import org.mockito.ArgumentCaptor;
 import org.slf4j.Logger;
 
 import static leiapp.data.EntityListener.Event.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -24,7 +24,7 @@ public class EntityListenerIT extends WicketTestCase {
      */
     private void setupLoggingTest() {
         UserService userService = new UserService();
-        User realUser = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User realUser = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(realUser);
         new WicketTester(getWebApplication());
@@ -56,7 +56,7 @@ public class EntityListenerIT extends WicketTestCase {
     @Test
     public void testGetEntityIdentifier() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         EntityListener entityListener = new EntityListener();
 
         assertNull(entityListener.getEntityIdentifier(new Object()));
@@ -220,6 +220,15 @@ public class EntityListenerIT extends WicketTestCase {
         assertEquals(expected, argument.getValue());
 
         teardownLoggingTest();
+    }
+
+    /**
+     * Tests class EntityListener.Event.
+     *
+     * @see EntityListener.Event
+     */
+    @Test void testEventClass() {
+        assertDoesNotThrow(EntityListener.Event::new);
     }
 
     /**

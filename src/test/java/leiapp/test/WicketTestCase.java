@@ -1,6 +1,7 @@
 package leiapp.test;
 
 import leiapp.WebApplication;
+import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
 import leiapp.data.EntityManagerListener;
@@ -139,9 +140,9 @@ public class WicketTestCase {
         List<User> users = new ArrayList<>();
         UserService userService = new UserService();
 
-        User admin = userService.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
-        User student = userService.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
-        User user = userService.createUser("User User", "user", "user", UserRoles.Role.USER);
+        User admin = AuthUtil.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
+        User student = AuthUtil.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("User User", "user", "user", UserRoles.Role.USER);
 
         users.add(admin);
         users.add(student);

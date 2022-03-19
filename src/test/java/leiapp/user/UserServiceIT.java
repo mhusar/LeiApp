@@ -1,5 +1,6 @@
 package leiapp.user;
 
+import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.data.EntityManagerListener;
 import leiapp.test.TestCase;
@@ -38,11 +39,10 @@ public class UserServiceIT extends TestCase {
      * @return A stream of User objects.
      */
     static Stream<User> userMethodSource() {
-        UserService userService = new UserService();
-        User user5 = userService.createUser("5", "5", "password", UserRoles.Role.STUDENT);
-        User user6 = userService.createUser("6", "6", "password", UserRoles.Role.STUDENT);
-        User user7 = userService.createUser("7", "7", "password", UserRoles.Role.STUDENT);
-        User user8 = userService.createUser("8", "8", "password", UserRoles.Role.STUDENT);
+        User user5 = AuthUtil.createUser("5", "5", "password", UserRoles.Role.STUDENT);
+        User user6 = AuthUtil.createUser("6", "6", "password", UserRoles.Role.STUDENT);
+        User user7 = AuthUtil.createUser("7", "7", "password", UserRoles.Role.STUDENT);
+        User user8 = AuthUtil.createUser("8", "8", "password", UserRoles.Role.STUDENT);
 
         user5.setUuid(null);
         user6.setPassword(null);
@@ -50,36 +50,16 @@ public class UserServiceIT extends TestCase {
         user8.setEnabled(null);
 
         return Stream.of(
-                userService.createUser("John Doe", "unique", "password", UserRoles.Role.STUDENT),
-                userService.createUser("1", "john", "password", UserRoles.Role.STUDENT),
-                userService.createUser("2", null, "password", UserRoles.Role.STUDENT),
-                userService.createUser(null, "3", "password", UserRoles.Role.STUDENT),
-                userService.createUser("4", "4", "password", null),
+                AuthUtil.createUser("John Doe", "unique", "password", UserRoles.Role.STUDENT),
+                AuthUtil.createUser("1", "john", "password", UserRoles.Role.STUDENT),
+                AuthUtil.createUser("2", null, "password", UserRoles.Role.STUDENT),
+                AuthUtil.createUser(null, "3", "password", UserRoles.Role.STUDENT),
+                AuthUtil.createUser("4", "4", "password", null),
                 user5,
                 user6,
                 user7,
                 user8
         );
-    }
-
-    /**
-     * Tests method createUser(String, String, String, UserRoles.Role).
-     *
-     * @see leiapp.user.UserService#createUser(String, String, String, UserRoles.Role)
-     */
-    @Test
-    public void testCreateUser() {
-        UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
-
-        assertNotNull(user.getUuid());
-        assertEquals("John Doe", user.getRealName());
-        assertEquals("john", user.getUsername());
-        assertNotNull(user.getPassword());
-        assertNotSame("password", user.getPassword());
-        assertEquals(UserRoles.Role.STUDENT, user.getRole());
-        assertNotNull(user.getSalt());
-        assertTrue(user.getEnabled());
     }
 
     /**
@@ -90,7 +70,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testFind() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         assertEquals(user, userService.find(user.getId()));
@@ -105,7 +85,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testFind2() {
         UserService spyUserService = spy(new UserService());
-        User user = spyUserService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
 
         spyUserService.persist(user);
@@ -123,7 +103,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testFindByRealName() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         assertEquals(user, userService.findByRealName("John Doe"));
@@ -138,7 +118,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testFindByRealName2() {
         UserService spyUserService = spy(new UserService());
-        User user = spyUserService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
 
         spyUserService.persist(user);
@@ -156,7 +136,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testFindByUsername() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         assertEquals(user, userService.findByUsername("john"));
@@ -171,7 +151,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testFindByUsername2() {
         UserService spyUserService = spy(new UserService());
-        User user = spyUserService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         EntityManager spyEntityManager = spy(spyUserService.getEntityManager());
 
         spyUserService.persist(user);
@@ -189,8 +169,8 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testGetAll() {
         UserService userService = new UserService();
-        User user1 = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
-        User user2 = userService.createUser("Jane Doe", "jane", "password", UserRoles.Role.STUDENT);
+        User user1 = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user2 = AuthUtil.createUser("Jane Doe", "jane", "password", UserRoles.Role.STUDENT);
 
         assertEquals(0, userService.getAll().size());
         userService.persist(user1);
@@ -224,7 +204,7 @@ public class UserServiceIT extends TestCase {
     public void testIsTransient() {
         UserService userService = new UserService();
         User user1 = new User();
-        User user2 = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user2 = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         assertTrue(userService.isTransient(user1));
         userService.persist(user2);
@@ -241,7 +221,7 @@ public class UserServiceIT extends TestCase {
     @ParameterizedTest
     public void testMerge(User user) {
         UserService userService = new UserService();
-        User johnDoe = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User johnDoe = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         assertNull(johnDoe.getId());
         userService.persist(johnDoe);
@@ -270,7 +250,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testMergeOptimisticLockException() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         loggingOff();
@@ -296,7 +276,7 @@ public class UserServiceIT extends TestCase {
     @ParameterizedTest
     public void testPersist(User user) {
         UserService userService = new UserService();
-        User johnDoe = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User johnDoe = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         userService.persist(johnDoe);
 
         assertNotNull(johnDoe.getId());
@@ -320,7 +300,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testPersistPersistenceException() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         loggingOff();
@@ -341,7 +321,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testRefresh() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         loggingOff();
         try {
@@ -370,7 +350,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testRemove() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         loggingOff();
         try {
@@ -396,7 +376,7 @@ public class UserServiceIT extends TestCase {
     @Test
     public void testGettersAndSetters() {
         UserService userService = new UserService();
-        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.USER);
+        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.USER);
 
         userService.persist(user);
         User databaseUser = userService.find(user.getId());
