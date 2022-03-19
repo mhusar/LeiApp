@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * A helper class for criteria restrictions.
  */
-final class CriteriaHelper {
+final class CriteriaUtil {
     /**
      * Returns automatically created author restrictions for a string filter with property.
      *

@@ -82,7 +82,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         }
 
         Selection<T> selection = getSelection(root);
-        Map<String, Join<?, ?>> joins = CriteriaHelper.getJoins(root, typeClass);
+        Map<String, Join<?, ?>> joins = CriteriaUtil.getJoins(root, typeClass);
         Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
         List<Order> orderList = getOrder(criteriaBuilder, root, joins);
         TypedQuery<T> typedQuery;
@@ -150,7 +150,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
             setSort(defaultSortParam);
         }
 
-        Map<String, Join<?, ?>> joins = CriteriaHelper.getJoins(root, typeClass);
+        Map<String, Join<?, ?>> joins = CriteriaUtil.getJoins(root, typeClass);
         Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
         criteriaQuery.select(criteriaBuilder.count(criteriaQuery.from(typeClass)));
 
@@ -206,7 +206,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     private Expression<Boolean> getFilterStringRestriction(CriteriaBuilder criteriaBuilder, Root<T> root,
                                                            Map<String, Join<?, ?>> joins) {
         if (filter != null) {
-            return CriteriaHelper.getFilterStringRestriction(criteriaBuilder, root, joins, filter, property, typeClass);
+            return CriteriaUtil.getFilterStringRestriction(criteriaBuilder, root, joins, filter, property, typeClass);
         }
 
         return null;
@@ -257,6 +257,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     private List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String, Join<?, ?>> joins) {
         String property = getSort().getProperty();
 
-        return CriteriaHelper.getOrder(criteriaBuilder, root, joins, property, getSort().isAscending(), typeClass);
+        return CriteriaUtil.getOrder(criteriaBuilder, root, joins, property, getSort().isAscending(), typeClass);
     }
 }
