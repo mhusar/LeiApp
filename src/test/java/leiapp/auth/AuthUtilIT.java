@@ -10,22 +10,22 @@ import java.security.spec.InvalidKeySpecException;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Integration tests for class AuthHelper.
+ * Integration tests for class AuthUtil.
  */
-public class AuthHelperIT extends TestCase {
+public class AuthUtilIT extends TestCase {
     /**
      * Tests method createDefaultUser().
      *
-     * @see AuthHelper#createDefaultUser()
+     * @see AuthUtil#createDefaultUser()
      */
     @Test
     public void testCreateDefaultUser() throws InvalidKeySpecException, NoSuchAlgorithmException {
-        User defaultUser = AuthHelper.createDefaultUser();
+        User defaultUser = AuthUtil.createDefaultUser();
 
         assertNotNull(defaultUser);
-        assertEquals(AuthHelper.DefaultUser.REAL_NAME, defaultUser.getRealName());
-        assertEquals(AuthHelper.DefaultUser.USERNAME, defaultUser.getUsername());
-        assertEquals(AuthHelper.DefaultUser.ROLE, defaultUser.getRole());
+        assertEquals(AuthUtil.DefaultUser.REAL_NAME, defaultUser.getRealName());
+        assertEquals(AuthUtil.DefaultUser.USERNAME, defaultUser.getUsername());
+        assertEquals(AuthUtil.DefaultUser.ROLE, defaultUser.getRole());
         assertTrue(defaultUser.getEnabled());
         assertNotNull(defaultUser.getUuid());
         assertNotNull(defaultUser.getPassword());

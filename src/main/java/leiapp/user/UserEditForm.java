@@ -1,7 +1,7 @@
 package leiapp.user;
 
 import leiapp.HomePage;
-import leiapp.auth.AuthHelper;
+import leiapp.auth.AuthUtil;
 import leiapp.auth.SignInPage;
 import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
@@ -92,8 +92,8 @@ class UserEditForm extends Form<User> {
 
         if (passwordChanged) {
             try {
-                byte[] saltBytes = AuthHelper.createRandomSaltBytes();
-                String hashedPassword = AuthHelper.hashPassword(user.getPassword(), saltBytes);
+                byte[] saltBytes = AuthUtil.createRandomSaltBytes();
+                String hashedPassword = AuthUtil.hashPassword(user.getPassword(), saltBytes);
 
                 user.setPassword(hashedPassword);
                 user.setSalt(saltBytes);

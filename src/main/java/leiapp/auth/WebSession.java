@@ -87,9 +87,9 @@ public class WebSession extends AuthenticatedWebSession {
      * @see AuthenticatedWebSession#authenticate(String, String) 
      */
     public boolean authenticate(String username, String password) {
-        if (AuthHelper.isDefaultUserNeeded()) {
+        if (AuthUtil.isDefaultUserNeeded()) {
             try {
-                User defaultUser = AuthHelper.createDefaultUser();
+                User defaultUser = AuthUtil.createDefaultUser();
 
                 if (defaultUser != null) {
                     new UserService().persist(defaultUser);
@@ -107,7 +107,7 @@ public class WebSession extends AuthenticatedWebSession {
 
         if (user != null) {
             try {
-                if (AuthHelper.authenticate(user, password)) {
+                if (AuthUtil.authenticate(user, password)) {
                     bind();
                     this.user = user;
                     return true;

@@ -1,7 +1,7 @@
 package leiapp.ui.panel;
 
 import leiapp.HomePage;
-import leiapp.auth.AuthHelper;
+import leiapp.auth.AuthUtil;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Page;
@@ -29,7 +29,7 @@ public class HeaderPanel extends Panel {
         BookmarkablePageLink<Void> userEditLink = new BookmarkablePageLink<>("userEditLink", UserEditPage.class);
         Link<Void> logoutLink = new Link<>("logoutLink") {
             public void onClick() {
-                AuthHelper.logout();
+                AuthUtil.logout();
             }
         };
 

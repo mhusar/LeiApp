@@ -1,6 +1,6 @@
 package leiapp.user;
 
-import leiapp.auth.AuthHelper;
+import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.data.DatedEntity;
 import leiapp.util.ToStringBuilder;
@@ -50,7 +50,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * Hashed password of a user.
      *
-     * @see AuthHelper#hashPassword(String, byte[])
+     * @see AuthUtil#hashPassword(String, byte[])
      */
     @Column(name = "password", nullable = false)
     private String password;
@@ -68,7 +68,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * Salt bytes used to hash a user’s password.
      *
-     * @see AuthHelper#createRandomSaltBytes()
+     * @see AuthUtil#createRandomSaltBytes()
      */
     @Column(name = "salt", nullable = false)
     private byte[] salt;
@@ -203,7 +203,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      * Sets the hashed password of the user.
      *
      * @param password a hashed password
-     * @see AuthHelper#hashPassword(String, byte[])
+     * @see AuthUtil#hashPassword(String, byte[])
      */
     public void setPassword(String password) {
         this.password = password;
@@ -258,7 +258,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      * Sets the salt used to hash a user’s password.
      *
      * @param salt a byte array
-     * @see AuthHelper#createRandomSaltBytes()
+     * @see AuthUtil#createRandomSaltBytes()
      */
     public void setSalt(byte[] salt) {
         this.salt = salt;

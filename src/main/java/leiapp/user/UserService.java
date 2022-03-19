@@ -1,6 +1,6 @@
 package leiapp.user;
 
-import leiapp.auth.AuthHelper;
+import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
@@ -41,8 +41,8 @@ public class UserService extends GenericService<User> {
         user.setEnabled(true);
 
         try {
-            byte[] saltBytes = AuthHelper.createRandomSaltBytes();
-            String hashedPassword = AuthHelper.hashPassword(password, saltBytes);
+            byte[] saltBytes = AuthUtil.createRandomSaltBytes();
+            String hashedPassword = AuthUtil.hashPassword(password, saltBytes);
 
             user.setPassword(hashedPassword);
             user.setSalt(saltBytes);

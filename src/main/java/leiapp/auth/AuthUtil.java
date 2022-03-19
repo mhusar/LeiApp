@@ -17,11 +17,11 @@ import java.security.spec.InvalidKeySpecException;
 /**
  * A helper class for authentication.
  */
-public class AuthHelper {
+public class AuthUtil {
     /**
      * A logger named corresponding to this class.
      */
-    private static final Logger logger = LoggerFactory.getLogger(AuthHelper.class);
+    private static final Logger logger = LoggerFactory.getLogger(AuthUtil.class);
 
     /**
      * Number of iterations to generate a secret key.
