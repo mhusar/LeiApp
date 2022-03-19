@@ -22,8 +22,8 @@ final class CriteriaUtil {
      * @param property        property filter
      * @return An expression of type boolean, or null.
      */
-    private static Expression<Boolean> getAuthorFilterStringRestriction(CriteriaBuilder criteriaBuilder,
-                                                                        Root<?> root, String filter, String property) {
+    static Expression<Boolean> getAuthorFilterStringRestriction(CriteriaBuilder criteriaBuilder,
+                                                                Root<?> root, String filter, String property) {
         return criteriaBuilder.like(root.get(property), filter + "%");
     }
 
@@ -36,8 +36,8 @@ final class CriteriaUtil {
      * @param property        property filter
      * @return An expression of type boolean, or null.
      */
-    private static Expression<Boolean> getUserFilterStringRestriction(CriteriaBuilder criteriaBuilder,
-                                                                      Root<?> root, String filter, String property) {
+    static Expression<Boolean> getUserFilterStringRestriction(CriteriaBuilder criteriaBuilder,
+                                                              Root<?> root, String filter, String property) {
         return criteriaBuilder.like(root.get(property), filter + "%");
     }
 
@@ -84,12 +84,11 @@ final class CriteriaUtil {
      * @param joins           map of joins
      * @param property        sort property
      * @param isAscending     sort direction
-     * @param typeClass       data type
      * @return A list of order objects.
      */
     @SuppressWarnings("unused")
     public static List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<?> root, Map<String, Join<?, ?>> joins,
-                                       String property, Boolean isAscending, Class<?> typeClass) {
+                                       String property, Boolean isAscending) {
         List<Order> orderList = new ArrayList<>();
         String[] splitProperty = property.split("\\.");
         Expression<String> expression;

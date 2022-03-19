@@ -257,6 +257,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     private List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String, Join<?, ?>> joins) {
         String property = getSort().getProperty();
 
-        return CriteriaUtil.getOrder(criteriaBuilder, root, joins, property, getSort().isAscending(), typeClass);
+        return CriteriaUtil.getOrder(criteriaBuilder, root, joins, property, getSort().isAscending());
     }
 }
