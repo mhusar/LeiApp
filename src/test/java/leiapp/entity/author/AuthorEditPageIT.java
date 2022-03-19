@@ -106,8 +106,33 @@ public class AuthorEditPageIT extends WicketTestCase {
 //
 //        // in create mode
 //        new UserService().persist(user);
-//        signIn(user);
+//        signIn(user)
+//        // nextPageClass is AuthorIndexPage.class
 //        tester.startPage(new AuthorEditPage(AuthorIndexPage.class));
+//        tester.assertRenderedPage(AuthorEditPage.class);
+//
+//        // create a new author
+//        FormTester formTester = tester.newFormTester("authorEditForm");
+//        formTester.setValue("firstName", "John");
+//        formTester.setValue("lastName", "Doe");
+//        formTester.submit();
+//        tester.assertRenderedPage(AuthorIndexPage.class);
+//    }
+
+    /*
+     * Tests rendering page AuthorEditPage.
+     */
+    // TODO: Reactivate tester after AuthorEditForm is adjusted.
+//    @MethodSource("userRoleMethodSource")
+//    @ParameterizedTest
+//    public void testRenderAuthorEditPage4(User user) {
+//        WicketTester tester = new WicketTester(getWebApplication());
+//
+//        // in create mode
+//        new UserService().persist(user);
+//        signIn(user);
+//        // nextPageClass is null
+//        tester.startPage(new AuthorEditPage());
 //        tester.assertRenderedPage(AuthorEditPage.class);
 //
 //        // create a new author
@@ -146,6 +171,7 @@ public class AuthorEditPageIT extends WicketTestCase {
         // in edit mode
         new UserService().persist(user);
         signIn(user);
+        // nextPageClass is AuthorIndexPage.class
         tester.startPage(new AuthorEditPage(Model.of(author), AuthorIndexPage.class));
         tester.assertRenderedPage(AuthorEditPage.class);
 
@@ -166,6 +192,27 @@ public class AuthorEditPageIT extends WicketTestCase {
         // in edit mode
         new UserService().persist(user);
         signIn(user);
+        // nextPageClass is null
+        tester.startPage(new AuthorEditPage(Model.of(author), null));
+        tester.assertRenderedPage(AuthorEditPage.class);
+
+        // cancel editing an author
+        tester.executeAjaxEvent("authorEditForm:cancelButton", "click");
+        tester.assertRenderedPage(AuthorIndexPage.class);
+    }
+
+    /**
+     * Tests rendering page AuthorEditPage.
+     */
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorEditPage8(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+        Author author = createAuthor();
+
+        // in edit mode
+        new UserService().persist(user);
+        signIn(user);
         tester.startPage(new AuthorEditPage(Model.of(author), AuthorIndexPage.class));
         tester.assertRenderedPage(AuthorEditPage.class);
 
@@ -180,7 +227,7 @@ public class AuthorEditPageIT extends WicketTestCase {
      */
     @MethodSource("userRoleMethodSource")
     @ParameterizedTest
-    public void testRenderAuthorEditPage8(User user) {
+    public void testRenderAuthorEditPage9(User user) {
         WicketTester tester = new WicketTester(getWebApplication());
         Author author = createAuthor();
 
@@ -201,7 +248,7 @@ public class AuthorEditPageIT extends WicketTestCase {
      */
     @MethodSource("userRoleMethodSource")
     @ParameterizedTest
-    public void testRenderAuthorEditPage9(User user) {
+    public void testRenderAuthorEditPage10(User user) {
         WicketTester tester = new WicketTester(getWebApplication());
         Author author = createAuthor();
 
