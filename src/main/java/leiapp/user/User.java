@@ -99,8 +99,8 @@ public class User extends DatedEntity implements Principal, Serializable {
      *
      * @param id the ID of a user
      */
-    @SuppressWarnings("unused")
-    private void setId(Integer id) {
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setId(Integer id) {
         this.id = id;
     }
 
@@ -118,7 +118,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      *
      * @param uuid the UUID of a user
      */
-    @SuppressWarnings("unused")
+    @SuppressWarnings({"unused", "SameParameterValue"})
     public void setUuid(String uuid) {
         this.uuid = uuid;
     }
@@ -129,7 +129,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      * @return Version number of a user.
      */
     @SuppressWarnings("unused")
-    private Long getVersion() {
+    Long getVersion() {
         return version;
     }
 
@@ -138,8 +138,8 @@ public class User extends DatedEntity implements Principal, Serializable {
      *
      * @param version version number of a user
      */
-    @SuppressWarnings("unused")
-    private void setVersion(Long version) {
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setVersion(Long version) {
         this.version = version;
     }
 

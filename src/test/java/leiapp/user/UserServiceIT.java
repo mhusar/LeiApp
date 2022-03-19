@@ -389,4 +389,24 @@ public class UserServiceIT extends TestCase {
         }
         loggingOn();
     }
+
+    /**
+     * Tests getters and setters before/after persisting data.
+     */
+    @Test
+    public void testGettersAndSetters() {
+        UserService userService = new UserService();
+        User user = userService.createUser("John Doe", "john", "password", UserRoles.Role.USER);
+
+        userService.persist(user);
+        User databaseUser = userService.find(user.getId());
+
+        assertEquals(Boolean.TRUE, databaseUser.getEnabled());
+        assertEquals(user.getUsername(), databaseUser.getName());
+        assertNotNull(databaseUser.getPassword());
+        assertEquals("John Doe", databaseUser.getRealName());
+        assertEquals(UserRoles.Role.USER, databaseUser.getRole());
+        assertNotNull(databaseUser.getSalt());
+        assertEquals("john", databaseUser.getUsername());
+    }
 }
