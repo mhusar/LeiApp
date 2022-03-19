@@ -12,6 +12,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.Mockito.mock;
 
 /**
  * Integration tests for class CriteriaUtil.
@@ -88,6 +89,24 @@ public class CriteriaUtilIT extends TestCase {
     }
 
     /**
+     * Tests method getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class).
+     *
+     * @see CriteriaUtil#getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class)
+     */
+    @Test
+    public void testGetFilterStringRestriction3() {
+        EntityManager entityManager = EntityManagerListener.createEntityManager();
+        CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
+        @SuppressWarnings("unchecked")
+        Root<Object> root = (Root<Object>) mock(Root.class);
+
+        Expression<Boolean> restriction = CriteriaUtil.getFilterStringRestriction(criteriaBuilder, root, null, "test",
+                "test", Object.class);
+
+        assertNull(restriction);
+    }
+
+    /**
      * Tests method getJoins(Root, Class).
      *
      * @see CriteriaUtil#getJoins(Root, Class)
@@ -98,7 +117,6 @@ public class CriteriaUtilIT extends TestCase {
         assertNull(CriteriaUtil.getJoins(null, User.class));
     }
 
-    
     /**
      * Tests method getOrder(CriteriaBuilder, Root, Map, String, Boolean).
      * 
