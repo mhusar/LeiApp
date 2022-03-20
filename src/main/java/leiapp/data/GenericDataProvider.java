@@ -23,16 +23,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     private final Class<T> typeClass;
 
     /**
-     * Defines the default sort order.
-     */
-    private final SortParam<String> defaultSortParam;
-
-    /**
-     * The state defined by a filter form.
-     */
-    private T state;
-
-    /**
      * The state defined by a string filter.
      */
     private String filter;
@@ -50,7 +40,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      */
     public GenericDataProvider(Class<T> typeClass, SortParam<String> defaultSortParam) {
         this.typeClass = typeClass;
-        this.defaultSortParam = defaultSortParam;
+        setSort(defaultSortParam);
     }
 
     /**
@@ -75,17 +65,13 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<T> criteriaQuery = criteriaBuilder.createQuery(typeClass);
         Root<T> root = criteriaQuery.from(typeClass);
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        if (getSort() == null) {
-            setSort(defaultSortParam);
-        }
 
         Selection<T> selection = getSelection(root);
         Map<String, Join<?, ?>> joins = CriteriaUtil.getJoins(root, typeClass);
         Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
         List<Order> orderList = getOrder(criteriaBuilder, root, joins);
         TypedQuery<T> typedQuery;
+        EntityTransaction transaction = null;
 
         if (restriction == null) {
             typedQuery = entityManager.createQuery(criteriaQuery.select(selection).orderBy(orderList))
@@ -96,17 +82,19 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         }
 
         try {
+            transaction = entityManager.getTransaction();
             transaction.begin();
             Iterator<T> iterator = typedQuery.getResultList().iterator();
             transaction.commit();
             return iterator;
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
             }
 
+            ExceptionHandler.handleException(e);
             throw e;
         } finally {
             entityManager.close();
@@ -144,32 +132,30 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Long> criteriaQuery = criteriaBuilder.createQuery(Long.class);
         Root<T> root = criteriaQuery.from(typeClass);
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        if (getSort() == null) {
-            setSort(defaultSortParam);
-        }
 
         Map<String, Join<?, ?>> joins = CriteriaUtil.getJoins(root, typeClass);
         Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
         criteriaQuery.select(criteriaBuilder.count(criteriaQuery.from(typeClass)));
+        EntityTransaction transaction = null;
 
         if (restriction != null) {
             criteriaQuery.where(restriction);
         }
 
         try {
+            transaction = entityManager.getTransaction();
             transaction.begin();
             Long size = entityManager.createQuery(criteriaQuery).getSingleResult();
             transaction.commit();
             return size;
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            ExceptionHandler.logException(e);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
             }
 
+            ExceptionHandler.handleException(e);
             throw e;
         } finally {
             entityManager.close();
@@ -183,7 +169,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      */
     @Override
     public T getFilterState() {
-        return state;
+        return null;
     }
 
     /**
@@ -193,7 +179,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      */
     @Override
     public void setFilterState(T state) {
-        this.state = state;
     }
 
     /**
@@ -221,7 +206,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     public void updateFilter(String filter, String property) {
         this.filter = filter;
         this.property = property;
-        this.state = null;
     }
 
     /**
@@ -241,7 +225,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      * @param root            query root referencing entities
      * @return An expression of type boolean, or null.
      */
-    private Expression<Boolean> getRestriction(CriteriaBuilder criteriaBuilder, Root<T> root,
+    protected Expression<Boolean> getRestriction(CriteriaBuilder criteriaBuilder, Root<T> root,
                                                Map<String, Join<?, ?>> joins) {
         return getFilterStringRestriction(criteriaBuilder, root, joins);
     }
@@ -256,7 +240,8 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      */
     private List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String, Join<?, ?>> joins) {
         String property = getSort().getProperty();
+        boolean isAscending = getSort().isAscending();
 
-        return CriteriaUtil.getOrder(criteriaBuilder, root, joins, property, getSort().isAscending());
+        return CriteriaUtil.getOrder(criteriaBuilder, root, joins, property, isAscending);
     }
 }
