@@ -55,7 +55,7 @@ public class ExceptionHandler {
      *
      * @return The ID of a user.
      */
-    private static Integer getUserId() {
+    protected static Integer getUserId() {
         if (WebApplication.exists() && WebSession.get().isSignedIn()) {
             return WebSession.get().getUser().getId();
         }
