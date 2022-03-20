@@ -13,6 +13,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -38,7 +39,7 @@ public class ExceptionErrorPageIT extends WicketTestCase {
         WebSession.get().signIn("john", "password");
 
         try {
-            assertThrows(IllegalStateException.class, () -> tester.startPage(constructor.newInstance()));
+            assertThrows(InvocationTargetException.class, () -> tester.startPage(constructor.newInstance()));
         } catch (IllegalStateException ignored) {
         }
     }
