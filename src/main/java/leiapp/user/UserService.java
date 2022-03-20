@@ -50,7 +50,7 @@ public class UserService extends GenericService<User> {
             }
 
             ExceptionHandler.handleException(e);
-            return null;
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -87,7 +87,7 @@ public class UserService extends GenericService<User> {
             }
 
             ExceptionHandler.handleException(e);
-            return null;
+            throw e;
         } finally {
             entityManager.close();
         }

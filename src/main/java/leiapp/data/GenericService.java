@@ -17,6 +17,13 @@ public abstract class GenericService<E> {
     private final Class<E> entityClass;
 
     /**
+     * Prevent usage of constructor.
+     */
+    protected GenericService() {
+        throw new IllegalStateException();
+    }
+
+    /**
      * Creates a GenericService.
      *
      * @param entityClass entity class
@@ -37,7 +44,7 @@ public abstract class GenericService<E> {
     /**
      * Finds an entity by its primary key.
      *
-     * @param id ID
+     * @param id entity ID
      * @return The found entity instance or null.
      */
     public E find(Integer id) throws RuntimeException {
@@ -58,7 +65,7 @@ public abstract class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e);
-            return null;
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -88,7 +95,7 @@ public abstract class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e);
-            return null;
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -101,7 +108,7 @@ public abstract class GenericService<E> {
      * @param entity entity
      * @return True or false.
      */
-    public abstract Boolean isRemoved(EntityManager entityManager ,E entity);
+    public abstract Boolean isRemoved(EntityManager entityManager, E entity);
 
     /**
      * Checks if an object is transient.
@@ -143,7 +150,7 @@ public abstract class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e, entity);
-            return null;
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -171,6 +178,7 @@ public abstract class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e, entity);
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -207,6 +215,7 @@ public abstract class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e, entity);
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -243,6 +252,7 @@ public abstract class GenericService<E> {
             }
 
             ExceptionHandler.handleException(e, entity);
+            throw e;
         } finally {
             entityManager.close();
         }

@@ -99,8 +99,6 @@ public class ExceptionHandler {
     public static void handleException(RuntimeException exception) throws RuntimeException {
         if (RequestCycle.get() != null) {
             throw new RestartResponseException(new ExceptionErrorPage(exception));
-        } else {
-            throw exception;
         }
     }
 
@@ -113,8 +111,6 @@ public class ExceptionHandler {
     public static void handleException(RuntimeException exception, Object entity) throws RuntimeException {
         if (RequestCycle.get() != null) {
             throw new RestartResponseException(new ExceptionErrorPage(exception, entity));
-        } else {
-            throw exception;
         }
     }
 }
