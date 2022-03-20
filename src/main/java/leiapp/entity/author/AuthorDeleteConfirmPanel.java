@@ -47,7 +47,7 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
         Author author = (Author) getDefaultModelObject();
 
         return new StringResourceModel("AuthorDeleteConfirmPanel.message", this, getDefaultModel())
-                .setParameters(String.format("<b>%s %s</b>" , author.getFirstName(), author.getLastName()));
+                .setParameters(String.format("<b>%s %s</b>", author.getFirstName(), author.getLastName()));
     }
 
     /**
