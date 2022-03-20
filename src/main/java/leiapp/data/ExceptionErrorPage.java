@@ -32,8 +32,7 @@ public class ExceptionErrorPage extends EmptyBasePage {
      */
     @SuppressWarnings("unused")
     private ExceptionErrorPage() {
-        exception = null;
-        entity = null;
+        throw new IllegalStateException();
     }
 
     /**
