@@ -112,7 +112,7 @@ public class GenericDataProviderIT extends TestCase {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityManager mockEntityManager = mock(EntityManager.class, withSettings().verboseLogging());
+        EntityManager mockEntityManager = mock(EntityManager.class);
 
         when(dataProvider.getEntityManager()).thenReturn(mockEntityManager);
         when(mockEntityManager.createQuery(ArgumentMatchers.<CriteriaQuery<User>>any()))
@@ -157,7 +157,7 @@ public class GenericDataProviderIT extends TestCase {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityManager mockEntityManager = mock(EntityManager.class, withSettings().verboseLogging());
+        EntityManager mockEntityManager = mock(EntityManager.class);
 
         when(dataProvider.getEntityManager()).thenReturn(mockEntityManager);
         when(mockEntityManager.createQuery(ArgumentMatchers.<CriteriaQuery<User>>any()))
