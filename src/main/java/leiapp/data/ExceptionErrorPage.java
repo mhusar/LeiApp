@@ -6,7 +6,6 @@ import leiapp.ui.page.EmptyBasePage;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
-import org.apache.wicket.model.IModel;
 
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -33,16 +32,6 @@ public class ExceptionErrorPage extends EmptyBasePage {
     @SuppressWarnings("unused")
     private ExceptionErrorPage() {
         throw new IllegalStateException();
-    }
-
-    /**
-     * Prevent usage of constructor.
-     */
-    @SuppressWarnings("unused")
-    private ExceptionErrorPage(IModel<?> model, Exception exception, Object entity) {
-        super(model);
-        this.exception = exception;
-        this.entity = entity;
     }
 
     /**

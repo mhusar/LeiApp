@@ -3,7 +3,6 @@ package leiapp.ui.page;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
 import org.apache.wicket.markup.head.*;
 import org.apache.wicket.markup.html.WebPage;
-import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.http.WebResponse;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
@@ -18,15 +17,6 @@ public class EmptyBasePage extends WebPage {
      */
     protected EmptyBasePage() {
         super();
-    }
-
-    /**
-     * Creates a base page.
-     *
-     * @param model the page model
-     */
-    protected EmptyBasePage(IModel<?> model) {
-        super(model);
     }
 
     /**
