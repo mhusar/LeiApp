@@ -219,21 +219,10 @@ public class Author extends DatedEntity implements Serializable {
     }
 
     /**
-     * Adds an alternative author name.
-     *
-     * @param authorName an author name
+     * Returns alternative names of an author.
      */
-    public void addAuthorName(AuthorName authorName) {
-        authorNames.add(authorName);
-    }
-
-    /**
-     * Removes an alternative author name.
-     *
-     * @param authorName an author name
-     */
-    public void removeAuthorName(AuthorName authorName) {
-        authorNames.remove(authorName);
+    public List<AuthorName> getAuthorNames() {
+        return authorNames;
     }
 
     /**
