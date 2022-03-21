@@ -1,19 +1,17 @@
 package leiapp.ui.table;
 
-import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigation;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigationIncrementLink;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigationLink;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigator;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.link.AbstractLink;
+import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.list.LoopItem;
 import org.apache.wicket.markup.html.navigation.paging.IPageable;
 import org.apache.wicket.markup.html.navigation.paging.IPagingLabelProvider;
 import org.apache.wicket.markup.html.navigation.paging.PagingNavigation;
-import org.apache.wicket.model.IModel;
-
-import java.io.Serializable;
+import org.apache.wicket.markup.html.navigation.paging.PagingNavigationLink;
 
 /**
  * An extended AjaxPagingNavigator with custom markup and style.
@@ -45,17 +43,31 @@ class PagingNavigator extends AjaxPagingNavigator {
     @Override
     protected PagingNavigation newNavigation(String id, IPageable pageable, IPagingLabelProvider labelProvider) {
         PagingNavigation navigation = new AjaxPagingNavigation(id, pageable, labelProvider) {
-            /**
-             * @param iteration iteration index
-             * @return A loop item.
-             */
+            @Override
+            protected Link<?> newPagingNavigationLink(String id, IPageable pageable, long pageIndex) {
+                return new PagingNavigationLink<>(id, pageable, pageIndex) {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
+                        tag.put("class", "page-link");
+                    }
+                };
+            }
+
             @Override
             protected LoopItem newItem(int iteration) {
-                LoopItem item = super.newItem(iteration);
+                return new LoopItem(iteration) {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
 
-                long pageIndex = getStartIndex() + iteration;
-                item.add(new AttributeModifier("class", new PagingLinkModel(pageable, pageIndex, "active")));
-                return item;
+                        if (iteration == pageable.getCurrentPage()) {
+                            tag.put("class", "page-item disabled");
+                        } else {
+                            tag.put("class", "page-item");
+                        }
+                    }
+                };
             }
         };
 
@@ -73,16 +85,30 @@ class PagingNavigator extends AjaxPagingNavigator {
      */
     @Override
     protected AbstractLink newPagingNavigationIncrementLink(String id, IPageable pageable, int increment) {
-        return new AjaxPagingNavigationIncrementLink(id, pageable, increment) {
-            /**
-             * Always generate a href attribute.
-             *
-             * @param tag the component tag
-             */
+        return new AbstractLink(id + "ListItem") {
             @Override
-            protected void disableLink(ComponentTag tag) {
-                tag.put("class", new PagingLinkIncrementModel(pageable, pageable.getCurrentPage() + increment)
-                        .toString());
+            protected void onInitialize() {
+                super.onInitialize();
+                add(new AjaxPagingNavigationIncrementLink(id, pageable, increment) {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
+                        tag.put("class", "page-link");
+                    }
+                });
+            }
+
+            @Override
+            protected void onComponentTag(ComponentTag tag) {
+                super.onComponentTag(tag);
+
+                if (increment == -1 && pageable.getCurrentPage() == 0) {
+                    tag.put("class", "page-item disabled");
+                } else if (increment == 1 && pageable.getCurrentPage() == pageable.getPageCount() -1) {
+                    tag.put("class", "page-item disabled");
+                } else {
+                    tag.put("class", "page-item");
+                }
             }
         };
     }
@@ -96,191 +122,31 @@ class PagingNavigator extends AjaxPagingNavigator {
      * @return A page link.
      */
     protected AbstractLink newPagingNavigationLink(String id, IPageable pageable, int pageNumber) {
-        return new AjaxPagingNavigationLink(id, pageable, pageNumber) {
-            /**
-             * Always generate a href attribute.
-             *
-             * @param tag the component tag
-             */
+        return new AbstractLink(id + "ListItem") {
             @Override
-            protected void disableLink(ComponentTag tag) {
-                tag.put("class", new PagingLinkModel(pageable, pageable.getCurrentPage() + pageNumber, "disabled")
-                        .toString());
+            protected void onInitialize() {
+                super.onInitialize();
+                add(new AjaxPagingNavigationLink(id, pageable, pageNumber) {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
+                        tag.put("class", "page-link");
+                    }
+                });
+            }
+
+            @Override
+            protected void onComponentTag(ComponentTag tag) {
+                super.onComponentTag(tag);
+
+                if (pageNumber == pageable.getCurrentPage()) {
+                    tag.put("class", "page-item disabled");
+                } else if (pageNumber == -1 && pageable.getCurrentPage() == pageable.getPageCount() -1) {
+                    tag.put("class", "page-item disabled");
+                } else {
+                    tag.put("class", "page-item");
+                }
             }
         };
-    }
-
-    /**
-     * A model representing label and style of a paging link.
-     */
-    private static class PagingLinkModel implements IModel<String>, Serializable {
-        /**
-         * Page number of a link.
-         */
-        private final long pageNumber;
-
-        /**
-         * Data table or data view to be paged.
-         */
-        final IPageable pageable;
-
-        /**
-         * The CSS value used to style a link.
-         */
-        private final String cssValue;
-
-        /**
-         * Creates a link model.
-         *
-         * @param pageable   data table or data view that is paged
-         * @param pageNumber page number of a link
-         * @param cssValue   CSS value used to style a link
-         */
-        public PagingLinkModel(IPageable pageable, long pageNumber, String cssValue) {
-            this.pageNumber = pageNumber;
-            this.pageable = pageable;
-            this.cssValue = cssValue;
-        }
-
-        /**
-         * Returns the CSS value.
-         *
-         * @return A string representing the CSS value.
-         */
-        @Override
-        public String getObject() {
-            return isSelected() ? cssValue : "";
-        }
-
-        /**
-         * Does nothing.
-         *
-         * @param object Some object.
-         */
-        @Override
-        public void setObject(String object) {
-        }
-
-        /**
-         * Does nothing.
-         */
-        @Override
-        public void detach() {
-        }
-
-        /**
-         * Determines if the linked page is selected.
-         *
-         * @return True if the linked page is selected; false otherwise.
-         */
-        public boolean isSelected() {
-            return getPageNumber() == pageable.getCurrentPage();
-        }
-
-        /**
-         * Returns the page number of the linked page.
-         *
-         * @return The number of the linked page.
-         */
-        private long getPageNumber() {
-            long pageNumber = this.pageNumber;
-
-            if (pageNumber < 0) {
-                pageNumber = pageable.getPageCount() + pageNumber;
-            }
-
-            if (pageNumber > (pageable.getPageCount() - 1)) {
-                pageNumber = pageable.getPageCount() - 1;
-            }
-
-            if (pageNumber < 0) {
-                pageNumber = 0;
-            }
-
-            return pageNumber;
-        }
-    }
-
-    /**
-     * A model representing label and style of a increment paging link.
-     */
-    private static class PagingLinkIncrementModel implements IModel<String>, Serializable {
-        /**
-         * Data table or data view to be paged.
-         */
-        final IPageable pageable;
-
-        /**
-         * Page number of a link.
-         */
-        private final long pageNumber;
-
-        /**
-         * Creates a link model.
-         *
-         * @param pageable   data table or data view that is paged
-         * @param pageNumber page number of a link
-         */
-        public PagingLinkIncrementModel(IPageable pageable, long pageNumber) {
-            this.pageable = pageable;
-            this.pageNumber = pageNumber;
-        }
-
-        /**
-         * Returns the CSS value.
-         *
-         * @return A string representing the CSS value.
-         */
-        @Override
-        public String getObject() {
-            return isEnabled() ? "" : "disabled";
-        }
-
-        /**
-         * Does nothing.
-         *
-         * @param object Some object.
-         */
-        @Override
-        public void setObject(String object) {
-        }
-
-        /**
-         * Does nothing.
-         */
-        @Override
-        public void detach() {
-        }
-
-        /**
-         * Determines if the linked page is enabled.
-         *
-         * @return True if the linked page is enabled; false otherwise.
-         */
-        public boolean isEnabled() {
-            if (pageNumber < 0) {
-                return !isFirstPage();
-            } else {
-                return !isLastPage();
-            }
-        }
-
-        /**
-         * Determines if the linked page is the first page.
-         *
-         * @return True if the linked page if the first page; false otherwise.
-         */
-        public boolean isFirstPage() {
-            return pageable.getCurrentPage() <= 0;
-        }
-
-        /**
-         * Determines if the linked page is the last page.
-         *
-         * @return True if the linked page if the last page; false otherwise.
-         */
-        public boolean isLastPage() {
-            return pageable.getCurrentPage() >= (pageable.getPageCount() - 1);
-        }
     }
 }

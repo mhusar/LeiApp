@@ -7,27 +7,27 @@
 <body>
 <wicket:panel>
     <ul class="pagination">
-        <li>
+        <li wicket:id="firstListItem">
             <a wicket:id="first" href="#">
                 <wicket:message key="PagingNavigator.firstItem"/>
             </a>
         </li>
-        <li>
+        <li wicket:id="prevListItem">
             <a wicket:id="prev" href="#">
                 <wicket:message key="PagingNavigator.prevItem"/>
             </a>
         </li>
-        <li>
+        <li wicket:id="navigation">
             <a wicket:id="pageLink" href="#">
                 <span wicket:id="pageNumber">1</span>
             </a>
         </li>
-        <li>
+        <li wicket:id="nextListItem">
             <a wicket:id="next" href="#">
                 <wicket:message key="PagingNavigator.nextItem"/>
             </a>
         </li>
-        <li>
+        <li wicket:id="lastListItem">
             <a wicket:id="last" href="#">
                 <wicket:message key="PagingNavigator.lastItem"/>
             </a>

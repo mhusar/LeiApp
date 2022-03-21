@@ -6,6 +6,7 @@
     <entry key="Action.delete">Delete</entry>
     <entry key="Action.edit">Edit</entry>
     <entry key="Action.filter">Filter</entry>
+    <entry key="Action.go">Go</entry>
     <entry key="Action.save">Save</entry>
     <entry key="Author.firstName">First name</entry>
     <entry key="Author.fullName">Full name</entry>
@@ -43,6 +44,11 @@
     <entry key="HomePage.authors">Authors</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.userManagement">User management</entry>
+    <entry key="PagingNavigator.firstItem">Start</entry>
+    <entry key="PagingNavigator.prevItem">Previous</entry>
+    <entry key="PagingNavigator.nextItem">Next</entry>
+    <entry key="PagingNavigator.lastItem">End</entry>
+    <entry key="PagingNavigatorFormPanel.Page">Page</entry>
     <entry key="Role.STUDENT">Student</entry>
     <entry key="Role.USER">User</entry>
     <entry key="Role.ADMIN">Administrator</entry>
