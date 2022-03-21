@@ -45,8 +45,9 @@ public class AuthorName extends DatedEntity implements Serializable {
     /**
      * ID of the parent author.
      */
-    @JoinColumn(name = "author_id")
-    private Integer authorId;
+    @ManyToOne
+    @JoinColumn(name="author_id", nullable=false)
+    private Author author;
 
     /**
      * Alternative first name of an author.
@@ -126,23 +127,23 @@ public class AuthorName extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the ID of the parent author.
+     * Returns the parent author.
      *
-     * @return ID value.
+     * @return An author object.
      */
     @SuppressWarnings("unused")
-    public Integer getAuthorId() {
-        return authorId;
+    public Author getAuthor() {
+        return author;
     }
 
     /**
-     * Sets the ID of the parent author.
+     * Sets the parent author.
      *
-     * @param authorId ID value
+     * @param author an author object
      */
     @SuppressWarnings("unused")
-    public void setAuthorId(Integer authorId) {
-        this.authorId = authorId;
+    public void setAuthor(Author author) {
+        this.author = author;
     }
 
     /**
