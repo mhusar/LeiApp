@@ -140,9 +140,9 @@ public class WicketTestCase {
         List<User> users = new ArrayList<>();
         UserService userService = new UserService();
 
-        User admin = AuthUtil.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
-        User student = AuthUtil.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
-        User user = AuthUtil.createUser("User User", "user", "user", UserRoles.Role.USER);
+        User admin = TestUtil.createUser("Admin User", "admin", "admin", UserRoles.Role.ADMIN);
+        User student = TestUtil.createUser("Student User", "student", "student", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("User User", "user", "user", UserRoles.Role.USER);
 
         users.add(admin);
         users.add(student);

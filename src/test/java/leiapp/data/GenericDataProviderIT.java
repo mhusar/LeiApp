@@ -3,6 +3,7 @@ package leiapp.data;
 import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.test.TestCase;
+import leiapp.test.TestUtil;
 import leiapp.user.User;
 import leiapp.user.UserService;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
@@ -46,7 +47,7 @@ public class GenericDataProviderIT extends TestCase {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
         GenericDataProvider<User> dataProvider = new GenericDataProvider<>(User.class, defaultSortParam);
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         dataProvider.updateFilter(user.getUsername(), "username");
@@ -78,7 +79,7 @@ public class GenericDataProviderIT extends TestCase {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         dataProvider.updateFilter("john", "username");
@@ -95,7 +96,7 @@ public class GenericDataProviderIT extends TestCase {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         when(dataProvider.getRestriction(any(), any(), any())).thenReturn(null);
@@ -141,7 +142,7 @@ public class GenericDataProviderIT extends TestCase {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         assertEquals(1L, dataProvider.size());
@@ -174,7 +175,7 @@ public class GenericDataProviderIT extends TestCase {
                 });
 
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(user);
         assertThrows(RuntimeException.class, dataProvider::size);

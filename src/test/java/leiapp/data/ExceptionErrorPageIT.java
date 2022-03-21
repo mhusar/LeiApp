@@ -3,6 +3,7 @@ package leiapp.data;
 import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
+import leiapp.test.TestUtil;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import leiapp.user.UserService;
@@ -33,7 +34,7 @@ public class ExceptionErrorPageIT extends WicketTestCase {
         assertTrue(Modifier.isPrivate(constructor.getModifiers()));
         constructor.setAccessible(true);
 
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         new UserService().persist(user);
         WebSession.get().signIn("john", "password");
@@ -54,7 +55,7 @@ public class ExceptionErrorPageIT extends WicketTestCase {
         assertTrue(Modifier.isPrivate(constructor.getModifiers()));
         constructor.setAccessible(true);
 
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         new UserService().persist(user);
         WebSession.get().signIn("john", "password");

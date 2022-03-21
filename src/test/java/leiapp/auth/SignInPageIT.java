@@ -1,5 +1,6 @@
 package leiapp.auth;
 
+import leiapp.test.TestUtil;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import leiapp.user.UserService;
@@ -59,7 +60,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         user.setEnabled(false);
@@ -84,7 +85,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         user.setEnabled(false);
@@ -109,7 +110,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         // with filled form and wrong username
@@ -132,7 +133,7 @@ public class SignInPageIT extends WicketTestCase {
         tester.assertRenderedPage(SignInPage.class);
 
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         FormTester formTester = tester.newFormTester("signInForm");
 
         // with filled form and wrong password

@@ -61,35 +61,6 @@ public class AuthUtil {
     }
 
     /**
-     * Convenience method to create a user.
-     *
-     * @param realName real name
-     * @param username username
-     * @param password password
-     * @param role     role
-     * @return An User object.
-     */
-    public static User createUser(String realName, String username, String password, UserRoles.Role role) {
-        User user = new User();
-
-        user.setRealName(realName);
-        user.setUsername(username);
-        user.setRole(role);
-        user.setEnabled(true);
-
-        try {
-            byte[] saltBytes = AuthUtil.createRandomSaltBytes();
-            String hashedPassword = AuthUtil.hashPassword(password, saltBytes);
-
-            user.setPassword(hashedPassword);
-            user.setSalt(saltBytes);
-        } catch (NoSuchAlgorithmException | InvalidKeySpecException ignored) {
-        }
-
-        return user;
-    }
-
-    /**
      * Checks if a default user is needed.
      */
     public static Boolean isDefaultUserNeeded() throws RuntimeException {
@@ -147,18 +118,14 @@ public class AuthUtil {
         byte[] saltBytes = createRandomSaltBytes();
         String hashedPassword = hashPassword(DefaultUser.PASSWORD, saltBytes);
 
-        if (hashedPassword != null) {
-            defaultUser.setRealName(DefaultUser.REAL_NAME);
-            defaultUser.setUsername(DefaultUser.USERNAME);
-            defaultUser.setPassword(hashedPassword);
-            defaultUser.setSalt(saltBytes);
-            defaultUser.setEnabled(true);
-            defaultUser.setRole(DefaultUser.ROLE);
-            logger.info("Default user created");
-            return defaultUser;
-        }
-
-        return null;
+        defaultUser.setRealName(DefaultUser.REAL_NAME);
+        defaultUser.setUsername(DefaultUser.USERNAME);
+        defaultUser.setPassword(hashedPassword);
+        defaultUser.setSalt(saltBytes);
+        defaultUser.setEnabled(true);
+        defaultUser.setRole(DefaultUser.ROLE);
+        logger.info("Default user created");
+        return defaultUser;
     }
 
     /**

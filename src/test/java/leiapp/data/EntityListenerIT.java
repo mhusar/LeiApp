@@ -3,6 +3,7 @@ package leiapp.data;
 import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
+import leiapp.test.TestUtil;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import leiapp.user.UserService;
@@ -24,7 +25,7 @@ public class EntityListenerIT extends WicketTestCase {
      */
     private void setupLoggingTest() {
         UserService userService = new UserService();
-        User realUser = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User realUser = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
         userService.persist(realUser);
         new WicketTester(getWebApplication());
@@ -56,7 +57,7 @@ public class EntityListenerIT extends WicketTestCase {
     @Test
     public void testGetEntityIdentifier() {
         UserService userService = new UserService();
-        User user = AuthUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         EntityListener entityListener = new EntityListener();
 
         assertNull(entityListener.getEntityIdentifier(new Object()));
