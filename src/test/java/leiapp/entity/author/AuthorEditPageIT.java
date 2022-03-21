@@ -2,7 +2,6 @@ package leiapp.entity.author;
 
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
-import leiapp.data.EntityManagerListener;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import leiapp.user.UserService;
@@ -12,9 +11,6 @@ import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityTransaction;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -47,13 +43,8 @@ public class AuthorEditPageIT extends WicketTestCase {
      */
     @BeforeEach
     public void cleanup() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM Author").executeUpdate();
-        transaction.commit();
-        entityManager.close();
+        AuthorService authorService = new AuthorService();
+        authorService.getAll().forEach(authorService::remove);
     }
 
     /**
@@ -95,53 +86,51 @@ public class AuthorEditPageIT extends WicketTestCase {
         WebSession.get().signOut();
     }
 
-    /*
+    /**
      * Tests rendering page AuthorEditPage.
      */
-    // TODO: Reactivate tester after AuthorEditForm is adjusted.
-//    @MethodSource("userRoleMethodSource")
-//    @ParameterizedTest
-//    public void testRenderAuthorEditPage3(User user) {
-//        WicketTester tester = new WicketTester(getWebApplication());
-//
-//        // in create mode
-//        new UserService().persist(user);
-//        signIn(user)
-//        // nextPageClass is AuthorIndexPage.class
-//        tester.startPage(new AuthorEditPage(AuthorIndexPage.class));
-//        tester.assertRenderedPage(AuthorEditPage.class);
-//
-//        // create a new author
-//        FormTester formTester = tester.newFormTester("authorEditForm");
-//        formTester.setValue("firstName", "John");
-//        formTester.setValue("lastName", "Doe");
-//        formTester.submit();
-//        tester.assertRenderedPage(AuthorIndexPage.class);
-//    }
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorEditPage3(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
 
-    /*
+        // in create mode
+        new UserService().persist(user);
+        signIn(user);
+        // nextPageClass is AuthorIndexPage.class
+        tester.startPage(new AuthorEditPage(AuthorIndexPage.class));
+        tester.assertRenderedPage(AuthorEditPage.class);
+
+        // create a new author
+        FormTester formTester = tester.newFormTester("authorEditForm");
+        formTester.setValue("firstName", "John");
+        formTester.setValue("lastName", "Doe");
+        formTester.submit();
+        tester.assertRenderedPage(AuthorIndexPage.class);
+    }
+
+    /**
      * Tests rendering page AuthorEditPage.
      */
-    // TODO: Reactivate tester after AuthorEditForm is adjusted.
-//    @MethodSource("userRoleMethodSource")
-//    @ParameterizedTest
-//    public void testRenderAuthorEditPage4(User user) {
-//        WicketTester tester = new WicketTester(getWebApplication());
-//
-//        // in create mode
-//        new UserService().persist(user);
-//        signIn(user);
-//        // nextPageClass is null
-//        tester.startPage(new AuthorEditPage());
-//        tester.assertRenderedPage(AuthorEditPage.class);
-//
-//        // create a new author
-//        FormTester formTester = tester.newFormTester("authorEditForm");
-//        formTester.setValue("firstName", "John");
-//        formTester.setValue("lastName", "Doe");
-//        formTester.submit();
-//        tester.assertRenderedPage(AuthorIndexPage.class);
-//    }
+    @MethodSource("userRoleMethodSource")
+    @ParameterizedTest
+    public void testRenderAuthorEditPage4(User user) {
+        WicketTester tester = new WicketTester(getWebApplication());
+
+        // in create mode
+        new UserService().persist(user);
+        signIn(user);
+        // nextPageClass is null
+        tester.startPage(new AuthorEditPage());
+        tester.assertRenderedPage(AuthorEditPage.class);
+
+        // create a new author
+        FormTester formTester = tester.newFormTester("authorEditForm");
+        formTester.setValue("firstName", "John");
+        formTester.setValue("lastName", "Doe");
+        formTester.submit();
+        tester.assertRenderedPage(AuthorIndexPage.class);
+    }
 
     /**
      * Tests rendering page AuthorEditPage.
