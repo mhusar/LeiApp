@@ -135,7 +135,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
 
         Map<String, Join<?, ?>> joins = CriteriaUtil.getJoins(root, typeClass);
         Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
-        criteriaQuery.select(criteriaBuilder.count(criteriaQuery.from(typeClass)));
+        criteriaQuery.select(criteriaBuilder.count(root));
         EntityTransaction transaction = null;
 
         if (restriction != null) {
