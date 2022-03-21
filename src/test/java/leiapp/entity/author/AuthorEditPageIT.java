@@ -129,7 +129,7 @@ public class AuthorEditPageIT extends WicketTestCase {
         formTester.setValue("firstName", "John");
         formTester.setValue("lastName", "Doe");
         formTester.submit();
-        tester.assertRenderedPage(AuthorIndexPage.class);
+        tester.assertRenderedPage(AuthorEditPage.class);
     }
 
     /**
