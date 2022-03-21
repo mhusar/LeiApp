@@ -49,7 +49,10 @@ public class EntityManagerListener implements ServletContextListener {
      * This is just for integration tests. Don’t ever use it in production code!
      */
     public static void destroy() {
-        entityManagerFactory.close();
+        if (entityManagerFactory != null) {
+            entityManagerFactory.close();
+            entityManagerFactory = null;
+        }
     }
 
     /**
