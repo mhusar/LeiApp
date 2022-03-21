@@ -1,8 +1,6 @@
 package leiapp.user;
 
-import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
-import leiapp.data.EntityManagerListener;
 import leiapp.test.TestCase;
 import leiapp.test.TestUtil;
 import org.junit.jupiter.api.AfterEach;
@@ -25,13 +23,8 @@ public class UserServiceIT extends TestCase {
      */
     @AfterEach
     public void cleanup() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM User").executeUpdate();
-        transaction.commit();
-        entityManager.close();
+        UserService userService = new UserService();
+        userService.getAll().forEach(userService::remove);
     }
 
     /**

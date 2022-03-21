@@ -1,6 +1,5 @@
 package leiapp.data;
 
-import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.test.TestCase;
 import leiapp.test.TestUtil;
@@ -28,13 +27,8 @@ public class GenericDataProviderIT extends TestCase {
      */
     @AfterEach
     public void deleteAllUsers() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM User").executeUpdate();
-        transaction.commit();
-        entityManager.close();
+        UserService userService = new UserService();
+        userService.getAll().forEach(userService::remove);
     }
 
     /**

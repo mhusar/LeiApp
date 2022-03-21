@@ -1,7 +1,6 @@
 package leiapp.test;
 
 import leiapp.WebApplication;
-import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.auth.WebSession;
 import leiapp.data.EntityManagerListener;
@@ -15,8 +14,6 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 
-import javax.persistence.EntityManager;
-import javax.persistence.EntityTransaction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -112,13 +109,8 @@ public class WicketTestCase {
      */
     @AfterEach
     public void deleteAllUsers() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM User").executeUpdate();
-        transaction.commit();
-        entityManager.close();
+        UserService userService = new UserService();
+        userService.getAll().forEach(userService::remove);
     }
 
     /**

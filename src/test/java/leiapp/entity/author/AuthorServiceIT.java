@@ -1,6 +1,5 @@
 package leiapp.entity.author;
 
-import leiapp.data.EntityManagerListener;
 import leiapp.test.TestCase;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -22,13 +21,8 @@ public class AuthorServiceIT extends TestCase {
      */
     @AfterEach
     public void cleanup() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM Author").executeUpdate();
-        transaction.commit();
-        entityManager.close();
+        AuthorService authorService = new AuthorService();
+        authorService.getAll().forEach(authorService::remove);
     }
 
     /**
@@ -131,6 +125,29 @@ public class AuthorServiceIT extends TestCase {
         doThrow(IllegalArgumentException.class).when(spyEntityManager).createQuery(anyString(), eq(Author.class));
         when(spyAuthorService.getEntityManager()).thenReturn(spyEntityManager);
         assertThrows(IllegalArgumentException.class, spyAuthorService::getAll);
+    }
+
+    /**
+     * Tests method initialize(Integer).
+     *
+     * @see leiapp.entity.author.AuthorService#initialize(Integer)
+     */
+    @Test
+    public void testInitialize() {
+        AuthorService authorService = new AuthorService();
+        Author author = createAuthor("John", "Doe");
+        AuthorName authorName = new AuthorName();
+
+        authorName.setFirstName("Johnny");
+        authorName.setLastName("Doe");
+        author.getAuthorNames().add(authorName);
+        authorName.setAuthor(author);
+        authorService.persist(author);
+
+        Author initializedAuthor = authorService.initialize(author.getId());
+
+        assertEquals(author.getId(), initializedAuthor.getId());
+        assertEquals(author.getAuthorNames().size(), initializedAuthor.getAuthorNames().size());
     }
 
     /**

@@ -1,7 +1,6 @@
 package leiapp.entity.author;
 
 import leiapp.auth.SignInPage;
-import leiapp.data.EntityManagerListener;
 import leiapp.test.WicketTestCase;
 import leiapp.user.User;
 import leiapp.user.UserService;
@@ -9,9 +8,6 @@ import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityTransaction;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -38,13 +34,8 @@ public class AuthorIndexPageIT extends WicketTestCase {
 
     @AfterEach
     public void cleanup() {
-        EntityManager entityManager = EntityManagerListener.createEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-
-        transaction.begin();
-        entityManager.createQuery("DELETE FROM Author").executeUpdate();
-        transaction.commit();
-        entityManager.close();
+        AuthorService authorService = new AuthorService();
+        authorService.getAll().forEach(authorService::remove);
     }
 
     /**
