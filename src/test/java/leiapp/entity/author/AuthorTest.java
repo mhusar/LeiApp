@@ -15,7 +15,15 @@ public class AuthorTest {
      */
     @Test
     public void testEqualsAndHashCodeContract() {
-        EqualsVerifier.forClass(Author.class).withNonnullFields("uuid").verify();
+        AuthorName authorName1 = new AuthorName();
+        AuthorName authorName2 = new AuthorName();
+
+        authorName1.setFirstName("John Doe");
+        authorName1.setLastName("John Doe");
+
+        EqualsVerifier.forClass(Author.class).withNonnullFields("uuid")
+                .withPrefabValues(AuthorName.class, authorName1, authorName2)
+                .verify();
     }
 
     /**
