@@ -1,0 +1,198 @@
+package leiapp.entity.author;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
+import leiapp.util.ToStringBuilder;
+import org.hibernate.annotations.NaturalId;
+import org.hibernate.annotations.OptimisticLockType;
+import org.hibernate.annotations.OptimisticLocking;
+
+import javax.persistence.*;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Represents an alternative name of an author.
+ */
+@Entity
+@OptimisticLocking(type = OptimisticLockType.VERSION)
+@Table(name = "author_name")
+public class AuthorName extends DatedEntity implements Serializable {
+    /**
+     * ID associated with an author name.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonIgnore
+    private Integer id;
+
+    /**
+     * A UUID used to distinguish author names.
+     */
+    @NaturalId
+    @Column(name = "uuid", nullable = false, unique = true)
+    @JsonIgnore
+    private String uuid;
+
+    /**
+     * Version number field used for optimistic locking.
+     */
+    @Column(name = "version")
+    @Version
+    private Long version;
+
+    /**
+     * Alternative first name of an author.
+     */
+    @Column(name = "first_name", nullable = false)
+    private String firstName;
+
+    /**
+     * Alternative last name of an author.
+     */
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
+
+    /**
+     * Creates an instance of an author name.
+     */
+    public AuthorName() {
+        uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Returns the ID associated with an author name.
+     *
+     * @return Primary key of an author name.
+     */
+    public Integer getId() {
+        return id;
+    }
+
+    /**
+     * Sets the ID of an author name.
+     *
+     * @param id the ID of an author name
+     */
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setId(Integer id) {
+        this.id = id;
+    }
+
+    /**
+     * Returns the UUID of an author name.
+     *
+     * @return UUID of an author name.
+     */
+    public String getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Sets the UUID of an author name.
+     *
+     * @param uuid the UUID of an author name
+     */
+    @SuppressWarnings("unused")
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
+
+    /**
+     * Returns the version of an author name.
+     *
+     * @return Version number of an author name.
+     */
+    @SuppressWarnings("unused")
+    Long getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the version number of an author name.
+     *
+     * @param version version number of an author name
+     */
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setVersion(Long version) {
+        this.version = version;
+    }
+
+    /**
+     * Returns the alternative first name of an author.
+     *
+     * @return Alternative first name of an author.
+     */
+    @SuppressWarnings("unused")
+    public String getFirstName() {
+        return firstName;
+    }
+
+    /**
+     * Sets the alternative first name of an author.
+     *
+     * @param firstName alternative first name
+     */
+    @SuppressWarnings("unused")
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    /**
+     * Returns the alternative last name of an author.
+     *
+     * @return Alternative last name of an author.
+     */
+    @SuppressWarnings("unused")
+    public String getLastName() {
+        return lastName;
+    }
+
+    /**
+     * Sets the alternative last name of an author.
+     *
+     * @param lastName alternative last name
+     */
+    @SuppressWarnings("unused")
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    /**
+     * Indicates if some other object is equal to this one.
+     *
+     * @param object the reference object with which to compare
+     * @return True if this object is the same as the object argument; false otherwise.
+     */
+    @Override
+    public final boolean equals(Object object) {
+        if (this == object)
+            return true;
+        if (!(object instanceof AuthorName))
+            return false;
+
+        AuthorName authorName = (AuthorName) object;
+        return Objects.equals(uuid, authorName.getUuid());
+    }
+
+    /**
+     * Returns a hash code value for an author name.
+     *
+     * @return A hash code value for an author name.
+     */
+    @Override
+    public final int hashCode() {
+        return uuid.hashCode();
+    }
+
+    /**
+     * Returns a string representation of an AuthorName object.
+     *
+     * @return A string value for an author name.
+     */
+    @Override
+    public String toString() {
+        return ToStringBuilder.build(this, getId());
+    }
+}
