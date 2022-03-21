@@ -43,6 +43,12 @@ public class AuthorName extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * ID of the parent author.
+     */
+    @JoinColumn(name = "author_id")
+    private Integer authorId;
+
+    /**
      * Alternative first name of an author.
      */
     @Column(name = "first_name", nullable = false)
@@ -117,6 +123,26 @@ public class AuthorName extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Returns the ID of the parent author.
+     *
+     * @return ID value.
+     */
+    @SuppressWarnings("unused")
+    public Integer getAuthorId() {
+        return authorId;
+    }
+
+    /**
+     * Sets the ID of the parent author.
+     *
+     * @param authorId ID value
+     */
+    @SuppressWarnings("unused")
+    public void setAuthorId(Integer authorId) {
+        this.authorId = authorId;
     }
 
     /**

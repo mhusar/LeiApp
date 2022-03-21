@@ -9,6 +9,8 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -41,6 +43,13 @@ public class Author extends DatedEntity implements Serializable {
     @Column(name = "version")
     @Version
     private Long version;
+
+    /**
+     * Alternative names of an author.
+     */
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "authorId", orphanRemoval = true)
+    @OrderBy("first_name, last_name")
+    private List<AuthorName> authorNames = new ArrayList<>();
 
     /**
      * First byname.
@@ -207,6 +216,24 @@ public class Author extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Adds an alternative author name.
+     *
+     * @param authorName an author name
+     */
+    public void addAuthorName(AuthorName authorName) {
+        authorNames.add(authorName);
+    }
+
+    /**
+     * Removes an alternative author name.
+     *
+     * @param authorName an author name
+     */
+    public void removeAuthorName(AuthorName authorName) {
+        authorNames.remove(authorName);
     }
 
     /**
