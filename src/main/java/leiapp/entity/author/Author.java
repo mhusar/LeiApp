@@ -1,5 +1,6 @@
 package leiapp.entity.author;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.util.ToStringBuilder;
@@ -47,6 +48,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Alternative names of an author.
      */
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "authorId", orphanRemoval = true)
     @OrderBy("first_name, last_name")
     private List<AuthorName> authorNames = new ArrayList<>();
