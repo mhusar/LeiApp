@@ -4,7 +4,6 @@ import org.apache.wicket.Component;
 import org.apache.wicket.extensions.ajax.markup.html.repeater.data.table.AjaxNavigationToolbar;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
-import org.apache.wicket.markup.html.panel.Panel;
 
 /**
  * An extended AjaxNavigationToolbar with a custom paging navigator.
@@ -14,9 +13,9 @@ import org.apache.wicket.markup.html.panel.Panel;
  */
 public class NavigationToolbar<T> extends AjaxNavigationToolbar {
     /**
-     * A navigation form with a go-to page field.
+     * Data table.
      */
-    private final Panel navigatorFormPanel;
+    private final DataTable<T, String> table;
 
     /**
      * Creates a navigation toolbar.
@@ -25,7 +24,7 @@ public class NavigationToolbar<T> extends AjaxNavigationToolbar {
      */
     public NavigationToolbar(DataTable<T, String> table) {
         super(table);
-        navigatorFormPanel = new PagingNavigatorFormPanel<>(table);
+        this.table = table;
     }
 
     /**
@@ -38,7 +37,7 @@ public class NavigationToolbar<T> extends AjaxNavigationToolbar {
         for (Component component : this) {
             if (component.getId().equals("span")) {
                 WebMarkupContainer spanContainer = (WebMarkupContainer) component;
-                spanContainer.add(navigatorFormPanel);
+                spanContainer.add(new PagingNavigatorFormPanel<>(table));
             }
         }
     }
