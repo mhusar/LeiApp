@@ -2,6 +2,7 @@ package leiapp.util;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.hibernate5.Hibernate5Module;
 
 /**
  * A string builder for objects.
@@ -20,8 +21,11 @@ public class ToStringBuilder {
      * @return A string.
      */
     public static String build(Object object, Integer id) {
+        mapper.registerModule(new Hibernate5Module());
+
         try {
-            return String.format("%s#%d %s", object.getClass().getSimpleName(), id, mapper.writeValueAsString(object));
+            String jsonString = mapper.writeValueAsString(object);
+            return String.format("%s#%d %s", object.getClass().getSimpleName(), id, jsonString);
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
