@@ -4,17 +4,13 @@ import leiapp.data.GenericDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.IndexBasePage;
 import leiapp.ui.panel.FeedbackPanel;
-import leiapp.ui.table.FilterPropertyChoiceBuilder;
-import leiapp.ui.table.FilterUpdatingBehavior;
+import leiapp.ui.table.FilterPropertyChoicePanel;
 import leiapp.ui.table.GenericDataTable;
-import leiapp.util.Pair;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
-import org.apache.wicket.markup.html.form.DropDownChoice;
-import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.model.Model;
 
@@ -32,20 +28,11 @@ public class AuthorIndexPage extends IndexBasePage {
     public AuthorIndexPage() {
         GenericDataProvider<Author> dataProvider = new GenericDataProvider<>(Author.class,
                 new SortParam<>("firstName", true));
-        TextField<String> filterTextField = new TextField<>("filterTextField", Model.of(""));
-        DropDownChoice<Pair<String, String>> filterPropertyChoice = FilterPropertyChoiceBuilder
-                .fromColumns(getColumns());
         WebMarkupContainer container = new WebMarkupContainer("container");
         GenericDataTable<Author> dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
 
-        filterTextField.add(new FilterUpdatingBehavior<>(filterTextField, filterPropertyChoice, dataTable,
-                dataProvider));
-        filterPropertyChoice.add(new FilterUpdatingBehavior<>(filterTextField, filterPropertyChoice, dataTable,
-                dataProvider));
-
-        add(filterTextField);
-        add(filterPropertyChoice);
         add(new AuthorDeleteConfirmPanel(dataTable));
+        add(new FilterPropertyChoicePanel<>(dataTable));
         add(new FeedbackPanel());
         add(new NewButton());
         add(new BatchProcessingButton());

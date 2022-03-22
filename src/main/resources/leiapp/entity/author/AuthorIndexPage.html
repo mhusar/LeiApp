@@ -19,12 +19,7 @@
     <div class="container">
         <div class="row mb-3">
             <div class="col-md-3">
-                <div class="input-group">
-                    <input wicket:id="filterTextField" class="form-control" autofocus="autofocus"
-                           wicket:message="placeholder:Action.filter"/>
-                    <select wicket:id="filterPropertyChoice" class="form-select">
-                    </select>
-                </div>
+                <div wicket:id="filterPropertyChoicePanel"></div>
             </div>
             <div class="col-md-9">
                 <div class="btn-group">
@@ -39,7 +34,11 @@
         </div>
     </div>
     <div wicket:id="container" class="container">
-        <table class="table table-hover table-striped" wicket:id="authorDataTable"></table>
+        <div class="row">
+            <div class="col">
+                <table class="table table-hover table-striped" wicket:id="authorDataTable"></table>
+            </div>
+        </div>
     </div>
 </wicket:extend>
 </body>
