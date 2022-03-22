@@ -89,13 +89,7 @@ public class WebSession extends AuthenticatedWebSession {
     public boolean authenticate(String username, String password) {
         if (AuthUtil.isDefaultUserNeeded()) {
             try {
-                User defaultUser = AuthUtil.createDefaultUser();
-
-                if (defaultUser != null) {
-                    new UserService().persist(defaultUser);
-                } else {
-                    throw new IllegalStateException();
-                }
+                new UserService().persist(AuthUtil.createDefaultUser());
             } catch (Exception e) {
                 logger.error("Default user creation failed");
                 e.printStackTrace();
