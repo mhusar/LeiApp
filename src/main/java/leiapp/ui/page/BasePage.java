@@ -2,8 +2,10 @@ package leiapp.ui.page;
 
 import leiapp.ui.panel.HeaderPanel;
 import org.apache.wicket.AttributeModifier;
+import org.apache.wicket.devutils.debugbar.DebugBar;
 import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.panel.EmptyPanel;
 
 /**
  * A base page with a header panel.
@@ -27,5 +29,12 @@ public class BasePage extends EmptyBasePage {
         bodyContainer.add(AttributeModifier.append("class", "navbar-fixed-top"));
         add(bodyContainer);
         add(new HeaderPanel(getPage().getClass()));
+
+        // add development utilities
+        if (getApplication().getDebugSettings().isDevelopmentUtilitiesEnabled()) {
+            add(new DebugBar("dev"));
+        } else {
+            add(new EmptyPanel("dev").setVisible(false));
+        }
     }
 }
