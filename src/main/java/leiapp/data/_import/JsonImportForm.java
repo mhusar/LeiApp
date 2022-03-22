@@ -1,0 +1,189 @@
+package leiapp.data._import;
+
+import com.fasterxml.jackson.databind.JavaType;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import leiapp.entity.author.Author;
+import leiapp.entity.author.AuthorName;
+import leiapp.entity.author.AuthorService;
+import org.apache.commons.fileupload.FileItem;
+import org.apache.commons.fileupload.FileUploadException;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
+import org.apache.wicket.markup.html.form.DropDownChoice;
+import org.apache.wicket.markup.html.form.Form;
+import org.apache.wicket.markup.html.form.IChoiceRenderer;
+import org.apache.wicket.markup.html.form.upload.FileUploadField;
+import org.apache.wicket.model.Model;
+import org.apache.wicket.protocol.http.servlet.MultipartServletWebRequest;
+import org.apache.wicket.protocol.http.servlet.ServletWebRequest;
+import org.apache.wicket.request.cycle.RequestCycle;
+import org.apache.wicket.util.lang.Bytes;
+
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+
+/**
+ * An import form for JSON files.
+ */
+public class JsonImportForm extends Form<Void> {
+    /**
+     * Array of allowed entities.
+     */
+    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class};
+
+    /**
+     * Creates an import form for JSON files.
+     */
+    public JsonImportForm() {
+        super("jsonImportForm");
+        setMultiPart(true);
+    }
+
+    /**
+     * Called when form is initialized.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
+
+        FileUploadField fileInput = new FileUploadField("fileInput");
+        Model<Class<?>> entityModel = new Model<>(allowedEntities[0]);
+        DropDownChoice<Class<?>> entityChoice = EntityTypeChoiceBuilder.build(entityModel, allowedEntities);
+
+        add(fileInput);
+        add(entityChoice);
+        add(new SubmitButton(this));
+    }
+
+    /**
+     * Persists a list of authors.
+     *
+     * @param authors list of authors
+     */
+    private void persistAuthors(List<Author> authors) {
+        for (Author author : authors) {
+            List<AuthorName> authorNames = author.getAuthorNames();
+
+            for (AuthorName authorName : authorNames) {
+                authorName.setAuthor(author);
+            }
+        }
+
+        new AuthorService().batchPersist(authors);
+    }
+
+    /**
+     * Persists a list of values.
+     *
+     * @param values list of values
+     * @param entityType entity type
+     */
+    @SuppressWarnings("unchecked")
+    private void persistValues(List<?> values, Class<?> entityType) {
+        if (values.isEmpty()) {
+            return;
+        }
+
+        if (entityType.equals(Author.class)) {
+            persistAuthors((List<Author>) values);
+        }
+    }
+
+    /**
+     * Imports a file.
+     *
+     * @param fileItem file item
+     * @param entityType entity type
+     */
+    protected void importFile(FileItem fileItem, Class<?> entityType) {
+        ObjectMapper mapper = new ObjectMapper();
+        JavaType type = mapper.getTypeFactory().constructCollectionType(List.class, entityType);
+
+        try {
+            persistValues(mapper.readValue(fileItem.getInputStream(), type), entityType);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * A builder class for dropdown choices of entity types.
+     */
+    private static class EntityTypeChoiceBuilder {
+        /**
+         * Returns a list of choices.
+         *
+         * @param allowedEntities allowed entities
+         * @return List of choices.
+         */
+        private static List<Class<?>> getChoices(Class<?>[] allowedEntities) {
+            return Arrays.asList(allowedEntities);
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        private static IChoiceRenderer<Class<?>> getRenderer() {
+            return Class::getSimpleName;
+        }
+
+        /**
+         * Builds a dropdown choice for entity types.
+         *
+         * @param model default model
+         * @param allowedEntities allowed entities
+         * @return A DropDownChoice component.
+         */
+        public static DropDownChoice<Class<?>> build(Model<Class<?>> model, Class<?>[] allowedEntities) {
+            return new DropDownChoice<>("allowedEntitiesChoice", model, getChoices(allowedEntities), getRenderer());
+        }
+    }
+
+    /**
+     * Creates a submit Button.
+     */
+    private class SubmitButton extends IndicatingAjaxButton {
+        /**
+         * Creates a submit button.
+         *
+         * @param form parent form
+         */
+        public SubmitButton(Form<?> form) {
+            super("submitButton", form);
+        }
+
+        /**
+         * Called when parent form is submitted.
+         *
+         * @param target request target
+         */
+        @Override
+        protected void onSubmit(AjaxRequestTarget target) {
+            ServletWebRequest request = (ServletWebRequest) RequestCycle.get().getRequest();
+
+            try {
+                Iterator<String> parameterIterator = request.getRequestParameters().getParameterNames().iterator();
+                MultipartServletWebRequest multipartRequest;
+                List<FileItem> fileItems;
+                Class<?> entityType;
+
+                if (parameterIterator.hasNext()) {
+                    multipartRequest = request.newMultipartWebRequest(Bytes.megabytes(10), "ignored");
+                    multipartRequest.parseFileParts();
+                    fileItems = multipartRequest.getFiles().get(getForm().get("fileInput").getId());
+                    entityType = (Class<?>) getForm().get("allowedEntitiesChoice").getDefaultModelObject();
+
+                    if (fileItems != null && fileItems.size() > 0) {
+                        importFile(fileItems.get(0), entityType);
+                    }
+                }
+            } catch (FileUploadException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}

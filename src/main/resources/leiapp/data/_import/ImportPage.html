@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div class="container mb-4">
+        <h1>
+            <wicket:message key="ImportPage.header"/>
+        </h1>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <form wicket:id="jsonImportForm">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-auto">
+                                    <label for="fileInput" class="col-form-label">File input</label>
+                                </div>
+                                <div class="col">
+                                    <div class="input-group">
+                                        <input wicket:id="fileInput" id="fileInput" type="file" class="form-control"/>
+                                        <select wicket:id="allowedEntitiesChoice" class="form-select">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" wicket:id="submitButton" class="btn btn-primary">
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</wicket:extend>
+</body>
+</html>
