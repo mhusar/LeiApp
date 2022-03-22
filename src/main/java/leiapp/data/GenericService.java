@@ -17,6 +17,11 @@ public abstract class GenericService<E> {
     private final Class<E> entityClass;
 
     /**
+     * Batch size used for multiple entities.
+     */
+    private static final int BATCH_SIZE = 25;
+
+    /**
      * Prevent usage of constructor.
      */
     protected GenericService() {
@@ -39,6 +44,46 @@ public abstract class GenericService<E> {
      */
     public EntityManager getEntityManager() {
         return EntityManagerListener.createEntityManager();
+    }
+
+    /**
+     * Makes a list of instances managed and persistent.
+     *
+     * @param entities a list of entities
+     */
+    public void batchPersist(List<E> entities) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+        E entity = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            for (int i = 0; i < entities.size(); i++) {
+                entity = entities.get(i);
+
+                if (i > 0 && i % BATCH_SIZE == 0) {
+                    entityManager.flush();
+                    entityManager.clear();
+                }
+
+                entityManager.persist(entity);
+            }
+
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, entity);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, entity);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 
     /**

@@ -7,6 +7,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -58,6 +60,51 @@ public class AuthorServiceIT extends TestCase {
 
         author3.setUuid(null);
         return Stream.of(author1, author2, author3);
+    }
+
+    /**
+     * Tests method batchPersist(List).
+     *
+     * @see leiapp.entity.author.AuthorService#batchPersist(List)
+     */
+    @Test
+    public void testBatchPersist() {
+        AuthorService authorService = new AuthorService();
+        List<Author> authors = new ArrayList<>();
+        int numberOfAuthors = 50;
+
+        for (int i = 0; i < numberOfAuthors; i++) {
+            authors.add(createAuthor("John", "Doe" + i));
+        }
+
+        assertDoesNotThrow(() -> authorService.batchPersist(authors));
+    }
+
+    /**
+     * Tests method batchPersist(List) for the appearance of a PersistenceException.
+     *
+     * @see leiapp.entity.author.AuthorService#batchPersist(List) 
+     */
+    @Test
+    public void testBatchPersistPersistenceException() {
+        AuthorService authorService = new AuthorService();
+        List<Author> authors = new ArrayList<>();
+        int numberOfAuthors = 50;
+
+        for (int i = 0; i < numberOfAuthors; i++) {
+            authors.add(createAuthor("John", "Doe" + i));
+        }
+
+        authorService.persist(authors.get(25));
+
+        loggingOff();
+
+        try {
+            assertThrows(PersistenceException.class, () -> authorService.batchPersist(authors));
+        } catch (Exception ignored) {
+        }
+
+        loggingOn();
     }
 
     /**
