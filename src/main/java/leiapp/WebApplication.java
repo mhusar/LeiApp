@@ -2,6 +2,7 @@ package leiapp;
 
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
+import leiapp.data._import.ImportPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.user.UserEditPage;
@@ -65,6 +66,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/SignInPage", SignInPage.class);
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
         mountPage("/author/AuthorEditPage", AuthorEditPage.class);
+        mountPage("/data/ImportPage", ImportPage.class);
         mountPage("/user/UserEditPage", UserEditPage.class);
     }
 

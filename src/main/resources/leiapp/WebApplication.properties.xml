@@ -42,6 +42,7 @@
     <entry key="HeaderPanel.overview">Dashboard</entry>
     <entry key="HeaderPanel.userManagement">User management</entry>
     <entry key="HomePage.authors">Authors</entry>
+    <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.header">Data import</entry>
