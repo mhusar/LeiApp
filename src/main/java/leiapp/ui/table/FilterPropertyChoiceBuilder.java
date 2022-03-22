@@ -22,7 +22,7 @@ public class FilterPropertyChoiceBuilder {
      * @param <T>     class of entity used in columns
      * @return A list of choices.
      */
-    public static <T> List<Pair<String, String>> getChoices(List<IColumn<T, String>> columns) {
+    public static <T> List<Pair<String, String>> getChoices(List<? extends IColumn<T, String>> columns) {
         List<Pair<String, String>> choices = new ArrayList<>();
 
         for (IColumn<T, String> column : columns) {
@@ -45,7 +45,7 @@ public class FilterPropertyChoiceBuilder {
      * @param <T>     class of entity used in columns
      * @return The default model for a choice.
      */
-    public static <T> IModel<Pair<String, String>> getModel(List<IColumn<T, String>> columns) {
+    public static <T> IModel<Pair<String, String>> getModel(List<? extends IColumn<T, String>> columns) {
         String sortProperty = columns.get(0).getSortProperty();
         String displayObject = ((PropertyColumn<?, ?>) columns.get(0)).getDisplayModel().getObject();
         Pair<String, String> entry = new Pair<>(sortProperty, displayObject);
@@ -57,20 +57,17 @@ public class FilterPropertyChoiceBuilder {
      * Creates a dropdown choice from a list of data table columns.
      *
      * @param columns list of columns
-     * @param <T>     class of entity used in columns
      * @return A DropDownChoice component.
      */
-    public static <T> DropDownChoice<Pair<String, String>> fromColumns(List<IColumn<T, String>> columns) {
+    public static <T> DropDownChoice<Pair<String, String>> fromColumns(List<? extends IColumn<T, String>> columns) {
         return new DropDownChoice<>("filterPropertyChoice", getModel(columns), getChoices(columns),
-                new ColumnRenderer<>());
+                new ColumnRenderer());
     }
 
     /**
-     * A IColumnRenderer for pairs of column titles (sort property/display value)
-     *
-     * @param <T> class of entity used in columns
+     * A IColumnRenderer for pairs of column titles (sort property/display value).
      */
-    public static class ColumnRenderer<T> implements IChoiceRenderer<Pair<String, String>> {
+    public static class ColumnRenderer implements IChoiceRenderer<Pair<String, String>> {
         /**
          * Returns a display value for a object.
          *
