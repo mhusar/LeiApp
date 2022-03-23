@@ -596,6 +596,6 @@ public class Author extends DatedEntity implements Serializable {
      */
     @Override
     public String toString() {
-        return ToStringBuilder.build(this, getId());
+        return ToStringBuilder.build(new AuthorService().initialize(getId()), getId());
     }
 }
