@@ -15,9 +15,9 @@
     <div class="container">
         <div class="row">
             <div class="col">
-                <div class="card">
-                    <div class="card-body">
-                        <form wicket:id="jsonImportForm">
+                <form wicket:id="jsonImportForm">
+                    <div class="card">
+                        <div class="card-body">
                             <div class="row g-3 align-items-center">
                                 <div class="col-auto">
                                     <label for="fileInput" class="col-form-label">File input</label>
@@ -35,22 +35,23 @@
                                     </button>
                                 </div>
                             </div>
-                            <div class="row mt-4 mb-3">
-                                <div class="col">
-                                    <h2>
-                                        <wicket:message key="ImportPage.exceptionStackTrace"/>
-                                    </h2>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <textarea wicket:id="messageTextArea" class="form-control" readonly="readonly" rows="20">
-                                    </textarea>
-                                </div>
-                            </div>
-                        </form>
+                        </div>
                     </div>
-                </div>
+                    <div class="row mt-4 mb-3">
+                        <div class="col">
+                            <h2>
+                                <wicket:message key="ImportPage.exceptionStackTrace"/>
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <textarea wicket:id="messageTextArea" class="form-control" readonly="readonly"
+                                              rows="20">
+                            </textarea>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
