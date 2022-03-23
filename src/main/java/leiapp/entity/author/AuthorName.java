@@ -51,13 +51,13 @@ public class AuthorName extends DatedEntity implements Serializable {
     /**
      * Alternative first name of an author.
      */
-    @Column(name = "first_name", nullable = false)
+    @Column(name = "first_name")
     private String firstName;
 
     /**
      * Alternative last name of an author.
      */
-    @Column(name = "last_name", nullable = false)
+    @Column(name = "last_name")
     private String lastName;
 
     /**

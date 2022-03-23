@@ -85,7 +85,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * First name of an author.
      */
-    @Column(name = "first_name", nullable = false)
+    @Column(name = "first_name")
     private String firstName;
 
     /**
@@ -133,7 +133,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Last name of an author.
      */
-    @Column(name = "last_name", nullable = false)
+    @Column(name = "last_name")
     private String lastName;
 
     /**
