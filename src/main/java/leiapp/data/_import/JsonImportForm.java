@@ -12,7 +12,9 @@ import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.IChoiceRenderer;
+import org.apache.wicket.markup.html.form.TextArea;
 import org.apache.wicket.markup.html.form.upload.FileUploadField;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.protocol.http.servlet.MultipartServletWebRequest;
 import org.apache.wicket.protocol.http.servlet.ServletWebRequest;
@@ -20,6 +22,8 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.util.lang.Bytes;
 
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
@@ -32,6 +36,21 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class};
+
+    /**
+     * A dropdown choice for entity types.
+     */
+    private DropDownChoice<Class<?>> entityChoice;
+
+    /**
+     * A file upload field for JSON files.
+     */
+    private FileUploadField fileInput;
+
+    /**
+     * A text area for stack traces of exceptions.
+     */
+    private TextArea<String> messageTextArea;
 
     /**
      * Creates an import form for JSON files.
@@ -48,13 +67,15 @@ public class JsonImportForm extends Form<Void> {
     protected void onInitialize() {
         super.onInitialize();
 
-        FileUploadField fileInput = new FileUploadField("fileInput");
         Model<Class<?>> entityModel = new Model<>(allowedEntities[0]);
-        DropDownChoice<Class<?>> entityChoice = EntityTypeChoiceBuilder.build(entityModel, allowedEntities);
+        fileInput = new FileUploadField("fileInput");
+        entityChoice = EntityTypeChoiceBuilder.build(entityModel, allowedEntities);
+        messageTextArea = new TextArea<>("messageTextArea", Model.of(""));
 
-        add(fileInput);
+        add(fileInput.setOutputMarkupId(true));
         add(entityChoice);
         add(new SubmitButton(this));
+        add(messageTextArea.setOutputMarkupId(true));
     }
 
     /**
@@ -97,15 +118,11 @@ public class JsonImportForm extends Form<Void> {
      * @param fileItem file item
      * @param entityType entity type
      */
-    protected void importFile(FileItem fileItem, Class<?> entityType) {
+    protected void importFile(FileItem fileItem, Class<?> entityType) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JavaType type = mapper.getTypeFactory().constructCollectionType(List.class, entityType);
 
-        try {
-            persistValues(mapper.readValue(fileItem.getInputStream(), type), entityType);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        persistValues(mapper.readValue(fileItem.getInputStream(), type), entityType);
     }
 
     /**
@@ -164,6 +181,8 @@ public class JsonImportForm extends Form<Void> {
         @Override
         protected void onSubmit(AjaxRequestTarget target) {
             ServletWebRequest request = (ServletWebRequest) RequestCycle.get().getRequest();
+            @SuppressWarnings("unchecked")
+            IModel<String> messageModel = (IModel<String>) messageTextArea.getDefaultModel();
 
             try {
                 Iterator<String> parameterIterator = request.getRequestParameters().getParameterNames().iterator();
@@ -174,16 +193,26 @@ public class JsonImportForm extends Form<Void> {
                 if (parameterIterator.hasNext()) {
                     multipartRequest = request.newMultipartWebRequest(Bytes.megabytes(10), "ignored");
                     multipartRequest.parseFileParts();
-                    fileItems = multipartRequest.getFiles().get(getForm().get("fileInput").getId());
-                    entityType = (Class<?>) getForm().get("allowedEntitiesChoice").getDefaultModelObject();
+                    fileItems = multipartRequest.getFiles().get(fileInput.getId());
+                    entityType = (Class<?>) entityChoice.getDefaultModelObject();
 
                     if (fileItems != null && fileItems.size() > 0) {
                         importFile(fileItems.get(0), entityType);
                     }
                 }
-            } catch (FileUploadException e) {
-                e.printStackTrace();
+
+                fileInput.clearInput();
+                messageModel.setObject("");
+            } catch (FileUploadException | IOException e) {
+                StringWriter stringWriter = new StringWriter();
+
+                fileInput.clearInput();
+                e.printStackTrace(new PrintWriter(stringWriter));
+                messageModel.setObject(stringWriter.toString());
             }
+
+            target.add(fileInput);
+            target.add(messageTextArea);
         }
     }
 }

@@ -45,6 +45,7 @@
     <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.userManagement">User management</entry>
+    <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
