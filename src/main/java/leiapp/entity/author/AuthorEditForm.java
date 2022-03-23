@@ -27,46 +27,26 @@ class AuthorEditForm extends Form<Author> {
      */
     public AuthorEditForm(IModel<Author> model, Class<? extends Page> nextPageClass) {
         super("authorEditForm", model);
-
         this.nextPageClass = nextPageClass;
-        RequiredTextField<String> firstNameTextField = new RequiredTextField<>("firstName");
-        RequiredTextField<String> lastNameTextField = new RequiredTextField<>("lastName");
-        TextField<String> byname1 = new TextField<>("byname1");
-        TextField<String> byname2 = new TextField<>("byname2");
-        TextField<String> comment = new TextField<>("comment");
-        TextField<String> dateOfBirth = new TextField<>("dateOfBirth");
-        TextField<String> dateOfDeath = new TextField<>("dateOfDeath");
-        TextField<String> information = new TextField<>("information");
-        CheckBox isAuthor = new CheckBox("isAuthor");
-        CheckBox isEditor = new CheckBox("isEditor");
-        CheckBox isDictionaryAuthor = new CheckBox("isDictionaryAuthor");
-        CheckBox isEditorOfRecords = new CheckBox("isEditorOfRecords");
-        CheckBox isLeiAuthor = new CheckBox("isLeiAuthor");
-        TextField<String> link = new TextField<>("link");
-        TextField<String> placeOfBirth = new TextField<>("placeOfBirth");
-        TextField<String> placeOfDeath = new TextField<>("placeOfDeath");
-        TextField<String> sources = new TextField<>("sources");
 
-
-        add(firstNameTextField);
-        add(lastNameTextField);
-        add(byname1);
-        add(byname2);
-        add(comment);
-        add(dateOfBirth);
-        add(dateOfDeath);
-        add(information);
-        add(isAuthor);
-        add(isEditor);
-        add(isEditorOfRecords);
-        add(isLeiAuthor);
-        add(isDictionaryAuthor);
-        add(link);
-        add(placeOfBirth);
-        add(placeOfDeath);
-        add(sources);
-
-
+        add(new TextField<>("firstName"));
+        add(new TextField<>("lastName"));
+        add(new RequiredTextField<>("label"));
+        add(new TextField<>("byname1"));
+        add(new TextField<>("byname2"));
+        add(new TextField<>("comment"));
+        add(new TextField<>("dateOfBirth"));
+        add(new TextField<>("dateOfDeath"));
+        add(new TextField<>("information"));
+        add(new CheckBox("isAuthor"));
+        add(new CheckBox("isEditor"));
+        add(new CheckBox("isDictionaryAuthor"));
+        add(new CheckBox("isEditorOfRecords"));
+        add(new CheckBox("isLeiAuthor"));
+        add(new TextField<>("link"));
+        add(new TextField<>("placeOfBirth"));
+        add(new TextField<>("placeOfDeath"));
+        add(new TextField<>("sources"));
 
         add(new CancelButton());
         add(new DeleteButton(model).setVisible(!(isAuthorTransient(model))));

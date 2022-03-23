@@ -22,6 +22,7 @@
     <entry key="Author.isEditor">Is editor</entry>
     <entry key="Author.isEditorOfRecords">Is editor of records</entry>
     <entry key="Author.isLeiAuthor">Is LEI author</entry>
+    <entry key="Author.label">Label</entry>
     <entry key="Author.link">Link</entry>
     <entry key="Author.placeOfBirth">Place of birth</entry>
     <entry key="Author.placeOfDeath">Place of death</entry>

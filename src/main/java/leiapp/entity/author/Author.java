@@ -125,6 +125,12 @@ public class Author extends DatedEntity implements Serializable {
     private Boolean isLeiAuthor;
 
     /**
+     * Label for an author.
+     */
+    @Column(name = "label", nullable = false, unique = true)
+    private String label;
+
+    /**
      * Last name of an author.
      */
     @Column(name = "last_name", nullable = false)
@@ -461,6 +467,26 @@ public class Author extends DatedEntity implements Serializable {
      */
     @SuppressWarnings("unused")
     public void setIsLeiAuthor(Boolean isLeiAuthor) {this.isLeiAuthor = isLeiAuthor; }
+
+    /**
+     * Returns the label for an author.
+     *
+     * @return A label.
+     */
+    @SuppressWarnings("unused")
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Sets the label for an author.
+     *
+     * @param label a label
+     */
+    @SuppressWarnings("unused")
+    public void setLabel(String label) {
+        this.label = label;
+    }
 
     /**
      * Returns the last name of an author.
