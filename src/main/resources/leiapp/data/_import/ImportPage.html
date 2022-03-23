@@ -35,22 +35,22 @@
                                     </button>
                                 </div>
                             </div>
+                            <div class="row mt-4 mb-3">
+                                <div class="col">
+                                    <h2>
+                                        <wicket:message key="ImportPage.exceptionStackTrace"/>
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <textarea wicket:id="messageTextArea" class="form-control" readonly="readonly" rows="20">
+                                    </textarea>
+                                </div>
+                            </div>
                         </form>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="row mt-4 mb-3">
-            <div class="col">
-                <h2>
-                    <wicket:message key="ImportPage.exceptionStackTrace"/>
-                </h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col">
-                <textarea wicket:id="jsonImportForm:messageTextArea" class="form-control" readonly="readonly" rows="20">
-                </textarea>
             </div>
         </div>
     </div>
