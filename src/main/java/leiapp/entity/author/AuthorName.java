@@ -24,7 +24,6 @@ public class AuthorName extends DatedEntity implements Serializable {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     private Integer id;
 
     /**
