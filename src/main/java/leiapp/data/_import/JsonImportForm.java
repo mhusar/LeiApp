@@ -6,7 +6,6 @@ import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorName;
 import leiapp.entity.author.AuthorService;
 import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.FileUploadException;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
 import org.apache.wicket.markup.html.form.DropDownChoice;
@@ -83,7 +82,7 @@ public class JsonImportForm extends Form<Void> {
      *
      * @param authors list of authors
      */
-    private void persistAuthors(List<Author> authors) {
+    private void persistAuthors(List<Author> authors) throws RuntimeException {
         for (Author author : authors) {
             List<AuthorName> authorNames = author.getAuthorNames();
 
@@ -102,7 +101,7 @@ public class JsonImportForm extends Form<Void> {
      * @param entityType entity type
      */
     @SuppressWarnings("unchecked")
-    private void persistValues(List<?> values, Class<?> entityType) {
+    private void persistValues(List<?> values, Class<?> entityType) throws RuntimeException {
         if (values.isEmpty()) {
             return;
         }
@@ -118,7 +117,7 @@ public class JsonImportForm extends Form<Void> {
      * @param fileItem file item
      * @param entityType entity type
      */
-    protected void importFile(FileItem fileItem, Class<?> entityType) throws IOException {
+    protected void importFile(FileItem fileItem, Class<?> entityType) throws IOException, RuntimeException {
         ObjectMapper mapper = new ObjectMapper();
         JavaType type = mapper.getTypeFactory().constructCollectionType(List.class, entityType);
 
@@ -203,7 +202,7 @@ public class JsonImportForm extends Form<Void> {
 
                 fileInput.clearInput();
                 messageModel.setObject("");
-            } catch (FileUploadException | IOException e) {
+            } catch (Exception e) {
                 StringWriter stringWriter = new StringWriter();
 
                 fileInput.clearInput();

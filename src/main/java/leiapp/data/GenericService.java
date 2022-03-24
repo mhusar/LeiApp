@@ -4,6 +4,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * A generic service for data access.
@@ -51,7 +52,7 @@ public abstract class GenericService<E> {
      *
      * @param entities a list of entities
      */
-    public void batchPersist(List<E> entities) {
+    public void batchPersist(List<E> entities) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
         E entity = null;
@@ -84,6 +85,22 @@ public abstract class GenericService<E> {
         } finally {
             entityManager.close();
         }
+    }
+
+    /**
+     * Makes a list of instances managed and persistent.
+     *
+     * @param entities a list of entities
+     * @param predicate a boolean-valued function of an argument
+     */
+    protected void batchPersist(List<E> entities, Predicate<E> predicate) throws RuntimeException {
+        for (E entity : entities) {
+            if (!predicate.test(entity)) {
+                throw new IllegalArgumentException("Object is invalid.");
+            }
+        }
+
+        batchPersist(entities);
     }
 
     /**
@@ -202,6 +219,20 @@ public abstract class GenericService<E> {
     }
 
     /**
+     * Merges the state of the given entity into the current persistence context.
+     *
+     * @param entity entity instance
+     * @param predicate a boolean-valued function of an argument
+     */
+    protected E merge(E entity, Predicate<E> predicate) throws RuntimeException {
+        if (!predicate.test(entity)) {
+            throw new IllegalArgumentException("Object is invalid.");
+        }
+
+        return merge(entity);
+    }
+
+    /**
      * Makes an instance managed and persistent.
      *
      * @param entity entity instance
@@ -227,6 +258,20 @@ public abstract class GenericService<E> {
         } finally {
             entityManager.close();
         }
+    }
+
+    /**
+     * Makes an instance managed and persistent.
+     *
+     * @param entity entity instance
+     * @param predicate a boolean-valued function of an argument
+     */
+    protected void persist(E entity, Predicate<E> predicate) throws RuntimeException {
+        if (!predicate.test(entity)) {
+            throw new IllegalArgumentException("Object is invalid.");
+        }
+
+        persist(entity);
     }
 
     /**
