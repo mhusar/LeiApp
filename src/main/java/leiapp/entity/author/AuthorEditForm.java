@@ -33,18 +33,18 @@ class AuthorEditForm extends Form<Author> {
 
         add(firstNameTextField);
         add(lastNameTextField);
-        add(new RequiredTextField<>("label"));
         add(new TextField<>("byname1"));
         add(new TextField<>("byname2"));
-        add(new TextField<>("comment"));
+        add(new TextArea<>("comment"));
         add(new TextField<>("dateOfBirth"));
         add(new TextField<>("dateOfDeath"));
-        add(new TextField<>("information"));
+        add(new TextArea<>("information"));
         add(new CheckBox("isAuthor"));
         add(new CheckBox("isEditor"));
         add(new CheckBox("isDictionaryAuthor"));
         add(new CheckBox("isEditorOfRecords"));
         add(new CheckBox("isLeiAuthor"));
+        add(new RequiredTextField<>("label"));
         add(new TextField<>("link"));
         add(new TextField<>("placeOfBirth"));
         add(new TextField<>("placeOfDeath"));
