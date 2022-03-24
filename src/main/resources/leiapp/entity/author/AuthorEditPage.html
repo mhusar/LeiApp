@@ -18,124 +18,152 @@
     </div>
     <div class="container">
         <form wicket:id="authorEditForm">
-            <div class="mb-3">
-                <label for="firstName" class="form-label">
-                    <wicket:message key="Author.firstName"/>
-                </label>
-                <input type="text" wicket:id="firstName" id="firstName" class="form-control" maxlength="100"
-                       autofocus="autofocus"/>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="firstName" class="form-label">
+                        <wicket:message key="Author.firstName"/>
+                    </label>
+                    <input type="text" wicket:id="firstName" id="firstName" class="form-control" maxlength="100"
+                           autofocus="autofocus"/>
+                </div>
+                <div class="col">
+                    <label for="lastName" class="form-label">
+                        <wicket:message key="Author.lastName"/>
+                    </label>
+                    <input type="text" wicket:id="lastName" id="lastName" class="form-control" maxlength="100"/>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="lastName" class="form-label">
-                    <wicket:message key="Author.lastName"/>
-                </label>
-                <input type="text" wicket:id="lastName" id="lastName" class="form-control" maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="label" class="form-label">
+                        <wicket:message key="Author.label"/>
+                    </label>
+                    <input type="text" wicket:id="label" id="label" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col-md-3">
+                    <label for="byname1" class="form-label">
+                        <wicket:message key="Author.byname1"/>
+                    </label>
+                    <input type="text" wicket:id="byname1" id="byname1" class="form-control"
+                           maxlength="100"/>
+                </div>
+                <div class="col-md-3">
+                    <label for="byname2" class="form-label">
+                        <wicket:message key="Author.byname2"/>
+                    </label>
+                    <input type="text" wicket:id="byname2" id="byname2" class="form-control"
+                           maxlength="100"/>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="label" class="form-label">
-                    <wicket:message key="Author.label"/>
-                </label>
-                <input type="text" wicket:id="label" id="label" class="form-control" maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="dateOfBirth" class="form-label">
+                        <wicket:message key="Author.dateOfBirth"/>
+                    </label>
+                    <input type="text" wicket:id="dateOfBirth" id="dateOfBirth" class="form-control"
+                           maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="placeOfBirth" class="form-label">
+                        <wicket:message key="Author.placeOfBirth"/>
+                    </label>
+                    <input type="text" wicket:id="placeOfBirth" id="placeOfBirth" class="form-control"
+                           maxlength="100"/>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="byname1" class="form-label">
-                    <wicket:message key="Author.byname1"/>
-                </label>
-                <input type="text" wicket:id="byname1" id="byname1" class="form-control"
-                       maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="dateOfDeath" class="form-label">
+                        <wicket:message key="Author.dateOfDeath"/>
+                    </label>
+                    <input type="text" wicket:id="dateOfDeath" id="dateOfDeath" class="form-control"
+                           maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="placeOfDeath" class="form-label">
+                        <wicket:message key="Author.placeOfDeath"/>
+                    </label>
+                    <input type="text" wicket:id="placeOfDeath" id="placeOfDeath" class="form-control"
+                           maxlength="100"/>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="byname2" class="form-label">
-                    <wicket:message key="Author.byname2"/>
-                </label>
-                <input type="text" wicket:id="byname2" id="byname2" class="form-control"
-                       maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="comment" class="form-label">
+                        <wicket:message key="Author.comment"/>
+                    </label>
+                    <input type="text" wicket:id="comment" id="comment" class="form-control"
+                           maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="information" class="form-label">
+                        <wicket:message key="Author.information"/>
+                    </label>
+                    <input type="text" wicket:id="information" id="information" class="form-control"
+                           maxlength="100"/>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="comment" class="form-label">
-                    <wicket:message key="Author.comment"/>
-                </label>
-                <input type="text" wicket:id="comment" id="comment" class="form-control"
-                       maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="sources" class="form-label">
+                        <wicket:message key="Author.sources"/>
+                    </label>
+                    <input type="text" wicket:id="sources" id="sources" class="form-control"
+                           maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="link" class="form-label">
+                        <wicket:message key="Author.link"/>
+                    </label>
+                    <input type="text" wicket:id="link" id="link" class="form-control"
+                           maxlength="200"/>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="dateOfBirth" class="form-label">
-                    <wicket:message key="Author.dateOfBirth"/>
-                </label>
-                <input type="text" wicket:id="dateOfBirth" id="dateOfBirth" class="form-control"
-                       maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <label for="isAuthor" class="form-check-label">
+                            <wicket:message key="Author.isAuthor"/>
+                        </label>
+                        <input type="checkbox" wicket:id="isAuthor" id="isAuthor" class="form-check-input"/>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <label for="isDictionaryAuthor" class="form-check-label">
+                            <wicket:message key="Author.isDictionaryAuthor"/>
+                        </label>
+                        <input type="checkbox" wicket:id="isDictionaryAuthor" id="isDictionaryAuthor"
+                               class="form-check-input"/>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <label for="isLeiAuthor" class="form-check-label">
+                            <wicket:message key="Author.isLeiAuthor"/>
+                        </label>
+                        <input type="checkbox" wicket:id="isLeiAuthor" id="isLeiAuthor" class="form-check-input"/>
+                    </div>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="dateOfDeath" class="form-label">
-                    <wicket:message key="Author.dateOfDeath"/>
-                </label>
-                <input type="text" wicket:id="dateOfDeath" id="dateOfDeath" class="form-control"
-                       maxlength="100"/>
-            </div>
-            <div class="mb-3">
-                <label for="information" class="form-label">
-                    <wicket:message key="Author.information"/>
-                </label>
-                <input type="text" wicket:id="information" id="information" class="form-control"
-                       maxlength="100"/>
-            </div>
-            <div class="form-check mb-3">
-                <label for="isAuthor" class="form-check-label">
-                    <wicket:message key="Author.isAuthor"/>
-                </label>
-                <input type="checkbox" wicket:id="isAuthor" id="isAuthor" class="form-check-input"/>
-            </div>
-            <div class="form-check mb-3">
-                <label for="isDictionaryAuthor" class="form-check-label">
-                    <wicket:message key="Author.isDictionaryAuthor"/>
-                </label>
-                <input type="checkbox" wicket:id="isDictionaryAuthor" id="isDictionaryAuthor" class="form-check-input"/>
-            </div>
-            <div class="form-check mb-3">
-                <label for="isEditor" class="form-check-label">
-                    <wicket:message key="Author.isEditor"/>
-                </label>
-                <input type="checkbox" wicket:id="isEditor" id="isEditor" class="form-check-input"/>
-            </div>
-            <div class="form-check mb-3">
-                <label for="isEditorOfRecords" class="form-check-label">
-                    <wicket:message key="Author.isEditorOfRecords"/>
-                </label>
-                <input type="checkbox" wicket:id="isEditorOfRecords" id="isEditorOfRecords" class="form-check-input"/>
-            </div>
-            <div class="form-check mb-3">
-                <label for="isLeiAuthor" class="form-check-label">
-                    <wicket:message key="Author.isLeiAuthor"/>
-                </label>
-                <input type="checkbox" wicket:id="isLeiAuthor" id="isLeiAuthor" class="form-check-input"/>
-            </div>
-            <div class="mb-3">
-                <label for="link" class="form-label">
-                    <wicket:message key="Author.link"/>
-                </label>
-                <input type="text" wicket:id="link" id="link" class="form-control"
-                       maxlength="200"/>
-            </div>
-            <div class="mb-3">
-                <label for="placeOfBirth" class="form-label">
-                    <wicket:message key="Author.placeOfBirth"/>
-                </label>
-                <input type="text" wicket:id="placeOfBirth" id="placeOfBirth" class="form-control"
-                       maxlength="100"/>
-            </div>
-            <div class="mb-3">
-                <label for="placeOfDeath" class="form-label">
-                    <wicket:message key="Author.placeOfDeath"/>
-                </label>
-                <input type="text" wicket:id="placeOfDeath" id="placeOfDeath" class="form-control"
-                       maxlength="100"/>
-            </div>
-            <div class="mb-3">
-                <label for="sources" class="form-label">
-                    <wicket:message key="Author.sources"/>
-                </label>
-                <input type="text" wicket:id="sources" id="sources" class="form-control"
-                       maxlength="100"/>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <label for="isEditor" class="form-check-label">
+                            <wicket:message key="Author.isEditor"/>
+                        </label>
+                        <input type="checkbox" wicket:id="isEditor" id="isEditor" class="form-check-input"/>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <label for="isEditorOfRecords" class="form-check-label">
+                            <wicket:message key="Author.isEditorOfRecords"/>
+                        </label>
+                        <input type="checkbox" wicket:id="isEditorOfRecords" id="isEditorOfRecords"
+                               class="form-check-input"/>
+                    </div>
+                </div>
             </div>
 
             <button type="submit" class="btn btn-primary float-end ms-2">
