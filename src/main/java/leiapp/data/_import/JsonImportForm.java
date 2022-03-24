@@ -88,6 +88,10 @@ public class JsonImportForm extends Form<Void> {
 
             for (AuthorName authorName : authorNames) {
                 authorName.setAuthor(author);
+
+                if (author.getFirstName() == null && author.getLastName() == null) {
+                    throw new IllegalArgumentException("An author needs either a first name or a last name.");
+                }
             }
         }
 
