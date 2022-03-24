@@ -4,11 +4,10 @@ import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.markup.html.form.CheckBox;
-import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.RequiredTextField;
-import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.validation.ValidationError;
 
 /**
  * A form for editing parts of speech.
@@ -29,8 +28,11 @@ class AuthorEditForm extends Form<Author> {
         super("authorEditForm", model);
         this.nextPageClass = nextPageClass;
 
-        add(new TextField<>("firstName"));
-        add(new TextField<>("lastName"));
+        TextField<String> firstNameTextField = new TextField<>("firstName");
+        TextField<String> lastNameTextField = new TextField<>("lastName");
+
+        add(firstNameTextField);
+        add(lastNameTextField);
         add(new RequiredTextField<>("label"));
         add(new TextField<>("byname1"));
         add(new TextField<>("byname2"));
@@ -50,6 +52,7 @@ class AuthorEditForm extends Form<Author> {
 
         add(new CancelButton());
         add(new DeleteButton(model).setVisible(!(isAuthorTransient(model))));
+        add(new FirstNameLastNameValidator(firstNameTextField, lastNameTextField));
     }
 
     /**
@@ -132,8 +135,52 @@ class AuthorEditForm extends Form<Author> {
         @Override
         public void onClick(AjaxRequestTarget target) {
             ModalMessagePanel AuthorDeleteConfirmPanel = (ModalMessagePanel) getPage().get("authorDeleteConfirmPanel");
-
             AuthorDeleteConfirmPanel.show(target, getModel());
+        }
+    }
+
+    /**
+     * Validates that an author has either a first name or a last name.
+     */
+    private static class FirstNameLastNameValidator extends AbstractFormValidator {
+        private final FormComponent<?>[] components;
+
+        /**
+         * Creates a validator for text fields
+         *
+         * @param firstNameTextField first name text field
+         * @param lastNameTextField last name text field
+         */
+        public FirstNameLastNameValidator(TextField<String> firstNameTextField, TextField<String> lastNameTextField) {
+            components = new FormComponent<?>[]{firstNameTextField, lastNameTextField};
+        }
+
+        /**
+         * Returns an array of dependent form components.
+         *
+         * @return Form components.
+         */
+        @Override
+        public FormComponent<?>[] getDependentFormComponents() {
+            return components;
+        }
+
+        /**
+         * Validates the form.
+         *
+         * @param form a form
+         */
+        @Override
+        public void validate(Form<?> form) {
+            final FormComponent<?> formComponent0 = components[0];
+            final FormComponent<?> formComponent1 = components[1];
+
+            if (formComponent0.getInput().equals("") && formComponent1.getInput().equals("")) {
+                ValidationError error = new ValidationError();
+
+                error.addKey("AuthorEditForm.firstNameOrLastNameRequired");
+                formComponent0.error(error);
+            }
         }
     }
 }

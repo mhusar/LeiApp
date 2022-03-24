@@ -30,6 +30,7 @@
     <entry key="AuthorDeleteConfirmPanel.confirm">Delete author</entry>
     <entry key="AuthorDeleteConfirmPanel.message">Are you sure you want to delete the author “{0}” ?</entry>
     <entry key="AuthorDeleteConfirmPanel.title">Delete author</entry>
+    <entry key="AuthorEditForm.firstNameOrLastNameRequired">An author needs either a first name or a last name.</entry>
     <entry key="AuthorEditPage.editHeader">Edit author</entry>
     <entry key="AuthorEditPage.createHeader">Create author</entry>
     <entry key="AuthorIndexPage.header">Authors</entry>
