@@ -23,6 +23,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
 
         author.setFirstName("Test");
         author.setLastName("Author");
+        author.setLabel("Test Author");
         author.setIsAuthor(Boolean.FALSE);
         author.setIsDictionaryAuthor(Boolean.FALSE);
         author.setIsLeiAuthor(Boolean.FALSE);

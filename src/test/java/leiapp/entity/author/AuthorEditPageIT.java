@@ -28,6 +28,7 @@ public class AuthorEditPageIT extends WicketTestCase {
 
         author.setFirstName("Test");
         author.setLastName("Author");
+        author.setLabel("Test Author");
         author.setIsAuthor(Boolean.FALSE);
         author.setIsDictionaryAuthor(Boolean.FALSE);
         author.setIsLeiAuthor(Boolean.FALSE);
@@ -105,6 +106,7 @@ public class AuthorEditPageIT extends WicketTestCase {
         FormTester formTester = tester.newFormTester("authorEditForm");
         formTester.setValue("firstName", "John");
         formTester.setValue("lastName", "Doe");
+        formTester.setValue("label", "John Doe");
         formTester.submit();
         tester.assertRenderedPage(AuthorIndexPage.class);
     }
