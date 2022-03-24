@@ -2,7 +2,6 @@ package leiapp.entity.author;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.util.ToStringBuilder;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -10,6 +9,7 @@ import org.hibernate.annotations.OptimisticLocking;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.StringJoiner;
 import java.util.UUID;
 
 /**
@@ -219,6 +219,13 @@ public class AuthorName extends DatedEntity implements Serializable {
      */
     @Override
     public String toString() {
-        return ToStringBuilder.build(this, getId());
+        return new StringJoiner(", ", AuthorName.class.getSimpleName() + "[", "]")
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("author=" + author)
+                .add("firstName='" + firstName + "'")
+                .add("lastName='" + lastName + "'")
+                .toString();
     }
 }

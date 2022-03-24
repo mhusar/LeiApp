@@ -3,7 +3,6 @@ package leiapp.user;
 import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.data.DatedEntity;
-import leiapp.util.ToStringBuilder;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -11,7 +10,9 @@ import org.hibernate.annotations.OptimisticLocking;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.security.Principal;
+import java.util.Arrays;
 import java.util.Objects;
+import java.util.StringJoiner;
 import java.util.UUID;
 
 /**
@@ -298,6 +299,16 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Override
     public String toString() {
-        return ToStringBuilder.build(this, getId());
+        return new StringJoiner(", ", User.class.getSimpleName() + "[", "]")
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("enabled=" + enabled)
+                .add("password='" + password + "'")
+                .add("realName='" + realName + "'")
+                .add("role=" + role)
+                .add("salt=" + Arrays.toString(salt))
+                .add("username='" + username + "'")
+                .toString();
     }
 }

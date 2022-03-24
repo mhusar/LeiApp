@@ -3,17 +3,13 @@ package leiapp.entity.author;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.util.ToStringBuilder;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents an author.
@@ -622,6 +618,29 @@ public class Author extends DatedEntity implements Serializable {
      */
     @Override
     public String toString() {
-        return ToStringBuilder.build(new AuthorService().initialize(getId()), getId());
+        return new StringJoiner(", ", Author.class.getSimpleName() + "[", "]")
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("authorNames=" + authorNames)
+                .add("byname1='" + byname1 + "'")
+                .add("byname2='" + byname2 + "'")
+                .add("comment='" + comment + "'")
+                .add("dateOfBirth='" + dateOfBirth + "'")
+                .add("dateOfDeath='" + dateOfDeath + "'")
+                .add("firstName='" + firstName + "'")
+                .add("information='" + information + "'")
+                .add("isAuthor=" + isAuthor)
+                .add("isDictionaryAuthor=" + isDictionaryAuthor)
+                .add("isEditor=" + isEditor)
+                .add("isEditorOfRecords=" + isEditorOfRecords)
+                .add("isLeiAuthor=" + isLeiAuthor)
+                .add("label='" + label + "'")
+                .add("lastName='" + lastName + "'")
+                .add("link='" + link + "'")
+                .add("placeOfBirth='" + placeOfBirth + "'")
+                .add("placeOfDeath='" + placeOfDeath + "'")
+                .add("sources='" + sources + "'")
+                .toString();
     }
 }
