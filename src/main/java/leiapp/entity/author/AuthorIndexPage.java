@@ -61,6 +61,12 @@ public class AuthorIndexPage extends IndexBasePage {
                 "firstName", "firstName"));
         columns.add(new PropertyColumn<>(Model.of(getString("Author.lastName")),
                 "lastName", "lastName"));
+        columns.add(new PropertyColumn<>(Model.of(getString("Author.label")),
+                "label", "label"));
+        columns.add(new PropertyColumn<>(Model.of(getString("Author.dateOfBirth")),
+                "dateOfBirth", "dateOfBirth"));
+        columns.add(new PropertyColumn<>(Model.of(getString("Author.dateOfDeath")),
+                "dateOfDeath", "dateOfDeath"));
         columns.add(new AuthorActionPanelColumn(Model.of("")));
 
         return columns;
