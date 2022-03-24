@@ -209,8 +209,8 @@ public class JsonImportForm extends Form<Void> {
             } catch (Exception e) {
                 StringWriter stringWriter = new StringWriter();
 
-                fileInput.clearInput();
                 e.printStackTrace(new PrintWriter(stringWriter));
+                fileInput.clearInput();
                 messageModel.setObject(stringWriter.toString());
             }
 
