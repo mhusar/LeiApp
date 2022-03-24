@@ -96,7 +96,11 @@ public abstract class GenericService<E> {
     protected void batchPersist(List<E> entities, Predicate<E> predicate) throws RuntimeException {
         for (E entity : entities) {
             if (!predicate.test(entity)) {
-                throw new IllegalArgumentException("Object is invalid.");
+                IllegalArgumentException e = new IllegalArgumentException("Object is invalid.");
+
+                ExceptionHandler.logException(e, entity);
+                ExceptionHandler.handleException(e, entity);
+                throw e;
             }
         }
 
@@ -226,7 +230,11 @@ public abstract class GenericService<E> {
      */
     protected E merge(E entity, Predicate<E> predicate) throws RuntimeException {
         if (!predicate.test(entity)) {
-            throw new IllegalArgumentException("Object is invalid.");
+            IllegalArgumentException e = new IllegalArgumentException("Object is invalid.");
+
+            ExceptionHandler.logException(e, entity);
+            ExceptionHandler.handleException(e, entity);
+            throw e;
         }
 
         return merge(entity);
@@ -268,7 +276,11 @@ public abstract class GenericService<E> {
      */
     protected void persist(E entity, Predicate<E> predicate) throws RuntimeException {
         if (!predicate.test(entity)) {
-            throw new IllegalArgumentException("Object is invalid.");
+            IllegalArgumentException e = new IllegalArgumentException("Object is invalid.");
+
+            ExceptionHandler.logException(e, entity);
+            ExceptionHandler.handleException(e, entity);
+            throw e;
         }
 
         persist(entity);
