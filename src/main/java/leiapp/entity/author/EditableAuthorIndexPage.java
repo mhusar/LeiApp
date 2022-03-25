@@ -70,7 +70,7 @@ public class EditableAuthorIndexPage extends BasePage {
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.firstName")), "firstName", "firstName"));
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.lastName")), "lastName", "lastName"));
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.label")), "label", "label"));
-        columns.add(new CheckBoxPropertyColumn(Model.of("Author.isAuthor"), "isAuthor","isAuthor"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isAuthor")), "isAuthor","isAuthor"));
 
         return columns;
     }
