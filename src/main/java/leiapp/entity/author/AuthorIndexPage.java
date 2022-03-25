@@ -2,7 +2,7 @@ package leiapp.entity.author;
 
 import leiapp.data.GenericDataProvider;
 import leiapp.ui.label.TitleLabel;
-import leiapp.ui.page.IndexBasePage;
+import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.FilterPropertyChoicePanel;
 import leiapp.ui.table.GenericDataTable;
@@ -21,7 +21,7 @@ import java.util.List;
  * An index page that lists all available authors in a data table.
  */
 @AuthorizeInstantiation({"SIGNED_IN"})
-public class AuthorIndexPage extends IndexBasePage {
+public class AuthorIndexPage extends BasePage {
     /**
      * Creates an author index page.
      */
@@ -93,7 +93,7 @@ public class AuthorIndexPage extends IndexBasePage {
     }
 
     /**
-     * A button which runs an author edit form to create new parts of speech.
+     * A button which runs an author edit form to create new authors.
      */
     private static class BatchProcessingButton extends Link<Void> {
         /**
