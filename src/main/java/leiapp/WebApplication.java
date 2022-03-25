@@ -5,6 +5,7 @@ import leiapp.auth.WebSession;
 import leiapp.data._import.ImportPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
+import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
@@ -66,6 +67,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/SignInPage", SignInPage.class);
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
         mountPage("/author/AuthorEditPage", AuthorEditPage.class);
+        mountPage("/author/EditableAuthorIndexPage", EditableAuthorIndexPage.class);
         mountPage("/data/ImportPage", ImportPage.class);
         mountPage("/user/UserEditPage", UserEditPage.class);
     }

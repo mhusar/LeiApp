@@ -34,6 +34,8 @@
     <entry key="AuthorEditPage.createHeader">Create author</entry>
     <entry key="AuthorIndexPage.header">Authors</entry>
     <entry key="AuthorIndexPage.create">Create author</entry>
+    <entry key="EditableAuthorIndexPage.create">Create author</entry>
+    <entry key="EditableAuthorIndexPage.header">Authors</entry>
     <entry key="ExceptionErrorPage.message">An exception occurred inside the persistence layer.</entry>
     <entry key="ExceptionErrorPage.header">Action not possible</entry>
     <entry key="ExceptionErrorPage.toHomepage">Got to Dashboard</entry>
