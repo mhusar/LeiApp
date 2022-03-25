@@ -72,6 +72,7 @@ public class AuthorName extends DatedEntity implements Serializable {
      *
      * @return Primary key of an author name.
      */
+    @SuppressWarnings("unused")
     public Integer getId() {
         return id;
     }
