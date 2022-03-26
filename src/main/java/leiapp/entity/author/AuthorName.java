@@ -2,6 +2,7 @@ package leiapp.entity.author;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.author.constraint.AuthorNameConstraint;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -15,6 +16,7 @@ import java.util.UUID;
 /**
  * Represents an alternative name of an author.
  */
+@AuthorNameConstraint
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "author_name")

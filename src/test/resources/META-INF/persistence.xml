@@ -21,6 +21,7 @@
             <property name="hibernate.dialect" value="${db.dialect.test}"/>
             <property name="hibernate.hbm2ddl.auto" value="${db.hbm2ddl.auto.test}"/>
             <property name="hibernate.jdbc.batch_size" value="25"/>
+            <property name="hibernate.jdbc.time_zone" value="UTC"/>
             <property name="hibernate.order_inserts" value="true"/>
             <property name="hibernate.order_updates" value="true"/>
             <property name="hibernate.jdbc.batch_versioned_data" value="true"/>
