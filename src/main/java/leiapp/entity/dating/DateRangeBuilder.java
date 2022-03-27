@@ -1,0 +1,129 @@
+package leiapp.entity.dating;
+
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
+import java.util.Date;
+
+/**
+ * A builder class for date ranges.
+ */
+public class DateRangeBuilder {
+    /**
+     * A data range with a start and an end date.
+     */
+    public static class DateRange {
+        /**
+         * Start date
+         */
+        public Date startDate;
+
+        /**
+         * End date.
+         */
+        public Date endDate;
+
+        /**
+         * Creates a DateRange.
+         *
+         * @param startDate start date
+         * @param endDate end date
+         */
+        public DateRange(Date startDate, Date endDate) {
+            this.startDate = startDate;
+            this.endDate = endDate;
+        }
+    }
+
+    /**
+     * Creates a date range from two date strings.
+     *
+     * @param startDateString start date string
+     * @param endDateString end date string
+     * @return A range of dates.
+     */
+    private static DateRange toDateRange(String startDateString, String endDateString) {
+        DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME.withZone(ZoneId.of("UTC"));
+        TemporalAccessor startAccessor = formatter.parse(startDateString);
+        TemporalAccessor endAccessor = formatter.parse(endDateString);
+        Instant startInstant = Instant.from(startAccessor);
+        Instant endInstant = Instant.from(endAccessor);
+
+        return new DateRange(Date.from(startInstant), Date.from(endInstant));
+    }
+
+    /**
+     * Creates a date range for modifier CENTURY_CIRCA.
+     *
+     * @param century a century
+     * @return A date range.
+     */
+    public static DateRange createCircaCenturyDateRange(Integer century) {
+        String startDateString = String.format("%d01-01-01T00:00:00", century - 1);
+        String endDateString = String.format("%d00-12-31T23:59:59", century);
+
+        return toDateRange(startDateString, endDateString);
+    }
+
+    /**
+     * Creates a date range for modifier CENTURY_EXACT.
+     *
+     * @param century a century
+     * @return A date range.
+     */
+    public static DateRange createExactCenturyDateRange(Integer century) {
+        String startDateString = String.format("%d01-01-01T00:00:00", century - 1);
+        String endDateString = String.format("%d00-12-31T23:59:59", century);
+
+        return toDateRange(startDateString, endDateString);
+    }
+
+    /**
+     * Creates a date range for modifier YEAR_CIRCA.
+     *
+     * @param year a year
+     * @return A date range.
+     */
+    private static DateRange createCircaYearDateRange(Integer year) {
+        String startDateString = String.format("%d-01-01T00:00:00", year);
+        String endDateString = String.format("%d-12-31T23:59:59", year);
+
+        return toDateRange(startDateString, endDateString);
+    }
+
+    /**
+     * Creates a date range for modifier YEAR_EXACT.
+     *
+     * @param year a year
+     * @return A date range.
+     */
+    public static DateRange createExactYearDateRange(Integer year) {
+        String startDateString = String.format("%d-01-01T00:00:00", year);
+        String endDateString = String.format("%d-12-31T23:59:59", year);
+
+        return toDateRange(startDateString, endDateString);
+    }
+
+    /**
+     * Creates a date range.
+     *
+     * @param modifier a modifier
+     * @param number a number for a year or century
+     * @return A range of dates.
+     */
+    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number) {
+        switch(modifier) {
+            case CENTURY_CIRCA:
+                return createCircaCenturyDateRange(number);
+            case CENTURY_EXACT:
+                return createExactCenturyDateRange(number);
+            case YEAR_CIRCA:
+                return createCircaYearDateRange(number);
+            case YEAR_EXACT:
+                return createExactYearDateRange(number);
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+}
