@@ -106,24 +106,41 @@ public class DateRangeBuilder {
     }
 
     /**
-     * Creates a date range.
+     * Creates a date range from one dating.
      *
-     * @param modifier a modifier
-     * @param number a number for a year or century
+     * @param startModifier a modifier
+     * @param startNumber a number for a year or century
      * @return A range of dates.
      */
-    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number) {
-        switch(modifier) {
+    public static DateRange createDateRange(DatingModifier.Modifier startModifier, Integer startNumber) {
+        switch(startModifier) {
             case CENTURY_CIRCA:
-                return createCircaCenturyDateRange(number);
+                return createCircaCenturyDateRange(startNumber);
             case CENTURY_EXACT:
-                return createExactCenturyDateRange(number);
+                return createExactCenturyDateRange(startNumber);
             case YEAR_CIRCA:
-                return createCircaYearDateRange(number);
+                return createCircaYearDateRange(startNumber);
             case YEAR_EXACT:
-                return createExactYearDateRange(number);
+                return createExactYearDateRange(startNumber);
             default:
                 throw new IllegalArgumentException();
         }
+    }
+
+    /**
+     * Creates a date range from two datings.
+     *
+     * @param startModifier a modifier
+     * @param startNumber a number for a year or century
+     * @param endModifier a modifier
+     * @param endNumber a number for a year or century
+     * @return A range of dates.
+     */
+    public static DateRange createDateRange(DatingModifier.Modifier startModifier, Integer startNumber,
+                                            DatingModifier.Modifier endModifier, Integer endNumber) {
+        DateRange startDateRange = createDateRange(startModifier, startNumber);
+        DateRange endDateRange = createDateRange(endModifier, endNumber);
+
+        return new DateRange(startDateRange.startDate, endDateRange.endDate);
     }
 }
