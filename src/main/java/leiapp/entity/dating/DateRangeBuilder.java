@@ -60,8 +60,8 @@ public class DateRangeBuilder {
      * @return A date range.
      */
     public static DateRange createCircaCenturyDateRange(Integer century) {
-        String startDateString = String.format("%d01-01-01T00:00:00", century - 1);
-        String endDateString = String.format("%d00-12-31T23:59:59", century);
+        String startDateString = String.format("%d-01-01T00:00:00", (century * 100) - 25);
+        String endDateString = String.format("%d-12-31T23:59:59", (century * 100) + 25);
 
         return toDateRange(startDateString, endDateString);
     }
@@ -99,8 +99,8 @@ public class DateRangeBuilder {
      * @return A date range.
      */
     public static DateRange createExactYearDateRange(Integer year) {
-        String startDateString = String.format("%d-01-01T00:00:00", year);
-        String endDateString = String.format("%d-12-31T23:59:59", year);
+        String startDateString = String.format("%d-01-01T00:00:00", year - 5);
+        String endDateString = String.format("%d-12-31T23:59:59", year + 5);
 
         return toDateRange(startDateString, endDateString);
     }
