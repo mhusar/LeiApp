@@ -1,5 +1,6 @@
 package leiapp.entity.dating;
 
+import com.sun.istack.Nullable;
 import leiapp.util.RomanNumber;
 
 import java.util.HashMap;
@@ -55,23 +56,6 @@ public class DateStringBuilder {
      */
     private static String createYearString(DatingModifier.Modifier modifier, Integer year) {
         return String.format(modifierStringMap.get(modifier), year);
-    }
-
-    /**
-     * Creates a date string.
-     *
-     * @param modifier a modifier
-     * @param number a number for a year or century
-     * @return A date string.
-     */
-    public static String createString(DatingModifier.Modifier modifier, Integer number) {
-        if (modifier.name().startsWith("CENTURY")) {
-            return createCenturyString(modifier, number);
-        } else if (modifier.name().startsWith("YEAR")) {
-            return createYearString(modifier, number);
-        }
-
-        throw new IllegalArgumentException();
     }
 
     /**
@@ -135,6 +119,23 @@ public class DateStringBuilder {
      * Creates a date string.
      *
      * @param modifier a modifier
+     * @param number a number for a year or century
+     * @return A date string.
+     */
+    public static String createString(DatingModifier.Modifier modifier, Integer number) {
+        if (modifier.name().startsWith("CENTURY")) {
+            return createCenturyString(modifier, number);
+        } else if (modifier.name().startsWith("YEAR")) {
+            return createYearString(modifier, number);
+        }
+
+        throw new IllegalArgumentException();
+    }
+
+    /**
+     * Creates a date string.
+     *
+     * @param modifier a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
      * @param century a number for a century
      * @return A date string.
@@ -152,5 +153,44 @@ public class DateStringBuilder {
         }
 
         throw new IllegalArgumentException();
+    }
+
+    /**
+     * Creates a date string.
+     *
+     * @param startModifier a modifier
+     * @param startOrdinalNumber an ordinal number for countable parts of a century (nullable)
+     * @param startNumber a number for a year or century
+     * @param endModifier a modifier
+     * @param endOrdinalNumber an ordinal number for countable parts of a century (nullable)
+     * @param endNumber a number for a year or century
+     * @return A date string.
+     */
+    public static String createString(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
+                                      Integer startNumber, @Nullable DatingModifier.Modifier endModifier,
+                                      Integer endOrdinalNumber, Integer endNumber) {
+        String startDateString, endDateString;
+
+        if (startModifier == CENTURY_EXACT && endModifier == CENTURY_EXACT) {
+            return String.format("secc. %s-%s", RomanNumber.toRoman(startNumber), RomanNumber.toRoman(endNumber));
+        }
+
+        if (startOrdinalNumber != null) {
+            startDateString = createString(startModifier, startOrdinalNumber, startNumber);
+        } else {
+            startDateString = createString(startModifier, startNumber);
+        }
+
+        if (endOrdinalNumber != null) {
+            endDateString = createString(endModifier, endOrdinalNumber, endNumber);
+        } else {
+            endDateString = createString(endModifier, endNumber);
+        }
+
+        if (startDateString.contains(" ") || endDateString.contains(" ")) {
+            return String.format("%s - %s", startDateString, endDateString);
+        } else {
+            return String.format("%s-%s", startDateString, endDateString);
+        }
     }
 }

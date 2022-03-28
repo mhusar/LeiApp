@@ -1,5 +1,7 @@
 package leiapp.entity.dating;
 
+import com.sun.istack.Nullable;
+
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -70,46 +72,95 @@ public class DateRangeBuilder {
     /**
      * Creates a date range from one dating.
      *
-     * @param startModifier a modifier
-     * @param startNumber a number for a year or century
+     * @param modifier a modifier
+     * @param number a number for a year or century
      * @return A range of dates.
      */
-    public static DateRange createDateRange(DatingModifier.Modifier startModifier, Integer startNumber) {
-        switch(startModifier) {
+    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number) {
+        switch(modifier) {
             case CENTURY_AFTER:
-                return createDateRange((startNumber * 100) + 1, (startNumber * 100) + 50);
+                return createDateRange((number * 100) + 1, (number * 100) + 50);
             case CENTURY_BEFORE:
-                return createDateRange(((startNumber - 1) * 100) - 49, (startNumber - 1) * 100);
+                return createDateRange(((number - 1) * 100) - 49, (number - 1) * 100);
             case CENTURY_CIRCA:
-                return createDateRange(((startNumber - 1) * 100) - 24, (startNumber * 100) + 25);
+                return createDateRange(((number - 1) * 100) - 24, (number * 100) + 25);
+            case CENTURY_END:
+                return createDateRange((number * 100) - 4, number * 100);
             case CENTURY_EXACT:
-                return createDateRange(((startNumber - 1) * 100) + 1, startNumber * 100);
+                return createDateRange(((number - 1) * 100) + 1, number * 100);
+            case CENTURY_FIRST_DECADES:
+                return createDateRange(((number - 1) * 100) + 1, ((number - 1) * 100) + 30);
+            case CENTURY_LAST_DECADES:
+                return createDateRange((number * 100) - 29, number * 100);
+            case CENTURY_START:
+                return createDateRange(((number - 1) * 100) + 1, ((number - 1) * 100) + 5);
             case YEAR_AFTER:
-                return createDateRange(startNumber + 5, startNumber + 1);
+                return createDateRange(number + 5, number + 1);
             case YEAR_BEFORE:
-                return createDateRange(startNumber - 5, startNumber - 1);
+                return createDateRange(number - 5, number - 1);
             case YEAR_CIRCA:
-                return createDateRange(startNumber - 5, startNumber + 5);
+                return createDateRange(number - 5, number + 5);
             case YEAR_EXACT:
-                return createDateRange(startNumber, startNumber);
+                return createDateRange(number, number);
             default:
                 throw new IllegalArgumentException();
         }
     }
 
     /**
+     * Creates a date range from one dating.
+     *
+     * @param modifier a modifier
+     * @param ordinalNumber an ordinal number for countable parts of a century
+     * @param century a number for a century
+     * @return A range of dates.
+     */
+    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer century) {
+        switch (modifier) {
+            case CENTURY_DECADE:
+                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 10,
+                        ((century - 1) * 100) + ordinalNumber * 10);
+            case CENTURY_DOUBLE_DECADE:
+                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 20,
+                        ((century - 1) * 100) + ordinalNumber * 20);
+            case CENTURY_HALF:
+                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 50,
+                        ((century - 1) * 100) + ordinalNumber * 50);
+            case CENTURY_QUARTER:
+                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 25,
+                        ((century - 1) * 100) + ordinalNumber * 25);
+        }
+
+        throw new IllegalArgumentException();
+    }
+
+    /**
      * Creates a date range from two datings.
      *
      * @param startModifier a modifier
+     * @param startOrdinalNumber an ordinal number (nullable)
      * @param startNumber a number for a year or century
      * @param endModifier a modifier
+     * @param endOrdinalNumber an ordinal number (nullable)
      * @param endNumber a number for a year or century
      * @return A range of dates.
      */
-    public static DateRange createDateRange(DatingModifier.Modifier startModifier, Integer startNumber,
-                                            DatingModifier.Modifier endModifier, Integer endNumber) {
-        DateRange startDateRange = createDateRange(startModifier, startNumber);
-        DateRange endDateRange = createDateRange(endModifier, endNumber);
+    public static DateRange createDateRange(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
+                                            Integer startNumber, DatingModifier.Modifier endModifier,
+                                            @Nullable Integer endOrdinalNumber, Integer endNumber) {
+        DateRange startDateRange, endDateRange;
+
+        if (startOrdinalNumber != null) {
+            startDateRange = createDateRange(startModifier, startOrdinalNumber, startNumber);
+        } else {
+            startDateRange = createDateRange(startModifier, startNumber);
+        }
+
+        if (endOrdinalNumber != null) {
+            endDateRange = createDateRange(endModifier, endOrdinalNumber, endNumber);
+        } else {
+            endDateRange = createDateRange(endModifier, endNumber);
+        }
 
         return new DateRange(startDateRange.startDate, endDateRange.endDate);
     }
