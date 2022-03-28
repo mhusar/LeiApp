@@ -81,7 +81,7 @@ public class Dating {
     /**
      * Start base order for datings.
      */
-    @Column(name = "start_base_order")
+    @Column(name = "start_base_order", nullable = false)
     private Integer startBaseOrder;
 
     /**
