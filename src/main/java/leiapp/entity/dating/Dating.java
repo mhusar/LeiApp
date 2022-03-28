@@ -67,6 +67,12 @@ public class Dating {
     private Integer endNumber;
 
     /**
+     * End ordinal number.
+     */
+    @Column(name = "end_ordinal_number")
+    private Integer endOrdinalNumber;
+
+    /**
      * Start date.
      */
     @Column(name = "start_date", nullable = false)
@@ -91,6 +97,12 @@ public class Dating {
      */
     @Column(name = "start_number", nullable = false)
     private Integer startNumber;
+
+    /**
+     * Start ordinal number.
+     */
+    @Column(name = "start_ordinal_number")
+    private Integer startOrdinalNumber;
 
     /**
      * Creates an instance of a dating.
@@ -230,6 +242,24 @@ public class Dating {
     }
 
     /**
+     * Returns the end ordinal number.
+     *
+     * @return An integer or null.
+     */
+    public Integer getEndOrdinalNumber() {
+        return endOrdinalNumber;
+    }
+
+    /**
+     * Sets the end ordinal number.
+     *
+     * @param endOrdinalNumber end ordinal number
+     */
+    public void setEndOrdinalNumber(Integer endOrdinalNumber) {
+        this.endOrdinalNumber = endOrdinalNumber;
+    }
+
+    /**
      * Returns the start date.
      *
      * @return A date.
@@ -295,10 +325,28 @@ public class Dating {
     /**
      * Sets the start number.
      *
-     * @param startNumber an integer
+     * @param startNumber start number
      */
     public void setStartNumber(Integer startNumber) {
         this.startNumber = startNumber;
+    }
+
+    /**
+     * Returns the start ordinal number.
+     *
+     * @return An integer.
+     */
+    public Integer getStartOrdinalNumber() {
+        return startOrdinalNumber;
+    }
+
+    /**
+     * Sets the start ordinal number.
+     *
+     * @param startOrdinalNumber start ordinal number
+     */
+    public void setStartOrdinalNumber(Integer startOrdinalNumber) {
+        this.startOrdinalNumber = startOrdinalNumber;
     }
 
     /**
