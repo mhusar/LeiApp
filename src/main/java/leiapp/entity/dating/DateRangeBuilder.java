@@ -54,105 +54,15 @@ public class DateRangeBuilder {
     }
 
     /**
-     * Creates a date range for modifier CENTURY_AFTER.
+     * Creates a date range.
      *
-     * @param century a century
+     * @param startYear start year
+     * @param endYear end year
      * @return A date range.
      */
-    public static DateRange createAfterCenturyDateRange(Integer century) {
-        String startDateString = String.format("%d-01-01T00:00:00", (century * 100) + 1);
-        String endDateString = String.format("%d-12-31T23:59:59", (century * 100) + 50);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier CENTURY_BEFORE.
-     *
-     * @param century a century
-     * @return A date range.
-     */
-    public static DateRange createBeforeCenturyDateRange(Integer century) {
-        String startDateString = String.format("%d-01-01T00:00:00", ((century - 1) * 100) - 49);
-        String endDateString = String.format("%d-12-31T23:59:59", (century - 1) * 100);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier CENTURY_CIRCA.
-     *
-     * @param century a century
-     * @return A date range.
-     */
-    public static DateRange createCircaCenturyDateRange(Integer century) {
-        String startDateString = String.format("%d-01-01T00:00:00", ((century - 1) * 100) - 24);
-        String endDateString = String.format("%d-12-31T23:59:59", (century * 100) + 25);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier CENTURY_EXACT.
-     *
-     * @param century a century
-     * @return A date range.
-     */
-    public static DateRange createExactCenturyDateRange(Integer century) {
-        String startDateString = String.format("%d-01-01-01T00:00:00", ((century - 1) * 100) + 1);
-        String endDateString = String.format("%d-12-31T23:59:59", century * 100);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier YEAR_AFTER.
-     *
-     * @param year a year
-     * @return A date range.
-     */
-    private static DateRange createAfterYearDateRange(Integer year) {
-        String startDateString = String.format("%d-01-01T00:00:00", year + 5);
-        String endDateString = String.format("%d-12-31T23:59:59", year + 1);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier YEAR_BEFORE.
-     *
-     * @param year a year
-     * @return A date range.
-     */
-    private static DateRange createBeforeYearDateRange(Integer year) {
-        String startDateString = String.format("%d-01-01T00:00:00", year - 5);
-        String endDateString = String.format("%d-12-31T23:59:59", year - 1);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier YEAR_CIRCA.
-     *
-     * @param year a year
-     * @return A date range.
-     */
-    private static DateRange createCircaYearDateRange(Integer year) {
-        String startDateString = String.format("%d-01-01T00:00:00", year - 5);
-        String endDateString = String.format("%d-12-31T23:59:59", year + 5);
-
-        return toDateRange(startDateString, endDateString);
-    }
-
-    /**
-     * Creates a date range for modifier YEAR_EXACT.
-     *
-     * @param year a year
-     * @return A date range.
-     */
-    public static DateRange createExactYearDateRange(Integer year) {
-        String startDateString = String.format("%d-01-01T00:00:00", year);
-        String endDateString = String.format("%d-12-31T23:59:59", year);
+    public static DateRange createDateRange(Integer startYear, Integer endYear) {
+        String startDateString = String.format("%d-01-01T00:00:00", startYear);
+        String endDateString = String.format("%d-12-31T23:59:59", endYear);
 
         return toDateRange(startDateString, endDateString);
     }
@@ -167,21 +77,21 @@ public class DateRangeBuilder {
     public static DateRange createDateRange(DatingModifier.Modifier startModifier, Integer startNumber) {
         switch(startModifier) {
             case CENTURY_AFTER:
-                return createAfterCenturyDateRange(startNumber);
+                return createDateRange((startNumber * 100) + 1, (startNumber * 100) + 50);
             case CENTURY_BEFORE:
-                return createBeforeCenturyDateRange(startNumber);
+                return createDateRange(((startNumber - 1) * 100) - 49, (startNumber - 1) * 100);
             case CENTURY_CIRCA:
-                return createCircaCenturyDateRange(startNumber);
+                return createDateRange(((startNumber - 1) * 100) - 24, (startNumber * 100) + 25);
             case CENTURY_EXACT:
-                return createExactCenturyDateRange(startNumber);
+                return createDateRange(((startNumber - 1) * 100) + 1, startNumber * 100);
             case YEAR_AFTER:
-                return createAfterYearDateRange(startNumber);
+                return createDateRange(startNumber + 5, startNumber + 1);
             case YEAR_BEFORE:
-                return createBeforeYearDateRange(startNumber);
+                return createDateRange(startNumber - 5, startNumber - 1);
             case YEAR_CIRCA:
-                return createCircaYearDateRange(startNumber);
+                return createDateRange(startNumber - 5, startNumber + 5);
             case YEAR_EXACT:
-                return createExactYearDateRange(startNumber);
+                return createDateRange(startNumber, startNumber);
             default:
                 throw new IllegalArgumentException();
         }
