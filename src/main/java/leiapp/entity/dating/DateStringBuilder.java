@@ -137,19 +137,19 @@ public class DateStringBuilder {
      *
      * @param modifier a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
-     * @param century a number for a century
+     * @param number a number for a century
      * @return A date string.
      */
-    public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer century) {
+    public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         switch (modifier) {
             case CENTURY_DECADE:
-                return createDecadeString(ordinalNumber, century);
+                return createDecadeString(ordinalNumber, number);
             case CENTURY_DOUBLE_DECADE:
-                return createDoubleDecadeString(ordinalNumber, century);
+                return createDoubleDecadeString(ordinalNumber, number);
             case CENTURY_HALF:
-                return createHalfCenturyString(ordinalNumber, century);
+                return createHalfCenturyString(ordinalNumber, number);
             case CENTURY_QUARTER:
-                return createQuarterCenturyString(ordinalNumber, century);
+                return createQuarterCenturyString(ordinalNumber, number);
         }
 
         throw new IllegalArgumentException();

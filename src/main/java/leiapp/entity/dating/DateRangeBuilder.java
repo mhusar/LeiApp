@@ -102,9 +102,9 @@ public class DateRangeBuilder {
                 return createDateRange(number - 5, number + 5);
             case YEAR_EXACT:
                 return createDateRange(number, number);
-            default:
-                throw new IllegalArgumentException();
         }
+
+        throw new IllegalArgumentException();
     }
 
     /**
@@ -112,23 +112,23 @@ public class DateRangeBuilder {
      *
      * @param modifier a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
-     * @param century a number for a century
+     * @param number a number for a century
      * @return A range of dates.
      */
-    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer century) {
+    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         switch (modifier) {
             case CENTURY_DECADE:
-                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 10,
-                        ((century - 1) * 100) + ordinalNumber * 10);
+                return createDateRange(((number - 1) * 100) + 1 + (ordinalNumber - 1) * 10,
+                        ((number - 1) * 100) + ordinalNumber * 10);
             case CENTURY_DOUBLE_DECADE:
-                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 20,
-                        ((century - 1) * 100) + ordinalNumber * 20);
+                return createDateRange(((number - 1) * 100) + 1 + (ordinalNumber - 1) * 20,
+                        ((number - 1) * 100) + ordinalNumber * 20);
             case CENTURY_HALF:
-                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 50,
-                        ((century - 1) * 100) + ordinalNumber * 50);
+                return createDateRange(((number - 1) * 100) + 1 + (ordinalNumber - 1) * 50,
+                        ((number - 1) * 100) + ordinalNumber * 50);
             case CENTURY_QUARTER:
-                return createDateRange(((century - 1) * 100) + 1 + (ordinalNumber - 1) * 25,
-                        ((century - 1) * 100) + ordinalNumber * 25);
+                return createDateRange(((number - 1) * 100) + 1 + (ordinalNumber - 1) * 25,
+                        ((number - 1) * 100) + ordinalNumber * 25);
         }
 
         throw new IllegalArgumentException();
