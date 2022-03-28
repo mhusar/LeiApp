@@ -17,8 +17,12 @@ public class DateStringBuilder {
     private static final Map<DatingModifier.Modifier, String> modifierStringMap = new HashMap<>();
 
     static {
+        modifierStringMap.put(CENTURY_AFTER, "dopo sec. %s");
+        modifierStringMap.put(CENTURY_BEFORE, "ante sec. %s");
         modifierStringMap.put(CENTURY_CIRCA, "sec. %s ca.");
         modifierStringMap.put(CENTURY_EXACT, "sec. %s");
+        modifierStringMap.put(YEAR_AFTER, "dopo %d");
+        modifierStringMap.put(YEAR_BEFORE, "ante %d");
         modifierStringMap.put(YEAR_CIRCA, "%d ca.");
         modifierStringMap.put(YEAR_EXACT, "%d");
     }
