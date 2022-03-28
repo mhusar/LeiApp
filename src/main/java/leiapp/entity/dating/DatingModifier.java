@@ -13,9 +13,74 @@ public class DatingModifier {
     private final static List<String> modifiers = new ArrayList<>();
 
     /**
-     * 1984
+     * Dopo sec. XX.
      */
-    public static final String YEAR_EXACT = "YEAR_EXACT";
+    public static final String CENTURY_AFTER = "CENTURY_AFTER";
+
+    /**
+     * Ante sec. XX.
+     */
+    public static final String CENTURY_BEFORE = "CENTURY_BEFORE";
+
+    /**
+     * Sec. XX ca.
+     */
+    public static final String CENTURY_CIRCA = "CENTURY_CIRCA";
+
+    /**
+     * Primo decennio sec. XX.
+     */
+    public static final String CENTURY_DECADE = "CENTURY_DECADE";
+
+    /**
+     * Primo ventennio sec. XX.
+     */
+    public static final String CENTURY_DOUBLE_DECADE = "CENTURY_DOUBLE_DECADE";
+
+    /**
+     * Fine sec. XX.
+     */
+    public static final String CENTURY_END = "CENTURY_END";
+
+    /**
+     * Sec. XX.
+     */
+    public static final String CENTURY_EXACT = "CENTURY_EXACT";
+
+    /**
+     * Primi decenni sec. XX.
+     */
+    public static final String CENTURY_FIRST_DECADES = "CENTURY_FIRST_DECADES";
+
+    /**
+     * Prima metà sec. XX.
+     */
+    public static final String CENTURY_HALF = "CENTURY_HALF";
+
+    /**
+     * Ultimi decenni sec. XX.
+     */
+    public static final String CENTURY_LAST_DECADES = "CENTURY_LAST_DECADES";
+
+    /**
+     * Primo quarto sec. XX.
+     */
+    public static final String CENTURY_QUARTER = "CENTURY_QUARTER";
+
+    /**
+     * Inizio sec. XX.
+     */
+    public static final String CENTURY_START = "CENTURY_START";
+
+    /**
+     * Dopo 1984.
+     */
+    public static final String YEAR_AFTER = "YEAR_AFTER";
+
+    /**
+     * Ante 1984.
+     */
+    public static final String YEAR_BEFORE = "YEAR_BEFORE";
 
     /**
      * 1984 ca.
@@ -23,15 +88,11 @@ public class DatingModifier {
     public static final String YEAR_CIRCA = "YEAR_CIRCA";
 
     /**
-     * sec. XX
+     * 1984.
      */
-    public static final String CENTURY_EXACT = "CENTURY_EXACT";
+    public static final String YEAR_EXACT = "YEAR_EXACT";
 
-    /**
-     * sec. XX ca.
-     */
-    public static final String CENTURY_CIRCA = "CENTURY_CIRCA";
-
+    // TODO: Set correct order
     static {
         modifiers.add(YEAR_EXACT);
         modifiers.add(YEAR_CIRCA);
@@ -43,9 +104,9 @@ public class DatingModifier {
      * Available modifiers for datings.
      */
     public enum Modifier {
-        YEAR_EXACT, YEAR_CIRCA, YEAR_BEFORE, YEAR_AFTER,
-        CENTURY_EXACT, CENTURY_CIRCA, CENTURY_BEFORE, CENTURY_AFTER, CENTURY_START, CENTURY_END, CENTURY_FIRST_DECADES,
-        CENTURY_LAST_DECADES, CENTURY_DECADE, CENTURY_QUARTER, CENTURY_HALF, CENTURY_TWO_DECADES
+        CENTURY_AFTER, CENTURY_BEFORE, CENTURY_CIRCA, CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT,
+        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_QUARTER, CENTURY_START,
+        YEAR_AFTER, YEAR_BEFORE, YEAR_CIRCA, YEAR_EXACT
     }
 
     /**
