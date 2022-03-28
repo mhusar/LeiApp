@@ -20,7 +20,15 @@ public class DateStringBuilder {
         modifierStringMap.put(CENTURY_AFTER, "dopo sec. %s");
         modifierStringMap.put(CENTURY_BEFORE, "ante sec. %s");
         modifierStringMap.put(CENTURY_CIRCA, "sec. %s ca.");
+        modifierStringMap.put(CENTURY_DECADE, "%s decennio sec. %s");
+        modifierStringMap.put(CENTURY_DOUBLE_DECADE, "%s ventennio sec. %s");
+        modifierStringMap.put(CENTURY_END, "fine sec. %s");
+        modifierStringMap.put(CENTURY_FIRST_DECADES, "primi decenni sec. %s");
         modifierStringMap.put(CENTURY_EXACT, "sec. %s");
+        modifierStringMap.put(CENTURY_HALF, "%s metà sec. %s");
+        modifierStringMap.put(CENTURY_LAST_DECADES, "ultimi decenni sec. %s");
+        modifierStringMap.put(CENTURY_QUARTER, "%s quarto sec. %s");
+        modifierStringMap.put(CENTURY_START, "inizio sec. %s");
         modifierStringMap.put(YEAR_AFTER, "dopo %d");
         modifierStringMap.put(YEAR_BEFORE, "ante %d");
         modifierStringMap.put(YEAR_CIRCA, "%d ca.");
@@ -61,6 +69,86 @@ public class DateStringBuilder {
             return createCenturyString(modifier, number);
         } else if (modifier.name().startsWith("YEAR")) {
             return createYearString(modifier, number);
+        }
+
+        throw new IllegalArgumentException();
+    }
+
+    /**
+     * Creates a date string for a decade of a century.
+     *
+     * @param ordinalNumber an ordinal number for a decade
+     * @param century a number for a century
+     * @return A date string.
+     */
+    public static String createDecadeString(Integer ordinalNumber, Integer century) {
+        String[] ordinalStings = {"primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo",
+                "penultimo", "ultimo"};
+        String ordinalString = ordinalStings[ordinalNumber - 1];
+
+        return String.format(modifierStringMap.get(CENTURY_DECADE), ordinalString, RomanNumber.toRoman(century));
+    }
+
+    /**
+     * Creates a date string for a double-decade of a century.
+     *
+     * @param ordinalNumber an ordinal number for a double-decade
+     * @param century a number for a century
+     * @return A date string.
+     */
+    public static String createDoubleDecadeString(Integer ordinalNumber, Integer century) {
+        String[] ordinalStings = {"primo", "secondo", "terzo", "penultimo", "ultimo"};
+        String ordinalString = ordinalStings[ordinalNumber - 1];
+
+        return String.format(modifierStringMap.get(CENTURY_DOUBLE_DECADE), ordinalString, RomanNumber.toRoman(century));
+    }
+
+    /**
+     * Creates a date string for a half of a century.
+     *
+     * @param ordinalNumber an ordinal number for a half of a century
+     * @param century a number for a century
+     * @return A date string.
+     */
+    public static String createHalfCenturyString(Integer ordinalNumber, Integer century) {
+        String[] ordinalStings = {"prima", "seconda"};
+
+        String ordinalString = ordinalStings[ordinalNumber - 1];
+        return String.format(modifierStringMap.get(CENTURY_HALF), ordinalString, RomanNumber.toRoman(century));
+    }
+
+    /**
+     * Creates a date string for a quarter of a century.
+     *
+     * @param ordinalNumber an ordinal number for a quarter of a century
+     * @param century a number for a century
+     * @return A date string.
+     */
+    public static String createQuarterCenturyString(Integer ordinalNumber, Integer century) {
+        String[] ordinalStings = {"primo", "secondo", "terzo", "ultimo"};
+
+        String ordinalString = ordinalStings[ordinalNumber - 1];
+        return String.format(modifierStringMap.get(CENTURY_QUARTER), ordinalString, RomanNumber.toRoman(century));
+    }
+
+    /**
+     * Creates a date string.
+     *
+     * @param modifier a modifier
+     * @param ordinalNumber an ordinal number for countable parts of a century
+     * @param century a number for a century
+     * @return A date string.
+     */
+    public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer century) {
+        switch (modifier) {
+            case CENTURY_DECADE:
+                return createDecadeString(ordinalNumber, century);
+            case CENTURY_DOUBLE_DECADE:
+                return createDoubleDecadeString(ordinalNumber, century);
+            case CENTURY_HALF:
+                return createHalfCenturyString(ordinalNumber, century);
+            case CENTURY_QUARTER:
+                return createQuarterCenturyString(ordinalNumber, century);
         }
 
         throw new IllegalArgumentException();
