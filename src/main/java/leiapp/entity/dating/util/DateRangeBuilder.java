@@ -103,7 +103,7 @@ public class DateRangeBuilder {
             case CENTURY_START:
                 return createDateRange(((number - 1) * 100) + 1, ((number - 1) * 100) + 5);
             case YEAR_AFTER:
-                return createDateRange(number + 5, number + 1);
+                return createDateRange(number + 1, number + 5);
             case YEAR_BEFORE:
                 return createDateRange(number - 5, number - 1);
             case YEAR_CIRCA:
