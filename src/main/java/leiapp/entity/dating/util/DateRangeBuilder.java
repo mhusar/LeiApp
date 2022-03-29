@@ -116,6 +116,27 @@ public class DateRangeBuilder {
     }
 
     /**
+     * Checks if the combination of modifier and ordinal number is valid
+     *
+     * @param modifier a modifier
+     * @param ordinalNumber an ordinal number
+     * @return True or false.
+     */
+    public static boolean isOrdinalNumberValid(DatingModifier.Modifier modifier, Integer ordinalNumber) {
+        if (modifier == CENTURY_DECADE && ordinalNumber >= 1 && ordinalNumber <= 10) {
+            return true;
+        } else if (modifier == CENTURY_DOUBLE_DECADE && ordinalNumber >= 1 && ordinalNumber <= 5) {
+            return true;
+        } else if (modifier == CENTURY_HALF && ordinalNumber >= 1 && ordinalNumber <= 2) {
+            return true;
+        } else if (modifier == CENTURY_QUARTER && ordinalNumber >= 1 && ordinalNumber <= 4) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
      * Creates a date range from one dating.
      *
      * @param modifier a modifier
@@ -124,6 +145,10 @@ public class DateRangeBuilder {
      * @return A range of dates.
      */
     public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
+        if (!isOrdinalNumberValid(modifier, ordinalNumber)) {
+            throw new IllegalArgumentException();
+        }
+
         switch (modifier) {
             case CENTURY_DECADE:
                 return createDateRange(((number - 1) * 100) + 1 + (ordinalNumber - 1) * 10,
