@@ -124,6 +124,11 @@ public class DatingStringBuilder {
      * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier modifier, Integer number) {
+        if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
+                || modifier == CENTURY_QUARTER) {
+            throw new IllegalArgumentException();
+        }
+
         if (modifier.name().startsWith("CENTURY")) {
             return createCenturyString(modifier, number);
         } else if (modifier.name().startsWith("YEAR")) {

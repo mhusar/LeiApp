@@ -8,6 +8,9 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAccessor;
 
+import static leiapp.entity.dating.DatingModifier.Modifier.*;
+import static leiapp.entity.dating.DatingModifier.Modifier.CENTURY_QUARTER;
+
 /**
  * A builder class for date ranges.
  */
@@ -77,6 +80,11 @@ public class DateRangeBuilder {
      * @return A range of dates.
      */
     public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number) {
+        if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
+                || modifier == CENTURY_QUARTER) {
+            throw new IllegalArgumentException();
+        }
+
         switch(modifier) {
             case CENTURY_AFTER:
                 return createDateRange((number * 100) + 1, (number * 100) + 50);

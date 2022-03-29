@@ -2,6 +2,9 @@ package leiapp.entity.dating.util;
 
 import leiapp.entity.dating.DatingModifier;
 
+import static leiapp.entity.dating.DatingModifier.Modifier.*;
+import static leiapp.entity.dating.DatingModifier.Modifier.CENTURY_QUARTER;
+
 /**
  * A builder class for a base number (“data ordinatrice”) used for grouping/ordering.
  */
@@ -14,6 +17,11 @@ public class DatingBaseOrderBuilder {
      * @return A number.
      */
     public static Integer createNumber(DatingModifier.Modifier modifier, Integer number) {
+        if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
+                || modifier == CENTURY_QUARTER) {
+            throw new IllegalArgumentException();
+        }
+
         switch(modifier) {
             case CENTURY_AFTER:
                 return (number * 100) + 1;

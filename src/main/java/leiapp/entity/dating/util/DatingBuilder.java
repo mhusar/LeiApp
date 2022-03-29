@@ -4,6 +4,8 @@ import com.sun.istack.Nullable;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingModifier;
 
+import static leiapp.entity.dating.DatingModifier.Modifier.*;
+
 /**
  * A builder class for datings.
  */
@@ -16,6 +18,11 @@ public class DatingBuilder {
      * @return A Dating object.
      */
     public static Dating createDating(DatingModifier.Modifier startModifier, Integer startNumber) {
+        if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE || startModifier == CENTURY_HALF
+                || startModifier == CENTURY_QUARTER) {
+            throw new IllegalArgumentException();
+        }
+
         Dating dating = new Dating();
         DateRangeBuilder.DateRange dateRange = DateRangeBuilder.createDateRange(startModifier, startNumber);
         Integer startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startNumber);
