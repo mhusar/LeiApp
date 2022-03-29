@@ -125,15 +125,17 @@ public class DateRangeBuilder {
     public static boolean isOrdinalNumberValid(DatingModifier.Modifier modifier, Integer ordinalNumber) {
         if (modifier == CENTURY_DECADE && ordinalNumber >= 1 && ordinalNumber <= 10) {
             return true;
-        } else if (modifier == CENTURY_DOUBLE_DECADE && ordinalNumber >= 1 && ordinalNumber <= 5) {
-            return true;
-        } else if (modifier == CENTURY_HALF && ordinalNumber >= 1 && ordinalNumber <= 2) {
-            return true;
-        } else if (modifier == CENTURY_QUARTER && ordinalNumber >= 1 && ordinalNumber <= 4) {
-            return true;
-        } else {
-            return false;
         }
+
+        if (modifier == CENTURY_DOUBLE_DECADE && ordinalNumber >= 1 && ordinalNumber <= 5) {
+            return true;
+        }
+
+        if (modifier == CENTURY_HALF && ordinalNumber >= 1 && ordinalNumber <= 2) {
+            return true;
+        }
+
+        return modifier == CENTURY_QUARTER && ordinalNumber >= 1 && ordinalNumber <= 4;
     }
 
     /**
