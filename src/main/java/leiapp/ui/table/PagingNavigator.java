@@ -1,10 +1,12 @@
 package leiapp.ui.table;
 
+import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigation;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigationIncrementLink;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigationLink;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigator;
 import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.AbstractLink;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.list.LoopItem;
@@ -23,13 +25,19 @@ public class PagingNavigator extends AjaxPagingNavigator {
     private static final int VIEW_SIZE = 5;
 
     /**
+     * The parent container.
+     */
+    WebMarkupContainer container;
+
+    /**
      * Creates a paging navigator.
      *
      * @param id       ID of this navigator
      * @param pageable data table or data view that is paged
      */
-    public PagingNavigator(String id, IPageable pageable) {
+    public PagingNavigator(String id, IPageable pageable, WebMarkupContainer container) {
         super(id, pageable);
+        this.container = container;
     }
 
     /**
@@ -148,5 +156,11 @@ public class PagingNavigator extends AjaxPagingNavigator {
                 }
             }
         };
+    }
+
+    @Override
+    protected void onAjaxEvent(AjaxRequestTarget target) {
+        super.onAjaxEvent(target);
+        target.add(container);
     }
 }

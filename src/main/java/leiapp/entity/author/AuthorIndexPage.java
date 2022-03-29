@@ -35,7 +35,7 @@ public class AuthorIndexPage extends BasePage {
 
         WebMarkupContainer container = new WebMarkupContainer("container");
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
-        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Author> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
 
         add(new AuthorDeleteConfirmPanel(dataTable));
