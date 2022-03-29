@@ -7,7 +7,6 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAccessor;
-import java.util.Date;
 
 /**
  * A builder class for date ranges.
@@ -20,12 +19,12 @@ public class DateRangeBuilder {
         /**
          * Start date
          */
-        public Date startDate;
+        public Instant startDate;
 
         /**
          * End date.
          */
-        public Date endDate;
+        public Instant endDate;
 
         /**
          * Creates a DateRange.
@@ -33,7 +32,7 @@ public class DateRangeBuilder {
          * @param startDate start date
          * @param endDate end date
          */
-        public DateRange(Date startDate, Date endDate) {
+        public DateRange(Instant startDate, Instant endDate) {
             this.startDate = startDate;
             this.endDate = endDate;
         }
@@ -53,7 +52,7 @@ public class DateRangeBuilder {
         Instant startInstant = Instant.from(startAccessor);
         Instant endInstant = Instant.from(endAccessor);
 
-        return new DateRange(Date.from(startInstant), Date.from(endInstant));
+        return new DateRange(startInstant, endInstant);
     }
 
     /**
@@ -64,8 +63,8 @@ public class DateRangeBuilder {
      * @return A date range.
      */
     public static DateRange createDateRange(Integer startYear, Integer endYear) {
-        String startDateString = String.format("%d-01-01T00:00:00", startYear);
-        String endDateString = String.format("%d-12-31T23:59:59", endYear);
+        String startDateString = String.format("%04d-01-01T00:00:00", startYear);
+        String endDateString = String.format("%04d-12-31T23:59:59", endYear);
 
         return toDateRange(startDateString, endDateString);
     }

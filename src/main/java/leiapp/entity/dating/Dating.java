@@ -6,7 +6,7 @@ import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
-import java.util.Date;
+import java.time.Instant;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -50,8 +50,7 @@ public class Dating {
      * End date.
      */
     @Column(name = "end_date", nullable = false)
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date endDate;
+    private Instant endDate;
 
     /**
      * End modifier.
@@ -88,8 +87,7 @@ public class Dating {
      * Start date.
      */
     @Column(name = "start_date", nullable = false)
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date startDate;
+    private Instant startDate;
 
     /**
      * Start modifier.
@@ -204,7 +202,7 @@ public class Dating {
      *
      * @return A date or null.
      */
-    public Date getEndDate() {
+    public Instant getEndDate() {
         return endDate;
     }
 
@@ -213,7 +211,7 @@ public class Dating {
      *
      * @param endDate end date
      */
-    public void setEndDate(Date endDate) {
+    public void setEndDate(Instant endDate) {
         this.endDate = endDate;
     }
 
@@ -312,7 +310,7 @@ public class Dating {
      *
      * @return A date.
      */
-    public Date getStartDate() {
+    public Instant getStartDate() {
         return startDate;
     }
 
@@ -321,7 +319,7 @@ public class Dating {
      *
      * @param startDate start date
      */
-    public void setStartDate(Date startDate) {
+    public void setStartDate(Instant startDate) {
         this.startDate = startDate;
     }
 
@@ -436,13 +434,13 @@ public class Dating {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("endBaseOrder=" + endBaseOrder)
-                .add("endDate=" + endDate)
+                .add("endDate=" + endDate.toString())
                 .add("endModifier=" + endModifier)
                 .add("endModifierOrder=" + endModifierOrder)
                 .add("endNumber=" + endNumber)
                 .add("endOrdinalNumber=" + endOrdinalNumber)
                 .add("startBaseOrder=" + startBaseOrder)
-                .add("startDate=" + startDate)
+                .add("startDate=" + startDate.toString())
                 .add("startModifier=" + startModifier)
                 .add("startModifierOrder=" + startModifierOrder)
                 .add("startNumber=" + startNumber)
