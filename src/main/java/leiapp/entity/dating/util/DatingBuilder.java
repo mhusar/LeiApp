@@ -99,11 +99,11 @@ public class DatingBuilder {
         dating.setStartOrdinalNumber(startOrdinalNumber);
         dating.setStartDate(dateRange.startDate);
 
-        dating.setStartBaseOrder(endBaseOrder);
-        dating.setStartModifier(endModifier);
-        dating.setStartModifierOrder(endModifierOrder);
-        dating.setStartNumber(endNumber);
-        dating.setStartOrdinalNumber(endOrdinalNumber);
+        dating.setEndBaseOrder(endBaseOrder);
+        dating.setEndModifier(endModifier);
+        dating.setEndModifierOrder(endModifierOrder);
+        dating.setEndNumber(endNumber);
+        dating.setEndOrdinalNumber(endOrdinalNumber);
         dating.setEndDate(dateRange.endDate);
 
         return dating;
