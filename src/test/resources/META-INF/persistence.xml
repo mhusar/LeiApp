@@ -6,8 +6,9 @@
     <persistence-unit name="persistence-test-unit">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>leiapp.entity.author.Author</class>
-        <class>leiapp.user.User</class>
         <class>leiapp.entity.author.AuthorName</class>
+        <class>leiapp.entity.dating.Dating</class>
+        <class>leiapp.user.User</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <property name="hibernate.connection.driver_class" value="${db.driver.test}"/>
