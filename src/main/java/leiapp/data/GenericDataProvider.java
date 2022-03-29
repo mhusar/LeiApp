@@ -66,7 +66,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         CriteriaQuery<T> criteriaQuery = criteriaBuilder.createQuery(typeClass);
         Root<T> root = criteriaQuery.from(typeClass);
 
-        Selection<T> selection = getSelection(root);
         Map<String, Join<?, ?>> joins = CriteriaUtil.getJoins(root, typeClass);
         Expression<Boolean> restriction = getRestriction(criteriaBuilder, root, joins);
         List<Order> orderList = getOrder(criteriaBuilder, root, joins);
@@ -74,10 +73,10 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         EntityTransaction transaction = null;
 
         if (restriction == null) {
-            typedQuery = entityManager.createQuery(criteriaQuery.select(selection).orderBy(orderList))
+            typedQuery = entityManager.createQuery(criteriaQuery.select(root).orderBy(orderList))
                     .setFirstResult((int) first).setMaxResults((int) count);
         } else {
-            typedQuery = entityManager.createQuery(criteriaQuery.select(selection).where(restriction)
+            typedQuery = entityManager.createQuery(criteriaQuery.select(root).where(restriction)
                     .orderBy(orderList)).setFirstResult((int) first).setMaxResults((int) count);
         }
 
@@ -206,16 +205,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     public void updateFilter(String filter, String property) {
         this.filter = filter;
         this.property = property;
-    }
-
-    /**
-     * Return the selection for criteria queries.
-     *
-     * @param root query root referencing entities
-     * @return A selection.
-     */
-    private Selection<T> getSelection(Root<T> root) {
-        return root;
     }
 
     /**
