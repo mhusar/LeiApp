@@ -1,4 +1,6 @@
-package leiapp.entity.dating;
+package leiapp.entity.dating.util;
+
+import leiapp.entity.dating.DatingModifier;
 
 /**
  * A builder class for a base number (“data ordinatrice”) used for grouping/ordering.

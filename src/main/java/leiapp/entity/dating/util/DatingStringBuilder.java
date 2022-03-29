@@ -1,6 +1,7 @@
-package leiapp.entity.dating;
+package leiapp.entity.dating.util;
 
 import com.sun.istack.Nullable;
+import leiapp.entity.dating.DatingModifier;
 import leiapp.util.RomanNumber;
 
 import java.util.HashMap;
