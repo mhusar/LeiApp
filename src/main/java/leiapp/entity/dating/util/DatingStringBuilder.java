@@ -1,6 +1,7 @@
 package leiapp.entity.dating.util;
 
 import com.sun.istack.Nullable;
+import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingModifier;
 import leiapp.util.RomanNumber;
 
@@ -213,6 +214,23 @@ public class DatingStringBuilder {
             return String.format("%s - %s", startDateString, endDateString);
         } else {
             return String.format("%s-%s", startDateString, endDateString);
+        }
+    }
+
+    /**
+     * Creates a dating string from a dating.
+     *
+     * @param dating a dating
+     * @return A dating string.
+     */
+    public static String fromDating(Dating dating) {
+        if (dating.getEndModifier() != null  && dating.getEndNumber() != null) {
+            return createString(dating.getStartModifier(), dating.getStartOrdinalNumber(), dating.getStartNumber(),
+                    dating.getEndModifier(), dating.getEndOrdinalNumber(), dating.getEndNumber());
+        } else if (dating.getStartOrdinalNumber() != null) {
+            return createString(dating.getStartModifier(), dating.getStartOrdinalNumber(), dating.getStartNumber());
+        } else {
+            return createString(dating.getStartModifier(), dating.getStartNumber());
         }
     }
 }
