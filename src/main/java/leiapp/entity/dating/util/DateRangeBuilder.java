@@ -64,11 +64,47 @@ public class DateRangeBuilder {
      * @param endYear end year
      * @return A date range.
      */
-    public static DateRange createDateRange(Integer startYear, Integer endYear) {
+    private static DateRange createDateRange(Integer startYear, Integer endYear) {
         String startDateString = String.format("%04d-01-01T00:00:00", startYear);
         String endDateString = String.format("%04d-12-31T23:59:59", endYear);
 
         return toDateRange(startDateString, endDateString);
+    }
+
+    /**
+     * Checks if the combination of modifier and number is invalid.
+     *
+     * @param modifier a modifier
+     * @param number a number
+     * @return True or false.
+     */
+    public static boolean isNumberInvalid(DatingModifier.Modifier modifier, Integer number) {
+        if (modifier.name().startsWith("CENTURY")) {
+            return number <= 0 || number >= 22;
+        } else if (modifier.name().startsWith("YEAR")) {
+            return number <= 0 || number >= 2100;
+        }
+
+        return true;
+    }
+
+    /**
+     * Checks if the combination of modifier and ordinal number is invalid.
+     *
+     * @param modifier a modifier
+     * @param ordinalNumber an ordinal number
+     * @return True or false.
+     */
+    public static boolean isOrdinalNumberInvalid(DatingModifier.Modifier modifier, Integer ordinalNumber) {
+        if (modifier == CENTURY_DECADE && ordinalNumber >= 1 && ordinalNumber <= 10) {
+            return false;
+        } else if (modifier == CENTURY_DOUBLE_DECADE && ordinalNumber >= 1 && ordinalNumber <= 5) {
+            return false;
+        } else if (modifier == CENTURY_HALF && ordinalNumber >= 1 && ordinalNumber <= 2) {
+            return false;
+        }
+
+        return modifier != CENTURY_QUARTER || ordinalNumber < 1 || ordinalNumber > 4;
     }
 
     /**
@@ -82,6 +118,10 @@ public class DateRangeBuilder {
             throws IllegalArgumentException {
         if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
+            throw new IllegalArgumentException();
+        }
+
+        if (isNumberInvalid(modifier, number)) {
             throw new IllegalArgumentException();
         }
 
@@ -116,25 +156,6 @@ public class DateRangeBuilder {
     }
 
     /**
-     * Checks if the combination of modifier and ordinal number is valid
-     *
-     * @param modifier a modifier
-     * @param ordinalNumber an ordinal number
-     * @return True or false.
-     */
-    public static boolean isOrdinalNumberValid(DatingModifier.Modifier modifier, Integer ordinalNumber) {
-        if (modifier == CENTURY_DECADE && ordinalNumber >= 1 && ordinalNumber <= 10) {
-            return true;
-        } else if (modifier == CENTURY_DOUBLE_DECADE && ordinalNumber >= 1 && ordinalNumber <= 5) {
-            return true;
-        } else if (modifier == CENTURY_HALF && ordinalNumber >= 1 && ordinalNumber <= 2) {
-            return true;
-        }
-
-        return modifier == CENTURY_QUARTER && ordinalNumber >= 1 && ordinalNumber <= 4;
-    }
-
-    /**
      * Creates a date range from one dating.
      *
      * @param modifier a modifier
@@ -144,7 +165,7 @@ public class DateRangeBuilder {
      */
     public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number)
             throws IllegalArgumentException {
-        if (!isOrdinalNumberValid(modifier, ordinalNumber)) {
+        if (isOrdinalNumberInvalid(modifier, ordinalNumber) || isNumberInvalid(modifier, number)) {
             throw new IllegalArgumentException();
         }
 
