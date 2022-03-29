@@ -70,7 +70,26 @@ public class EditableAuthorIndexPage extends BasePage {
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.firstName")), "firstName", "firstName"));
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.lastName")), "lastName", "lastName"));
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.label")), "label", "label"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.byname1")), "byname1", "byname1"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.byname2")), "byname2", "byname2"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.dateOfBirth")), "dateOfBirth",
+                "dateOfBirth"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.placeOfBirth")), "placeOfBirth",
+                "placeOfBirth"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.dateOfDeath")), "dateOfDeath",
+                "dateOfDeath"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.placeOfDeath")), "placeOfDeath",
+                "placeOfDeath"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.link")), "link", "link"));
+        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.sources")), "sources", "sources"));
         columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isAuthor")), "isAuthor","isAuthor"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isDictionaryAuthor")), "isDictionaryAuthor",
+                "isDictionaryAuthor"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditor")), "isEditor","isEditor"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditorOfRecords")), "isEditorOfRecords",
+                "isEditorOfRecords"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isLeiAuthor")), "isLeiAuthor",
+                "isLeiAuthor"));
 
         return columns;
     }
