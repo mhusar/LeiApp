@@ -1,5 +1,6 @@
 package leiapp.ui.table;
 
+import leiapp.ui.table.column.CheckBoxPropertyColumn;
 import leiapp.util.Pair;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
@@ -60,7 +61,15 @@ public class FilterPropertyChoiceBuilder {
      * @return A DropDownChoice component.
      */
     public static <T> DropDownChoice<Pair<String, String>> fromColumns(List<? extends IColumn<T, String>> columns) {
-        return new DropDownChoice<>("filterPropertyChoice", getModel(columns), getChoices(columns),
+        List<IColumn<T, String>> filteredColumns = new ArrayList<>();
+
+        for (IColumn<T, String> column : columns) {
+            if (!(column instanceof CheckBoxPropertyColumn)) {
+                filteredColumns.add(column);
+            }
+        }
+
+        return new DropDownChoice<>("filterPropertyChoice", getModel(filteredColumns), getChoices(filteredColumns),
                 new ColumnRenderer());
     }
 
