@@ -151,6 +151,10 @@ public class DatingStringBuilder {
             throw new IllegalArgumentException();
         }
 
+        if (DatingValidator.isNumberInvalid(modifier, number)) {
+            throw new IllegalArgumentException();
+        }
+
         if (modifier.name().startsWith("CENTURY")) {
             return createCenturyString(modifier, number);
         } else if (modifier.name().startsWith("YEAR")) {
@@ -169,6 +173,15 @@ public class DatingStringBuilder {
      * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
+        if (DatingValidator.isNumberInvalid(modifier, number)) {
+            throw new IllegalArgumentException();
+        }
+
+        if (DatingValidator.isOrdinalNumberInvalid(modifier, ordinalNumber)
+                || DatingValidator.isNumberInvalid(modifier, number)) {
+            throw new IllegalArgumentException();
+        }
+
         switch (modifier) {
             case CENTURY_DECADE:
                 return createDecadeString(ordinalNumber, number);
@@ -198,6 +211,13 @@ public class DatingStringBuilder {
                                       Integer startNumber, @Nullable DatingModifier.Modifier endModifier,
                                       Integer endOrdinalNumber, Integer endNumber) {
         String startDateString, endDateString;
+
+        if (DatingValidator.isOrdinalNumberInvalid(startModifier, startOrdinalNumber)
+                || DatingValidator.isNumberInvalid(startModifier, startNumber)
+                || DatingValidator.isOrdinalNumberInvalid(endModifier, endOrdinalNumber)
+                || DatingValidator.isNumberInvalid(endModifier, endNumber)) {
+            throw new IllegalArgumentException();
+        }
 
         if (startModifier == CENTURY_EXACT && endModifier == CENTURY_EXACT) {
             return String.format("secc. %s-%s", RomanNumber.toRoman(startNumber), RomanNumber.toRoman(endNumber));

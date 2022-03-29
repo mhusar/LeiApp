@@ -22,6 +22,10 @@ public class DatingBaseOrderBuilder {
             throw new IllegalArgumentException();
         }
 
+        if (DatingValidator.isNumberInvalid(modifier, number)) {
+            throw new IllegalArgumentException();
+        }
+
         switch(modifier) {
             case CENTURY_AFTER:
                 return (number * 100) + 1;
@@ -57,6 +61,11 @@ public class DatingBaseOrderBuilder {
      * @return A number.
      */
     public static Integer createNumber(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
+        if (DatingValidator.isOrdinalNumberInvalid(modifier, ordinalNumber)
+                || DatingValidator.isNumberInvalid(modifier, number)) {
+            throw new IllegalArgumentException();
+        }
+
         switch(modifier) {
             case CENTURY_DECADE:
                 return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 10;
