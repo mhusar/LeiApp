@@ -11,7 +11,7 @@ public class DatingBaseOrderBuilder {
      * @param number a number for a year or a century
      * @return A number.
      */
-    public static Integer createBaseOrderNumber(DatingModifier.Modifier modifier, Integer number) {
+    public static Integer createNumber(DatingModifier.Modifier modifier, Integer number) {
         switch(modifier) {
             case CENTURY_AFTER:
                 return (number * 100) + 1;
@@ -46,8 +46,7 @@ public class DatingBaseOrderBuilder {
      * @param number a number for a century
      * @return A number.
      */
-    public static Integer createBaseOrderNumber(DatingModifier.Modifier modifier, Integer ordinalNumber,
-                                                Integer number) {
+    public static Integer createNumber(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         switch(modifier) {
             case CENTURY_DECADE:
                 return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 10;
