@@ -26,8 +26,8 @@ public class DatingStringBuilder {
         modifierStringMap.put(CENTURY_DECADE, "%s decennio sec. %s");
         modifierStringMap.put(CENTURY_DOUBLE_DECADE, "%s ventennio sec. %s");
         modifierStringMap.put(CENTURY_END, "fine sec. %s");
-        modifierStringMap.put(CENTURY_FIRST_DECADES, "primi decenni sec. %s");
         modifierStringMap.put(CENTURY_EXACT, "sec. %s");
+        modifierStringMap.put(CENTURY_FIRST_DECADES, "primi decenni sec. %s");
         modifierStringMap.put(CENTURY_HALF, "%s metà sec. %s");
         modifierStringMap.put(CENTURY_LAST_DECADES, "ultimi decenni sec. %s");
         modifierStringMap.put(CENTURY_QUARTER, "%s quarto sec. %s");
@@ -69,10 +69,6 @@ public class DatingStringBuilder {
      */
     private static String createDecadeString(Integer ordinalNumber, Integer century)
             throws IllegalArgumentException {
-        if (ordinalNumber < 1 || ordinalNumber > 10) {
-            throw new IllegalArgumentException();
-        }
-
         String[] ordinalStings = {"primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo",
                 "penultimo", "ultimo"};
         String ordinalString = ordinalStings[ordinalNumber - 1];
@@ -89,10 +85,6 @@ public class DatingStringBuilder {
      */
     private static String createDoubleDecadeString(Integer ordinalNumber, Integer century)
             throws IllegalArgumentException {
-        if (ordinalNumber < 1 || ordinalNumber > 5) {
-            throw new IllegalArgumentException();
-        }
-
         String[] ordinalStings = {"primo", "secondo", "terzo", "penultimo", "ultimo"};
         String ordinalString = ordinalStings[ordinalNumber - 1];
 
@@ -109,12 +101,8 @@ public class DatingStringBuilder {
     private static String createHalfCenturyString(Integer ordinalNumber, Integer century)
             throws IllegalArgumentException {
         String[] ordinalStings = {"prima", "seconda"};
-
-        if (ordinalNumber < 1 || ordinalNumber > 2) {
-            throw new IllegalArgumentException();
-        }
-
         String ordinalString = ordinalStings[ordinalNumber - 1];
+
         return String.format(modifierStringMap.get(CENTURY_HALF), ordinalString, RomanNumber.toRoman(century));
     }
 
@@ -128,12 +116,8 @@ public class DatingStringBuilder {
     private static String createQuarterCenturyString(Integer ordinalNumber, Integer century)
             throws IllegalArgumentException {
         String[] ordinalStings = {"primo", "secondo", "terzo", "ultimo"};
-
-        if (ordinalNumber < 1 || ordinalNumber > 4) {
-            throw new IllegalArgumentException();
-        }
-
         String ordinalString = ordinalStings[ordinalNumber - 1];
+
         return String.format(modifierStringMap.get(CENTURY_QUARTER), ordinalString, RomanNumber.toRoman(century));
     }
 
