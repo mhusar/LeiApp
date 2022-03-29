@@ -17,7 +17,8 @@ public class DatingBuilder {
      * @param startNumber a start number
      * @return A Dating object.
      */
-    public static Dating createDating(DatingModifier.Modifier startModifier, Integer startNumber) {
+    public static Dating createDating(DatingModifier.Modifier startModifier, Integer startNumber)
+            throws IllegalArgumentException {
         if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE || startModifier == CENTURY_HALF
                 || startModifier == CENTURY_QUARTER) {
             throw new IllegalArgumentException();
@@ -47,7 +48,7 @@ public class DatingBuilder {
      * @return A Dating object.
      */
     public static Dating createDating(DatingModifier.Modifier startModifier, Integer startOrdinalNumber,
-                                      Integer startNumber) {
+                                      Integer startNumber) throws IllegalArgumentException {
         Dating dating = new Dating();
         DateRangeBuilder.DateRange dateRange = DateRangeBuilder.createDateRange(startModifier, startOrdinalNumber,
                 startNumber);
@@ -79,7 +80,8 @@ public class DatingBuilder {
      */
     public static Dating createDating(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
                                       Integer startNumber, DatingModifier.Modifier endModifier,
-                                      @Nullable Integer endOrdinalNumber, Integer endNumber) {
+                                      @Nullable Integer endOrdinalNumber, Integer endNumber)
+            throws IllegalArgumentException {
         Dating dating = new Dating();
         DateRangeBuilder.DateRange dateRange = DateRangeBuilder.createDateRange(startModifier, startOrdinalNumber,
                 startNumber, endModifier, endOrdinalNumber, endNumber);

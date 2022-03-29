@@ -67,7 +67,8 @@ public class DatingStringBuilder {
      * @param century a number for a century
      * @return A dating string.
      */
-    private static String createDecadeString(Integer ordinalNumber, Integer century) {
+    private static String createDecadeString(Integer ordinalNumber, Integer century)
+            throws IllegalArgumentException {
         if (ordinalNumber < 1 || ordinalNumber > 10) {
             throw new IllegalArgumentException();
         }
@@ -86,7 +87,8 @@ public class DatingStringBuilder {
      * @param century a number for a century
      * @return A dating string.
      */
-    private static String createDoubleDecadeString(Integer ordinalNumber, Integer century) {
+    private static String createDoubleDecadeString(Integer ordinalNumber, Integer century)
+            throws IllegalArgumentException {
         if (ordinalNumber < 1 || ordinalNumber > 5) {
             throw new IllegalArgumentException();
         }
@@ -104,7 +106,8 @@ public class DatingStringBuilder {
      * @param century a number for a century
      * @return A dating string.
      */
-    private static String createHalfCenturyString(Integer ordinalNumber, Integer century) {
+    private static String createHalfCenturyString(Integer ordinalNumber, Integer century)
+            throws IllegalArgumentException {
         String[] ordinalStings = {"prima", "seconda"};
 
         if (ordinalNumber < 1 || ordinalNumber > 2) {
@@ -122,7 +125,8 @@ public class DatingStringBuilder {
      * @param century a number for a century
      * @return A dating string.
      */
-    private static String createQuarterCenturyString(Integer ordinalNumber, Integer century) {
+    private static String createQuarterCenturyString(Integer ordinalNumber, Integer century)
+            throws IllegalArgumentException {
         String[] ordinalStings = {"primo", "secondo", "terzo", "ultimo"};
 
         if (ordinalNumber < 1 || ordinalNumber > 4) {
@@ -140,7 +144,8 @@ public class DatingStringBuilder {
      * @param number a number for a year or century
      * @return A dating string.
      */
-    public static String createString(DatingModifier.Modifier modifier, Integer number) {
+    public static String createString(DatingModifier.Modifier modifier, Integer number)
+            throws IllegalArgumentException {
         if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
             throw new IllegalArgumentException();

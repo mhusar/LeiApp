@@ -9,7 +9,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAccessor;
 
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
-import static leiapp.entity.dating.DatingModifier.Modifier.CENTURY_QUARTER;
 
 /**
  * A builder class for date ranges.
@@ -79,7 +78,8 @@ public class DateRangeBuilder {
      * @param number a number for a year or century
      * @return A range of dates.
      */
-    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number) {
+    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number)
+            throws IllegalArgumentException {
         if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
             throw new IllegalArgumentException();
@@ -142,7 +142,8 @@ public class DateRangeBuilder {
      * @param number a number for a century
      * @return A range of dates.
      */
-    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
+    public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number)
+            throws IllegalArgumentException {
         if (!isOrdinalNumberValid(modifier, ordinalNumber)) {
             throw new IllegalArgumentException();
         }
@@ -178,7 +179,8 @@ public class DateRangeBuilder {
      */
     public static DateRange createDateRange(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
                                             Integer startNumber, DatingModifier.Modifier endModifier,
-                                            @Nullable Integer endOrdinalNumber, Integer endNumber) {
+                                            @Nullable Integer endOrdinalNumber, Integer endNumber)
+            throws IllegalArgumentException {
         DateRange startDateRange, endDateRange;
 
         if (startOrdinalNumber != null) {
@@ -191,6 +193,10 @@ public class DateRangeBuilder {
             endDateRange = createDateRange(endModifier, endOrdinalNumber, endNumber);
         } else {
             endDateRange = createDateRange(endModifier, endNumber);
+        }
+
+        if (startDateRange.endDate.compareTo(endDateRange.startDate) > -1) {
+            throw new IllegalArgumentException();
         }
 
         return new DateRange(startDateRange.startDate, endDateRange.endDate);
