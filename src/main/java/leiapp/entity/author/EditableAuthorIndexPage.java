@@ -4,6 +4,7 @@ import leiapp.data.GenericDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
+import leiapp.ui.panel.HeaderPanel;
 import leiapp.ui.table.FilterPropertyChoicePanel;
 import leiapp.ui.table.GenericDataTable;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -57,6 +58,7 @@ public class EditableAuthorIndexPage extends BasePage {
     protected void onInitialize() {
         super.onInitialize();
         add(new TitleLabel(getString("EditableAuthorIndexPage.header")));
+        getPage().get("headerPanel").replaceWith(new HeaderPanel(getPageClass(), true));
     }
 
     /**

@@ -28,7 +28,7 @@ public class BasePage extends EmptyBasePage {
 
         bodyContainer.add(AttributeModifier.append("class", "navbar-fixed-top"));
         add(bodyContainer);
-        add(new HeaderPanel(getPage().getClass()));
+        add(new HeaderPanel(getPage().getClass(), false));
 
         // add development utilities
         if (getApplication().getDebugSettings().isDevelopmentUtilitiesEnabled()) {

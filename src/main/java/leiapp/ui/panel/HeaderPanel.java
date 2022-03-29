@@ -5,6 +5,8 @@ import leiapp.auth.AuthUtil;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Page;
+import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.TransparentWebMarkupContainer;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 import org.apache.wicket.markup.html.link.Link;
@@ -19,9 +21,21 @@ public class HeaderPanel extends Panel {
      *
      * @param activePageClass class of active page
      */
-    public HeaderPanel(Class<? extends Page> activePageClass) {
+    public HeaderPanel(Class<? extends Page> activePageClass, boolean hasFullWidth) {
         super("headerPanel");
 
+        WebMarkupContainer container = new TransparentWebMarkupContainer("container") {
+            @Override
+            protected void onComponentTag(ComponentTag tag) {
+                super.onComponentTag(tag);
+
+                if (hasFullWidth) {
+                    tag.put("class", "container-fluid");
+                } else {
+                    tag.put("class", "container");
+                }
+            }
+        };
         WebMarkupContainer homePageItem = new WebMarkupContainer("homePageItem");
         WebMarkupContainer userEditItem = new WebMarkupContainer("userEditItem");
 
@@ -36,9 +50,10 @@ public class HeaderPanel extends Panel {
         homePageItem.add(homePageLink);
         userEditItem.add(userEditLink);
 
-        add(homePageItem);
-        add(userEditItem);
-        add(logoutLink);
+        add(container);
+        container.add(homePageItem);
+        container.add(userEditItem);
+        container.add(logoutLink);
 
         if (activePageClass.equals(UserEditPage.class)) {
             userEditItem.add(AttributeModifier.append("class", "active"));
