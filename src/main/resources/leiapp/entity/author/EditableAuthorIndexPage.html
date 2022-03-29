@@ -18,10 +18,10 @@
     </div>
     <div class="container-fluid">
         <div class="row g-3 mb-3">
-            <div class="col-md-3">
+            <div class="col-md-2 align-self-end">
                 <div wicket:id="filterPropertyChoicePanel"></div>
             </div>
-            <div class="col-md-9">
+            <div class="col-md align-self-end">
                 <div class="btn-group">
                     <a wicket:id="new" class="btn btn-secondary">
                         <wicket:message key="EditableAuthorIndexPage.create"/>
@@ -31,9 +31,20 @@
                     </a>
                 </div>
             </div>
+            <div  class="col-md-auto">
+                <div wicket:id="container" class="row">
+                    <div class="col-md-auto align-self-end">
+                        <div wicket:id="navigatorFormPanel"></div>
+                    </div>
+                    <div class="col-md-auto align-self-end">
+                        <div wicket:id="navigatorLabel"></div>
+                        <div wicket:id="pagingNavigator"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <div wicket:id="container" class="container-fluid">
+    <div class="container-fluid">
         <div class="row">
             <div class="col">
                 <table class="table table-hover table-striped" wicket:id="authorDataTable"></table>

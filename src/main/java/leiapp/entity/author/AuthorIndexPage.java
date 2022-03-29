@@ -6,8 +6,11 @@ import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.FilterPropertyChoicePanel;
 import leiapp.ui.table.GenericDataTable;
+import leiapp.ui.table.PagingNavigator;
+import leiapp.ui.table.PagingNavigatorFormPanel;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -28,16 +31,23 @@ public class AuthorIndexPage extends BasePage {
     public AuthorIndexPage() {
         GenericDataProvider<Author> dataProvider = new GenericDataProvider<>(Author.class,
                 new SortParam<>("firstName", true));
-        WebMarkupContainer container = new WebMarkupContainer("container");
         GenericDataTable<Author> dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
+
+        WebMarkupContainer container = new WebMarkupContainer("container");
+        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable);
+        PagingNavigatorFormPanel<Author> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
 
         add(new AuthorDeleteConfirmPanel(dataTable));
         add(new FilterPropertyChoicePanel<>(dataTable));
         add(new FeedbackPanel());
         add(new NewButton());
         add(new BatchProcessingButton());
-        add(container);
-        container.add(dataTable);
+        container.add(navigatorFormPanel);
+        container.add(navigatorLabel);
+        container.add(pagingNavigator);
+        add(container.setOutputMarkupId(true));
+        add(dataTable);
     }
 
     /**

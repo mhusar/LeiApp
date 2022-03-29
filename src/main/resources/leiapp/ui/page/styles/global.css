@@ -2,6 +2,10 @@
     z-index: 10000;
 }
 
+.container {
+    max-width: 1520px;
+}
+
 .feedbackPanel {
     list-style: none;
     padding-left: 0;
@@ -11,11 +15,7 @@
     padding-top: 80px;
 }
 
-.navigationToolbar td {
-    padding: 0;
-}
-
-.navigationToolbar .pagination {
+.pagination {
     margin-bottom: 0;
     margin-top: 0;
 }

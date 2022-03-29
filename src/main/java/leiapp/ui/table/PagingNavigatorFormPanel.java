@@ -3,25 +3,32 @@ package leiapp.ui.table;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.Model;
-
 /**
  * A panel with a paging navigator form which allows to directly jump to pages.
  *
  * @param <T> class type
  */
-class PagingNavigatorFormPanel<T> extends Panel {
+public class PagingNavigatorFormPanel<T> extends Panel {
+    /**
+     * The parent container.
+     */
+    WebMarkupContainer container;
+
     /**
      * Creates a paging navigator form panel.
      *
-     * @param table the parent table
+     * @param table a data table
+     * @param container the parent container
      */
-    public PagingNavigatorFormPanel(DataTable<T, String> table) {
+    public PagingNavigatorFormPanel(DataTable<T, String> table, WebMarkupContainer container) {
         super("navigatorFormPanel");
         add(new PagingNavigatorForm(table));
+        this.container = container;
     }
 
     /**
@@ -95,6 +102,7 @@ class PagingNavigatorFormPanel<T> extends Panel {
             pageTextField.setModelObject("");
             target.add(pageTextField);
             target.add(this);
+            target.add(container);
         }
     }
 }

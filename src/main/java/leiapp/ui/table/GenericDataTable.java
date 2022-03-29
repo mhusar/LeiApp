@@ -43,7 +43,6 @@ public class GenericDataTable<T> extends DataTable<T, String> {
     protected void onInitialize() {
         super.onInitialize();
         setOutputMarkupId(true);
-        addTopToolbar(new NavigationToolbar<>(this));
         addTopToolbar(new HeadersToolbar<>(this, dataProvider));
         addBottomToolbar(new NoRecordsToolbar(this));
     }

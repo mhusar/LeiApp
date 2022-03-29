@@ -16,7 +16,7 @@ import org.apache.wicket.markup.html.navigation.paging.PagingNavigationLink;
 /**
  * An extended AjaxPagingNavigator with custom markup and style.
  */
-class PagingNavigator extends AjaxPagingNavigator {
+public class PagingNavigator extends AjaxPagingNavigator {
     /**
      * Fixed view size.
      */
