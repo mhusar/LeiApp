@@ -88,9 +88,9 @@ public class DatingBuilder {
         Integer startBaseOrder, endBaseOrder;
 
         if (startOrdinalNumber != null) {
-            startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startNumber);
-        } else {
             startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startOrdinalNumber, startNumber);
+        } else {
+            startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startNumber);
         }
 
         if (endOrdinalNumber != null) {
