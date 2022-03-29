@@ -9,11 +9,11 @@ import java.util.Map;
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
 
 /**
- * A builder class for date strings.
+ * A builder class for dating strings.
  */
-public class DateStringBuilder {
+public class DatingStringBuilder {
     /**
-     * Mapping of modifiers and date strings.
+     * Mapping of modifiers and dating strings.
      */
     private static final Map<DatingModifier.Modifier, String> modifierStringMap = new HashMap<>();
 
@@ -37,35 +37,35 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string for century modifiers.
+     * Creates a dating string for century modifiers.
      *
      * @param modifier a modifier
      * @param century a number for a century
-     * @return A date string.
+     * @return A dating string.
      */
     private static String createCenturyString(DatingModifier.Modifier modifier, Integer century) {
         return String.format(modifierStringMap.get(modifier), RomanNumber.toRoman(century));
     }
 
     /**
-     * Creates a date string for year modifiers.
+     * Creates a dating string for year modifiers.
      *
      * @param modifier a modifier
      * @param year a number for a year
-     * @return A date string.
+     * @return A dating string.
      */
     private static String createYearString(DatingModifier.Modifier modifier, Integer year) {
         return String.format(modifierStringMap.get(modifier), year);
     }
 
     /**
-     * Creates a date string for a decade of a century.
+     * Creates a dating string for a decade of a century.
      *
      * @param ordinalNumber an ordinal number for a decade
      * @param century a number for a century
-     * @return A date string.
+     * @return A dating string.
      */
-    public static String createDecadeString(Integer ordinalNumber, Integer century) {
+    private static String createDecadeString(Integer ordinalNumber, Integer century) {
         String[] ordinalStings = {"primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo",
                 "penultimo", "ultimo"};
         String ordinalString = ordinalStings[ordinalNumber - 1];
@@ -74,13 +74,13 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string for a double-decade of a century.
+     * Creates a dating string for a double-decade of a century.
      *
      * @param ordinalNumber an ordinal number for a double-decade
      * @param century a number for a century
-     * @return A date string.
+     * @return A dating string.
      */
-    public static String createDoubleDecadeString(Integer ordinalNumber, Integer century) {
+    private static String createDoubleDecadeString(Integer ordinalNumber, Integer century) {
         String[] ordinalStings = {"primo", "secondo", "terzo", "penultimo", "ultimo"};
         String ordinalString = ordinalStings[ordinalNumber - 1];
 
@@ -88,13 +88,13 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string for a half of a century.
+     * Creates a dating string for a half of a century.
      *
      * @param ordinalNumber an ordinal number for a half of a century
      * @param century a number for a century
-     * @return A date string.
+     * @return A dating string.
      */
-    public static String createHalfCenturyString(Integer ordinalNumber, Integer century) {
+    private static String createHalfCenturyString(Integer ordinalNumber, Integer century) {
         String[] ordinalStings = {"prima", "seconda"};
 
         String ordinalString = ordinalStings[ordinalNumber - 1];
@@ -102,13 +102,13 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string for a quarter of a century.
+     * Creates a dating string for a quarter of a century.
      *
      * @param ordinalNumber an ordinal number for a quarter of a century
      * @param century a number for a century
-     * @return A date string.
+     * @return A dating string.
      */
-    public static String createQuarterCenturyString(Integer ordinalNumber, Integer century) {
+    private static String createQuarterCenturyString(Integer ordinalNumber, Integer century) {
         String[] ordinalStings = {"primo", "secondo", "terzo", "ultimo"};
 
         String ordinalString = ordinalStings[ordinalNumber - 1];
@@ -116,11 +116,11 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string.
+     * Creates a dating string.
      *
      * @param modifier a modifier
      * @param number a number for a year or century
-     * @return A date string.
+     * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier modifier, Integer number) {
         if (modifier.name().startsWith("CENTURY")) {
@@ -133,12 +133,12 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string.
+     * Creates a dating string.
      *
      * @param modifier a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
      * @param number a number for a century
-     * @return A date string.
+     * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         switch (modifier) {
@@ -156,7 +156,7 @@ public class DateStringBuilder {
     }
 
     /**
-     * Creates a date string.
+     * Creates a dating string.
      *
      * @param startModifier a modifier
      * @param startOrdinalNumber an ordinal number for countable parts of a century (nullable)
@@ -164,7 +164,7 @@ public class DateStringBuilder {
      * @param endModifier a modifier
      * @param endOrdinalNumber an ordinal number for countable parts of a century (nullable)
      * @param endNumber a number for a year or century
-     * @return A date string.
+     * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
                                       Integer startNumber, @Nullable DatingModifier.Modifier endModifier,
