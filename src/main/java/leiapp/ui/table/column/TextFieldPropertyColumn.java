@@ -28,6 +28,16 @@ public abstract class TextFieldPropertyColumn<T> extends PropertyColumn<T, Strin
     }
 
     /**
+     * Returns the CSS class of the column.
+     *
+     * @return A CSS class.
+     */
+    @Override
+    public String getCssClass() {
+        return "text-field-column";
+    }
+
+    /**
      * Populates the current table cell item.
      *
      * @param item        item representing the current table cell being rendered

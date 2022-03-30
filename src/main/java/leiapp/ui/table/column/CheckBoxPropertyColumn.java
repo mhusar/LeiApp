@@ -28,6 +28,16 @@ public abstract class CheckBoxPropertyColumn<T> extends PropertyColumn<T, String
     }
 
     /**
+     * Returns the CSS class of the column.
+     *
+     * @return A CSS class.
+     */
+    @Override
+    public String getCssClass() {
+        return "checkbox-column";
+    }
+
+    /**
      * Populates the current table cell item.
      *
      * @param item        item representing the current table cell being rendered
