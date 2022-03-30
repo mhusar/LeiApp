@@ -38,7 +38,7 @@ public class AuthorIndexPage extends BasePage {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Author> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
 
-        add(new AuthorDeleteConfirmPanel(dataTable));
+        add(new AuthorDeleteConfirmPanel(dataTable, container));
         add(new FilterPropertyChoicePanel<>(dataTable, container));
         add(new FeedbackPanel());
         add(new NewButton());

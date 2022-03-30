@@ -1,12 +1,10 @@
 package leiapp.ui.panel;
 
-import leiapp.ui.table.GenericDataTable;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxLink;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Fragment;
@@ -46,11 +44,6 @@ public abstract class ModalMessagePanel extends Panel {
     private Class<? extends Page> responsePageClass;
 
     /**
-     * Data table that is refreshed.
-     */
-    private DataTable<?, String> dataTable;
-
-    /**
      * ID of the modal window.
      */
     private final String modalWindowId;
@@ -63,7 +56,7 @@ public abstract class ModalMessagePanel extends Panel {
      */
     @SuppressWarnings("unused")
     protected ModalMessagePanel(String id, DialogType dialogType) {
-        this(id, dialogType, (Page) null);
+        this(id, dialogType, null);
     }
 
     /**
@@ -94,22 +87,6 @@ public abstract class ModalMessagePanel extends Panel {
         modalWindowId = id + "-window";
         this.dialogType = DialogType.YES_NO;
         this.responsePageClass = responsePageClass;
-    }
-
-    /**
-     * Creates a modal window.
-     *
-     * @param id         ID of the panel
-     * @param dialogType dialog type of the modal window
-     * @param dataTable  data table that is refreshed
-     */
-    @SuppressWarnings("SameParameterValue")
-    protected ModalMessagePanel(String id, DialogType dialogType, DataTable<?, String> dataTable) {
-        super(id);
-
-        modalWindowId = id + "-window";
-        this.dialogType = dialogType;
-        this.dataTable = dataTable;
     }
 
     /**
@@ -273,9 +250,6 @@ public abstract class ModalMessagePanel extends Panel {
                 setResponsePage(responsePage);
             } else if (responsePageClass != null) {
                 setResponsePage(responsePageClass);
-            } else if (dataTable instanceof GenericDataTable<?>) {
-                target.add(dataTable);
-                target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
             } else {
                 target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
             }

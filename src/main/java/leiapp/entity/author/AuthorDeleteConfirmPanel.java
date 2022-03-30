@@ -6,6 +6,7 @@ import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.StringResourceModel;
 
 /**
@@ -13,6 +14,16 @@ import org.apache.wicket.model.StringResourceModel;
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
+    /**
+     * A data table.
+     */
+    private GenericDataTable<Author> dataTable;
+
+    /**
+     * A container with data table controls.
+     */
+    private WebMarkupContainer container;
+
     /**
      * Creates a panel.
      *
@@ -26,9 +37,12 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
      * Creates a panel.
      *
      * @param dataTable data table that is refreshed
+     * @param container a container with data table controls.
      */
-    public AuthorDeleteConfirmPanel(GenericDataTable<Author> dataTable) {
-        super("authorDeleteConfirmPanel", DialogType.YES_NO, dataTable);
+    public AuthorDeleteConfirmPanel(GenericDataTable<Author> dataTable, WebMarkupContainer container) {
+        super("authorDeleteConfirmPanel", DialogType.YES_NO);
+        this.dataTable = dataTable;
+        this.container = container;
     }
 
     /**
@@ -74,5 +88,7 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
     @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target) {
         new AuthorService().remove((Author) getDefaultModelObject());
+        target.add(dataTable);
+        target.add(container);
     }
 }
