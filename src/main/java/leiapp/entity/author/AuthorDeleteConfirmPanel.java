@@ -88,7 +88,12 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
     @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target) {
         new AuthorService().remove((Author) getDefaultModelObject());
-        target.add(dataTable);
-        target.add(container);
+        if (dataTable != null) {
+            target.add(dataTable);
+        }
+
+        if (container != null) {
+            target.add(container);
+        }
     }
 }

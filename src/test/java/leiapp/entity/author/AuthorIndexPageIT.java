@@ -134,7 +134,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on edit link
-        tester.clickLink("container:authorDataTable:body:rows:1:cells:6:cell:editLink");
+        tester.clickLink("authorDataTable:body:rows:1:cells:6:cell:editLink");
         tester.assertRenderedPage(AuthorEditPage.class);
     }
 
@@ -156,7 +156,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on delete link
-        tester.clickLink("container:authorDataTable:body:rows:1:cells:6:cell:deleteLink");
+        tester.clickLink("authorDataTable:body:rows:1:cells:6:cell:deleteLink");
         // click on cancel button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:cancelButton", "click");
         assertEquals(1, new AuthorService().getAll().size());
@@ -180,7 +180,7 @@ public class AuthorIndexPageIT extends WicketTestCase {
         tester.assertRenderedPage(AuthorIndexPage.class);
 
         // click on delete link
-        tester.clickLink("container:authorDataTable:body:rows:1:cells:6:cell:deleteLink");
+        tester.clickLink("authorDataTable:body:rows:1:cells:6:cell:deleteLink");
         // click on confirm button
         tester.executeAjaxEvent("authorDeleteConfirmPanel:modalWindow:fragment:confirmButton", "click");
         assertEquals(0, new AuthorService().getAll().size());

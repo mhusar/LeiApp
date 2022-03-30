@@ -7,6 +7,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import javax.persistence.*;
+import javax.validation.ConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -288,7 +289,8 @@ public class AuthorServiceIT extends TestCase {
         loggingOff();
 
         try {
-            assertThrows(PersistenceException.class, () -> authorService.persist(author));
+            System.err.println(author);
+            assertThrows(ConstraintViolationException.class, () -> authorService.persist(author));
         } catch (Exception ignored) {
         }
 
