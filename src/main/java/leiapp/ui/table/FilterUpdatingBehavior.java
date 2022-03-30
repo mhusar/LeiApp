@@ -7,6 +7,7 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.ajax.attributes.ThrottlingSettings;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.TextField;
 
@@ -37,21 +38,29 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
     final GenericDataProvider<T> dataProvider;
 
     /**
+     * A container with data table controls.
+     */
+    final WebMarkupContainer container;
+
+    /**
      * Creates a behavior.
      *
      * @param filterTextField      text field used a value filter component
      * @param filterPropertyChoice dropdown choice used a property filter component
      * @param dataTable            data table displaying filtered data
      * @param dataProvider         data provider which delivers data for the table.
+     * @param container            a container with data table controls
      */
     public FilterUpdatingBehavior(TextField<String> filterTextField,
                                   DropDownChoice<Pair<String, String>> filterPropertyChoice,
-                                  GenericDataTable<T> dataTable, GenericDataProvider<T> dataProvider) {
+                                  GenericDataTable<T> dataTable, GenericDataProvider<T> dataProvider,
+                                  WebMarkupContainer container) {
         super("input");
         this.filterTextField = filterTextField;
         this.filterPropertyChoice = filterPropertyChoice;
         this.dataTable = dataTable;
         this.dataProvider = dataProvider;
+        this.container = container;
     }
 
     /**
@@ -63,6 +72,7 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
     protected void onUpdate(AjaxRequestTarget target) {
         dataProvider.updateFilter(filterTextField.getModelObject(), filterPropertyChoice.getModelObject().getKey());
         target.add(dataTable);
+        target.add(container);
     }
 
     /**

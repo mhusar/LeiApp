@@ -50,7 +50,7 @@ public class EditableAuthorIndexPage extends BasePage {
         PagingNavigatorFormPanel<Author> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
 
         add(new AuthorDeleteConfirmPanel(dataTable));
-        add(new FilterPropertyChoicePanel<>(dataTable));
+        add(new FilterPropertyChoicePanel<>(dataTable, container));
         add(new FeedbackPanel());
         add(new NewButton());
         add(new BatchProcessingButton());
