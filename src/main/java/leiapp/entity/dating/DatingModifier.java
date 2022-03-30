@@ -94,9 +94,10 @@ public class DatingModifier {
 
     static {
         modifiers.add(YEAR_EXACT);
-        modifiers.add(YEAR_CIRCA);
         modifiers.add(YEAR_BEFORE);
+        modifiers.add(YEAR_CIRCA);
         modifiers.add(YEAR_AFTER);
+        modifiers.add(CENTURY_EXACT);
         modifiers.add(CENTURY_START);
         modifiers.add(CENTURY_END);
         modifiers.add(CENTURY_DECADE);
@@ -105,9 +106,8 @@ public class DatingModifier {
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
         modifiers.add(CENTURY_HALF);
-        modifiers.add(CENTURY_EXACT);
-        modifiers.add(CENTURY_CIRCA);
         modifiers.add(CENTURY_BEFORE);
+        modifiers.add(CENTURY_CIRCA);
         modifiers.add(CENTURY_AFTER);
     }
 
