@@ -11,7 +11,7 @@ import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
 
 /**
- * A custom column with actions for parts of speech and a filter panel as filter.
+ * A custom column with actions for authors and a filter panel as filter.
  */
 public class AuthorActionPanelColumn extends AbstractColumn<Author, String> {
     /**
@@ -46,14 +46,14 @@ public class AuthorActionPanelColumn extends AbstractColumn<Author, String> {
     }
 
     /**
-     * A panel with actions for part of speech objects.
+     * A panel with actions for author objects.
      */
     private static class ActionPanel extends Panel {
         /**
          * Creates an action panel.
          *
          * @param id    ID of the panel
-         * @param model part of speech model of a cell item
+         * @param model author model of a cell item
          */
         public ActionPanel(String id, final IModel<Author> model) {
             super(id, model);

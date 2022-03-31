@@ -10,7 +10,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.validation.ValidationError;
 
 /**
- * A form for editing parts of speech.
+ * A form for editing authors.
  */
 class AuthorEditForm extends Form<Author> {
     /**
@@ -19,9 +19,9 @@ class AuthorEditForm extends Form<Author> {
     private final Class<? extends Page> nextPageClass;
 
     /**
-     * Creates a part of speech edit form.
+     * Creates an author edit form.
      *
-     * @param model         part of speech model that is edited
+     * @param model         author model that is edited
      * @param nextPageClass class of next page
      */
     public AuthorEditForm(IModel<Author> model, Class<? extends Page> nextPageClass) {
@@ -56,10 +56,10 @@ class AuthorEditForm extends Form<Author> {
     }
 
     /**
-     * Checks if a part of speech model is transient.
+     * Checks if an author model is transient.
      *
-     * @param model part of speech model that is checked
-     * @return True if a part of speech model is transient; false otherwise.
+     * @param model author model that is checked
+     * @return True if an author model is transient; false otherwise.
      */
     private Boolean isAuthorTransient(IModel<Author> model) {
         return new AuthorService().isTransient(model.getObject());
@@ -88,7 +88,7 @@ class AuthorEditForm extends Form<Author> {
     }
 
     /**
-     * A button which cancels the editing of a part of speech.
+     * A button which cancels the editing of an author.
      */
     private final class CancelButton extends AjaxLink<Author> {
         /**
@@ -115,7 +115,7 @@ class AuthorEditForm extends Form<Author> {
     }
 
     /**
-     * A button which deletes a part of speech.
+     * A button which deletes an author.
      */
     private static final class DeleteButton extends AjaxLink<Author> {
         /**
@@ -149,7 +149,7 @@ class AuthorEditForm extends Form<Author> {
          * Creates a validator for text fields
          *
          * @param firstNameTextField first name text field
-         * @param lastNameTextField last name text field
+         * @param lastNameTextField  last name text field
          */
         public FirstNameLastNameValidator(TextField<String> firstNameTextField, TextField<String> lastNameTextField) {
             components = new FormComponent<?>[]{firstNameTextField, lastNameTextField};

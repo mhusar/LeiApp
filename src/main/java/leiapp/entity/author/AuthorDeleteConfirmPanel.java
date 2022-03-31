@@ -10,7 +10,7 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.StringResourceModel;
 
 /**
- * A panel containing a modal window dialog asking if a part of speech shall be deleted.
+ * A panel containing a modal window dialog asking if an author shall be deleted.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
@@ -80,7 +80,7 @@ public class AuthorDeleteConfirmPanel extends ModalMessagePanel {
     }
 
     /**
-     * Removes the part of speech of the default model.
+     * Removes the author of the default model.
      *
      * @param target target that produces an Ajax response
      */

@@ -13,7 +13,7 @@ import org.apache.wicket.model.IModel;
 import java.util.Objects;
 
 /**
- * A page containing a part of speech edit form.
+ * A page containing an author edit form.
  */
 @AuthorizeInstantiation({"SIGNED_IN"})
 public class AuthorEditPage extends BasePage {
