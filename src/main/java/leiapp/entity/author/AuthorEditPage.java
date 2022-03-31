@@ -18,7 +18,7 @@ import java.util.Objects;
 @AuthorizeInstantiation({"SIGNED_IN"})
 public class AuthorEditPage extends BasePage {
     /**
-     * Model of the edited Author object.
+     * Model of the edited author object.
      */
     private CompoundPropertyModel<Author> authorModel;
 
@@ -48,15 +48,15 @@ public class AuthorEditPage extends BasePage {
     /**
      * Creates an author edit page.
      *
-     * @param AuthorModel   model of the edited Author object
+     * @param authorModel   model of the edited author object
      * @param nextPageClass class of the next page
      */
-    public AuthorEditPage(IModel<Author> AuthorModel, Class<? extends Page> nextPageClass) {
+    public AuthorEditPage(IModel<Author> authorModel, Class<? extends Page> nextPageClass) {
         this.nextPageClass = nextPageClass;
 
-        if (AuthorModel != null) {
-            Author Author = AuthorModel.getObject();
-            this.authorModel = new CompoundPropertyModel<>(AuthorModel);
+        if (authorModel != null) {
+            Author Author = authorModel.getObject();
+            this.authorModel = new CompoundPropertyModel<>(authorModel);
             new AuthorService().refresh(Author);
         }
     }
