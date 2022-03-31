@@ -160,8 +160,8 @@ public class GrammCat {
         if (!(object instanceof GrammCat))
             return false;
 
-        GrammCat grammaticalCategory = (GrammCat) object;
-        return Objects.equals(uuid, grammaticalCategory.getUuid());
+        GrammCat grammCat = (GrammCat) object;
+        return Objects.equals(uuid, grammCat.getUuid());
     }
 
     /**

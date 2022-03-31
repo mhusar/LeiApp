@@ -54,7 +54,7 @@ public class Diaphasia {
     }
 
     /**
-     * Returns the ID associated with grammatical category.
+     * Returns the ID associated with diaphasia.
      *
      * @return Primary key of diaphasia.
      */
@@ -160,8 +160,8 @@ public class Diaphasia {
         if (!(object instanceof Diaphasia))
             return false;
 
-        Diaphasia grammaticalCategory = (Diaphasia) object;
-        return Objects.equals(uuid, grammaticalCategory.getUuid());
+        Diaphasia diaphasia = (Diaphasia) object;
+        return Objects.equals(uuid, diaphasia.getUuid());
     }
 
     /**
