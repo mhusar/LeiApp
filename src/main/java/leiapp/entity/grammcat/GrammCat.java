@@ -1,4 +1,4 @@
-package leiapp.entity.grammaticalcategory;
+package leiapp.entity.grammcat;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.NaturalId;
@@ -11,7 +11,7 @@ import java.util.UUID;
 /**
  * Represents a grammatical category.
  */
-public class GrammaticalCategory {
+public class GrammCat {
     /**
      * ID associated with a grammatical category.
      */
@@ -49,7 +49,7 @@ public class GrammaticalCategory {
     /**
      * Creates an instance of a grammatical category.
      */
-    public GrammaticalCategory() {
+    public GrammCat() {
         uuid = UUID.randomUUID().toString();
     }
 
@@ -157,10 +157,10 @@ public class GrammaticalCategory {
     public final boolean equals(Object object) {
         if (this == object)
             return true;
-        if (!(object instanceof GrammaticalCategory))
+        if (!(object instanceof GrammCat))
             return false;
 
-        GrammaticalCategory grammaticalCategory = (GrammaticalCategory) object;
+        GrammCat grammaticalCategory = (GrammCat) object;
         return Objects.equals(uuid, grammaticalCategory.getUuid());
     }
 
@@ -181,7 +181,7 @@ public class GrammaticalCategory {
      */
     @Override
     public String toString() {
-        return new StringJoiner(", ", GrammaticalCategory.class.getSimpleName() + "[", "]")
+        return new StringJoiner(", ", GrammCat.class.getSimpleName() + "[", "]")
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
