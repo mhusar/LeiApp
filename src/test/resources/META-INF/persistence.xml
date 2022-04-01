@@ -8,6 +8,8 @@
         <class>leiapp.entity.author.Author</class>
         <class>leiapp.entity.author.AuthorName</class>
         <class>leiapp.entity.dating.Dating</class>
+        <class>leiapp.entity.diaphasia.Diaphasia</class>
+        <class>leiapp.entity.grammcat.GrammCat</class>
         <class>leiapp.user.User</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>

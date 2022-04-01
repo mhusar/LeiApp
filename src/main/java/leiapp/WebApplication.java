@@ -6,6 +6,10 @@ import leiapp.data._import.ImportPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
+import leiapp.entity.diaphasia.DiaphasiaEditPage;
+import leiapp.entity.diaphasia.DiaphasiaIndexPage;
+import leiapp.entity.grammcat.GrammCatEditPage;
+import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
@@ -52,7 +56,8 @@ public class WebApplication extends AuthenticatedWebApplication {
                         if (WebSession.get().getUser() != null) {
                             throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
                         } else {
-                            if (component instanceof AuthorEditPage) {
+                            if (component instanceof AuthorEditPage || component instanceof DiaphasiaEditPage
+                                    || component instanceof GrammCatEditPage) {
                                 component.setResponsePage(SignInPage.class);
                             } else {
                                 throw new RestartResponseAtInterceptPageException(SignInPage.class);
@@ -68,6 +73,10 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
         mountPage("/author/AuthorEditPage", AuthorEditPage.class);
         mountPage("/author/EditableAuthorIndexPage", EditableAuthorIndexPage.class);
+        mountPage("/diaphasia/DiaphasiaEditPage", DiaphasiaEditPage.class);
+        mountPage("/diaphasia/DiaphasiaIndexPage", DiaphasiaIndexPage.class);
+        mountPage("/grammCat/GrammCatEditPage", GrammCatEditPage.class);
+        mountPage("/grammCat/GrammCatIndexPage", GrammCatIndexPage.class);
         mountPage("/data/ImportPage", ImportPage.class);
         mountPage("/user/UserEditPage", UserEditPage.class);
     }

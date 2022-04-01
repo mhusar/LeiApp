@@ -1,9 +1,13 @@
 package leiapp.entity.grammcat;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import org.hibernate.annotations.NaturalId;
+import org.hibernate.annotations.OptimisticLockType;
+import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -11,7 +15,10 @@ import java.util.UUID;
 /**
  * Represents a grammatical category.
  */
-public class GrammCat {
+@Entity
+@OptimisticLocking(type = OptimisticLockType.VERSION)
+@Table(name = "gramm_cat")
+public class GrammCat extends DatedEntity implements Serializable {
     /**
      * ID associated with a grammatical category.
      */
@@ -37,13 +44,13 @@ public class GrammCat {
     /**
      * Name of a grammatical category.
      */
-    @Column(name = "name")
+    @Column(name = "name", nullable = false, unique = true)
     private String name;
 
     /**
      * Abbreviation for a grammatical category name.
      */
-    @Column(name = "abbreviation")
+    @Column(name = "abbreviation", nullable = false, unique = true)
     private String abbreviation;
 
     /**

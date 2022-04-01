@@ -3,6 +3,8 @@ package leiapp;
 import leiapp.data._import.ImportPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
+import leiapp.entity.diaphasia.DiaphasiaIndexPage;
+import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.link.AdminBookmarkablePageLink;
 import leiapp.ui.page.BasePage;
@@ -23,6 +25,10 @@ public class HomePage extends BasePage {
                 AuthorIndexPage.class);
         BookmarkablePageLink<Void> editableAuthorIndexPageLink = new BookmarkablePageLink<>("editableAuthorIndexPageLink",
                 EditableAuthorIndexPage.class);
+        BookmarkablePageLink<Void> diaphasiaIndexPageLink = new BookmarkablePageLink<>("diaphasiaIndexPageLink",
+                DiaphasiaIndexPage.class);
+        BookmarkablePageLink<Void> grammCatIndexPageLink = new BookmarkablePageLink<>("grammCatIndexPageLink",
+                GrammCatIndexPage.class);
         BookmarkablePageLink<Void> userEditPageLink = new BookmarkablePageLink<>("userEditPageLink",
                 UserEditPage.class);
         BookmarkablePageLink<Void> importPageLink = new AdminBookmarkablePageLink("importPageLink",
@@ -30,6 +36,8 @@ public class HomePage extends BasePage {
 
         add(authorIndexPageLink);
         add(editableAuthorIndexPageLink);
+        add(diaphasiaIndexPageLink);
+        add(grammCatIndexPageLink);
         add(userEditPageLink);
         add(importPageLink);
     }
