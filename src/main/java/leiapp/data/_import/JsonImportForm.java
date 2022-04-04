@@ -5,6 +5,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorName;
 import leiapp.entity.author.AuthorService;
+import leiapp.entity.diaphasia.Diaphasia;
+import leiapp.entity.diaphasia.DiaphasiaService;
+import leiapp.entity.grammcat.GrammCat;
+import leiapp.entity.grammcat.GrammCatService;
 import org.apache.commons.fileupload.FileItem;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
@@ -34,7 +38,7 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Array of allowed entities.
      */
-    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class};
+    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Diaphasia.class, GrammCat.class};
 
     /**
      * A dropdown choice for entity types.
@@ -110,12 +114,12 @@ public class JsonImportForm extends Form<Void> {
      */
     @SuppressWarnings("unchecked")
     private void persistValues(List<?> values, Class<?> entityType) throws RuntimeException {
-        if (values.isEmpty()) {
-            return;
-        }
-
         if (entityType.equals(Author.class)) {
             persistAuthors((List<Author>) values);
+        } else if (entityType.equals(Diaphasia.class)) {
+            new DiaphasiaService().batchPersist((List<Diaphasia>) values);
+        } else if (entityType.equals(GrammCat.class)) {
+            new GrammCatService().batchPersist((List<GrammCat>) values);
         }
     }
 
