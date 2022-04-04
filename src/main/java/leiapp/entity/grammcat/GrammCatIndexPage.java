@@ -30,7 +30,7 @@ public class GrammCatIndexPage extends BasePage {
      */
     public GrammCatIndexPage() {
         GenericDataProvider<GrammCat> dataProvider = new GenericDataProvider<>(GrammCat.class,
-                new SortParam<>("firstName", true));
+                new SortParam<>("name", true));
         GenericDataTable<GrammCat> dataTable = new GenericDataTable<>("grammCatDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new WebMarkupContainer("container");

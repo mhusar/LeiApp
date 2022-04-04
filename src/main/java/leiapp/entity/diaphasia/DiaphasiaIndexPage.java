@@ -30,7 +30,7 @@ public class DiaphasiaIndexPage extends BasePage {
      */
     public DiaphasiaIndexPage() {
         GenericDataProvider<Diaphasia> dataProvider = new GenericDataProvider<>(Diaphasia.class,
-                new SortParam<>("firstName", true));
+                new SortParam<>("name", true));
         GenericDataTable<Diaphasia> dataTable = new GenericDataTable<>("diaphasiaDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new WebMarkupContainer("container");
