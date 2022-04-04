@@ -84,9 +84,11 @@ public class UserEditPageIT extends WicketTestCase {
         signIn(admin);
         tester.startPage(UserEditPage.class);
         assertNotNull(tester.getComponentFromLastRenderedPage("addUserButton"));
+
+        // links are renumbered with each click (_1_, 2, 3), (4, _5_, 6), (7, 8, _9_)
         assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:1:link", "click"));
-        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:2:link", "click"));
-        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:3:link", "click"));
+        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:5:link", "click"));
+        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:9:link", "click"));
     }
 
     /**
