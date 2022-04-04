@@ -43,7 +43,7 @@ public class UserEditPage extends BasePage {
         add(new TitleLabel(getString("UserEditPage.header")));
         add(feedbackPanel);
         add(new UserEditPanel(userModel));
-        add(new UserViewPanel(userModel));
+        add(new UserListViewPanel(userModel));
         add(new AddUserButton());
         feedbackPanel.setOutputMarkupId(true);
     }
@@ -84,17 +84,15 @@ public class UserEditPage extends BasePage {
         @Override
         public void onClick(AjaxRequestTarget target) {
             MarkupContainer userEditPage = findParent(UserEditPage.class);
-            MarkupContainer userViewPanel = (UserViewPanel) userEditPage.get("userViewPanel");
+            MarkupContainer userListViewPanel = (UserListViewPanel) userEditPage.get("userListViewPanel");
             MarkupContainer feedbackPanel = (FeedbackPanel) userEditPage.get("feedbackPanel");
-            Component userView = new UserViewPanel.UserView(new Model<>(new User()));
+            Component userListView = new UserListViewPanel.UserListView(new Model<>(new User()));
             MarkupContainer userEditPanel = (UserEditPanel) userEditPage.get("userEditPanel");
             Component userEditForm = new UserEditForm(new CompoundPropertyModel<>(new User()));
 
-            target.add(userViewPanel.addOrReplace(userView));
+            target.add(userListViewPanel.addOrReplace(userListView));
             target.add(userEditPanel.addOrReplace(userEditForm));
             target.focusComponent(userEditForm.get("realName"));
-
-            // clear feedback panel
             WebSession.get().clearFeedbackMessages();
             target.add(feedbackPanel);
         }

@@ -60,10 +60,10 @@ public class UserEditPageIT extends WicketTestCase {
     }
 
     /**
-     * Tests clicking on the UserViewPanel.
+     * Tests clicking on the UserListViewPanel.
      */
     @Test
-    public void testClickingOnUserViewPanel() {
+    public void testClickingOnUserListViewPanel() {
         WicketTester tester = new WicketTester(getWebApplication());
         UserService userService = new UserService();
         List<User> users = new ArrayList<>();
@@ -84,9 +84,9 @@ public class UserEditPageIT extends WicketTestCase {
         signIn(admin);
         tester.startPage(UserEditPage.class);
         assertNotNull(tester.getComponentFromLastRenderedPage("addUserButton"));
-        assertDoesNotThrow(() -> tester.executeAjaxEvent("userViewPanel:userView:1:userLink", "click"));
-        assertDoesNotThrow(() -> tester.executeAjaxEvent("userViewPanel:userView:2:userLink", "click"));
-        assertDoesNotThrow(() -> tester.executeAjaxEvent("userViewPanel:userView:3:userLink", "click"));
+        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:1:link", "click"));
+        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:2:link", "click"));
+        assertDoesNotThrow(() -> tester.executeAjaxEvent("userListViewPanel:userListView:3:link", "click"));
     }
 
     /**
