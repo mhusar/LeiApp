@@ -13,7 +13,7 @@ import java.util.StringJoiner;
 import java.util.UUID;
 
 /**
- * Represents diaphasia.
+ * Represents geoling.
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
@@ -21,14 +21,14 @@ import java.util.UUID;
 
 public class Geoling extends DatedEntity implements Serializable {
     /**
-     * ID associated with diaphasia.
+     * ID associated with geoling.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     /**
-     * A UUID used to distinguish diaphasia.
+     * A UUID used to distinguish geoling.
      */
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
@@ -121,7 +121,7 @@ public class Geoling extends DatedEntity implements Serializable {
     private String bibliography;
 
     /**
-     * Creates an instance of diaphasia.
+     * Creates an instance of Geoling.
      */
     public Geoling() {
         uuid = UUID.randomUUID().toString();
@@ -147,18 +147,18 @@ public class Geoling extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the UUID of diaphasia.
+     * Returns the UUID of geoling.
      *
-     * @return UUID of diaphasia.
+     * @return UUID of geoling.
      */
     public String getUuid() {
         return uuid;
     }
 
     /**
-     * Sets the UUID of diaphasia.
+     * Sets the UUID of geoling.
      *
-     * @param uuid the UUID of diaphasia
+     * @param uuid the UUID of geoling.
      */
     @SuppressWarnings("unused")
     public void setUuid(String uuid) {
@@ -166,9 +166,9 @@ public class Geoling extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the version of diaphasia.
+     * Returns the version of geoling.
      *
-     * @return Version number of diaphasia.
+     * @return Version number of geoling.
      */
     @SuppressWarnings("unused")
     Long getVersion() {
@@ -176,9 +176,9 @@ public class Geoling extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the version number of diaphasia.
+     * Sets the version number of geoling.
      *
-     * @param version version number of diaphasia
+     * @param version version number of geoling
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
@@ -186,9 +186,9 @@ public class Geoling extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the comment of Geoling.
+     * Returns the comment of geoling.
      *
-     * @return comment of Geoling.
+     * @return comment of geoling.
      */
     public String getComment() {
         return comment;
