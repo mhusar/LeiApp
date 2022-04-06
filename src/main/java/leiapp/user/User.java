@@ -10,10 +10,7 @@ import org.hibernate.annotations.OptimisticLocking;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.security.Principal;
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents a user.
@@ -48,6 +45,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Column(name = "is_enabled", nullable = false)
     private Boolean enabled;
+
     /**
      * Hashed password of a user.
      *
@@ -55,17 +53,20 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Column(name = "password", nullable = false)
     private String password;
+
     /**
      * Real name of a user.
      */
     @Column(name = "real_name", nullable = false, unique = true)
     private String realName;
+
     /**
      * Role of a user.
      */
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
     private UserRoles.Role role;
+
     /**
      * Salt bytes used to hash a user’s password.
      *
@@ -73,6 +74,13 @@ public class User extends DatedEntity implements Principal, Serializable {
      */
     @Column(name = "salt", nullable = false)
     private byte[] salt;
+
+    /**
+     * Settings of a user.
+     */
+    @OneToOne(cascade = CascadeType.ALL)
+    private UserSettings settings;
+
     /**
      * The username associated with a user.
      */
@@ -98,7 +106,7 @@ public class User extends DatedEntity implements Principal, Serializable {
     /**
      * Sets the ID of a user.
      *
-     * @param id the ID of a user
+     * @param id ID of a user
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {
@@ -266,6 +274,24 @@ public class User extends DatedEntity implements Principal, Serializable {
     }
 
     /**
+     * Returns the user’s settings.
+     *
+     * @return User settings.
+     */
+    public UserSettings getSettings() {
+        return settings;
+    }
+
+    /**
+     * Sets the user’s settings.
+     *
+     * @param settings user settings
+     */
+    public void setSettings(UserSettings settings) {
+        this.settings = settings;
+    }
+
+    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -308,6 +334,7 @@ public class User extends DatedEntity implements Principal, Serializable {
                 .add("realName='" + realName + "'")
                 .add("role=" + role)
                 .add("salt=" + Arrays.toString(salt))
+                .add("settings=" + settings)
                 .add("username='" + username + "'")
                 .toString();
     }

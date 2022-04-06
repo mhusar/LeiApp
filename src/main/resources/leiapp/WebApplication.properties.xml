@@ -96,4 +96,7 @@
     <entry key="UserEditForm.username-is-non-unique">A user with this username already exists.</entry>
     <entry key="UserEditPage.addUser">Add user</entry>
     <entry key="UserEditPage.header">User management</entry>
+    <entry key="UserEditPage.userSettings">User settings</entry>
+    <entry key="UserEditPage.userDetails">User details</entry>
+    <entry key="UserSettings.rowsPerPage">Rows per page</entry>
 </properties>

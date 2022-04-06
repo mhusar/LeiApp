@@ -2,6 +2,7 @@ package leiapp.auth;
 
 import leiapp.user.User;
 import leiapp.user.UserService;
+import leiapp.user.UserSettings;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -117,6 +118,7 @@ public class AuthUtil {
         User defaultUser = new User();
         byte[] saltBytes = createRandomSaltBytes();
         String hashedPassword = hashPassword(DefaultUser.PASSWORD, saltBytes);
+        UserSettings userSettings = new UserSettings();
 
         defaultUser.setRealName(DefaultUser.REAL_NAME);
         defaultUser.setUsername(DefaultUser.USERNAME);
@@ -124,6 +126,8 @@ public class AuthUtil {
         defaultUser.setSalt(saltBytes);
         defaultUser.setEnabled(true);
         defaultUser.setRole(DefaultUser.ROLE);
+        userSettings.setUser(defaultUser);
+        defaultUser.setSettings(userSettings);
         logger.info("Default user created");
         return defaultUser;
     }

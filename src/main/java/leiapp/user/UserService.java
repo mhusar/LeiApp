@@ -107,4 +107,42 @@ public class UserService extends GenericService<User> {
     public Boolean isTransient(User user) {
         return user.getId() == null;
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public User merge(User user) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        if (isTransient(user)) {
+            throw new IllegalArgumentException("Merging a transient entity is not allowed.");
+        }
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            if (isRemoved(entityManager, user)) {
+                throw new IllegalArgumentException("Merging a removed entity is not allowed.");
+            }
+
+            user.setSettings(entityManager.merge(user.getSettings()));
+            User mergedUser = entityManager.merge(user);
+            transaction.commit();
+            return mergedUser;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, user);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, user);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
 }

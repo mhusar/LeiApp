@@ -68,6 +68,7 @@ class UserEditForm extends Form<User> {
             roleListChoice.add(new RequiredRoleValidator());
         }
 
+        add(new NumberTextField<>("settings.rowsPerPage"));
         realNameTextField.add(new UniqueRealNameValidator(getModel()));
         usernameTextField.add(new UniqueUsernameValidator(getModel()));
     }

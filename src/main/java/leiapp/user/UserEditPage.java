@@ -88,8 +88,12 @@ public class UserEditPage extends BasePage {
             MarkupContainer feedbackPanel = (FeedbackPanel) userEditPage.get("feedbackPanel");
             Component userListView = new UserListViewPanel.UserListView(new Model<>(new User()));
             MarkupContainer userEditPanel = (UserEditPanel) userEditPage.get("userEditPanel");
-            Component userEditForm = new UserEditForm(new CompoundPropertyModel<>(new User()));
+            User user = new User();
+            UserSettings userSettings = new UserSettings();
+            Component userEditForm = new UserEditForm(new CompoundPropertyModel<>(user));
 
+            userSettings.setUser(user);
+            user.setSettings(userSettings);
             target.add(userListViewPanel.addOrReplace(userListView));
             target.add(userEditPanel.addOrReplace(userEditForm));
             target.focusComponent(userEditForm.get("realName"));
