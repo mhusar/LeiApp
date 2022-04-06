@@ -1,8 +1,5 @@
 package leiapp.data;
 
-import leiapp.entity.author.Author;
-import leiapp.user.User;
-
 import javax.persistence.criteria.*;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -14,7 +11,7 @@ import java.util.Map;
  */
 final class CriteriaUtil {
     /**
-     * Returns automatically created author restrictions for a string filter with property.
+     * Returns automatically created restrictions for a string filter with property.
      *
      * @param criteriaBuilder constructor for criteria queries
      * @param root            query root referencing entities
@@ -22,22 +19,8 @@ final class CriteriaUtil {
      * @param property        property filter
      * @return An expression of type boolean, or null.
      */
-    static Expression<Boolean> getAuthorFilterStringRestriction(CriteriaBuilder criteriaBuilder,
-                                                                Root<?> root, String filter, String property) {
-        return criteriaBuilder.like(root.get(property), filter + "%");
-    }
-
-    /**
-     * Returns automatically created author restrictions for a string filter with property.
-     *
-     * @param criteriaBuilder constructor for criteria queries
-     * @param root            query root referencing entities
-     * @param filter          string filter
-     * @param property        property filter
-     * @return An expression of type boolean, or null.
-     */
-    static Expression<Boolean> getUserFilterStringRestriction(CriteriaBuilder criteriaBuilder,
-                                                              Root<?> root, String filter, String property) {
+    static Expression<Boolean> getDefaultFilterStringRestriction(CriteriaBuilder criteriaBuilder,
+                                                                 Root<?> root, String filter, String property) {
         return criteriaBuilder.like(root.get(property), filter + "%");
     }
 
@@ -55,13 +38,7 @@ final class CriteriaUtil {
     public static Expression<Boolean> getFilterStringRestriction(CriteriaBuilder criteriaBuilder, Root<?> root,
                                                                  Map<String, Join<?, ?>> joins, String filter,
                                                                  String property, Class<?> typeClass) {
-        if (typeClass.equals(Author.class)) {
-            return getAuthorFilterStringRestriction(criteriaBuilder, root, filter, property);
-        } else if (typeClass.equals(User.class)) {
-            return getUserFilterStringRestriction(criteriaBuilder, root, filter, property);
-        }
-
-        return null;
+        return getDefaultFilterStringRestriction(criteriaBuilder, root, filter, property);
     }
 
     /**
