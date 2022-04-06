@@ -1,6 +1,7 @@
 package leiapp.user;
 
 import leiapp.auth.UserRoles;
+import leiapp.entity.author.AuthorName;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +16,11 @@ public class UserTest {
      */
     @Test
     public void testEqualsAndHashCodeContract() {
-        EqualsVerifier.forClass(User.class).withNonnullFields("uuid").verify();
+        UserSettings userSettings1 = new UserSettings();
+        UserSettings userSettings2 = new UserSettings();
+
+        EqualsVerifier.forClass(User.class).withNonnullFields("uuid")
+                .withPrefabValues(UserSettings.class, userSettings1, userSettings2).verify();
     }
 
     /**

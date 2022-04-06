@@ -3,6 +3,7 @@ package leiapp.test;
 import leiapp.auth.AuthUtil;
 import leiapp.auth.UserRoles;
 import leiapp.user.User;
+import leiapp.user.UserSettings;
 
 /**
  * Helper class for tests.
@@ -19,11 +20,14 @@ public class TestUtil {
      */
     public static User createUser(String realName, String username, String password, UserRoles.Role role) {
         User user = new User();
+        UserSettings userSettings = new UserSettings();
 
         user.setRealName(realName);
         user.setUsername(username);
         user.setRole(role);
         user.setEnabled(true);
+        userSettings.setUser(user);
+        user.setSettings(userSettings);
 
         try {
             byte[] saltBytes = AuthUtil.createRandomSaltBytes();
