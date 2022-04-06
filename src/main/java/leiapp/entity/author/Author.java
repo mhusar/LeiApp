@@ -177,7 +177,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Sets the ID of an author.
      *
-     * @param id the ID of an author
+     * @param id ID of an author
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {

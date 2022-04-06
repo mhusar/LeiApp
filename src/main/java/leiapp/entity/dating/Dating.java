@@ -133,7 +133,7 @@ public class Dating {
     /**
      * Sets the ID of a dating.
      *
-     * @param id the ID of a dating
+     * @param id ID of a dating
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {

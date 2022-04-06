@@ -72,7 +72,7 @@ public class GrammCat extends DatedEntity implements Serializable {
     /**
      * Sets the ID of a grammatical category.
      *
-     * @param id the ID of a grammatical category
+     * @param id ID of a grammatical category
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {
