@@ -69,9 +69,8 @@ public class AuthorEditPage extends BasePage {
         super.onInitialize();
 
         ModalMessagePanel authorDeleteConfirmPanel;
-
-        authorDeleteConfirmPanel = new AuthorDeleteConfirmPanel(Objects
-                .requireNonNullElse(nextPageClass, AuthorIndexPage.class));
+        authorDeleteConfirmPanel = new AuthorDeleteConfirmPanel(Objects.requireNonNullElse(nextPageClass,
+                AuthorIndexPage.class));
 
         add(authorDeleteConfirmPanel);
 
