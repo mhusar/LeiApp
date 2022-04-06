@@ -82,7 +82,7 @@ public class AuthorName extends DatedEntity implements Serializable {
     /**
      * Sets the ID of an author name.
      *
-     * @param id the ID of an author name
+     * @param id ID of an author name
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {
