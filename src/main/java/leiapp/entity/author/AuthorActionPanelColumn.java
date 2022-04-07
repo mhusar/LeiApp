@@ -67,10 +67,16 @@ public class AuthorActionPanelColumn extends AbstractColumn<Author, String> {
             add(new AjaxLink<Void>("deleteLink") {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
-                    ModalMessagePanel AuthorDeleteConfirmPanel = (ModalMessagePanel) getPage()
+                    ModalMessagePanel authorDeleteConfirmPanel = (ModalMessagePanel) getPage()
                             .get("authorDeleteConfirmPanel");
 
-                    AuthorDeleteConfirmPanel.show(target, model);
+                    authorDeleteConfirmPanel.show(target, model);
+                }
+            });
+            add(new Link<Void>("editAuthorNamesLink") {
+                @Override
+                public void onClick() {
+                    setResponsePage(new AuthorNameEditPage(model));
                 }
             });
         }

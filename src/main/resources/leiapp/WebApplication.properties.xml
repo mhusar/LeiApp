@@ -26,6 +26,7 @@
     <entry key="Author.placeOfBirth">Place of birth</entry>
     <entry key="Author.placeOfDeath">Place of death</entry>
     <entry key="Author.sources">Sources</entry>
+    <entry key="AuthorActionPanelColumn.editAuthorNames">Edit names</entry>
     <entry key="AuthorDeleteConfirmPanel.confirm">Delete author</entry>
     <entry key="AuthorDeleteConfirmPanel.message">Are you sure you want to delete the author “{0}” ?</entry>
     <entry key="AuthorDeleteConfirmPanel.title">Delete author</entry>
