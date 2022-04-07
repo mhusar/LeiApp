@@ -53,5 +53,10 @@ public class FilterPropertyChoicePanel<T> extends Panel {
 
         add(filterTextField);
         add(filterPropertyChoice);
+
+        if (dataTable.getDataProvider().size() == 0) {
+            filterTextField.setEnabled(false);
+            filterPropertyChoice.setEnabled(false);
+        }
     }
 }
