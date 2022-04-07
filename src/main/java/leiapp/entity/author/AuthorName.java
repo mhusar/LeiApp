@@ -226,7 +226,6 @@ public class AuthorName extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("author=" + author)
                 .add("firstName='" + firstName + "'")
                 .add("lastName='" + lastName + "'")
                 .toString();

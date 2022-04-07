@@ -624,7 +624,6 @@ public class Author extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("authorNames=" + authorNames)
                 .add("byname1='" + byname1 + "'")
                 .add("byname2='" + byname2 + "'")
                 .add("comment='" + comment + "'")
