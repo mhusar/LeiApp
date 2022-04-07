@@ -4,10 +4,7 @@ import leiapp.data.GenericDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
-import leiapp.ui.table.FilterPropertyChoicePanel;
-import leiapp.ui.table.GenericDataTable;
-import leiapp.ui.table.PagingNavigator;
-import leiapp.ui.table.PagingNavigatorFormPanel;
+import leiapp.ui.table.*;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
@@ -31,9 +28,10 @@ public class DiaphasiaIndexPage extends BasePage {
     public DiaphasiaIndexPage() {
         GenericDataProvider<Diaphasia> dataProvider = new GenericDataProvider<>(Diaphasia.class,
                 new SortParam<>("name", true));
-        GenericDataTable<Diaphasia> dataTable = new GenericDataTable<>("diaphasiaDataTable", getColumns(), dataProvider);
+        GenericDataTable<Diaphasia> dataTable = new GenericDataTable<>("diaphasiaDataTable", getColumns(),
+                dataProvider);
 
-        WebMarkupContainer container = new WebMarkupContainer("container");
+        WebMarkupContainer container = new ControlsContainer(dataTable);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Diaphasia> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
