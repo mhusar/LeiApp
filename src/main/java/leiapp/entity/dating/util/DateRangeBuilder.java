@@ -21,12 +21,12 @@ public class DateRangeBuilder {
         /**
          * Start date
          */
-        public Instant startDate;
+        public final Instant startDate;
 
         /**
          * End date.
          */
-        public Instant endDate;
+        public final Instant endDate;
 
         /**
          * Creates a DateRange.

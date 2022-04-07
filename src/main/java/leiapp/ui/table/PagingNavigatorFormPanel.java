@@ -17,7 +17,7 @@ public class PagingNavigatorFormPanel<T> extends Panel {
     /**
      * The parent container.
      */
-    WebMarkupContainer container;
+    final WebMarkupContainer container;
 
     /**
      * Creates a paging navigator form panel.

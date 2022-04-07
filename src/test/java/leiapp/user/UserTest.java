@@ -1,7 +1,6 @@
 package leiapp.user;
 
 import leiapp.auth.UserRoles;
-import leiapp.entity.author.AuthorName;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 
