@@ -4,13 +4,11 @@ import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
-import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxLink;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.IModel;
 
 /**
  * A panel containing a modal window with a form.
@@ -63,6 +61,15 @@ public abstract class ModalFormPanel<T> extends Panel {
     }
 
     /**
+     * Called when a modal window panel is configured.
+     */
+    @Override
+    protected void onConfigure() {
+        super.onConfigure();
+        container.addOrReplace(new Label("modalTitle", getTitleString()));
+    }
+
+    /**
      * Returns the form of the modal window.
      *
      * @return a form
@@ -98,22 +105,12 @@ public abstract class ModalFormPanel<T> extends Panel {
     protected abstract String getConfirmationString();
 
     /**
-     * Returns the markup ID of the Ajax indicator.
-     * Override this to set a markup id.
-     *
-     * @return A component markup id.
-     * @see ConfirmButton#getAjaxIndicatorMarkupId
-     */
-    @SuppressWarnings("SameReturnValue")
-    protected String getAjaxIndicatorMarkupId() {
-        return null;
-    }
-
-    /**
      * Called when the modal dialog is canceled.
+     *
+     * @param target target that produces an Ajax response
      */
     @SuppressWarnings("EmptyMethod")
-    protected abstract void onCancel();
+    protected abstract void onCancel(AjaxRequestTarget target);
 
     /**
      * Called when the modal dialog is confirmed.
@@ -123,6 +120,14 @@ public abstract class ModalFormPanel<T> extends Panel {
      */
     @SuppressWarnings("unused")
     protected abstract void onConfirm(AjaxRequestTarget target, Form<?> form);
+
+    /**
+     * Callen the modal dialog fails to validate.
+     *
+     * @param target target that produces an Ajax response
+     * @param form form of the modal window
+     */
+    protected abstract void onError(AjaxRequestTarget target, Form<?> form);
 
     /**
      * Cancels the dialog when clicked.
@@ -142,7 +147,7 @@ public abstract class ModalFormPanel<T> extends Panel {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            onCancel();
+            onCancel(target);
             getForm().setDefaultModel(null);
             getForm().clearInput();
             target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
@@ -161,13 +166,23 @@ public abstract class ModalFormPanel<T> extends Panel {
         }
 
         /**
+         * Called on error
+         *
+         * @param target request target
+         */
+        @Override
+        protected void onError(AjaxRequestTarget target) {
+            ModalFormPanel.this.onError(target, getForm());
+        }
+
+        /**
          * Called when the button is clicked.
          *
          * @param target target that produces an Ajax response
          */
         @Override
         public void onSubmit(AjaxRequestTarget target) {
-            onConfirm(target, getForm());
+            ModalFormPanel.this.onConfirm(target, getForm());
             getForm().setDefaultModel(null);
             getForm().clearInput();
             target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
