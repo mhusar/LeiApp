@@ -67,10 +67,10 @@ public class DiaphasiaActionPanelColumn extends AbstractColumn<Diaphasia, String
             add(new AjaxLink<Void>("deleteLink") {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
-                    ModalMessagePanel DiaphasiaDeleteConfirmPanel = (ModalMessagePanel) getPage()
+                    ModalMessagePanel diaphasiaDeleteConfirmPanel = (ModalMessagePanel) getPage()
                             .get("diaphasiaDeleteConfirmPanel");
 
-                    DiaphasiaDeleteConfirmPanel.show(target, model);
+                    diaphasiaDeleteConfirmPanel.show(target, model);
                 }
             });
         }

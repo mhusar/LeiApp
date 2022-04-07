@@ -88,6 +88,7 @@ public class GrammCatDeleteConfirmPanel extends ModalMessagePanel {
     @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target) {
         new GrammCatService().remove((GrammCat) getDefaultModelObject());
+
         if (dataTable != null) {
             target.add(dataTable);
         }

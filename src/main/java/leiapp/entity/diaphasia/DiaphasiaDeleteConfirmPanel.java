@@ -88,6 +88,7 @@ public class DiaphasiaDeleteConfirmPanel extends ModalMessagePanel {
     @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target) {
         new DiaphasiaService().remove((Diaphasia) getDefaultModelObject());
+
         if (dataTable != null) {
             target.add(dataTable);
         }

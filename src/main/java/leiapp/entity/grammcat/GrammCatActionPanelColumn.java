@@ -67,10 +67,10 @@ public class GrammCatActionPanelColumn extends AbstractColumn<GrammCat, String> 
             add(new AjaxLink<Void>("deleteLink") {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
-                    ModalMessagePanel GrammCatDeleteConfirmPanel = (ModalMessagePanel) getPage()
+                    ModalMessagePanel grammCatDeleteConfirmPanel = (ModalMessagePanel) getPage()
                             .get("grammCatDeleteConfirmPanel");
 
-                    GrammCatDeleteConfirmPanel.show(target, model);
+                    grammCatDeleteConfirmPanel.show(target, model);
                 }
             });
         }
