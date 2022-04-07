@@ -34,6 +34,15 @@
     <entry key="AuthorEditPage.createHeader">Create author</entry>
     <entry key="AuthorIndexPage.header">Authors</entry>
     <entry key="AuthorIndexPage.create">Create author</entry>
+    <entry key="AuthorName.firstName">First name</entry>
+    <entry key="AuthorName.lastName">Last name</entry>
+    <entry key="AuthorNameDeleteConfirmPanel.confirm">Delete author name</entry>
+    <entry key="AuthorNameDeleteConfirmPanel.message">Are you sure you want to delete the author name “{0}” ?</entry>
+    <entry key="AuthorNameDeleteConfirmPanel.title">Delete author name</entry>
+    <entry key="AuthorNameEditPage.create">Create author name</entry>
+    <entry key="AuthorNameEditPage.header">Alternative names of {0}</entry>
+    <entry key="AuthorNameEditPanel.confirm">Save</entry>
+    <entry key="AuthorNameEditPanel.title">Edit author name</entry>
     <entry key="Diaphasia.abbreviation">Abbreviation</entry>
     <entry key="Diaphasia.name">Name</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.confirm">Delete Diaphasia</entry>
