@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+    <div class="modal" wicket:id="modalWindow" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form wicket:id="form" class="form-horizontal">
+                        <wicket:child/>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" wicket:id="cancelButton" class="btn btn-default float-end">
+                        <wicket:message key="Action.cancel"/>
+                    </button>
+                    <button type="submit" wicket:id="confirmButton" class="btn btn-primary float-end ms-2">
+                        <span wicket:id="modalConfirm"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</wicket:panel>
+</body>
+</html>
