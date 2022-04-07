@@ -5,6 +5,7 @@ import leiapp.auth.WebSession;
 import leiapp.data._import.ImportPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
+import leiapp.entity.author.AuthorNameEditPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaEditPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
@@ -72,6 +73,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/SignInPage", SignInPage.class);
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
         mountPage("/author/AuthorEditPage", AuthorEditPage.class);
+        mountPage("/author/AuthorNameEditPage", AuthorNameEditPage.class);
         mountPage("/author/EditableAuthorIndexPage", EditableAuthorIndexPage.class);
         mountPage("/diaphasia/DiaphasiaEditPage", DiaphasiaEditPage.class);
         mountPage("/diaphasia/DiaphasiaIndexPage", DiaphasiaIndexPage.class);
