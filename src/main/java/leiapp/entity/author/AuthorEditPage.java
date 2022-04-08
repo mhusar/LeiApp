@@ -20,7 +20,7 @@ public class AuthorEditPage extends BasePage {
     /**
      * Model of the edited author object.
      */
-    private CompoundPropertyModel<Author> authorModel;
+    private CompoundPropertyModel<Author> model;
 
     /**
      * Class of the next page.
@@ -31,7 +31,7 @@ public class AuthorEditPage extends BasePage {
      * Creates an author edit page.
      */
     public AuthorEditPage() {
-        authorModel = new CompoundPropertyModel<>(new Author());
+        model = new CompoundPropertyModel<>(new Author());
         nextPageClass = null;
     }
 
@@ -41,22 +41,22 @@ public class AuthorEditPage extends BasePage {
      * @param nextPageClass class of the next page
      */
     public AuthorEditPage(Class<? extends Page> nextPageClass) {
-        authorModel = new CompoundPropertyModel<>(new Author());
+        model = new CompoundPropertyModel<>(new Author());
         this.nextPageClass = nextPageClass;
     }
 
     /**
      * Creates an author edit page.
      *
-     * @param authorModel   model of the edited author object
+     * @param model         model of the edited author object
      * @param nextPageClass class of the next page
      */
-    public AuthorEditPage(IModel<Author> authorModel, Class<? extends Page> nextPageClass) {
+    public AuthorEditPage(IModel<Author> model, Class<? extends Page> nextPageClass) {
         this.nextPageClass = nextPageClass;
 
-        if (authorModel != null) {
-            Author Author = authorModel.getObject();
-            this.authorModel = new CompoundPropertyModel<>(authorModel);
+        if (model != null) {
+            Author Author = model.getObject();
+            this.model = new CompoundPropertyModel<>(model);
             new AuthorService().refresh(Author);
         }
     }
@@ -74,7 +74,7 @@ public class AuthorEditPage extends BasePage {
 
         add(authorDeleteConfirmPanel);
 
-        if (new AuthorService().isTransient(authorModel.getObject())) {
+        if (new AuthorService().isTransient(model.getObject())) {
             authorDeleteConfirmPanel.setVisible(false);
             add(new TitleLabel(getString("AuthorEditPage.createHeader")));
             add(new Label("header", getString("AuthorEditPage.createHeader")));
@@ -84,6 +84,6 @@ public class AuthorEditPage extends BasePage {
         }
 
         add(new FeedbackPanel());
-        add(new AuthorEditForm(authorModel, nextPageClass));
+        add(new AuthorEditForm(model, nextPageClass));
     }
 }

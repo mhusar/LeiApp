@@ -202,7 +202,7 @@ class UserEditForm extends Form<User> {
         /**
          * User model that is edited.
          */
-        private final IModel<User> userModel;
+        private final IModel<User> model;
 
         /**
          * Creates a realName validator.
@@ -210,7 +210,7 @@ class UserEditForm extends Form<User> {
          * @param model user model that is edited
          */
         public UniqueRealNameValidator(IModel<User> model) {
-            userModel = model;
+            this.model = model;
         }
 
         /**
@@ -224,12 +224,12 @@ class UserEditForm extends Form<User> {
             UserService userService = new UserService();
             User user = userService.findByRealName(validatable.getValue());
 
-            if (userService.isTransient(userModel.getObject())) {
+            if (userService.isTransient(model.getObject())) {
                 if (user != null) {
                     error.addKey("UserEditForm.realName-is-non-unique");
                 }
             } else if (user != null) {
-                if (!(user.equals(userModel.getObject()))) {
+                if (!(user.equals(model.getObject()))) {
                     error.addKey("UserEditForm.realName-is-non-unique");
                 }
             }
@@ -247,7 +247,7 @@ class UserEditForm extends Form<User> {
         /**
          * User model that is edited.
          */
-        private final IModel<User> userModel;
+        private final IModel<User> model;
 
         /**
          * Creates a username validator.
@@ -255,7 +255,7 @@ class UserEditForm extends Form<User> {
          * @param model user model that is edited
          */
         public UniqueUsernameValidator(IModel<User> model) {
-            userModel = model;
+            this.model = model;
         }
 
         /**
@@ -269,12 +269,12 @@ class UserEditForm extends Form<User> {
             UserService userService = new UserService();
             User user = userService.findByUsername(validatable.getValue());
 
-            if (userService.isTransient(userModel.getObject())) {
+            if (userService.isTransient(model.getObject())) {
                 if (user != null) {
                     error.addKey("UserEditForm.username-is-non-unique");
                 }
             } else if (user != null) {
-                if (!(user.equals(userModel.getObject()))) {
+                if (!(user.equals(model.getObject()))) {
                     error.addKey("UserEditForm.username-is-non-unique");
                 }
             }

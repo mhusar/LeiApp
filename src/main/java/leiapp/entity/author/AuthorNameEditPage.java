@@ -29,7 +29,7 @@ public class AuthorNameEditPage extends BasePage {
     /**
      * Model of parent author.
      */
-    private IModel<Author> authorModel;
+    private IModel<Author> model;
 
     /**
      * Creates an author name edit page.
@@ -40,11 +40,11 @@ public class AuthorNameEditPage extends BasePage {
     /**
      * Creates an author name edit page.
      *
-     * @param authorModel an author model
+     * @param model an author model
      */
-    public AuthorNameEditPage(IModel<Author> authorModel) {
-        this.authorModel = authorModel;
-        AuthorNameDataProvider dataProvider = new AuthorNameDataProvider(authorModel,
+    public AuthorNameEditPage(IModel<Author> model) {
+        this.model = model;
+        AuthorNameDataProvider dataProvider = new AuthorNameDataProvider(model,
                 new SortParam<>("firstName", true));
         GenericDataTable<AuthorName> dataTable = new GenericDataTable<>("authorNameDataTable", getColumns(),
                 dataProvider);
@@ -53,9 +53,9 @@ public class AuthorNameEditPage extends BasePage {
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<AuthorName> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
-        String authorLabel = String.format("<b>%s</b>", authorModel.getObject().getLabel());
+        String authorLabel = String.format("<b>%s</b>", model.getObject().getLabel());
 
-        add(new Label("header", new StringResourceModel("AuthorNameEditPage.header", this, authorModel)
+        add(new Label("header", new StringResourceModel("AuthorNameEditPage.header", this, model)
                 .setParameters(authorLabel)).setEscapeModelStrings(false));
         add(new AuthorNameDeleteConfirmPanel(dataTable, container));
         add(new AuthorNameEditPanel(dataTable, container));
@@ -108,7 +108,7 @@ public class AuthorNameEditPage extends BasePage {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            Author author = AuthorNameEditPage.this.authorModel.getObject();
+            Author author = AuthorNameEditPage.this.model.getObject();
             AuthorName authorName = new AuthorName();
 
             Author initializedAuthor = new AuthorService().initialize(author.getId());

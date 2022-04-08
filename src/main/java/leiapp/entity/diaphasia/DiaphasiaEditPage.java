@@ -20,7 +20,7 @@ public class DiaphasiaEditPage extends BasePage {
     /**
      * Model of the edited diaphasia object.
      */
-    private CompoundPropertyModel<Diaphasia> diaphasiaModel;
+    private CompoundPropertyModel<Diaphasia> model;
 
     /**
      * Class of the next page.
@@ -31,7 +31,7 @@ public class DiaphasiaEditPage extends BasePage {
      * Creates a diaphasia edit page.
      */
     public DiaphasiaEditPage() {
-        diaphasiaModel = new CompoundPropertyModel<>(new Diaphasia());
+        model = new CompoundPropertyModel<>(new Diaphasia());
         nextPageClass = null;
     }
 
@@ -41,22 +41,22 @@ public class DiaphasiaEditPage extends BasePage {
      * @param nextPageClass class of the next page
      */
     public DiaphasiaEditPage(Class<? extends Page> nextPageClass) {
-        diaphasiaModel = new CompoundPropertyModel<>(new Diaphasia());
+        model = new CompoundPropertyModel<>(new Diaphasia());
         this.nextPageClass = nextPageClass;
     }
 
     /**
      * Creates a diaphasia edit page.
      *
-     * @param diaphasiaModel model of the edited diaphasia object
+     * @param model         model of the edited diaphasia object
      * @param nextPageClass class of the next page
      */
-    public DiaphasiaEditPage(IModel<Diaphasia> diaphasiaModel, Class<? extends Page> nextPageClass) {
+    public DiaphasiaEditPage(IModel<Diaphasia> model, Class<? extends Page> nextPageClass) {
         this.nextPageClass = nextPageClass;
 
-        if (diaphasiaModel != null) {
-            Diaphasia Diaphasia = diaphasiaModel.getObject();
-            this.diaphasiaModel = new CompoundPropertyModel<>(diaphasiaModel);
+        if (model != null) {
+            Diaphasia Diaphasia = model.getObject();
+            this.model = new CompoundPropertyModel<>(model);
             new DiaphasiaService().refresh(Diaphasia);
         }
     }
@@ -75,7 +75,7 @@ public class DiaphasiaEditPage extends BasePage {
 
         add(diaphasiaDeleteConfirmPanel);
 
-        if (new DiaphasiaService().isTransient(diaphasiaModel.getObject())) {
+        if (new DiaphasiaService().isTransient(model.getObject())) {
             diaphasiaDeleteConfirmPanel.setVisible(false);
             add(new TitleLabel(getString("DiaphasiaEditPage.createHeader")));
             add(new Label("header", getString("DiaphasiaEditPage.createHeader")));
@@ -85,6 +85,6 @@ public class DiaphasiaEditPage extends BasePage {
         }
 
         add(new FeedbackPanel());
-        add(new DiaphasiaEditForm(diaphasiaModel, nextPageClass));
+        add(new DiaphasiaEditForm(model, nextPageClass));
     }
 }

@@ -17,17 +17,17 @@ public class AuthorNameDataProvider extends GenericDataProvider<AuthorName> {
     /**
      * Model of parent author.
      */
-    private final IModel<Author> authorModel;
+    private final IModel<Author> model;
 
     /**
      * Creates a data provider for author names.
      *
-     * @param authorModel model of parent author
+     * @param model            model of parent author
      * @param defaultSortParam default sort param
      */
-    public AuthorNameDataProvider(IModel<Author> authorModel, SortParam<String> defaultSortParam) {
+    public AuthorNameDataProvider(IModel<Author> model, SortParam<String> defaultSortParam) {
         super(AuthorName.class, defaultSortParam);
-        this.authorModel = authorModel;
+        this.model = model;
     }
 
     /**
@@ -38,7 +38,7 @@ public class AuthorNameDataProvider extends GenericDataProvider<AuthorName> {
                                                  Map<String, Join<?, ?>> joins) {
         Expression<Boolean> restriction = super.getRestriction(criteriaBuilder, root, joins);
         Expression<Boolean> authorRestriction = criteriaBuilder.equal(root.get("author"),
-                authorModel.getObject().getId());
+                model.getObject().getId());
 
         if (restriction != null) {
             return criteriaBuilder.and(restriction, authorRestriction);

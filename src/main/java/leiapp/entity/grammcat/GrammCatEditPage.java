@@ -20,7 +20,7 @@ public class GrammCatEditPage extends BasePage {
     /**
      * Model of the edited grammatical category object.
      */
-    private CompoundPropertyModel<GrammCat> grammCatModel;
+    private CompoundPropertyModel<GrammCat> model;
 
     /**
      * Class of the next page.
@@ -31,7 +31,7 @@ public class GrammCatEditPage extends BasePage {
      * Creates a grammatical category edit page.
      */
     public GrammCatEditPage() {
-        grammCatModel = new CompoundPropertyModel<>(new GrammCat());
+        model = new CompoundPropertyModel<>(new GrammCat());
         nextPageClass = null;
     }
 
@@ -41,22 +41,22 @@ public class GrammCatEditPage extends BasePage {
      * @param nextPageClass class of the next page
      */
     public GrammCatEditPage(Class<? extends Page> nextPageClass) {
-        grammCatModel = new CompoundPropertyModel<>(new GrammCat());
+        model = new CompoundPropertyModel<>(new GrammCat());
         this.nextPageClass = nextPageClass;
     }
 
     /**
      * Creates a grammatical category edit page.
      *
-     * @param grammCatModel model of the edited grammatical category object
+     * @param model         model of the edited grammatical category object
      * @param nextPageClass class of the next page
      */
-    public GrammCatEditPage(IModel<GrammCat> grammCatModel, Class<? extends Page> nextPageClass) {
+    public GrammCatEditPage(IModel<GrammCat> model, Class<? extends Page> nextPageClass) {
         this.nextPageClass = nextPageClass;
 
-        if (grammCatModel != null) {
-            GrammCat GrammCat = grammCatModel.getObject();
-            this.grammCatModel = new CompoundPropertyModel<>(grammCatModel);
+        if (model != null) {
+            GrammCat GrammCat = model.getObject();
+            this.model = new CompoundPropertyModel<>(model);
             new GrammCatService().refresh(GrammCat);
         }
     }
@@ -75,7 +75,7 @@ public class GrammCatEditPage extends BasePage {
 
         add(grammCatDeleteConfirmPanel);
 
-        if (new GrammCatService().isTransient(grammCatModel.getObject())) {
+        if (new GrammCatService().isTransient(model.getObject())) {
             grammCatDeleteConfirmPanel.setVisible(false);
             add(new TitleLabel(getString("GrammCatEditPage.createHeader")));
             add(new Label("header", getString("GrammCatEditPage.createHeader")));
@@ -85,6 +85,6 @@ public class GrammCatEditPage extends BasePage {
         }
 
         add(new FeedbackPanel());
-        add(new GrammCatEditForm(grammCatModel, nextPageClass));
+        add(new GrammCatEditForm(model, nextPageClass));
     }
 }

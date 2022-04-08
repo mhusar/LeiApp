@@ -22,14 +22,14 @@ public class UserEditPage extends BasePage {
     /**
      * Model of the edited user object.
      */
-    private final CompoundPropertyModel<User> userModel;
+    private final CompoundPropertyModel<User> model;
 
     /**
      * Creates a user edit page.
      */
     public UserEditPage() {
         User sessionUser = WebSession.get().getUser();
-        userModel = new CompoundPropertyModel<>(sessionUser);
+        model = new CompoundPropertyModel<>(sessionUser);
     }
 
     /**
@@ -42,8 +42,8 @@ public class UserEditPage extends BasePage {
 
         add(new TitleLabel(getString("UserEditPage.header")));
         add(feedbackPanel);
-        add(new UserEditPanel(userModel));
-        add(new UserListViewPanel(userModel));
+        add(new UserEditPanel(model));
+        add(new UserListViewPanel(model));
         add(new AddUserButton());
         feedbackPanel.setOutputMarkupId(true);
     }
