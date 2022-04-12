@@ -1,4 +1,4 @@
-package leiapp.entity.language;
+package leiapp.entity.geography;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
