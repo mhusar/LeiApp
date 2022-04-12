@@ -114,10 +114,22 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     private String sources;
 
     /**
-     * Wikidata Q identifier.
+     * Wikidata class.
      */
-    @Column(name="wikidata_qid")
-    private String wikidataQid;
+    @Column(name="wikidata_class")
+    private String wikidataClass;
+
+    /**
+     * Wikidata identifier.
+     */
+    @Column(name="wikidata_id")
+    private String wikidataId;
+
+    /**
+     * Wikidata label.
+     */
+    @Column(name="wikidata_label")
+    private String wikidataLabel;
 
     /**
      * Creates an instance of LanguageGeography.
@@ -401,21 +413,57 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the Wikidata Q identifier.
+     * Returns the Wikidata class.
      *
-     * @return A QID or null.
+     * @return A string or null.
      */
-    public String getWikidataQid() {
-        return wikidataQid;
+    public String getWikidataClass() {
+        return wikidataClass;
     }
 
     /**
-     * Sets the Wikidata Q identifier.
+     * Sets the Wikidata class.
      *
-     * @param wikidataQid Wikidata Q identifier
+     * @param wikidataClass wikidata class
      */
-    public void setWikidataQid(String wikidataQid) {
-        this.wikidataQid = wikidataQid;
+    public void setWikidataClass(String wikidataClass) {
+        this.wikidataClass = wikidataClass;
+    }
+
+    /**
+     * Returns the Wikidata identifier.
+     *
+     * @return A string or null.
+     */
+    public String getWikidataId() {
+        return wikidataId;
+    }
+
+    /**
+     * Sets the Wikidata identifier.
+     *
+     * @param wikidataId Wikidata identifier
+     */
+    public void setWikidataId(String wikidataId) {
+        this.wikidataId = wikidataId;
+    }
+
+    /**
+     * Returns the Wikidata label.
+     *
+     * @return A string or null.
+     */
+    public String getWikidataLabel() {
+        return wikidataLabel;
+    }
+
+    /**
+     * Sets the Wikidata label.
+     *
+     * @param wikidataLabel wikidata label
+     */
+    public void setWikidataLabel(String wikidataLabel) {
+        this.wikidataLabel = wikidataLabel;
     }
 
     /**
@@ -468,7 +516,9 @@ public class LanguageGeography extends DatedEntity implements Serializable {
                 .add("originalCode='" + originalCode + "'")
                 .add("point='" + point + "'")
                 .add("sources='" + sources + "'")
-                .add("wikidataQid='" + wikidataQid + "'")
+                .add("wikidataClass='" + wikidataClass + "'")
+                .add("wikidataId='" + wikidataId + "'")
+                .add("wikidataLabel='" + wikidataLabel + "'")
                 .toString();
     }
 }
