@@ -47,6 +47,12 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     private String area;
 
     /**
+     * Bibliographical data.
+     */
+    @Column(name = "bibliography", length = 1000)
+    private String bibliography;
+
+    /**
      * Current code of an entity.
      */
     @Column(name = "code", nullable = false)
@@ -55,7 +61,7 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     /**
      * Comment of an entity.
      */
-    @Column(name = "comment")
+    @Column(name = "comment", length = 1000)
     private String comment;
 
     /**
@@ -201,6 +207,24 @@ public class LanguageGeography extends DatedEntity implements Serializable {
      */
     public void setArea(String area) {
         this.area = area;
+    }
+
+    /**
+     * Returns bibliographical data.
+     *
+     * @return Bibliographical data or null.
+     */
+    public String getBibliography() {
+        return bibliography;
+    }
+
+    /**
+     * Sets bibliographical data.
+     *
+     * @param bibliography bibliographical data
+     */
+    public void setBibliography(String bibliography) {
+        this.bibliography = bibliography;
     }
 
     /**
@@ -449,6 +473,7 @@ public class LanguageGeography extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("area='" + area + "'")
+                .add("bibliography='" + bibliography + "'")
                 .add("code='" + code + "'")
                 .add("comment='" + comment + "'")
                 .add("languageName='" + languageName + "'")
