@@ -67,7 +67,7 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     /**
      * Language name of an entity (according to LibroGiallo2009).
      */
-    @Column(name = "language_name_2009", nullable = false)
+    @Column(name = "language_name_2009")
     private String languageName2009;
 
     /**
