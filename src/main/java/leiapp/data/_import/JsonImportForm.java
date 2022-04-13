@@ -7,6 +7,9 @@ import leiapp.entity.author.AuthorName;
 import leiapp.entity.author.AuthorService;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
+import leiapp.entity.geography.LanguageGeography;
+import leiapp.entity.geography.LanguageGeographyService;
+import leiapp.entity.geography.WikidataEntity;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import org.apache.commons.fileupload.FileItem;
@@ -38,7 +41,8 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Array of allowed entities.
      */
-    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Diaphasia.class, GrammCat.class};
+    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Diaphasia.class, GrammCat.class,
+            LanguageGeography.class};
 
     /**
      * A dropdown choice for entity types.
@@ -107,6 +111,23 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Persists a list of language geography entities.
+     *
+     * @param languageGeographyEntities list of language geography entities
+     */
+    private void persistLanguageGeographyEntities(List<LanguageGeography> languageGeographyEntities) {
+        for (LanguageGeography languageGeography : languageGeographyEntities) {
+            List<WikidataEntity> wikidataEntities = languageGeography.getWikidataEntities();
+
+            for (WikidataEntity wikidataEntity : wikidataEntities) {
+                wikidataEntity.setLanguageGeography(languageGeography);
+            }
+        }
+
+        new LanguageGeographyService().batchPersist(languageGeographyEntities);
+    }
+
+    /**
      * Persists a list of values.
      *
      * @param values list of values
@@ -120,6 +141,8 @@ public class JsonImportForm extends Form<Void> {
             new DiaphasiaService().batchPersist((List<Diaphasia>) values);
         } else if (entityType.equals(GrammCat.class)) {
             new GrammCatService().batchPersist((List<GrammCat>) values);
+        } else if (entityType.equals(LanguageGeography.class)) {
+            persistLanguageGeographyEntities((List<LanguageGeography>) values);
         }
     }
 
