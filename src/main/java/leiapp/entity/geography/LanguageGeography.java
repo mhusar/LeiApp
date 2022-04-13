@@ -118,7 +118,7 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "languageGeography", orphanRemoval = true)
     @OrderBy("wikidata_class, wikidata_label")
-    private List<WikidataEntity> wikidataEntities = new ArrayList<>();
+    private final List<WikidataEntity> wikidataEntities = new ArrayList<>();
 
     /**
      * Creates an instance of LanguageGeography.
