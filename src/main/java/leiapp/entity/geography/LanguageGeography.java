@@ -114,24 +114,6 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     private String sources;
 
     /**
-     * Wikidata class.
-     */
-    @Column(name="wikidata_class")
-    private String wikidataClass;
-
-    /**
-     * Wikidata identifier.
-     */
-    @Column(name="wikidata_id")
-    private String wikidataId;
-
-    /**
-     * Wikidata label.
-     */
-    @Column(name="wikidata_label")
-    private String wikidataLabel;
-
-    /**
      * Creates an instance of LanguageGeography.
      */
     public LanguageGeography() {
@@ -413,60 +395,6 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the Wikidata class.
-     *
-     * @return A string or null.
-     */
-    public String getWikidataClass() {
-        return wikidataClass;
-    }
-
-    /**
-     * Sets the Wikidata class.
-     *
-     * @param wikidataClass wikidata class
-     */
-    public void setWikidataClass(String wikidataClass) {
-        this.wikidataClass = wikidataClass;
-    }
-
-    /**
-     * Returns the Wikidata identifier.
-     *
-     * @return A string or null.
-     */
-    public String getWikidataId() {
-        return wikidataId;
-    }
-
-    /**
-     * Sets the Wikidata identifier.
-     *
-     * @param wikidataId Wikidata identifier
-     */
-    public void setWikidataId(String wikidataId) {
-        this.wikidataId = wikidataId;
-    }
-
-    /**
-     * Returns the Wikidata label.
-     *
-     * @return A string or null.
-     */
-    public String getWikidataLabel() {
-        return wikidataLabel;
-    }
-
-    /**
-     * Sets the Wikidata label.
-     *
-     * @param wikidataLabel wikidata label
-     */
-    public void setWikidataLabel(String wikidataLabel) {
-        this.wikidataLabel = wikidataLabel;
-    }
-
-    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -516,9 +444,6 @@ public class LanguageGeography extends DatedEntity implements Serializable {
                 .add("originalCode='" + originalCode + "'")
                 .add("point='" + point + "'")
                 .add("sources='" + sources + "'")
-                .add("wikidataClass='" + wikidataClass + "'")
-                .add("wikidataId='" + wikidataId + "'")
-                .add("wikidataLabel='" + wikidataLabel + "'")
                 .toString();
     }
 }
