@@ -42,6 +42,13 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * ID of the parent language geography entity.
+     */
+    @ManyToOne
+    @JoinColumn(name="language_geography_id", nullable=false)
+    private LanguageGeography languageGeography;
+
+    /**
      * Wikidata class.
      */
     @Enumerated(EnumType.STRING)
@@ -123,6 +130,24 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Returns the parent language geography entity.
+     *
+     * @return A language geography object.
+     */
+    public LanguageGeography getLanguageGeography() {
+        return languageGeography;
+    }
+
+    /**
+     * Sets the parent language geography entity.
+     *
+     * @param languageGeography a language geography object
+     */
+    public void setLanguageGeography(LanguageGeography languageGeography) {
+        this.languageGeography = languageGeography;
     }
 
     /**

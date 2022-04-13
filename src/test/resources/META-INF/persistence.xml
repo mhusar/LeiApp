@@ -9,6 +9,8 @@
         <class>leiapp.entity.author.AuthorName</class>
         <class>leiapp.entity.dating.Dating</class>
         <class>leiapp.entity.diaphasia.Diaphasia</class>
+        <class>leiapp.entity.geography.LanguageGeography</class>
+        <class>leiapp.entity.geography.WikidataEntity</class>
         <class>leiapp.entity.grammcat.GrammCat</class>
         <class>leiapp.user.User</class>
         <class>leiapp.user.UserSettings</class>

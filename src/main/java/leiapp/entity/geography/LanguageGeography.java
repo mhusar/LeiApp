@@ -1,5 +1,6 @@
 package leiapp.entity.geography;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import org.hibernate.annotations.NaturalId;
@@ -8,9 +9,7 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents entities of language geography.
@@ -112,6 +111,14 @@ public class LanguageGeography extends DatedEntity implements Serializable {
      */
     @Column(name = "sources")
     private String sources;
+
+    /**
+     * Wikidata entities of language geography instance.
+     */
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "languageGeography", orphanRemoval = true)
+    @OrderBy("wikidata_class, wikidata_label")
+    private List<WikidataEntity> wikidataEntities = new ArrayList<>();
 
     /**
      * Creates an instance of LanguageGeography.
@@ -392,6 +399,15 @@ public class LanguageGeography extends DatedEntity implements Serializable {
      */
     public void setSources(String sources) {
         this.sources = sources;
+    }
+
+    /**
+     * Returns Wikidata entities of language geography instance
+     *
+     * @return A list of Wikidata entities.
+     */
+    public List<WikidataEntity> getWikidataEntities() {
+        return wikidataEntities;
     }
 
     /**
