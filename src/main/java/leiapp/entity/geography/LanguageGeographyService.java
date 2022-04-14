@@ -19,10 +19,10 @@ public class LanguageGeographyService extends GenericService<LanguageGeography> 
     }
 
     /**
-     * Finds an author by its primary key and initializes its collections.
+     * Finds a language geography entity by its primary key and initializes its collections.
      *
-     * @param id author ID
-     * @return An author object or null.
+     * @param id language geography ID
+     * @return A language geography object or null.
      */
     public LanguageGeography initialize(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
