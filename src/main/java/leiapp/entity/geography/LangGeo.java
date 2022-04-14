@@ -16,8 +16,8 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "language_geography")
-public class LanguageGeography extends DatedEntity implements Serializable {
+@Table(name = "lang_geo")
+public class LangGeo extends DatedEntity implements Serializable {
     /**
      * ID associated with an entity.
      */
@@ -122,14 +122,14 @@ public class LanguageGeography extends DatedEntity implements Serializable {
      * Wikidata entities of language geography instance.
      */
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "languageGeography", orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "langGeo", orphanRemoval = true)
     @OrderBy("wikidata_class, wikidata_label")
     private final List<WikidataEntity> wikidataEntities = new ArrayList<>();
 
     /**
-     * Creates an instance of LanguageGeography.
+     * Creates an instance of LangGeo.
      */
-    public LanguageGeography() {
+    public LangGeo() {
         uuid = UUID.randomUUID().toString();
     }
 
@@ -444,11 +444,11 @@ public class LanguageGeography extends DatedEntity implements Serializable {
     public final boolean equals(Object object) {
         if (this == object)
             return true;
-        if (!(object instanceof LanguageGeography))
+        if (!(object instanceof LangGeo))
             return false;
 
-        LanguageGeography languageGeography = (LanguageGeography) object;
-        return Objects.equals(uuid, languageGeography.getUuid());
+        LangGeo langGeo = (LangGeo) object;
+        return Objects.equals(uuid, langGeo.getUuid());
     }
 
     /**
@@ -468,7 +468,7 @@ public class LanguageGeography extends DatedEntity implements Serializable {
      */
     @Override
     public String toString() {
-        return new StringJoiner(", ", LanguageGeography.class.getSimpleName() + "[", "]")
+        return new StringJoiner(", ", LangGeo.class.getSimpleName() + "[", "]")
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)

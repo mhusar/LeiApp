@@ -26,14 +26,14 @@ public class LangGeoIndexPage extends BasePage {
      * Creates a language geography index page.
      */
     public LangGeoIndexPage() {
-        GenericDataProvider<LanguageGeography> dataProvider = new GenericDataProvider<>(LanguageGeography.class,
+        GenericDataProvider<LangGeo> dataProvider = new GenericDataProvider<>(LangGeo.class,
                 new SortParam<>("languageName", true));
-        GenericDataTable<LanguageGeography> dataTable = new GenericDataTable<>("langGeoDataTable", getColumns(), dataProvider);
+        GenericDataTable<LangGeo> dataTable = new GenericDataTable<>("langGeoDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
-        PagingNavigatorFormPanel<LanguageGeography> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
+        PagingNavigatorFormPanel<LangGeo> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
 
         add(new LangGeoDeleteConfirmPanel(dataTable, container));
         add(new FilterPropertyChoicePanel<>(dataTable, container));
@@ -61,8 +61,8 @@ public class LangGeoIndexPage extends BasePage {
      *
      * @return A list of columns.
      */
-    private List<IColumn<LanguageGeography, String>> getColumns() {
-        List<IColumn<LanguageGeography, String>> columns = new ArrayList<>();
+    private List<IColumn<LangGeo, String>> getColumns() {
+        List<IColumn<LangGeo, String>> columns = new ArrayList<>();
 
         columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.languageName")), "languageName", "languageName"));
         columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.area")), "area", "area"));

@@ -10,12 +10,12 @@ import java.util.List;
 /**
  * A language geometry service for data access.
  */
-public class LanguageGeographyService extends GenericService<LanguageGeography> {
+public class LangGeoService extends GenericService<LangGeo> {
     /**
      * Creates a language geometry service.
      */
-    public LanguageGeographyService() {
-        super(LanguageGeography.class);
+    public LangGeoService() {
+        super(LangGeo.class);
     }
 
     /**
@@ -24,7 +24,7 @@ public class LanguageGeographyService extends GenericService<LanguageGeography> 
      * @param id language geography ID
      * @return A language geography object or null.
      */
-    public LanguageGeography initialize(Integer id) throws RuntimeException {
+    public LangGeo initialize(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -32,9 +32,9 @@ public class LanguageGeographyService extends GenericService<LanguageGeography> 
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String queryString = "SELECT l FROM LanguageGeography l LEFT JOIN FETCH l.wikidataEntities "
+            String queryString = "SELECT l FROM LangGeo l LEFT JOIN FETCH l.wikidataEntities "
                     + "WHERE l.id = :id";
-            List<LanguageGeography> resultList = entityManager.createQuery(queryString, LanguageGeography.class)
+            List<LangGeo> resultList = entityManager.createQuery(queryString, LangGeo.class)
                     .setParameter("id", id).getResultList();
             transaction.commit();
 
@@ -61,16 +61,15 @@ public class LanguageGeographyService extends GenericService<LanguageGeography> 
      * {@inheritDoc}
      */
     @Override
-    public Boolean isRemoved(EntityManager entityManager, LanguageGeography languageGeography) {
-        return languageGeography.getId() != null
-                && entityManager.find(LanguageGeography.class, languageGeography.getId()) == null;
+    public Boolean isRemoved(EntityManager entityManager, LangGeo langGeo) {
+        return langGeo.getId() != null && entityManager.find(LangGeo.class, langGeo.getId()) == null;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public Boolean isTransient(LanguageGeography languageGeography) {
-        return languageGeography.getId() == null;
+    public Boolean isTransient(LangGeo langGeo) {
+        return langGeo.getId() == null;
     }
 }

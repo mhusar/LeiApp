@@ -20,7 +20,7 @@ public class LangGeoEditPage extends BasePage {
     /**
      * Model of the edited language geography object.
      */
-    private CompoundPropertyModel<LanguageGeography> model;
+    private CompoundPropertyModel<LangGeo> model;
 
     /**
      * Class of the next page.
@@ -31,7 +31,7 @@ public class LangGeoEditPage extends BasePage {
      * Creates an language geography edit page.
      */
     public LangGeoEditPage() {
-        model = new CompoundPropertyModel<>(new LanguageGeography());
+        model = new CompoundPropertyModel<>(new LangGeo());
         nextPageClass = null;
     }
 
@@ -41,7 +41,7 @@ public class LangGeoEditPage extends BasePage {
      * @param nextPageClass class of the next page
      */
     public LangGeoEditPage(Class<? extends Page> nextPageClass) {
-        model = new CompoundPropertyModel<>(new LanguageGeography());
+        model = new CompoundPropertyModel<>(new LangGeo());
         this.nextPageClass = nextPageClass;
     }
 
@@ -51,13 +51,13 @@ public class LangGeoEditPage extends BasePage {
      * @param model         model of the edited language geography object
      * @param nextPageClass class of the next page
      */
-    public LangGeoEditPage(IModel<LanguageGeography> model, Class<? extends Page> nextPageClass) {
+    public LangGeoEditPage(IModel<LangGeo> model, Class<? extends Page> nextPageClass) {
         this.nextPageClass = nextPageClass;
 
         if (model != null) {
-            LanguageGeography langGeo = model.getObject();
+            LangGeo langGeo = model.getObject();
             this.model = new CompoundPropertyModel<>(model);
-            new LanguageGeographyService().refresh(langGeo);
+            new LangGeoService().refresh(langGeo);
         }
     }
 
@@ -74,7 +74,7 @@ public class LangGeoEditPage extends BasePage {
 
         add(langGeoDeleteConfirmPanel);
 
-        if (new LanguageGeographyService().isTransient(model.getObject())) {
+        if (new LangGeoService().isTransient(model.getObject())) {
             langGeoDeleteConfirmPanel.setVisible(false);
             add(new TitleLabel(getString("LangGeoEditPage.createHeader")));
             add(new Label("header", getString("LangGeoEditPage.createHeader")));

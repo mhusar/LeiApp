@@ -13,7 +13,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A custom column with actions for language geography entities and a filter panel as filter.
  */
-public class LangGeoActionPanelColumn extends AbstractColumn<LanguageGeography, String> {
+public class LangGeoActionPanelColumn extends AbstractColumn<LangGeo, String> {
     /**
      * Creates a column.
      *
@@ -41,7 +41,7 @@ public class LangGeoActionPanelColumn extends AbstractColumn<LanguageGeography, 
      * @param rowModel    model of the row
      */
     @Override
-    public void populateItem(Item<ICellPopulator<LanguageGeography>> cellItem, String componentId, IModel<LanguageGeography> rowModel) {
+    public void populateItem(Item<ICellPopulator<LangGeo>> cellItem, String componentId, IModel<LangGeo> rowModel) {
         cellItem.add(new ActionPanel(componentId, rowModel));
     }
 
@@ -55,7 +55,7 @@ public class LangGeoActionPanelColumn extends AbstractColumn<LanguageGeography, 
          * @param id    ID of the panel
          * @param model language geography model of a cell item
          */
-        public ActionPanel(String id, final IModel<LanguageGeography> model) {
+        public ActionPanel(String id, final IModel<LangGeo> model) {
             super(id, model);
 
             add(new Link<Void>("editLink") {

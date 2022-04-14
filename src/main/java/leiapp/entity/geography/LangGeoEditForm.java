@@ -10,7 +10,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A form for editing language geography entities.
  */
-class LangGeoEditForm extends Form<LanguageGeography> {
+class LangGeoEditForm extends Form<LangGeo> {
     /**
      * Class of the next page.
      */
@@ -22,7 +22,7 @@ class LangGeoEditForm extends Form<LanguageGeography> {
      * @param model         language geography model that is edited
      * @param nextPageClass class of next page
      */
-    public LangGeoEditForm(IModel<LanguageGeography> model, Class<? extends Page> nextPageClass) {
+    public LangGeoEditForm(IModel<LangGeo> model, Class<? extends Page> nextPageClass) {
         super("langGeoEditForm", model);
         this.nextPageClass = nextPageClass;
 
@@ -41,7 +41,7 @@ class LangGeoEditForm extends Form<LanguageGeography> {
         add(new TextField<>("sources"));
 
         add(new CancelButton());
-        add(new DeleteButton(model).setVisible(!(isLanguageGeographyTransient(model))));
+        add(new DeleteButton(model).setVisible(!(isLangGeoTransient(model))));
     }
 
     /**
@@ -50,8 +50,8 @@ class LangGeoEditForm extends Form<LanguageGeography> {
      * @param model language geography model that is checked
      * @return True if a language geography model is transient; false otherwise.
      */
-    private Boolean isLanguageGeographyTransient(IModel<LanguageGeography> model) {
-        return new LanguageGeographyService().isTransient(model.getObject());
+    private Boolean isLangGeoTransient(IModel<LangGeo> model) {
+        return new LangGeoService().isTransient(model.getObject());
     }
 
     /**
@@ -59,8 +59,8 @@ class LangGeoEditForm extends Form<LanguageGeography> {
      */
     @Override
     protected void onSubmit() {
-        LanguageGeographyService langGeoService = new LanguageGeographyService();
-        LanguageGeography langGeo = getModelObject();
+        LangGeoService langGeoService = new LangGeoService();
+        LangGeo langGeo = getModelObject();
 
         if (langGeoService.isTransient(langGeo)) {
             langGeoService.persist(langGeo);
@@ -79,7 +79,7 @@ class LangGeoEditForm extends Form<LanguageGeography> {
     /**
      * A button which cancels the editing of a language geography entity.
      */
-    private final class CancelButton extends AjaxLink<LanguageGeography> {
+    private final class CancelButton extends AjaxLink<LangGeo> {
         /**
          * Creates a cancel button.
          */
@@ -106,13 +106,13 @@ class LangGeoEditForm extends Form<LanguageGeography> {
     /**
      * A button which deletes a language geography entity.
      */
-    private static final class DeleteButton extends AjaxLink<LanguageGeography> {
+    private static final class DeleteButton extends AjaxLink<LangGeo> {
         /**
          * Creates a delete button.
          *
          * @param model model which is deleted by the button
          */
-        private DeleteButton(IModel<LanguageGeography> model) {
+        private DeleteButton(IModel<LangGeo> model) {
             super("deleteButton", model);
         }
 

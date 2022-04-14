@@ -17,7 +17,7 @@ public class LangGeoDeleteConfirmPanel extends ModalMessagePanel {
     /**
      * A data table.
      */
-    private GenericDataTable<LanguageGeography> dataTable;
+    private GenericDataTable<LangGeo> dataTable;
 
     /**
      * A container with data table controls.
@@ -39,7 +39,7 @@ public class LangGeoDeleteConfirmPanel extends ModalMessagePanel {
      * @param dataTable data table that is refreshed
      * @param container a container with data table controls.
      */
-    public LangGeoDeleteConfirmPanel(GenericDataTable<LanguageGeography> dataTable, WebMarkupContainer container) {
+    public LangGeoDeleteConfirmPanel(GenericDataTable<LangGeo> dataTable, WebMarkupContainer container) {
         super("langGeoDeleteConfirmPanel", DialogType.YES_NO);
         this.dataTable = dataTable;
         this.container = container;
@@ -58,7 +58,7 @@ public class LangGeoDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public StringResourceModel getMessageModel() {
-        LanguageGeography langGeo = (LanguageGeography) getDefaultModelObject();
+        LangGeo langGeo = (LangGeo) getDefaultModelObject();
 
         return new StringResourceModel("LangGeoDeleteConfirmPanel.message", this, getDefaultModel())
                 .setParameters(String.format("<b>%s</b>", langGeo.getLanguageName()));
@@ -87,7 +87,7 @@ public class LangGeoDeleteConfirmPanel extends ModalMessagePanel {
     @Override
     @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target) {
-        new LanguageGeographyService().remove((LanguageGeography) getDefaultModelObject());
+        new LangGeoService().remove((LangGeo) getDefaultModelObject());
 
         if (dataTable != null) {
             target.add(dataTable);

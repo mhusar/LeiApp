@@ -46,7 +46,7 @@ public class WikidataEntity extends DatedEntity implements Serializable {
      */
     @ManyToOne
     @JoinColumn(name="language_geography_id", nullable=false)
-    private LanguageGeography languageGeography;
+    private LangGeo langGeo;
 
     /**
      * Wikidata class.
@@ -137,17 +137,17 @@ public class WikidataEntity extends DatedEntity implements Serializable {
      *
      * @return A language geography object.
      */
-    public LanguageGeography getLanguageGeography() {
-        return languageGeography;
+    public LangGeo getLangGeo() {
+        return langGeo;
     }
 
     /**
      * Sets the parent language geography entity.
      *
-     * @param languageGeography a language geography object
+     * @param langGeo a language geography object
      */
-    public void setLanguageGeography(LanguageGeography languageGeography) {
-        this.languageGeography = languageGeography;
+    public void setLangGeo(LangGeo langGeo) {
+        this.langGeo = langGeo;
     }
 
     /**
