@@ -4,6 +4,7 @@ import leiapp.data._import.ImportPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
+import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.link.AdminBookmarkablePageLink;
@@ -11,6 +12,8 @@ import leiapp.ui.page.BasePage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
+
+import java.awt.print.Book;
 
 /**
  * The home or index page of the application.
@@ -29,6 +32,8 @@ public class HomePage extends BasePage {
                 DiaphasiaIndexPage.class);
         BookmarkablePageLink<Void> grammCatIndexPageLink = new BookmarkablePageLink<>("grammCatIndexPageLink",
                 GrammCatIndexPage.class);
+        BookmarkablePageLink<Void> langGeoIndexPageLink = new BookmarkablePageLink<>("langGeoIndexPageLink",
+                LangGeoIndexPage.class);
         BookmarkablePageLink<Void> userEditPageLink = new BookmarkablePageLink<>("userEditPageLink",
                 UserEditPage.class);
         BookmarkablePageLink<Void> importPageLink = new AdminBookmarkablePageLink("importPageLink",
@@ -38,6 +43,7 @@ public class HomePage extends BasePage {
         add(editableAuthorIndexPageLink);
         add(diaphasiaIndexPageLink);
         add(grammCatIndexPageLink);
+        add(langGeoIndexPageLink);
         add(userEditPageLink);
         add(importPageLink);
     }
