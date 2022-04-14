@@ -28,7 +28,7 @@
     <entry key="Author.sources">Sources</entry>
     <entry key="AuthorActionPanelColumn.editAuthorNames">Edit names</entry>
     <entry key="AuthorDeleteConfirmPanel.confirm">Delete</entry>
-    <entry key="AuthorDeleteConfirmPanel.message">Are you sure you want to delete the author “{0}” ?</entry>
+    <entry key="AuthorDeleteConfirmPanel.message">Are you sure you want to delete the author “{0}”?</entry>
     <entry key="AuthorDeleteConfirmPanel.title">Delete author</entry>
     <entry key="AuthorEditForm.firstNameOrLastNameRequired">An author needs at least a first name or a last name.
     </entry>
@@ -39,7 +39,7 @@
     <entry key="AuthorName.firstName">First name</entry>
     <entry key="AuthorName.lastName">Last name</entry>
     <entry key="AuthorNameDeleteConfirmPanel.confirm">Delete</entry>
-    <entry key="AuthorNameDeleteConfirmPanel.message">Are you sure you want to delete the author name “{0}” ?</entry>
+    <entry key="AuthorNameDeleteConfirmPanel.message">Are you sure you want to delete the author name “{0}”?</entry>
     <entry key="AuthorNameDeleteConfirmPanel.title">Delete author name</entry>
     <entry key="AuthorNameEditPage.create">Create author name</entry>
     <entry key="AuthorNameEditPage.header">Alternative names of {0}</entry>
@@ -52,7 +52,7 @@
     <entry key="Diaphasia.abbreviation">Abbreviation</entry>
     <entry key="Diaphasia.name">Name</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.confirm">Delete</entry>
-    <entry key="DiaphasiaDeleteConfirmPanel.message">Are you sure you want to delete Diaphasia “{0}” ?</entry>
+    <entry key="DiaphasiaDeleteConfirmPanel.message">Are you sure you want to delete Diaphasia “{0}”?</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.title">Delete Diaphasia</entry>
     <entry key="DiaphasiaEditPage.editHeader">Edit Diaphasia</entry>
     <entry key="DiaphasiaEditPage.createHeader">Create Diaphasia</entry>
@@ -68,7 +68,7 @@
     <entry key="GrammCat.abbreviation">Abbreviation</entry>
     <entry key="GrammCat.name">Name</entry>
     <entry key="GrammCatDeleteConfirmPanel.confirm">Delete</entry>
-    <entry key="GrammCatDeleteConfirmPanel.message">Are you sure you want to delete the grammatical category “{0}” ?
+    <entry key="GrammCatDeleteConfirmPanel.message">Are you sure you want to delete the grammatical category “{0}”?
     </entry>
     <entry key="GrammCatDeleteConfirmPanel.title">Delete grammatical category</entry>
     <entry key="GrammCatEditPage.editHeader">Edit grammatical category</entry>
@@ -82,10 +82,33 @@
     <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.diaphasia">Diaphasia</entry>
     <entry key="HomePage.grammCats">Grammatical categories</entry>
+    <entry key="HomePage.langGeos">Language geography entities</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
+    <entry key="LangGeo.area">Area</entry>
+    <entry key="LangGeo.bibliography">Bibliography</entry>
+    <entry key="LangGeo.code">Code</entry>
+    <entry key="LangGeo.comment">Comment</entry>
+    <entry key="LangGeo.languageName">Language name</entry>
+    <entry key="LangGeo.languageName2009">Language name (LibroGiallo2009)</entry>
+    <entry key="LangGeo.oldArea">Old area</entry>
+    <entry key="LangGeo.oldCode1">Old code 1</entry>
+    <entry key="LangGeo.oldCode2">Old code 2</entry>
+    <entry key="LangGeo.oldPoint">Old point</entry>
+    <entry key="LangGeo.originalCode">Original code</entry>
+    <entry key="LangGeo.point">Point</entry>
+    <entry key="LangGeo.sources">Sources</entry>
+    <entry key="LangGeoDeleteConfirmPanel.confirm">Delete</entry>
+    <entry key="LangGeoDeleteConfirmPanel.message">Are you sure you want to delete the language geography entity
+        “{0}”?
+    </entry>
+    <entry key="LangGeoDeleteConfirmPanel.title">Delete language geography entity</entry>
+    <entry key="LangGeoEditPage.createHeader">Create language geography entity</entry>
+    <entry key="LangGeoEditPage.editHeader">Edit language geography entity</entry>
+    <entry key="LangGeoIndexPage.create">Create language geography entity</entry>
+    <entry key="LangGeoIndexPage.header">Language Geography</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
     <entry key="PagingNavigator.nextItem">Next</entry>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div wicket:id="langGeoDeleteConfirmPanel"></div>
+    <div class="container mb-4">
+        <h1>
+            <wicket:label wicket:id="header"/>
+        </h1>
+    </div>
+    <div class="container">
+        <div wicket:id="feedbackPanel"></div>
+    </div>
+    <div class="container">
+        <form wicket:id="langGeoEditForm">
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="languageName" class="form-label">
+                        <wicket:message key="LangGeo.languageName"/>
+                    </label>
+                    <input type="text" wicket:id="languageName" id="languageName" class="form-control" maxlength="100"
+                           autofocus="autofocus"/>
+                </div>
+                <div class="col">
+                    <label for="languageName2009" class="form-label">
+                        <wicket:message key="LangGeo.languageName2009"/>
+                    </label>
+                    <input type="text" wicket:id="languageName2009" id="languageName2009" class="form-control"
+                           maxlength="100"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="area" class="form-label">
+                        <wicket:message key="LangGeo.area"/>
+                    </label>
+                    <input type="text" wicket:id="area" id="area" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="oldArea" class="form-label">
+                        <wicket:message key="LangGeo.oldArea"/>
+                    </label>
+                    <input type="text" wicket:id="oldArea" id="oldArea" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="point" class="form-label">
+                        <wicket:message key="LangGeo.point"/>
+                    </label>
+                    <input type="text" wicket:id="point" id="point" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="oldPoint" class="form-label">
+                        <wicket:message key="LangGeo.oldPoint"/>
+                    </label>
+                    <input type="text" wicket:id="oldPoint" id="oldPoint" class="form-control" maxlength="100"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="originalCode" class="form-label">
+                        <wicket:message key="LangGeo.originalCode"/>
+                    </label>
+                    <input type="text" wicket:id="originalCode" id="originalCode" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="code" class="form-label">
+                        <wicket:message key="LangGeo.code"/>
+                    </label>
+                    <input type="text" wicket:id="code" id="code" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="oldCode1" class="form-label">
+                        <wicket:message key="LangGeo.oldCode1"/>
+                    </label>
+                    <input type="text" wicket:id="oldCode1" id="oldCode1" class="form-control" maxlength="100"/>
+                </div>
+                <div class="col">
+                    <label for="oldCode2" class="form-label">
+                        <wicket:message key="LangGeo.oldCode2"/>
+                    </label>
+                    <input type="text" wicket:id="oldCode2" id="oldCode2" class="form-control" maxlength="100"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="sources" class="form-label">
+                        <wicket:message key="LangGeo.sources"/>
+                    </label>
+                    <input type="text" wicket:id="sources" id="sources" class="form-control" maxlength="100"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="comment" class="form-label">
+                        <wicket:message key="LangGeo.comment"/>
+                    </label>
+                    <textarea type="text" wicket:id="comment" id="comment" class="form-control"
+                           maxlength="500" rows="3"></textarea>
+                </div>
+                <div class="col">
+                    <label for="bibliography" class="form-label">
+                        <wicket:message key="LangGeo.bibliography"/>
+                    </label>
+                    <textarea type="text" wicket:id="bibliography" id="bibliography" class="form-control"
+                           maxlength="500" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button type="submit" class="btn btn-primary float-end ms-2">
+                        <wicket:message key="Action.save"/>
+                    </button>
+                    <button type="button" wicket:id="cancelButton" class="btn btn-secondary float-end">
+                        <wicket:message key="Action.cancel"/>
+                    </button>
+                    <button type="button" wicket:id="deleteButton" class="btn btn-danger">
+                        <wicket:message key="Action.delete"/>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</wicket:extend>
+</body>
+</html>

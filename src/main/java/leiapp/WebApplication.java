@@ -9,6 +9,8 @@ import leiapp.entity.author.AuthorNameEditPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaEditPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
+import leiapp.entity.geography.LangGeoEditPage;
+import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatEditPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.user.UserEditPage;
@@ -77,9 +79,11 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/author/EditableAuthorIndexPage", EditableAuthorIndexPage.class);
         mountPage("/diaphasia/DiaphasiaEditPage", DiaphasiaEditPage.class);
         mountPage("/diaphasia/DiaphasiaIndexPage", DiaphasiaIndexPage.class);
-        mountPage("/grammCat/GrammCatEditPage", GrammCatEditPage.class);
-        mountPage("/grammCat/GrammCatIndexPage", GrammCatIndexPage.class);
+        mountPage("/grammcat/GrammCatEditPage", GrammCatEditPage.class);
+        mountPage("/grammcat/GrammCatIndexPage", GrammCatIndexPage.class);
         mountPage("/data/ImportPage", ImportPage.class);
+        mountPage("/geography/LangGeoEditPage", LangGeoEditPage.class);
+        mountPage("/geography/LangGeoIndexPage", LangGeoIndexPage.class);
         mountPage("/user/UserEditPage", UserEditPage.class);
     }
 
