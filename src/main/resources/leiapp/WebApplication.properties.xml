@@ -49,6 +49,13 @@
     </entry>
     <entry key="AuthorNameEditPanel.createTitle">Create author name</entry>
     <entry key="AuthorNameEditPanel.editTitle">Edit author name</entry>
+    <entry key="Class.COMMUNE_OF_FRANCE">Commune of France</entry>
+    <entry key="Class.COMMUNE_OF_ITALY">Commune of Italy</entry>
+    <entry key="Class.LIBERO_CONSORZIO_COMUNALE">Libero consorzio comunale</entry>
+    <entry key="Class.METROPOLITAN_CITY_OF_ITALY">Metropolitan city of Italy</entry>
+    <entry key="Class.PROVINCE_OF_ITALY">Province of Italy</entry>
+    <entry key="Class.REGION_OF_ITALY">Region of Italy</entry>
+    <entry key="Class.UNIONE_TERRITORIALE_INTERCOMUNALE">Unione Territoriale Intercomunale</entry>
     <entry key="Diaphasia.abbreviation">Abbreviation</entry>
     <entry key="Diaphasia.name">Name</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.confirm">Delete</entry>
