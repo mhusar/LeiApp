@@ -74,7 +74,7 @@
     <entry key="GrammCatEditPage.editHeader">Edit grammatical category</entry>
     <entry key="GrammCatEditPage.createHeader">Create grammatical category</entry>
     <entry key="GrammCatIndexPage.header">Grammatical categories</entry>
-    <entry key="GrammCatIndexPage.create">Create grammatical category</entry>
+    <entry key="GrammCatIndexPage.create">Create category</entry>
     <entry key="HeaderPanel.logout">Logout</entry>
     <entry key="HeaderPanel.overview">Dashboard</entry>
     <entry key="HeaderPanel.userManagement">User management</entry>
@@ -82,7 +82,7 @@
     <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.diaphasia">Diaphasia</entry>
     <entry key="HomePage.grammCats">Grammatical categories</entry>
-    <entry key="HomePage.langGeos">Language geography entities</entry>
+    <entry key="HomePage.langGeos">Language geography</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
@@ -109,7 +109,7 @@
     <entry key="LangGeoEditForm.point-is-non-unique">A language geography entity with this point already exists.</entry>
     <entry key="LangGeoEditPage.createHeader">Create language geography entity</entry>
     <entry key="LangGeoEditPage.editHeader">Edit language geography entity</entry>
-    <entry key="LangGeoIndexPage.create">Create language geography entity</entry>
+    <entry key="LangGeoIndexPage.create">Create entity</entry>
     <entry key="LangGeoIndexPage.header">Language Geography</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
