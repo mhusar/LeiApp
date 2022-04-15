@@ -147,4 +147,16 @@
     <entry key="UserEditPage.userSettings">User settings</entry>
     <entry key="UserEditPage.userDetails">User details</entry>
     <entry key="UserSettings.rowsPerPage">Rows per page</entry>
+    <entry key="WikidataEntity.label">Label</entry>
+    <entry key="WikidataEntity.qid">QID</entry>
+    <entry key="WikidataEntity.wikidataClass">Class</entry>
+    <entry key="WikidataEntityDeleteConfirmPanel.confirm">Delete</entry>
+    <entry key="WikidataEntityDeleteConfirmPanel.message">Are you sure you want to delete the Wikidata entity “{0}”?
+    </entry>
+    <entry key="WikidataEntityDeleteConfirmPanel.title">Delete Wikidata entity</entry>
+    <entry key="WikidataEntityEditPage.create">Create Wikidata entity</entry>
+    <entry key="WikidataEntityEditPage.header">Wikidata entities of {0}</entry>
+    <entry key="WikidataEntityEditPanel.confirm">Save</entry>
+    <entry key="WikidataEntityEditPanel.createTitle">Create Wikidata entity</entry>
+    <entry key="WikidataEntityEditPanel.editTitle">Edit Wikidata entity</entry>
 </properties>
