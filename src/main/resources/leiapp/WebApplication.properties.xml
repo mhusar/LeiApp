@@ -27,7 +27,6 @@
     <entry key="Author.placeOfDeath">Place of death</entry>
     <entry key="Author.sources">Sources</entry>
     <entry key="AuthorActionPanelColumn.editAuthorNames">Edit names</entry>
-    <entry key="AuthorDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="AuthorDeleteConfirmPanel.message">Are you sure you want to delete the author “{0}”?</entry>
     <entry key="AuthorDeleteConfirmPanel.title">Delete author</entry>
     <entry key="AuthorEditForm.firstNameOrLastNameRequired">An author needs at least a first name or a last name.
@@ -38,12 +37,10 @@
     <entry key="AuthorIndexPage.create">Create author</entry>
     <entry key="AuthorName.firstName">First name</entry>
     <entry key="AuthorName.lastName">Last name</entry>
-    <entry key="AuthorNameDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="AuthorNameDeleteConfirmPanel.message">Are you sure you want to delete the author name “{0}”?</entry>
     <entry key="AuthorNameDeleteConfirmPanel.title">Delete author name</entry>
     <entry key="AuthorNameEditPage.create">Create author name</entry>
     <entry key="AuthorNameEditPage.header">Alternative names of {0}</entry>
-    <entry key="AuthorNameEditPanel.confirm">Save</entry>
     <entry key="AuthorNameEditPanel.firstNameOrLastNameRequired">An author name needs at least a first name or a last
         name.
     </entry>
@@ -58,7 +55,6 @@
     <entry key="Class.UNIONE_TERRITORIALE_INTERCOMUNALE">Unione Territoriale Intercomunale</entry>
     <entry key="Diaphasia.abbreviation">Abbreviation</entry>
     <entry key="Diaphasia.name">Name</entry>
-    <entry key="DiaphasiaDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.message">Are you sure you want to delete Diaphasia “{0}”?</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.title">Delete Diaphasia</entry>
     <entry key="DiaphasiaEditPage.editHeader">Edit Diaphasia</entry>
@@ -74,7 +70,6 @@
     <entry key="FilterPanelColumn.go">Go</entry>
     <entry key="GrammCat.abbreviation">Abbreviation</entry>
     <entry key="GrammCat.name">Name</entry>
-    <entry key="GrammCatDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="GrammCatDeleteConfirmPanel.message">Are you sure you want to delete the grammatical category “{0}”?
     </entry>
     <entry key="GrammCatDeleteConfirmPanel.title">Delete grammatical category</entry>
@@ -108,7 +103,6 @@
     <entry key="LangGeo.point">Point</entry>
     <entry key="LangGeo.sources">Sources</entry>
     <entry key="LangGeoActionPanelColumn.editWikidataEntities">Edit Wikidata entities</entry>
-    <entry key="LangGeoDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="LangGeoDeleteConfirmPanel.message">Are you sure you want to delete the language geography entity
         “{0}”?
     </entry>
@@ -151,13 +145,11 @@
     <entry key="WikidataEntity.label">Label</entry>
     <entry key="WikidataEntity.qid">QID</entry>
     <entry key="WikidataEntity.wikidataClass">Class</entry>
-    <entry key="WikidataEntityDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="WikidataEntityDeleteConfirmPanel.message">Are you sure you want to delete the Wikidata entity “{0}”?
     </entry>
     <entry key="WikidataEntityDeleteConfirmPanel.title">Delete Wikidata entity</entry>
-    <entry key="WikidataEntityEditPage.create">Create Wikidata entity</entry>
+    <entry key="WikidataEntityEditPage.create">Create entity</entry>
     <entry key="WikidataEntityEditPage.header">Wikidata entities of {0}</entry>
-    <entry key="WikidataEntityEditPanel.confirm">Save</entry>
     <entry key="WikidataEntityEditPanel.createTitle">Create Wikidata entity</entry>
     <entry key="WikidataEntityEditPanel.editTitle">Edit Wikidata entity</entry>
 </properties>

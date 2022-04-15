@@ -69,7 +69,7 @@ public class LangGeoDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public String getConfirmationString() {
-        return getString("LangGeoDeleteConfirmPanel.confirm");
+        return getString("Action.delete");
     }
 
     /**

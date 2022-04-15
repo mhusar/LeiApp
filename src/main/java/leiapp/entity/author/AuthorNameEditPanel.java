@@ -80,7 +80,7 @@ public class AuthorNameEditPanel extends ModalFormPanel<AuthorName> {
      */
     @Override
     public String getConfirmationString() {
-        return getString("AuthorNameEditPanel.confirm");
+        return getString("Action.save");
     }
 
     /**

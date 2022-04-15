@@ -69,7 +69,7 @@ public class GrammCatDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public String getConfirmationString() {
-        return getString("GrammCatDeleteConfirmPanel.confirm");
+        return getString("Action.delete");
     }
 
     /**

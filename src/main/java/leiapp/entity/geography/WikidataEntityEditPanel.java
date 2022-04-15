@@ -9,7 +9,6 @@ import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
-import org.apache.wicket.model.PropertyModel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -81,7 +80,7 @@ public class WikidataEntityEditPanel extends ModalFormPanel<WikidataEntity> {
      */
     @Override
     public String getConfirmationString() {
-        return getString("WikidataEntityEditPanel.confirm");
+        return getString("Action.save");
     }
 
     /**

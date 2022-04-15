@@ -69,7 +69,7 @@ public class DiaphasiaDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public String getConfirmationString() {
-        return getString("DiaphasiaDeleteConfirmPanel.confirm");
+        return getString("Action.delete");
     }
 
     /**

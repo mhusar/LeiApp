@@ -68,7 +68,7 @@ public class AuthorNameDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public String getConfirmationString() {
-        return getString("AuthorNameDeleteConfirmPanel.confirm");
+        return getString("Action.delete");
     }
 
     /**

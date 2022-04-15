@@ -58,7 +58,7 @@ public class WikidataEntityDeleteConfirmPanel extends ModalMessagePanel {
      */
     @Override
     public String getConfirmationString() {
-        return getString("WikidataEntityDeleteConfirmPanel.confirm");
+        return getString("Action.delete");
     }
 
     /**
