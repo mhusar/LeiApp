@@ -107,6 +107,7 @@
     <entry key="LangGeo.originalCode">Original code</entry>
     <entry key="LangGeo.point">Point</entry>
     <entry key="LangGeo.sources">Sources</entry>
+    <entry key="LangGeoActionPanelColumn.editWikidataEntities">Edit Wikidata entities</entry>
     <entry key="LangGeoDeleteConfirmPanel.confirm">Delete</entry>
     <entry key="LangGeoDeleteConfirmPanel.message">Are you sure you want to delete the language geography entity
         “{0}”?

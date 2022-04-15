@@ -73,6 +73,12 @@ public class LangGeoActionPanelColumn extends AbstractColumn<LangGeo, String> {
                     langGeoDeleteConfirmPanel.show(target, model);
                 }
             });
+            add(new Link<Void>("editWikidataEntitiesLink") {
+                @Override
+                public void onClick() {
+                    setResponsePage(new WikidataEntityEditPage(model));
+                }
+            });
         }
     }
 }
