@@ -11,7 +11,7 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 
 /**
- * A custom column with actions for authors and a filter panel as filter.
+ * A custom column with actions for author names and a filter panel as filter.
  */
 public class AuthorNameActionPanelColumn extends AbstractColumn<AuthorName, String> {
     /**
@@ -47,14 +47,14 @@ public class AuthorNameActionPanelColumn extends AbstractColumn<AuthorName, Stri
     }
 
     /**
-     * A panel with actions for author objects.
+     * A panel with actions for author name objects.
      */
     private static class ActionPanel extends Panel {
         /**
          * Creates an action panel.
          *
          * @param id    ID of the panel
-         * @param model author model of a cell item
+         * @param model author name model of a cell item
          */
         public ActionPanel(String id, final IModel<AuthorName> model) {
             super(id, model);

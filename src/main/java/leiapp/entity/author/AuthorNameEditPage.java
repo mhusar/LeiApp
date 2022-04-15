@@ -29,18 +29,19 @@ public class AuthorNameEditPage extends BasePage {
     /**
      * Model of parent author.
      */
-    private IModel<Author> model;
+    private final IModel<Author> model;
 
     /**
      * Creates an author name edit page.
      */
     private AuthorNameEditPage() {
+        model = null;
     }
 
     /**
      * Creates an author name edit page.
      *
-     * @param model an author model
+     * @param model model of parent author
      */
     public AuthorNameEditPage(IModel<Author> model) {
         this.model = model;
@@ -93,7 +94,7 @@ public class AuthorNameEditPage extends BasePage {
     }
 
     /**
-     * A button which runs an author edit form to create a new author.
+     * A button which runs an author name edit form to create a new author name.
      */
     private class NewButton extends AjaxLink<Void> {
         /**
