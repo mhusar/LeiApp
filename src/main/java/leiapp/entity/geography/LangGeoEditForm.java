@@ -6,6 +6,9 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.validation.IValidatable;
+import org.apache.wicket.validation.IValidator;
+import org.apache.wicket.validation.ValidationError;
 
 /**
  * A form for editing language geography entities.
@@ -26,22 +29,27 @@ class LangGeoEditForm extends Form<LangGeo> {
         super("langGeoEditForm", model);
         this.nextPageClass = nextPageClass;
 
-        add(new TextField<>("area"));
+        RequiredTextField<String> areaTextField = new RequiredTextField<>("area");
+        TextField<String> pointTextField = new TextField<>("point");
+
+        add(areaTextField);
         add(new TextArea<>("bibliography"));
-        add(new TextField<>("code"));
+        add(new RequiredTextField<>("code"));
         add(new TextArea<>("comment"));
-        add(new TextField<>("languageName"));
+        add(new RequiredTextField<>("languageName"));
         add(new TextArea<>("languageName2009"));
         add(new TextField<>("oldArea"));
         add(new TextField<>("oldCode1"));
         add(new TextField<>("oldCode2"));
         add(new TextField<>("oldPoint"));
         add(new TextField<>("originalCode"));
-        add(new TextField<>("point"));
+        add(pointTextField);
         add(new TextField<>("sources"));
 
         add(new CancelButton());
         add(new DeleteButton(model).setVisible(!(isLangGeoTransient(model))));
+        areaTextField.add(new UniqueAreaValidator(getModel()));
+        pointTextField.add(new UniquePointValidator(getModel()));
     }
 
     /**
@@ -126,6 +134,96 @@ class LangGeoEditForm extends Form<LangGeo> {
             ModalMessagePanel langGeoDeleteConfirmPanel = (ModalMessagePanel) getPage()
                     .get("langGeoDeleteConfirmPanel");
             langGeoDeleteConfirmPanel.show(target, getModel());
+        }
+    }
+
+    /**
+     * Validates a language geography entity’s area against other existent langGeos.
+     */
+    private static class UniqueAreaValidator implements IValidator<String> {
+        /**
+         * Language geography model that is edited.
+         */
+        private final IModel<LangGeo> model;
+
+        /**
+         * Creates a validator.
+         *
+         * @param model language geography model that is edited
+         */
+        public UniqueAreaValidator(IModel<LangGeo> model) {
+            this.model = model;
+        }
+
+        /**
+         * Validates value of a form component.
+         *
+         * @param validatable IValidatable instance that is validated
+         */
+        @Override
+        public void validate(IValidatable<String> validatable) {
+            ValidationError error = new ValidationError();
+            LangGeoService langGeoService = new LangGeoService();
+            LangGeo langGeo = langGeoService.findByArea(validatable.getValue());
+
+            if (langGeoService.isTransient(model.getObject())) {
+                if (langGeo != null) {
+                    error.addKey("LangGeoEditForm.area-is-non-unique");
+                }
+            } else if (langGeo != null) {
+                if (!(langGeo.equals(model.getObject()))) {
+                    error.addKey("LangGeoEditForm.area-is-non-unique");
+                }
+            }
+
+            if (!(error.getKeys().isEmpty())) {
+                validatable.error(error);
+            }
+        }
+    }
+
+    /**
+     * Validates a language geography entity’s point against other existent langGeos.
+     */
+    private static class UniquePointValidator implements IValidator<String> {
+        /**
+         * Language geography model that is edited.
+         */
+        private final IModel<LangGeo> model;
+
+        /**
+         * Creates a validator.
+         *
+         * @param model language geography model that is edited
+         */
+        public UniquePointValidator(IModel<LangGeo> model) {
+            this.model = model;
+        }
+
+        /**
+         * Validates value of a form component.
+         *
+         * @param validatable IValidatable instance that is validated
+         */
+        @Override
+        public void validate(IValidatable<String> validatable) {
+            ValidationError error = new ValidationError();
+            LangGeoService langGeoService = new LangGeoService();
+            LangGeo langGeo = langGeoService.findByPoint(validatable.getValue());
+
+            if (langGeoService.isTransient(model.getObject())) {
+                if (langGeo != null) {
+                    error.addKey("LangGeoEditForm.point-is-non-unique");
+                }
+            } else if (langGeo != null) {
+                if (!(langGeo.equals(model.getObject()))) {
+                    error.addKey("LangGeoEditForm.point-is-non-unique");
+                }
+            }
+
+            if (!(error.getKeys().isEmpty())) {
+                validatable.error(error);
+            }
         }
     }
 }

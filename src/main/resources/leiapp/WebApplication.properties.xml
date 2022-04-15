@@ -105,6 +105,8 @@
         “{0}”?
     </entry>
     <entry key="LangGeoDeleteConfirmPanel.title">Delete language geography entity</entry>
+    <entry key="LangGeoEditForm.area-is-non-unique">A language geography entity with this area already exists.</entry>
+    <entry key="LangGeoEditForm.point-is-non-unique">A language geography entity with this point already exists.</entry>
     <entry key="LangGeoEditPage.createHeader">Create language geography entity</entry>
     <entry key="LangGeoEditPage.editHeader">Edit language geography entity</entry>
     <entry key="LangGeoIndexPage.create">Create language geography entity</entry>

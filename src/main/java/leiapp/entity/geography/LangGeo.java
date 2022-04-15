@@ -16,7 +16,7 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "lang_geo")
+@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"area", "point"})})
 public class LangGeo extends DatedEntity implements Serializable {
     /**
      * ID associated with an entity.

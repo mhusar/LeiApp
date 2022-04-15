@@ -5,17 +5,92 @@ import leiapp.data.GenericService;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
+import javax.persistence.TypedQuery;
 import java.util.List;
 
 /**
  * A language geometry service for data access.
  */
-public class LangGeoService extends GenericService<LangGeo> {
+public class LangGeoService extends GenericService<leiapp.entity.geography.LangGeo> {
     /**
      * Creates a language geometry service.
      */
     public LangGeoService() {
-        super(LangGeo.class);
+        super(leiapp.entity.geography.LangGeo.class);
+    }
+
+    /**
+     * Finds a language geography entity by its area.
+     *
+     * @param area area
+     * @return A language geography object or null.
+     */
+    public LangGeo findByArea(String area) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<LangGeo> query = getEntityManager()
+                    .createQuery("FROM LangGeo WHERE area = :area ORDER BY area", LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("area", area).getResultList();
+            transaction.commit();
+
+            if (resultList.isEmpty()) {
+                return null;
+            } else {
+                return resultList.get(0);
+            }
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a language geography entity by its point.
+     *
+     * @param point point
+     * @return A language geography object or null.
+     */
+    public LangGeo findByPoint(String point) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<LangGeo> query = getEntityManager()
+                    .createQuery("FROM LangGeo WHERE point = :point ORDER BY point", LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("point", point).getResultList();
+            transaction.commit();
+
+            if (resultList.isEmpty()) {
+                return null;
+            } else {
+                return resultList.get(0);
+            }
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 
     /**
@@ -24,7 +99,7 @@ public class LangGeoService extends GenericService<LangGeo> {
      * @param id language geography ID
      * @return A language geography object or null.
      */
-    public LangGeo initialize(Integer id) throws RuntimeException {
+    public leiapp.entity.geography.LangGeo initialize(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -34,7 +109,7 @@ public class LangGeoService extends GenericService<LangGeo> {
 
             String queryString = "SELECT l FROM LangGeo l LEFT JOIN FETCH l.wikidataEntities "
                     + "WHERE l.id = :id";
-            List<LangGeo> resultList = entityManager.createQuery(queryString, LangGeo.class)
+            List<leiapp.entity.geography.LangGeo> resultList = entityManager.createQuery(queryString, leiapp.entity.geography.LangGeo.class)
                     .setParameter("id", id).getResultList();
             transaction.commit();
 
@@ -61,15 +136,15 @@ public class LangGeoService extends GenericService<LangGeo> {
      * {@inheritDoc}
      */
     @Override
-    public Boolean isRemoved(EntityManager entityManager, LangGeo langGeo) {
-        return langGeo.getId() != null && entityManager.find(LangGeo.class, langGeo.getId()) == null;
+    public Boolean isRemoved(EntityManager entityManager, leiapp.entity.geography.LangGeo langGeo) {
+        return langGeo.getId() != null && entityManager.find(leiapp.entity.geography.LangGeo.class, langGeo.getId()) == null;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public Boolean isTransient(LangGeo langGeo) {
+    public Boolean isTransient(leiapp.entity.geography.LangGeo langGeo) {
         return langGeo.getId() == null;
     }
 }
