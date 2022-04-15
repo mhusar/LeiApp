@@ -42,10 +42,16 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * Wikidata label.
+     */
+    @Column(name="label", nullable = false)
+    private String label;
+
+    /**
      * ID of the parent language geography entity.
      */
     @ManyToOne
-    @JoinColumn(name="language_geography_id", nullable=false)
+    @JoinColumn(name="lang_geo_id", nullable=false)
     private LangGeo langGeo;
 
     /**
@@ -58,14 +64,8 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     /**
      * Wikidata identifier.
      */
-    @Column(name="wikidata_id", nullable = false)
-    private String wikidataId;
-
-    /**
-     * Wikidata label.
-     */
-    @Column(name="wikidata_label", nullable = false)
-    private String wikidataLabel;
+    @Column(name="qid", nullable = false)
+    private String qid;
 
     /**
      * Creates an instance of a Wikidata entity.
@@ -133,6 +133,24 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the Wikidata label.
+     *
+     * @return A string or null.
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Sets the Wikidata label.
+     *
+     * @param label wikidata label
+     */
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
+    /**
      * Returns the parent language geography entity.
      *
      * @return A language geography object.
@@ -173,35 +191,17 @@ public class WikidataEntity extends DatedEntity implements Serializable {
      *
      * @return A string or null.
      */
-    public String getWikidataId() {
-        return wikidataId;
+    public String getQid() {
+        return qid;
     }
 
     /**
      * Sets the Wikidata identifier.
      *
-     * @param wikidataId Wikidata identifier
+     * @param qid Wikidata identifier
      */
-    public void setWikidataId(String wikidataId) {
-        this.wikidataId = wikidataId;
-    }
-
-    /**
-     * Returns the Wikidata label.
-     *
-     * @return A string or null.
-     */
-    public String getWikidataLabel() {
-        return wikidataLabel;
-    }
-
-    /**
-     * Sets the Wikidata label.
-     *
-     * @param wikidataLabel wikidata label
-     */
-    public void setWikidataLabel(String wikidataLabel) {
-        this.wikidataLabel = wikidataLabel;
+    public void setQid(String qid) {
+        this.qid = qid;
     }
 
     /**
@@ -242,9 +242,9 @@ public class WikidataEntity extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("label='" + label + "'")
+                .add("qid='" + qid + "'")
                 .add("wikidataClass=" + wikidataClass)
-                .add("wikidataId='" + wikidataId + "'")
-                .add("wikidataLabel='" + wikidataLabel + "'")
                 .toString();
     }
 }
