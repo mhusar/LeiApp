@@ -49,7 +49,7 @@ public class LangGeo extends DatedEntity implements Serializable {
     /**
      * Bibliographical data.
      */
-    @Column(name = "bibliography", length = 1000)
+    @Column(name = "bibliography", length = 10000)
     private String bibliography;
 
     /**
@@ -67,7 +67,7 @@ public class LangGeo extends DatedEntity implements Serializable {
     /**
      * Language name of an entity.
      */
-    @Column(name = "language_name", nullable = false)
+    @Column(name = "language_name")
     private String languageName;
 
     /**

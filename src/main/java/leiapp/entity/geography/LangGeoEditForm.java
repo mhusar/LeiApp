@@ -36,7 +36,7 @@ class LangGeoEditForm extends Form<LangGeo> {
         add(new TextArea<>("bibliography"));
         add(new RequiredTextField<>("code"));
         add(new TextArea<>("comment"));
-        add(new RequiredTextField<>("languageName"));
+        add(new TextField<>("languageName"));
         add(new TextArea<>("languageName2009"));
         add(new TextField<>("oldArea"));
         add(new TextField<>("oldCode1"));
