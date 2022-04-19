@@ -123,7 +123,7 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "langGeo", orphanRemoval = true)
-    @OrderBy("wikidata_class, wikidata_label")
+    @OrderBy("wikidata_class, label")
     private final List<WikidataEntity> wikidataEntities = new ArrayList<>();
 
     /**
