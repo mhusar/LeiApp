@@ -3,7 +3,6 @@ package leiapp.entity.dating.util;
 import leiapp.entity.dating.DatingModifier;
 
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
-import static leiapp.entity.dating.DatingModifier.Modifier.CENTURY_QUARTER;
 
 /**
  * A builder class for a base number (“data ordinatrice”) used for grouping/ordering.
