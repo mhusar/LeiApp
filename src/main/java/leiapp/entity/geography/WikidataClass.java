@@ -5,6 +5,11 @@ package leiapp.entity.geography;
  */
 public abstract class WikidataClass {
     /**
+     * A class for administrative divisions of Italy.
+     */
+    public static final String ADMINISTRATIVE_DIVISION_OF_ITALY = "ADMINISTRATIVE_DIVISION_OF_ITALY";
+
+    /**
      * A class for communes of France.
      */
     public static final String COMMUNE_OF_FRANCE = "COMMUNE_OF_FRANCE";
@@ -30,9 +35,19 @@ public abstract class WikidataClass {
     public static final String PROVINCE_OF_ITALY = "PROVINCE_OF_ITALY";
 
     /**
+     * A class for regions of France.
+     */
+    public static final String REGION_OF_FRANCE = "REGION_OF_FRANCE";
+
+    /**
      * A class for regions of Italy.
      */
     public static final String REGION_OF_ITALY = "REGION_OF_ITALY";
+
+    /**
+     * A class for sovereign states.
+     */
+    public static final String SOVEREIGN_STATE = "SOVEREIGN_STATE";
 
     /**
      * A class for administrative subdivision Unione Territoriale Intercomunale.
@@ -43,7 +58,8 @@ public abstract class WikidataClass {
      * Allowed classes for Wikidata entities.
      */
     public enum Class {
-        COMMUNE_OF_FRANCE, COMMUNE_OF_ITALY, LIBERO_CONSORZIO_COMUNALE, METROPOLITAN_CITY_OF_ITALY, PROVINCE_OF_ITALY,
-        REGION_OF_ITALY, UNIONE_TERRITORIALE_INTERCOMUNALE
+        ADMINISTRATIVE_DIVISION_OF_ITALY, COMMUNE_OF_FRANCE, COMMUNE_OF_ITALY, LIBERO_CONSORZIO_COMUNALE,
+        METROPOLITAN_CITY_OF_ITALY, PROVINCE_OF_ITALY, REGION_OF_FRANCE, REGION_OF_ITALY, SOVEREIGN_STATE,
+        UNIONE_TERRITORIALE_INTERCOMUNALE
     }
 }
