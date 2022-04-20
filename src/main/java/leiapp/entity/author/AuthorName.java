@@ -47,7 +47,7 @@ public class AuthorName extends DatedEntity implements Serializable {
      * ID of the parent author.
      */
     @ManyToOne
-    @JoinColumn(name="author_id", nullable=false)
+    @JoinColumn(name = "author_id", nullable = false)
     private Author author;
 
     /**

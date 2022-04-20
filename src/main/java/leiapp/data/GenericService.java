@@ -150,7 +150,7 @@ public abstract class GenericService<E> {
      * Checks if an object is removed.
      *
      * @param entityManager entityManager
-     * @param entity entity
+     * @param entity        entity
      * @return True or false.
      */
     public abstract Boolean isRemoved(EntityManager entityManager, E entity);

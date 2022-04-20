@@ -112,7 +112,7 @@ public class PagingNavigator extends AjaxPagingNavigator {
 
                 if (increment == -1 && pageable.getCurrentPage() == 0) {
                     tag.put("class", "page-item disabled");
-                } else if (increment == 1 && pageable.getCurrentPage() == pageable.getPageCount() -1) {
+                } else if (increment == 1 && pageable.getCurrentPage() == pageable.getPageCount() - 1) {
                     tag.put("class", "page-item disabled");
                 } else {
                     tag.put("class", "page-item");
@@ -149,7 +149,7 @@ public class PagingNavigator extends AjaxPagingNavigator {
 
                 if (pageNumber == pageable.getCurrentPage()) {
                     tag.put("class", "page-item disabled");
-                } else if (pageNumber == -1 && pageable.getCurrentPage() == pageable.getPageCount() -1) {
+                } else if (pageNumber == -1 && pageable.getCurrentPage() == pageable.getPageCount() - 1) {
                     tag.put("class", "page-item disabled");
                 } else {
                     tag.put("class", "page-item");

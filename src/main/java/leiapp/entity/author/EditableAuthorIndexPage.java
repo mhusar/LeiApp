@@ -94,10 +94,10 @@ public class EditableAuthorIndexPage extends BasePage {
                 "placeOfDeath"));
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.link")), "link", "link"));
         columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.sources")), "sources", "sources"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isAuthor")), "isAuthor","isAuthor"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isAuthor")), "isAuthor", "isAuthor"));
         columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isDictionaryAuthor")), "isDictionaryAuthor",
                 "isDictionaryAuthor"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditor")), "isEditor","isEditor"));
+        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditor")), "isEditor", "isEditor"));
         columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditorOfRecords")), "isEditorOfRecords",
                 "isEditorOfRecords"));
         columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isLeiAuthor")), "isLeiAuthor",

@@ -10,7 +10,10 @@ import org.hibernate.annotations.OptimisticLocking;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.security.Principal;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.StringJoiner;
+import java.util.UUID;
 
 /**
  * Represents a user.

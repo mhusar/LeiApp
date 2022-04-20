@@ -446,7 +446,9 @@ public class Author extends DatedEntity implements Serializable {
      * @param isEditorOfRecords indicates if an author is an editor of records
      */
     @SuppressWarnings("unused")
-    public void setIsEditorOfRecords(Boolean isEditorOfRecords) {this.isEditorOfRecords = isEditorOfRecords; }
+    public void setIsEditorOfRecords(Boolean isEditorOfRecords) {
+        this.isEditorOfRecords = isEditorOfRecords;
+    }
 
     /**
      * Determines whether an author is a LEI author.
@@ -464,7 +466,9 @@ public class Author extends DatedEntity implements Serializable {
      * @param isLeiAuthor indicates if an author is a LEI author
      */
     @SuppressWarnings("unused")
-    public void setIsLeiAuthor(Boolean isLeiAuthor) {this.isLeiAuthor = isLeiAuthor; }
+    public void setIsLeiAuthor(Boolean isLeiAuthor) {
+        this.isLeiAuthor = isLeiAuthor;
+    }
 
     /**
      * Returns the label for an author.

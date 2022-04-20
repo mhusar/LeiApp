@@ -79,7 +79,7 @@ public class ExceptionHandler {
      * Logs an exception with extra information.
      *
      * @param exception an exception
-     * @param entity an involved entity
+     * @param entity    an involved entity
      */
     public static void logException(RuntimeException exception, Object entity) {
         Integer userId = getUserId();

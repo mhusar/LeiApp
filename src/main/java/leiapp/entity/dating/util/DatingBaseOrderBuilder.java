@@ -12,7 +12,7 @@ public class DatingBaseOrderBuilder {
      * Creates a number with whom datings can be grouped/ordered.
      *
      * @param modifier a modifier
-     * @param number a number for a year or a century
+     * @param number   a number for a year or a century
      * @return A number.
      */
     public static Integer createNumber(DatingModifier.Modifier modifier, Integer number) {
@@ -25,7 +25,7 @@ public class DatingBaseOrderBuilder {
             throw new IllegalArgumentException();
         }
 
-        switch(modifier) {
+        switch (modifier) {
             case CENTURY_AFTER:
                 return (number * 100) + 1;
             case CENTURY_BEFORE:
@@ -54,9 +54,9 @@ public class DatingBaseOrderBuilder {
     /**
      * Creates a number with whom datings can be grouped/ordered.
      *
-     * @param modifier a modifier
+     * @param modifier      a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
-     * @param number a number for a century
+     * @param number        a number for a century
      * @return A number.
      */
     public static Integer createNumber(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
@@ -65,7 +65,7 @@ public class DatingBaseOrderBuilder {
             throw new IllegalArgumentException();
         }
 
-        switch(modifier) {
+        switch (modifier) {
             case CENTURY_DECADE:
                 return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 10;
             case CENTURY_DOUBLE_DECADE:

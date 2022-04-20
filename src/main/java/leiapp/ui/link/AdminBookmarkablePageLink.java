@@ -13,7 +13,7 @@ public class AdminBookmarkablePageLink extends BookmarkablePageLink<Void> {
     /**
      * Creates a page link.
      *
-     * @param id ID of link
+     * @param id        ID of link
      * @param pageClass class of page
      */
     public AdminBookmarkablePageLink(String id, Class<? extends Page> pageClass) {

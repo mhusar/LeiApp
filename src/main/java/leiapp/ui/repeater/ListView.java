@@ -17,7 +17,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
     /**
      * Creates a list view.
      *
-     * @param id component ID
+     * @param id    component ID
      * @param model default model
      */
     public ListView(String id, IModel<T> model) {
@@ -42,9 +42,8 @@ public abstract class ListView<T> extends RefreshingView<T> {
     protected abstract String newLabelString(IModel<T> model);
 
     /**
-     *
      * @param target request target
-     * @param model model of list item
+     * @param model  model of list item
      */
     protected abstract void onClick(AjaxRequestTarget target, IModel<T> model);
 
@@ -80,7 +79,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
         /**
          * Creates a link
          *
-         * @param model link model
+         * @param model     link model
          * @param linkClass link class
          */
         public Link(IModel<T> model, String linkClass) {

@@ -32,7 +32,7 @@ public class DateRangeBuilder {
          * Creates a DateRange.
          *
          * @param startDate start date
-         * @param endDate end date
+         * @param endDate   end date
          */
         public DateRange(Instant startDate, Instant endDate) {
             this.startDate = startDate;
@@ -44,7 +44,7 @@ public class DateRangeBuilder {
      * Creates a date range from two date strings.
      *
      * @param startDateString start date string
-     * @param endDateString end date string
+     * @param endDateString   end date string
      * @return A range of dates.
      */
     private static DateRange toDateRange(String startDateString, String endDateString) {
@@ -61,7 +61,7 @@ public class DateRangeBuilder {
      * Creates a date range.
      *
      * @param startYear start year
-     * @param endYear end year
+     * @param endYear   end year
      * @return A date range.
      */
     private static DateRange createDateRange(Integer startYear, Integer endYear) {
@@ -75,7 +75,7 @@ public class DateRangeBuilder {
      * Creates a date range from one dating.
      *
      * @param modifier a modifier
-     * @param number a number for a year or century
+     * @param number   a number for a year or century
      * @return A range of dates.
      */
     public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer number)
@@ -89,7 +89,7 @@ public class DateRangeBuilder {
             throw new IllegalArgumentException();
         }
 
-        switch(modifier) {
+        switch (modifier) {
             case CENTURY_AFTER:
                 return createDateRange((number * 100) + 1, (number * 100) + 50);
             case CENTURY_BEFORE:
@@ -122,9 +122,9 @@ public class DateRangeBuilder {
     /**
      * Creates a date range from one dating.
      *
-     * @param modifier a modifier
+     * @param modifier      a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
-     * @param number a number for a century
+     * @param number        a number for a century
      * @return A range of dates.
      */
     public static DateRange createDateRange(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number)
@@ -155,12 +155,12 @@ public class DateRangeBuilder {
     /**
      * Creates a date range from two datings.
      *
-     * @param startModifier a modifier
+     * @param startModifier      a modifier
      * @param startOrdinalNumber an ordinal number (nullable)
-     * @param startNumber a number for a year or century
-     * @param endModifier a modifier
-     * @param endOrdinalNumber an ordinal number (nullable)
-     * @param endNumber a number for a year or century
+     * @param startNumber        a number for a year or century
+     * @param endModifier        a modifier
+     * @param endOrdinalNumber   an ordinal number (nullable)
+     * @param endNumber          a number for a year or century
      * @return A range of dates.
      */
     public static DateRange createDateRange(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,

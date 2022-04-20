@@ -66,7 +66,7 @@ public class WebSession extends AuthenticatedWebSession {
     /**
      * Checks if the session is expired. Throws a RestartResponseException to
      * send the user to the sign-in page if the session user is invalid.
-     *
+     * <p>
      * TODO: Remove, but first make sure it isn’t needed.
      */
     @SuppressWarnings("unused")
@@ -84,7 +84,7 @@ public class WebSession extends AuthenticatedWebSession {
      * @param username the username of a user
      * @param password the password of a user
      * @return True if the user could be authenticated, false otherwise.
-     * @see AuthenticatedWebSession#authenticate(String, String) 
+     * @see AuthenticatedWebSession#authenticate(String, String)
      */
     public boolean authenticate(String username, String password) {
         if (AuthUtil.isDefaultUserNeeded()) {

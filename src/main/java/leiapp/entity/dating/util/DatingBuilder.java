@@ -14,7 +14,7 @@ public class DatingBuilder {
      * Creates a dating from a modifier and a number.
      *
      * @param startModifier a start modifier
-     * @param startNumber a start number
+     * @param startNumber   a start number
      * @return A Dating object.
      */
     public static Dating createDating(DatingModifier.Modifier startModifier, Integer startNumber)
@@ -42,9 +42,9 @@ public class DatingBuilder {
     /**
      * Creates a dating from a modifier, an ordinal number and a number.
      *
-     * @param startModifier a start modifier
+     * @param startModifier      a start modifier
      * @param startOrdinalNumber an ordinal number
-     * @param startNumber a start number
+     * @param startNumber        a start number
      * @return A Dating object.
      */
     public static Dating createDating(DatingModifier.Modifier startModifier, Integer startOrdinalNumber,
@@ -70,12 +70,12 @@ public class DatingBuilder {
     /**
      * Creates a from/to dating from modifiers, (ordinal numbers) and numbers.
      *
-     * @param startModifier start modifier
+     * @param startModifier      start modifier
      * @param startOrdinalNumber an ordinal number (nullable)
-     * @param startNumber start number
-     * @param endModifier start modifier
-     * @param endOrdinalNumber an ordinal number (nullable)
-     * @param endNumber start number
+     * @param startNumber        start number
+     * @param endModifier        start modifier
+     * @param endOrdinalNumber   an ordinal number (nullable)
+     * @param endNumber          start number
      * @return A Dating object.
      */
     public static Dating createDating(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,

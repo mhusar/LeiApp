@@ -44,14 +44,14 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     /**
      * Wikidata label.
      */
-    @Column(name="label", nullable = false)
+    @Column(name = "label", nullable = false)
     private String label;
 
     /**
      * ID of the parent language geography entity.
      */
     @ManyToOne
-    @JoinColumn(name="lang_geo_id", nullable=false)
+    @JoinColumn(name = "lang_geo_id", nullable = false)
     private LangGeo langGeo;
 
     /**
@@ -64,7 +64,7 @@ public class WikidataEntity extends DatedEntity implements Serializable {
     /**
      * Wikidata identifier.
      */
-    @Column(name="qid", nullable = false)
+    @Column(name = "qid", nullable = false)
     private String qid;
 
     /**

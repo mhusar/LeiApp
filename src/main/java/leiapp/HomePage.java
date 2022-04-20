@@ -13,8 +13,6 @@ import leiapp.user.UserEditPage;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 
-import java.awt.print.Book;
-
 /**
  * The home or index page of the application.
  */

@@ -116,7 +116,7 @@ public abstract class ModalFormPanel<T> extends Panel {
      * Called when the modal dialog is confirmed.
      *
      * @param target target that produces an Ajax response
-     * @param form form of the modal window
+     * @param form   form of the modal window
      */
     @SuppressWarnings("unused")
     protected abstract void onConfirm(AjaxRequestTarget target, Form<?> form);
@@ -125,7 +125,7 @@ public abstract class ModalFormPanel<T> extends Panel {
      * Callen the modal dialog fails to validate.
      *
      * @param target target that produces an Ajax response
-     * @param form form of the modal window
+     * @param form   form of the modal window
      */
     protected abstract void onError(AjaxRequestTarget target, Form<?> form);
 

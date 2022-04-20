@@ -3,7 +3,6 @@ package leiapp.entity.dating.util;
 import leiapp.entity.dating.DatingModifier;
 
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
-import static leiapp.entity.dating.DatingModifier.Modifier.CENTURY_QUARTER;
 
 /**
  * A helper class for number validation.
@@ -13,7 +12,7 @@ public class DatingValidator {
      * Checks if the combination of modifier and number is invalid.
      *
      * @param modifier a modifier
-     * @param number a number
+     * @param number   a number
      * @return True or false.
      */
     public static boolean isNumberInvalid(DatingModifier.Modifier modifier, Integer number) {
@@ -29,7 +28,7 @@ public class DatingValidator {
     /**
      * Checks if the combination of modifier and ordinal number is invalid.
      *
-     * @param modifier a modifier
+     * @param modifier      a modifier
      * @param ordinalNumber an ordinal number
      * @return True or false.
      */

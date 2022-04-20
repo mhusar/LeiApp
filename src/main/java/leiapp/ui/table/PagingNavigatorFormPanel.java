@@ -8,6 +8,7 @@ import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.Model;
+
 /**
  * A panel with a paging navigator form which allows to directly jump to pages.
  *
@@ -22,7 +23,7 @@ public class PagingNavigatorFormPanel<T> extends Panel {
     /**
      * Creates a paging navigator form panel.
      *
-     * @param table a data table
+     * @param table     a data table
      * @param container the parent container
      */
     public PagingNavigatorFormPanel(DataTable<T, String> table, WebMarkupContainer container) {

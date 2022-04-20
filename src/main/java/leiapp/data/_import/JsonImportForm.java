@@ -130,7 +130,7 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Persists a list of values.
      *
-     * @param values list of values
+     * @param values     list of values
      * @param entityType entity type
      */
     @SuppressWarnings("unchecked")
@@ -149,7 +149,7 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Imports a file.
      *
-     * @param fileItem file item
+     * @param fileItem   file item
      * @param entityType entity type
      */
     protected void importFile(FileItem fileItem, Class<?> entityType) throws IOException, RuntimeException {
@@ -185,7 +185,7 @@ public class JsonImportForm extends Form<Void> {
         /**
          * Builds a dropdown choice for entity types.
          *
-         * @param model default model
+         * @param model           default model
          * @param allowedEntities allowed entities
          * @return A DropDownChoice component.
          */

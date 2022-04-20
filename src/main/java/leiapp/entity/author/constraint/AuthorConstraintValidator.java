@@ -1,8 +1,9 @@
 package leiapp.entity.author.constraint;
 
+import leiapp.entity.author.Author;
+
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
-import leiapp.entity.author.Author;
 
 /**
  * A validator for special constraints of authors.

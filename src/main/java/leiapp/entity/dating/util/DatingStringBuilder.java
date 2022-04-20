@@ -42,7 +42,7 @@ public class DatingStringBuilder {
      * Creates a dating string for century modifiers.
      *
      * @param modifier a modifier
-     * @param century a number for a century
+     * @param century  a number for a century
      * @return A dating string.
      */
     private static String createCenturyString(DatingModifier.Modifier modifier, Integer century) {
@@ -53,7 +53,7 @@ public class DatingStringBuilder {
      * Creates a dating string for year modifiers.
      *
      * @param modifier a modifier
-     * @param year a number for a year
+     * @param year     a number for a year
      * @return A dating string.
      */
     private static String createYearString(DatingModifier.Modifier modifier, Integer year) {
@@ -64,7 +64,7 @@ public class DatingStringBuilder {
      * Creates a dating string for a decade of a century.
      *
      * @param ordinalNumber an ordinal number for a decade
-     * @param century a number for a century
+     * @param century       a number for a century
      * @return A dating string.
      */
     private static String createDecadeString(Integer ordinalNumber, Integer century)
@@ -80,7 +80,7 @@ public class DatingStringBuilder {
      * Creates a dating string for a double-decade of a century.
      *
      * @param ordinalNumber an ordinal number for a double-decade
-     * @param century a number for a century
+     * @param century       a number for a century
      * @return A dating string.
      */
     private static String createDoubleDecadeString(Integer ordinalNumber, Integer century)
@@ -95,7 +95,7 @@ public class DatingStringBuilder {
      * Creates a dating string for a half of a century.
      *
      * @param ordinalNumber an ordinal number for a half of a century
-     * @param century a number for a century
+     * @param century       a number for a century
      * @return A dating string.
      */
     private static String createHalfCenturyString(Integer ordinalNumber, Integer century)
@@ -110,7 +110,7 @@ public class DatingStringBuilder {
      * Creates a dating string for a quarter of a century.
      *
      * @param ordinalNumber an ordinal number for a quarter of a century
-     * @param century a number for a century
+     * @param century       a number for a century
      * @return A dating string.
      */
     private static String createQuarterCenturyString(Integer ordinalNumber, Integer century)
@@ -125,7 +125,7 @@ public class DatingStringBuilder {
      * Creates a dating string.
      *
      * @param modifier a modifier
-     * @param number a number for a year or century
+     * @param number   a number for a year or century
      * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier modifier, Integer number)
@@ -151,9 +151,9 @@ public class DatingStringBuilder {
     /**
      * Creates a dating string.
      *
-     * @param modifier a modifier
+     * @param modifier      a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
-     * @param number a number for a century
+     * @param number        a number for a century
      * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
@@ -183,12 +183,12 @@ public class DatingStringBuilder {
     /**
      * Creates a dating string.
      *
-     * @param startModifier a modifier
+     * @param startModifier      a modifier
      * @param startOrdinalNumber an ordinal number for countable parts of a century (nullable)
-     * @param startNumber a number for a year or century
-     * @param endModifier a modifier
-     * @param endOrdinalNumber an ordinal number for countable parts of a century (nullable)
-     * @param endNumber a number for a year or century
+     * @param startNumber        a number for a year or century
+     * @param endModifier        a modifier
+     * @param endOrdinalNumber   an ordinal number for countable parts of a century (nullable)
+     * @param endNumber          a number for a year or century
      * @return A dating string.
      */
     public static String createString(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
@@ -233,7 +233,7 @@ public class DatingStringBuilder {
      * @return A dating string.
      */
     public static String fromDating(Dating dating) {
-        if (dating.getEndModifier() != null  && dating.getEndNumber() != null) {
+        if (dating.getEndModifier() != null && dating.getEndNumber() != null) {
             return createString(dating.getStartModifier(), dating.getStartOrdinalNumber(), dating.getStartNumber(),
                     dating.getEndModifier(), dating.getEndOrdinalNumber(), dating.getEndNumber());
         } else if (dating.getStartOrdinalNumber() != null) {

@@ -34,7 +34,7 @@ public class RomanNumber {
      * @return A roman number string.
      */
     public static String toRoman(int number) {
-        int greatestKey =  map.floorKey(number);
+        int greatestKey = map.floorKey(number);
 
         if (number == greatestKey) {
             return map.get(number);

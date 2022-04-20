@@ -42,7 +42,7 @@ public class AuthUtil {
     /**
      * Authenticates a user by username and password.
      *
-     * @param user a user
+     * @param user     a user
      * @param password the password of a user
      * @return True if the user could be authenticated, false otherwise.
      */
@@ -96,7 +96,7 @@ public class AuthUtil {
     /**
      * Hashes a password.
      *
-     * @param password a password
+     * @param password  a password
      * @param saltBytes random bytes
      * @return A hashed password.
      */

@@ -299,7 +299,7 @@ public class Dating {
     /**
      * Sets the start base order value.
      *
-     * @param  startBaseOrder order value
+     * @param startBaseOrder order value
      */
     public void setStartBaseOrder(Integer startBaseOrder) {
         this.startBaseOrder = startBaseOrder;

@@ -9,7 +9,9 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.*;
-import java.util.*;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Provides data for data table views.
@@ -215,7 +217,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      * @return An expression of type boolean, or null.
      */
     protected Expression<Boolean> getRestriction(CriteriaBuilder criteriaBuilder, Root<T> root,
-                                               Map<String, Join<?, ?>> joins) {
+                                                 Map<String, Join<?, ?>> joins) {
         return getFilterStringRestriction(criteriaBuilder, root, joins);
     }
 
