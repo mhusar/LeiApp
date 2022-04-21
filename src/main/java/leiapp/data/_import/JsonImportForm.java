@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorName;
 import leiapp.entity.author.AuthorService;
+import leiapp.entity.big.BigData;
+import leiapp.entity.big.BigDataService;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
@@ -41,8 +43,8 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Array of allowed entities.
      */
-    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Diaphasia.class, GrammCat.class,
-            LangGeo.class};
+    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, BigData.class, Diaphasia.class,
+            GrammCat.class, LangGeo.class};
 
     /**
      * A dropdown choice for entity types.
@@ -137,6 +139,8 @@ public class JsonImportForm extends Form<Void> {
     private void persistValues(List<?> values, Class<?> entityType) throws RuntimeException {
         if (entityType.equals(Author.class)) {
             persistAuthors((List<Author>) values);
+        } else if (entityType.equals(BigData.class)) {
+            new BigDataService().batchPersist((List<BigData>) values);
         } else if (entityType.equals(Diaphasia.class)) {
             new DiaphasiaService().batchPersist((List<Diaphasia>) values);
         } else if (entityType.equals(GrammCat.class)) {
