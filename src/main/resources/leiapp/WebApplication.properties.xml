@@ -46,6 +46,8 @@
     </entry>
     <entry key="AuthorNameEditPanel.createTitle">Create author name</entry>
     <entry key="AuthorNameEditPanel.editTitle">Edit author name</entry>
+    <entry key="BigData.id">ID</entry>
+    <entry key="BigDataIndexPage.header">BiG data</entry>
     <entry key="Class.ADMINISTRATIVE_DIVISION_OF_ITALY">Administrative division of Italy</entry>
     <entry key="Class.COMMUNE_OF_FRANCE">Commune of France</entry>
     <entry key="Class.COMMUNE_OF_ITALY">Commune of Italy</entry>
@@ -84,6 +86,7 @@
     <entry key="HeaderPanel.overview">Dashboard</entry>
     <entry key="HeaderPanel.userManagement">User management</entry>
     <entry key="HomePage.authors">Authors</entry>
+    <entry key="Homepage.bigData">BiG data</entry>
     <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.diaphasia">Diaphasia</entry>
     <entry key="HomePage.grammCats">Grammatical categories</entry>
