@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div class="container mb-4">
+        <h1>
+            <wicket:message key="BigDataIndexPage.header"/>
+        </h1>
+    </div>
+    <div class="container">
+        <div wicket:id="feedbackPanel"></div>
+    </div>
+    <div class="container">
+        <div class="row g-3 mb-3">
+            <div class="col-md-3 align-self-end">
+                <div wicket:id="filterPropertyChoicePanel"></div>
+            </div>
+            <div class="col-md align-self-end">
+            </div>
+            <div  class="col-md-auto">
+                <div wicket:id="container" class="row">
+                    <div class="col-md-auto align-self-end">
+                        <div wicket:id="navigatorFormPanel"></div>
+                    </div>
+                    <div class="col-md-auto align-self-end">
+                        <div wicket:id="navigatorLabel"></div>
+                        <div wicket:id="pagingNavigator"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <table class="table table-hover table-striped" wicket:id="bigDataTable"></table>
+            </div>
+        </div>
+    </div>
+</wicket:extend>
+</body>
+</html>
