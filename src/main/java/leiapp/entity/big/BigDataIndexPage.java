@@ -5,10 +5,10 @@ import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.*;
+import leiapp.ui.table.column.CssPropertyColumn;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.Model;
@@ -33,12 +33,13 @@ public class BigDataIndexPage extends BasePage {
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<BigData> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
+        FilterPanel<BigData> filterPanel = new FilterPanel<>(dataTable, dataProvider, container);
 
-        add(new FilterPropertyChoicePanel<>(dataTable, container));
         add(new FeedbackPanel());
         container.add(navigatorFormPanel);
         container.add(navigatorLabel);
         container.add(pagingNavigator);
+        add(filterPanel);
         add(container.setOutputMarkupId(true));
         add(dataTable);
     }
@@ -61,13 +62,16 @@ public class BigDataIndexPage extends BasePage {
         List<IColumn<BigData, String>> columns = new ArrayList<>();
 
         columns.add(new BigDataTextCopyColumn(Model.of("")));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.rowId")), "rowId", "rowId"));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.stampId")), "stampId", "stampId"));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.type")), "type", "type"));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.leiSiglum")), "leiSiglum", "leiSiglum"));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.langGeoArea")), "langGeoArea", "langGeoArea"));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.langGeoPoint")), "langGeoPoint", "langGeoPoint"));
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.dating")), "dating", "dating"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.rowId")), "rowId", "rowId", "w-7-5"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.stampId")), "stampId", "stampId" ,"w-7-5"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.type")), "type", "type" ,"w-5"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.leiSiglum")), "leiSiglum", "leiSiglum",
+                "w-15"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoArea")), "langGeoArea", "langGeoArea",
+                "w-10"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoPoint")), "langGeoPoint", "langGeoPoint",
+                "w-10"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.dating")), "dating", "dating", "w-10"));
 
         return columns;
     }
