@@ -47,13 +47,13 @@
     </entry>
     <entry key="AuthorNameEditPanel.createTitle">Create author name</entry>
     <entry key="AuthorNameEditPanel.editTitle">Edit author name</entry>
-    <entry key="BigData.rowId">Row ID</entry>
-    <entry key="BigData.type">Type</entry>
     <entry key="BigData.dating">Dating</entry>
     <entry key="BigData.langGeoArea">Area</entry>
     <entry key="BigData.langGeoPoint">Point</entry>
     <entry key="BigData.leiSiglum">Siglum</entry>
+    <entry key="BigData.rowId">Row ID</entry>
     <entry key="BigData.stampId">Stamp ID</entry>
+    <entry key="BigData.type">Type</entry>
     <entry key="BigDataIndexPage.header">BiG data</entry>
     <entry key="Class.ADMINISTRATIVE_DIVISION_OF_ITALY">Administrative division of Italy</entry>
     <entry key="Class.COMMUNE_OF_FRANCE">Commune of France</entry>
