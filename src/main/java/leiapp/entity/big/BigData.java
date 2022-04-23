@@ -256,7 +256,7 @@ public class BigData extends DatedEntity implements Serializable {
      *
      * @return True or false.
      */
-    public Boolean getBig() {
+    public Boolean getIsBig() {
         return isBig;
     }
 
@@ -265,7 +265,7 @@ public class BigData extends DatedEntity implements Serializable {
      *
      * @param big true of false
      */
-    public void setBig(Boolean big) {
+    public void setIsBig(Boolean big) {
         isBig = big;
     }
 
