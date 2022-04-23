@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import javax.persistence.EntityManager;
 import javax.persistence.criteria.*;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -55,7 +56,7 @@ public class CriteriaUtilIT extends TestCase {
     /**
      * Tests method getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class).
      *
-     * @see CriteriaUtil#getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class)
+     * @see CriteriaUtil#getFilterMapRestriction(CriteriaBuilder, Root, Map, Map, Class)
      */
     @Test
     public void testGetFilterStringRestriction1() {
@@ -63,9 +64,11 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Author> criteriaQuery = criteriaBuilder.createQuery(Author.class);
         Root<Author> root = criteriaQuery.from(Author.class);
+        Map<String, String> filter = new HashMap<>();
 
-        Expression<Boolean> restriction = CriteriaUtil.getFilterStringRestriction(criteriaBuilder, root, null, "test",
-                "firstName", Author.class);
+        filter.put("firstName", "test");
+        Expression<Boolean> restriction = CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, null, filter,
+                Author.class);
 
         assertNotNull(restriction);
     }
@@ -73,7 +76,7 @@ public class CriteriaUtilIT extends TestCase {
     /**
      * Tests method getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class).
      *
-     * @see CriteriaUtil#getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class)
+     * @see CriteriaUtil#getFilterMapRestriction(CriteriaBuilder, Root, Map, Map, Class)
      */
     @Test
     public void testGetFilterStringRestriction2() {
@@ -81,9 +84,11 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<User> criteriaQuery = criteriaBuilder.createQuery(User.class);
         Root<User> root = criteriaQuery.from(User.class);
+        Map<String, String> filter = new HashMap<>();
 
-        Expression<Boolean> restriction = CriteriaUtil.getFilterStringRestriction(criteriaBuilder, root, null, "test",
-                "username", User.class);
+        filter.put("username", "test");
+        Expression<Boolean> restriction = CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, null, filter,
+                User.class);
 
         assertNotNull(restriction);
     }
@@ -91,7 +96,7 @@ public class CriteriaUtilIT extends TestCase {
     /**
      * Tests method getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class).
      *
-     * @see CriteriaUtil#getFilterStringRestriction(CriteriaBuilder, Root, Map, String, String, Class)
+     * @see CriteriaUtil#getFilterMapRestriction(CriteriaBuilder, Root, Map, Map, Class)
      */
     @Test
     public void testGetFilterStringRestriction3() {
@@ -99,9 +104,11 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         @SuppressWarnings("unchecked")
         Root<Object> root = (Root<Object>) mock(Root.class);
+        Map<String, String> filter = new HashMap<>();
 
-        Expression<Boolean> restriction = CriteriaUtil.getFilterStringRestriction(criteriaBuilder, root, null, "test",
-                "test", Object.class);
+        filter.put("test", "test");
+        Expression<Boolean> restriction = CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, null, filter,
+                Object.class);
 
         assertNull(restriction);
     }

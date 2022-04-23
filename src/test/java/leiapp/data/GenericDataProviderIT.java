@@ -14,6 +14,9 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.criteria.CriteriaQuery;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -33,7 +36,7 @@ public class GenericDataProviderIT extends TestCase {
     /**
      * Tests method updateFilter(String, String).
      * 
-     * @see leiapp.data.GenericDataProvider#updateFilter(String, String)
+     * @see leiapp.data.GenericDataProvider#setFilter(Map)
      */
     @Test
     public void testUpdateFilter() {
@@ -41,11 +44,15 @@ public class GenericDataProviderIT extends TestCase {
         GenericDataProvider<User> dataProvider = new GenericDataProvider<>(User.class, defaultSortParam);
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        Map<String, String> filter = new HashMap<>();
 
         userService.persist(user);
-        dataProvider.updateFilter(user.getUsername(), "username");
+        filter.put("username", user.getUsername());
+        dataProvider.setFilter(filter);
         assertEquals(1L, dataProvider.size());
-        dataProvider.updateFilter("nobody", "username");
+        filter.clear();
+        filter.put("username", "nobody");
+        dataProvider.setFilter(filter);
         assertEquals(0L, dataProvider.size());
     }
 
@@ -73,9 +80,11 @@ public class GenericDataProviderIT extends TestCase {
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
+        Map<String, String> filter = new HashMap<>();
 
         userService.persist(user);
-        dataProvider.updateFilter("john", "username");
+        filter.put("username", "john");
+        dataProvider.setFilter(filter);
         assertDoesNotThrow(() -> dataProvider.iterator(0, 1));
     }
 

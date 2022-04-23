@@ -12,6 +12,7 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.TextField;
 
 import java.time.Duration;
+import java.util.Map;
 
 /**
  * Implementation of a form component updating behavior for a filter text field.
@@ -70,7 +71,14 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
      */
     @Override
     protected void onUpdate(AjaxRequestTarget target) {
-        dataProvider.updateFilter(filterTextField.getModelObject(), filterPropertyChoice.getModelObject().getKey());
+        Map<String, String> filter = dataProvider.getFilter();
+        filter.clear();
+
+        if (filterTextField.getModelObject() != null && !filterTextField.getModelObject().isEmpty()) {
+            filter.put(filterPropertyChoice.getModelObject().getKey(), filterTextField.getModelObject());
+        }
+
+        dataProvider.setFilter(filter);
         target.add(dataTable);
         target.add(container);
     }

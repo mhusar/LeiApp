@@ -17,40 +17,57 @@ final class CriteriaUtil {
      *
      * @param criteriaBuilder constructor for criteria queries
      * @param root            query root referencing entities
-     * @param filter          string filter
      * @param property        property filter
+     * @param value           filter value
      * @return An expression of type boolean, or null.
      */
     static Expression<Boolean> getDefaultFilterStringRestriction(CriteriaBuilder criteriaBuilder,
-                                                                 Root<?> root, String filter, String property) {
-        return criteriaBuilder.like(root.get(property), filter + "%");
+                                                                 Root<?> root, String property, String value) {
+        return criteriaBuilder.like(root.get(property), value + "%");
     }
 
     /**
-     * Returns automatically created restrictions for a string filter.
+     * Returns automatically created restrictions for a filter map.
      *
      * @param criteriaBuilder constructor for criteria queries
      * @param root            query root referencing entities
      * @param joins           map of joins
-     * @param filter          string filter
+     * @param filter          filter map
      * @param typeClass       data type
      * @return An expression of type boolean, or null.
      */
     @SuppressWarnings("unused")
-    public static Expression<Boolean> getFilterStringRestriction(CriteriaBuilder criteriaBuilder, Root<?> root,
-                                                                 Map<String, Join<?, ?>> joins, String filter,
-                                                                 String property, Class<?> typeClass) {
-        if (typeClass.equals(BigData.class)) {
-            if (property.equals("rowId")) {
-                if (filter.matches("^\\d+$")) {
-                    return criteriaBuilder.equal(root.get(property), Integer.valueOf(filter));
-                } else {
-                    return criteriaBuilder.equal(root.get(property), 0);
+    public static Expression<Boolean> getFilterMapRestriction(CriteriaBuilder criteriaBuilder, Root<?> root,
+                                                              Map<String, Join<?, ?>> joins,
+                                                              Map<String, String> filter, Class<?> typeClass) {
+        List<Expression<Boolean>> restrictions = new ArrayList<>();
+
+
+        for (String property : filter.keySet()) {
+            String value = filter.get(property);
+
+            if (typeClass.equals(BigData.class)) {
+                if (property.equals("rowId")) {
+                    if (value.matches("^\\d+$")) {
+                        restrictions.add(criteriaBuilder.equal(root.get(property), Integer.valueOf(value)));
+                    } else {
+                        restrictions.add(criteriaBuilder.equal(root.get(property), 0));
+                    }
+
+                    continue;
                 }
             }
+
+            restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, root, property, value));
         }
 
-        return getDefaultFilterStringRestriction(criteriaBuilder, root, filter, property);
+        Predicate[] predicates = new Predicate[restrictions.size()];
+
+        for (int i = 0; i < restrictions.size(); i++) {
+            predicates[i] = (Predicate) restrictions.get(i);
+        }
+
+        return criteriaBuilder.and(predicates);
     }
 
     /**

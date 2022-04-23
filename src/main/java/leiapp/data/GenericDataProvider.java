@@ -9,6 +9,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.*;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -25,14 +26,9 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     private final Class<T> typeClass;
 
     /**
-     * The state defined by a string filter.
+     * The state defined by a filter map.
      */
-    private String filter;
-
-    /**
-     * The state defined by a filter property.
-     */
-    private String property;
+    private Map<String, String> filter = new HashMap<>();
 
     /**
      * Creates a data provider.
@@ -192,21 +188,28 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     private Expression<Boolean> getFilterStringRestriction(CriteriaBuilder criteriaBuilder, Root<T> root,
                                                            Map<String, Join<?, ?>> joins) {
         if (filter != null) {
-            return CriteriaUtil.getFilterStringRestriction(criteriaBuilder, root, joins, filter, property, typeClass);
+            return CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, joins, filter, typeClass);
         }
 
         return null;
     }
 
     /**
-     * Updates the string filter and filter property of the DataProvider.
+     * Returns the filter of the DataProvider.
      *
-     * @param filter   string filter
-     * @param property filter property
+     * @return A filter map.
      */
-    public void updateFilter(String filter, String property) {
+    public Map<String, String> getFilter() {
+        return filter;
+    }
+
+    /**
+     * Sets the filter of the DataProvider.
+     *
+     * @param filter a filter map
+     */
+    public void setFilter(Map<String, String> filter) {
         this.filter = filter;
-        this.property = property;
     }
 
     /**
