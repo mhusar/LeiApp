@@ -1,5 +1,7 @@
 package leiapp.data;
 
+import leiapp.entity.big.BigData;
+
 import javax.persistence.criteria.*;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -38,6 +40,16 @@ final class CriteriaUtil {
     public static Expression<Boolean> getFilterStringRestriction(CriteriaBuilder criteriaBuilder, Root<?> root,
                                                                  Map<String, Join<?, ?>> joins, String filter,
                                                                  String property, Class<?> typeClass) {
+        if (typeClass.equals(BigData.class)) {
+            if (property.equals("rowId")) {
+                if (filter.matches("^\\d+$")) {
+                    return criteriaBuilder.equal(root.get(property), Integer.valueOf(filter));
+                } else {
+                    return criteriaBuilder.equal(root.get(property), 0);
+                }
+            }
+        }
+
         return getDefaultFilterStringRestriction(criteriaBuilder, root, filter, property);
     }
 
