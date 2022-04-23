@@ -1,11 +1,13 @@
 package leiapp.entity.big;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -16,7 +18,7 @@ import java.util.UUID;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "big_data")
-public class BigData {
+public class BigData extends DatedEntity implements Serializable {
     /**
      * ID associated with a data entity.
      */
