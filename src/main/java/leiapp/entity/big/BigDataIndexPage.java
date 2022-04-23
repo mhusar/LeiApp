@@ -62,16 +62,19 @@ public class BigDataIndexPage extends BasePage {
         List<IColumn<BigData, String>> columns = new ArrayList<>();
 
         columns.add(new BigDataTextCopyColumn(Model.of("")));
-        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.rowId")), "rowId", "rowId", "w-7-5"));
-        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.stampId")), "stampId", "stampId" ,"w-7-5"));
         columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.type")), "type", "type" ,"w-5"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.rowId")), "rowId", "rowId", "w-7-5"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoInSource")), "langGeoInSource", "langGeoInSource",
+                "w-20"));
         columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.leiSiglum")), "leiSiglum", "leiSiglum",
-                "w-15"));
+                "w-20"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.dating")), "dating", "dating", "w-10"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoCode")), "langGeoCode", "langGeoCode",
+                "w-10"));
         columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoArea")), "langGeoArea", "langGeoArea",
                 "w-10"));
         columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoPoint")), "langGeoPoint", "langGeoPoint",
                 "w-10"));
-        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.dating")), "dating", "dating", "w-10"));
 
         return columns;
     }

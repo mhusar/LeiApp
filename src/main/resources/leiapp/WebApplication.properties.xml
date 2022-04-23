@@ -49,6 +49,8 @@
     <entry key="AuthorNameEditPanel.editTitle">Edit author name</entry>
     <entry key="BigData.dating">Dating</entry>
     <entry key="BigData.langGeoArea">Area</entry>
+    <entry key="BigData.langGeoCode">Geo Code</entry>
+    <entry key="BigData.langGeoInSource">Siglum in source</entry>
     <entry key="BigData.langGeoPoint">Point</entry>
     <entry key="BigData.leiSiglum">Siglum</entry>
     <entry key="BigData.rowId">Row ID</entry>
