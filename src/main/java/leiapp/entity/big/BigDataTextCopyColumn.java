@@ -51,7 +51,7 @@ public class BigDataTextCopyColumn extends AbstractColumn<BigData, String> {
                 protected void onComponentTag(ComponentTag tag) {
                     super.onComponentTag(tag);
                     BigData bigDataObject = model.getObject();
-                    String bigDataText = String.format("%s\t%d\t%s\t%s\t%s\t%s\t%s\t%s", bigDataObject.getType(),
+                    String bigDataText = String.format("%s\t%d\t%s\t%s\t%s\t'%s\t%s\t%s", bigDataObject.getType(),
                             bigDataObject.getRowId(), t(bigDataObject.getLangGeoInSource()),
                             t(bigDataObject.getLeiSiglum()), t(bigDataObject.getDating()),
                             t(bigDataObject.getLangGeoCode()), t(bigDataObject.getLangGeoArea()),
