@@ -3,6 +3,7 @@
 <properties>
     <entry key="Action.batchProcessing">Batch processing</entry>
     <entry key="Action.cancel">Cancel</entry>
+    <entry key="Action.copy">Copy to clipboard</entry>
     <entry key="Action.delete">Delete</entry>
     <entry key="Action.edit">Edit</entry>
     <entry key="Action.filter">Filter</entry>
