@@ -108,7 +108,7 @@ public class BigData {
     /**
      * ID of the row in the source table.
      */
-    @Column(name = "row_id")
+    @Column(name = "row_id", nullable = false, unique = true)
     private Integer rowId;
 
     /**
@@ -126,8 +126,9 @@ public class BigData {
     /**
      * Type of data.
      */
-    @Column(name = "type")
-    private String type;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private DataType.Type type;
 
     /**
      * Creates an instance of BiG data.
@@ -451,7 +452,7 @@ public class BigData {
      *
      * @return A data type.
      */
-    public String getType() {
+    public DataType.Type getType() {
         return type;
     }
 
@@ -460,7 +461,7 @@ public class BigData {
      *
      * @param type a data type
      */
-    public void setType(String type) {
+    public void setType(DataType.Type type) {
         this.type = type;
     }
 
