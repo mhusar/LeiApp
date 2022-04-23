@@ -51,11 +51,29 @@ public class BigDataTextCopyColumn extends AbstractColumn<BigData, String> {
                 protected void onComponentTag(ComponentTag tag) {
                     super.onComponentTag(tag);
                     BigData bigDataObject = model.getObject();
-                    String bigDataText = String.format("%d\t%s", bigDataObject.getRowId(), bigDataObject.getStampId());
+                    String bigDataText = String.format("%s\t%d\t%s\t%s\t%s\t%s\t%s\t%s", bigDataObject.getType(),
+                            bigDataObject.getRowId(), t(bigDataObject.getLangGeoInSource()),
+                            t(bigDataObject.getLeiSiglum()), t(bigDataObject.getDating()),
+                            t(bigDataObject.getLangGeoCode()), t(bigDataObject.getLangGeoArea()),
+                            t(bigDataObject.getLangGeoPoint()));
 
                     tag.put("data-clipboard", bigDataText);
                 }
             });
+        }
+
+        /**
+         * Transforms a string.
+         *
+         * @param value a string value
+         * @return Always returns a string different from "null".
+         */
+        private String t(String value) {
+            if (value == null) {
+                return "";
+            }
+
+            return value;
         }
     }
 }
