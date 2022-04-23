@@ -33,7 +33,9 @@
 }
 
 .table-fixed td,
-.table-fixed td > div {
+.table-fixed td > div,
+.table-fixed th,
+.table-fixed th span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
