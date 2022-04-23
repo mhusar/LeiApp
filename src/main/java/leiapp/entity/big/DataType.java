@@ -5,14 +5,29 @@ package leiapp.entity.big;
  */
 public class DataType {
     /**
+     * A type for Battaglia.
+     */
+    public static final String BATTAGLIA = "BATTAGLIA";
+
+    /**
      * A type for cards.
      */
     public static final String CARD = "CARD";
 
     /**
+     * Another type for Battaglia.
+     */
+    public static final String PRE_BATTAGLIA = "PRE_BATTAGLIA";
+
+    /**
+     * A type for OVI.
+     */
+    public static final String OVI = "OVI";
+
+    /**
      * Allowed types for Big data.
      */
     public enum Type {
-        CARD
+        BATTAGLIA, CARD, PRE_BATTAGLIA, OVI
     }
 }
