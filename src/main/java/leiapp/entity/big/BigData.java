@@ -50,13 +50,13 @@ public class BigData extends DatedEntity implements Serializable {
     /**
      * Description of a data entity.
      */
-    @Column(name = "description")
+    @Column(name = "description", length = 3000)
     private String description;
 
     /**
      * Information about a data entity.
      */
-    @Column(name = "information")
+    @Column(name = "information", length = 10000)
     private String information;
 
     /**
