@@ -60,8 +60,13 @@ public class BigDataIndexPage extends BasePage {
     private List<IColumn<BigData, String>> getColumns() {
         List<IColumn<BigData, String>> columns = new ArrayList<>();
 
-        // TODO: Remove property BigData.id
-        columns.add(new PropertyColumn<>(Model.of(getString("BigData.id")), "id", "id"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.rowId")), "rowId", "rowId"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.stampId")), "stampId", "stampId"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.type")), "type", "type"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.leiSiglum")), "leiSiglum", "leiSiglum"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.langGeoArea")), "langGeoArea", "langGeoArea"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.langGeoPoint")), "langGeoPoint", "langGeoPoint"));
+        columns.add(new PropertyColumn<>(Model.of(getString("BigData.dating")), "dating", "dating"));
 
         return columns;
     }
