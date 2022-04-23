@@ -1,9 +1,9 @@
 package leiapp.entity.big;
 
-import org.apache.wicket.ajax.AjaxRequestTarget;
-import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.AbstractColumn;
+import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
@@ -46,17 +46,14 @@ public class BigDataTextCopyColumn extends AbstractColumn<BigData, String> {
         public TextCopyPanel(String id, final IModel<BigData> model) {
             super(id, model);
 
-            add(new AjaxLink<Void>("textCopyIcon") {
+            add(new WebMarkupContainer("textCopyIcon") {
                 @Override
-                public void onClick(AjaxRequestTarget target) {
+                protected void onComponentTag(ComponentTag tag) {
+                    super.onComponentTag(tag);
                     BigData bigDataObject = model.getObject();
                     String bigDataText = String.format("%d\t%s", bigDataObject.getRowId(), bigDataObject.getStampId());
-                    System.err.println(bigDataText);
-                    String javaScript = String.format("navigator.clipboard.writeText(\"%s\").then(function() {});",
-                            bigDataText);
-                    System.err.println(javaScript);
 
-                    target.appendJavaScript(javaScript);
+                    tag.put("data-clipboard", bigDataText);
                 }
             });
         }
