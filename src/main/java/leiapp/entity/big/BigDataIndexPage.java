@@ -62,7 +62,7 @@ public class BigDataIndexPage extends BasePage {
         List<IColumn<BigData, String>> columns = new ArrayList<>();
 
         columns.add(new BigDataTextCopyColumn(Model.of("")));
-        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.type")), "type", "type" ,"w-5"));
+        columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.type")), "type", "type" ,"w-7-5"));
         columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.rowId")), "rowId", "rowId", "w-7-5"));
         columns.add(new CssPropertyColumn<>(Model.of(getString("BigData.langGeoInSource")), "langGeoInSource", "langGeoInSource",
                 "w-20"));
