@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="BigData.dating">Cronosigla</entry>
+    <entry key="BigData.langGeoArea">Area</entry>
+    <entry key="BigData.langGeoCode">Codice geoling</entry>
+    <entry key="BigData.langGeoInSource">Sigla in fonte</entry>
+    <entry key="BigData.langGeoPoint">Punto</entry>
+    <entry key="BigData.leiSiglum">Sigla LEI</entry>
+    <entry key="BigData.rowId">ID-BiG</entry>
+    <entry key="BigData.type">Provenienza</entry>
+    <entry key="BigDataIndexPage.header">BiG data</entry>
+</properties>
