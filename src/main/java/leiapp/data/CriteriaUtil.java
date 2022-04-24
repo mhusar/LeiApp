@@ -13,11 +13,29 @@ import java.util.Map;
  */
 final class CriteriaUtil {
     /**
+     * Returns automatically created restrictions for an integer filter with property.
+     *
+     * @param criteriaBuilder constructor for criteria queries
+     * @param root            query root referencing entities
+     * @param property        filter property
+     * @param value           filter value
+     * @return An expression of type boolean, or null.
+     */
+    static Expression<Boolean> getDefaultFilterIntegerRestriction(CriteriaBuilder criteriaBuilder,
+                                                                  Root<?> root, String property, String value) {
+        if (value.matches("^\\d+$")) {
+            return criteriaBuilder.equal(root.get(property), Integer.valueOf(value));
+        } else {
+            return criteriaBuilder.equal(root.get(property), -1);
+        }
+    }
+
+    /**
      * Returns automatically created restrictions for a string filter with property.
      *
      * @param criteriaBuilder constructor for criteria queries
      * @param root            query root referencing entities
-     * @param property        property filter
+     * @param property        filter property
      * @param value           filter value
      * @return An expression of type boolean, or null.
      */
@@ -42,23 +60,23 @@ final class CriteriaUtil {
                                                               Map<String, String> filter, Class<?> typeClass) {
         List<Expression<Boolean>> restrictions = new ArrayList<>();
 
-
         for (String property : filter.keySet()) {
             String value = filter.get(property);
+            Class<?> propertyType = root.get(property).getJavaType();
 
-            if (typeClass.equals(BigData.class)) {
-                if (property.equals("rowId")) {
-                    if (value.matches("^\\d+$")) {
-                        restrictions.add(criteriaBuilder.equal(root.get(property), Integer.valueOf(value)));
-                    } else {
-                        restrictions.add(criteriaBuilder.equal(root.get(property), 0));
-                    }
-
-                    continue;
-                }
+            if (propertyType.equals(Integer.class)) {
+                restrictions.add(getDefaultFilterIntegerRestriction(criteriaBuilder, root, property, value));
+            } else if (propertyType.equals(String.class)) {
+                restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, root, property, value));
+            } else {
+                throw new IllegalArgumentException();
             }
+        }
 
-            restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, root, property, value));
+        // hide rows from BiG
+        // TODO: Remove when class BigData is gone
+        if (typeClass.equals(BigData.class)) {
+            restrictions.add(criteriaBuilder.equal(root.get("isBig"), false));
         }
 
         Predicate[] predicates = new Predicate[restrictions.size()];
