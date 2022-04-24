@@ -5,6 +5,16 @@ package leiapp.entity.big;
  */
 public class DataType {
     /**
+     * A type for Artesia.
+     */
+    public static final String ARTESIA = "ARTESIA";
+
+    /**
+     * A type for ATLiSOr.
+     */
+    public static final String ATLISOR = "ATLISOR";
+
+    /**
      * A type for Battaglia.
      */
     public static final String BATTAGLIA = "BATTAGLIA";
@@ -15,9 +25,34 @@ public class DataType {
     public static final String CARD = "CARD";
 
     /**
+     * A type for ChVa.
+     */
+    public static final String CHVA = "CHVA";
+
+    /**
+     * A type for Datini.
+     */
+    public static final String DATINI = "DATINI";
+
+    /**
+     * A type for DiVo.
+     */
+    public static final String DIVO = "DIVO";
+
+    /**
+     * A type for ItalArt.
+     */
+    public static final String ITALART = "ITALART";
+
+    /**
      * Another type for Battaglia.
      */
     public static final String PRE_BATTAGLIA = "PRE_BATTAGLIA";
+
+    /**
+     * A type for ReMediA.
+     */
+    public static final String REMEDIA = "REMEDIA";
 
     /**
      * A type for OVI.
@@ -25,9 +60,14 @@ public class DataType {
     public static final String OVI = "OVI";
 
     /**
+     * A type for VEV.
+     */
+    public static final String VEV = "VEV";
+
+    /**
      * Allowed types for Big data.
      */
     public enum Type {
-        BATTAGLIA, CARD, PRE_BATTAGLIA, OVI
+        ARTESIA, ATLISOR, BATTAGLIA, CARD, CHVA, DATINI, DIVO, ITALART, PRE_BATTAGLIA, REMEDIA, OVI, VEV
     }
 }
