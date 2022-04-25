@@ -26,7 +26,7 @@ public class BigDataIndexPage extends BasePage {
      */
     public BigDataIndexPage() {
         GenericDataProvider<BigData> dataProvider = new GenericDataProvider<>(BigData.class,
-                new SortParam<>("id", true));
+                new SortParam<>("rowId", true));
         GenericDataTable<BigData> dataTable = new GenericDataTable<>("bigDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
