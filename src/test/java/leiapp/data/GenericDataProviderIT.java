@@ -44,7 +44,7 @@ public class GenericDataProviderIT extends TestCase {
         GenericDataProvider<User> dataProvider = new GenericDataProvider<>(User.class, defaultSortParam);
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
-        Map<String, String> filter = new HashMap<>();
+        Map<String, Object> filter = new HashMap<>();
 
         userService.persist(user);
         filter.put("username", user.getUsername());
@@ -80,7 +80,7 @@ public class GenericDataProviderIT extends TestCase {
         GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
-        Map<String, String> filter = new HashMap<>();
+        Map<String, Object> filter = new HashMap<>();
 
         userService.persist(user);
         filter.put("username", "john");

@@ -28,7 +28,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
     /**
      * The state defined by a filter map.
      */
-    private Map<String, String> filter = new HashMap<>();
+    private Map<String, Object> filter = new HashMap<>();
 
     /**
      * Creates a data provider.
@@ -199,7 +199,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      *
      * @return A filter map.
      */
-    public Map<String, String> getFilter() {
+    public Map<String, Object> getFilter() {
         return filter;
     }
 
@@ -208,7 +208,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      *
      * @param filter a filter map
      */
-    public void setFilter(Map<String, String> filter) {
+    public void setFilter(Map<String, Object> filter) {
         this.filter = filter;
     }
 

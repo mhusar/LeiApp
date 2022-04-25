@@ -64,7 +64,7 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Author> criteriaQuery = criteriaBuilder.createQuery(Author.class);
         Root<Author> root = criteriaQuery.from(Author.class);
-        Map<String, String> filter = new HashMap<>();
+        Map<String, Object> filter = new HashMap<>();
 
         filter.put("firstName", "test");
         Expression<Boolean> restriction = CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, null, filter,
@@ -84,7 +84,7 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<User> criteriaQuery = criteriaBuilder.createQuery(User.class);
         Root<User> root = criteriaQuery.from(User.class);
-        Map<String, String> filter = new HashMap<>();
+        Map<String, Object> filter = new HashMap<>();
 
         filter.put("username", "test");
         Expression<Boolean> restriction = CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, null, filter,
@@ -104,7 +104,7 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         @SuppressWarnings("unchecked")
         Root<Object> root = (Root<Object>) mock(Root.class);
-        Map<String, String> filter = new HashMap<>();
+        Map<String, Object> filter = new HashMap<>();
 
         filter.put("test", "test");
         Expression<Boolean> restriction = CriteriaUtil.getFilterMapRestriction(criteriaBuilder, root, null, filter,
