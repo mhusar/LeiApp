@@ -10,4 +10,18 @@
     <entry key="BigData.rowId">ID-BiG</entry>
     <entry key="BigData.type">Provenienza</entry>
     <entry key="BigDataIndexPage.header">BiG data</entry>
+    <entry key="BigDataInformationMessagePanel.title">Meta</entry>
+    <entry key="Type.ARTESIA">Artesia</entry>
+    <entry key="Type.ATLISOR">ATLiSOr</entry>
+    <entry key="Type.BATTAGLIA">Battaglia</entry>
+    <entry key="Type.CARD">Schedario</entry>
+    <entry key="Type.CHVA">ChVa</entry>
+    <entry key="Type.DATINI">Datini</entry>
+    <entry key="Type.DIVO">DiVo</entry>
+    <entry key="Type.ITALART">ItalArt</entry>
+    <entry key="Type.NONE">Tutti</entry>
+    <entry key="Type.PRE_BATTAGLIA">Pre Battaglia</entry>
+    <entry key="Type.REMEDIA">ReMediA</entry>
+    <entry key="Type.OVI">OVI</entry>
+    <entry key="Type.VEV">VEV</entry>
 </properties>
