@@ -8,6 +8,7 @@
     <entry key="Action.edit">Edit</entry>
     <entry key="Action.filter">Filter</entry>
     <entry key="Action.go">Go</entry>
+    <entry key="Action.ok">OK</entry>
     <entry key="Action.save">Save</entry>
     <entry key="Author.firstName">First name</entry>
     <entry key="Author.lastName">Last name</entry>
