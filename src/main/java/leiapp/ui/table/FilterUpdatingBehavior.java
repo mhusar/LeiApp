@@ -71,7 +71,7 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
      */
     @Override
     protected void onUpdate(AjaxRequestTarget target) {
-        Map<String, String> filter = dataProvider.getFilter();
+        Map<String, Object> filter = dataProvider.getFilter();
         filter.clear();
 
         if (filterTextField.getModelObject() != null && !filterTextField.getModelObject().isEmpty()) {
