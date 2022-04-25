@@ -45,6 +45,11 @@ public class DataType {
     public static final String ITALART = "ITALART";
 
     /**
+     * Needed if no type is selected.
+     */
+    public static final String NONE = "NONE";
+
+    /**
      * Another type for Battaglia.
      */
     public static final String PRE_BATTAGLIA = "PRE_BATTAGLIA";
@@ -68,6 +73,6 @@ public class DataType {
      * Allowed types for Big data.
      */
     public enum Type {
-        ARTESIA, ATLISOR, BATTAGLIA, CARD, CHVA, DATINI, DIVO, ITALART, PRE_BATTAGLIA, REMEDIA, OVI, VEV
+        BATTAGLIA, OVI, CARD, ARTESIA, ATLISOR, CHVA, DATINI, DIVO, ITALART, PRE_BATTAGLIA, REMEDIA, VEV, NONE
     }
 }
