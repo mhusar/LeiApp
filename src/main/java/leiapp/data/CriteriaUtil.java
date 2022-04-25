@@ -41,7 +41,7 @@ final class CriteriaUtil {
      */
     static Expression<Boolean> getDefaultFilterStringRestriction(CriteriaBuilder criteriaBuilder,
                                                                  Root<?> root, String property, String value) {
-        return criteriaBuilder.like(root.get(property), value + "%");
+        return criteriaBuilder.like(criteriaBuilder.lower(root.get(property)), value.toLowerCase() + "%");
     }
 
     /**
@@ -57,17 +57,19 @@ final class CriteriaUtil {
     @SuppressWarnings("unused")
     public static Expression<Boolean> getFilterMapRestriction(CriteriaBuilder criteriaBuilder, Root<?> root,
                                                               Map<String, Join<?, ?>> joins,
-                                                              Map<String, String> filter, Class<?> typeClass) {
+                                                              Map<String, Object> filter, Class<?> typeClass) {
         List<Expression<Boolean>> restrictions = new ArrayList<>();
 
         for (String property : filter.keySet()) {
-            String value = filter.get(property);
+            Object value = filter.get(property);
             Class<?> propertyType = root.get(property).getJavaType();
 
             if (propertyType.equals(Integer.class)) {
-                restrictions.add(getDefaultFilterIntegerRestriction(criteriaBuilder, root, property, value));
+                restrictions.add(getDefaultFilterIntegerRestriction(criteriaBuilder, root, property, (String) value));
             } else if (propertyType.equals(String.class)) {
-                restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, root, property, value));
+                restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, root, property, (String) value));
+            } else if (propertyType.isEnum()) {
+                restrictions.add(criteriaBuilder.equal(root.get(property), value));
             } else {
                 throw new IllegalArgumentException();
             }
