@@ -42,6 +42,12 @@ public class BigData extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * Bibliography data.
+     */
+    @Column(name = "bibliography", length = 10000)
+    private String bibliography;
+
+    /**
      * Dating of a data entity.
      */
     @Column(name = "dating")
@@ -52,6 +58,12 @@ public class BigData extends DatedEntity implements Serializable {
      */
     @Column(name = "description", length = 3000)
     private String description;
+
+    /**
+     * A hyperlink.
+     */
+    @Column(name = "hyperlink")
+    private String hyperlink;
 
     /**
      * Information about a data entity.
@@ -78,28 +90,10 @@ public class BigData extends DatedEntity implements Serializable {
     private String langGeoCode;
 
     /**
-     * Language geography end page.
-     */
-    @Column(name = "lang_geo_end")
-    private String langGeoEnd;
-
-    /**
-     * Language geography string in source.
-     */
-    @Column(name = "lang_geo_in_source")
-    private String langGeoInSource;
-
-    /**
      * Language geography area of an entity.
      */
     @Column(name = "lang_geo_point")
     private String langGeoPoint;
-
-    /**
-     * Language geography start page.
-     */
-    @Column(name = "lang_geo_start")
-    private String langGeoStart;
 
     /**
      * A LEI siglum.
@@ -120,6 +114,36 @@ public class BigData extends DatedEntity implements Serializable {
     private Integer siglumId;
 
     /**
+     * Language geography string in source.
+     */
+    @Column(name = "siglum_in_source")
+    private String siglumInSource;
+
+    /**
+     * Language geography end page.
+     */
+    @Column(name = "siglum_in_source_end")
+    private String siglumInSourceEnd;
+
+    /**
+     * Language geography start page.
+     */
+    @Column(name = "siglum_in_source_start")
+    private String siglumInSourceStart;
+
+    /**
+     * A siglum on paper.
+     */
+    @Column(name = "siglum_on_paper")
+    private String siglumOnPaper;
+
+    /**
+     * A “technical” siglum.
+     */
+    @Column(name = "siglum_technical")
+    private String siglumTechnical;
+
+    /**
      * An ID stamped on paper.
      */
     @Column(name = "stamp_id")
@@ -131,6 +155,12 @@ public class BigData extends DatedEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
     private DataType.Type type;
+
+    /**
+     * Year for data ordering.
+     */
+    @Column(name = "year")
+    private String year;
 
     /**
      * Creates an instance of BiG data.
@@ -198,6 +228,24 @@ public class BigData extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns bibliography data.
+     *
+     * @return A bibliography string.
+     */
+    public String getBibliography() {
+        return bibliography;
+    }
+
+    /**
+     * Sets bibliography data.
+     *
+     * @param bibliography a bibliography string
+     */
+    public void setBibliography(String bibliography) {
+        this.bibliography = bibliography;
+    }
+
+    /**
      * Returns dating of a data entity.
      *
      * @return A dating string.
@@ -231,6 +279,24 @@ public class BigData extends DatedEntity implements Serializable {
      */
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    /**
+     * Returns a hyperlink.
+     *
+     * @return A hyperlink string.
+     */
+    public String getHyperlink() {
+        return hyperlink;
+    }
+
+    /**
+     * Sets a hyperlink.
+     *
+     * @param hyperlink a hyperlink string
+     */
+    public void setHyperlink(String hyperlink) {
+        this.hyperlink = hyperlink;
     }
 
     /**
@@ -306,42 +372,6 @@ public class BigData extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the language geography end page.
-     *
-     * @return A page string.
-     */
-    public String getLangGeoEnd() {
-        return langGeoEnd;
-    }
-
-    /**
-     * Sets the language geography end page.
-     *
-     * @param langGeoEnd a page string
-     */
-    public void setLangGeoEnd(String langGeoEnd) {
-        this.langGeoEnd = langGeoEnd;
-    }
-
-    /**
-     * Returns the language geography string in source.
-     *
-     * @return A string.
-     */
-    public String getLangGeoInSource() {
-        return langGeoInSource;
-    }
-
-    /**
-     * Sets the language geography string in source.
-     *
-     * @param langGeoInSource a string
-     */
-    public void setLangGeoInSource(String langGeoInSource) {
-        this.langGeoInSource = langGeoInSource;
-    }
-
-    /**
      * Returns the language geography point.
      *
      * @return A point string.
@@ -357,24 +387,6 @@ public class BigData extends DatedEntity implements Serializable {
      */
     public void setLangGeoPoint(String langGeoPoint) {
         this.langGeoPoint = langGeoPoint;
-    }
-
-    /**
-     * Returns the language geography start page.
-     *
-     * @return An page string.
-     */
-    public String getLangGeoStart() {
-        return langGeoStart;
-    }
-
-    /**
-     * Sets the language geography start page.
-     *
-     * @param langGeoStart a page string
-     */
-    public void setLangGeoStart(String langGeoStart) {
-        this.langGeoStart = langGeoStart;
     }
 
     /**
@@ -432,6 +444,96 @@ public class BigData extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the siglum in source.
+     *
+     * @return A string.
+     */
+    public String getSiglumInSource() {
+        return siglumInSource;
+    }
+
+    /**
+     * Sets the siglum in source.
+     *
+     * @param siglumInSource a string
+     */
+    public void setSiglumInSource(String siglumInSource) {
+        this.siglumInSource = siglumInSource;
+    }
+
+    /**
+     * Returns the siglum in source end page.
+     *
+     * @return A page string.
+     */
+    public String getSiglumInSourceEnd() {
+        return siglumInSourceEnd;
+    }
+
+    /**
+     * Sets the siglum in source end page.
+     *
+     * @param siglumInSourceEnd a page string
+     */
+    public void setSiglumInSourceEnd(String siglumInSourceEnd) {
+        this.siglumInSourceEnd = siglumInSourceEnd;
+    }
+
+    /**
+     * Returns the siglum in source start page.
+     *
+     * @return A page string.
+     */
+    public String getSiglumInSourceStart() {
+        return siglumInSourceStart;
+    }
+
+    /**
+     * Sets the siglum in source start page.
+     *
+     * @param siglumInSourceStart a page string
+     */
+    public void setSiglumInSourceStart(String siglumInSourceStart) {
+        this.siglumInSourceStart = siglumInSourceStart;
+    }
+
+    /**
+     * Returns the siglum on paper.
+     *
+     * @return A string.
+     */
+    public String getSiglumOnPaper() {
+        return siglumOnPaper;
+    }
+
+    /**
+     * Sets the siglum on paper.
+     *
+     * @param siglumOnPaper a string
+     */
+    public void setSiglumOnPaper(String siglumOnPaper) {
+        this.siglumOnPaper = siglumOnPaper;
+    }
+
+    /**
+     * Returns the technical siglum.
+     *
+     * @return A string.
+     */
+    public String getSiglumTechnical() {
+        return siglumTechnical;
+    }
+
+    /**
+     * Sets the technical siglum.
+     *
+     * @param siglumTechnical a string
+     */
+    public void setSiglumTechnical(String siglumTechnical) {
+        this.siglumTechnical = siglumTechnical;
+    }
+
+    /**
      * Returns the stamp ID.
      *
      * @return A stamp ID.
@@ -447,6 +549,24 @@ public class BigData extends DatedEntity implements Serializable {
      */
     public void setStampId(String stampId) {
         this.stampId = stampId;
+    }
+
+    /**
+     * Returns the year.
+     *
+     * @return A year string.
+     */
+    public String getYear() {
+        return year;
+    }
+
+    /**
+     * Sets the year.
+     *
+     * @param year a year string
+     */
+    public void setYear(String year) {
+        this.year = year;
     }
 
     /**
@@ -505,21 +625,26 @@ public class BigData extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("bibliography='" + bibliography + "'")
                 .add("dating='" + dating + "'")
                 .add("description='" + description + "'")
+                .add("hyperlink='" + hyperlink + "'")
                 .add("information='" + information + "'")
                 .add("isBig=" + isBig)
                 .add("langGeoArea='" + langGeoArea + "'")
                 .add("langGeoCode='" + langGeoCode + "'")
-                .add("langGeoEnd='" + langGeoEnd + "'")
-                .add("langGeoInSource='" + langGeoInSource + "'")
                 .add("langGeoPoint='" + langGeoPoint + "'")
-                .add("langGeoStart='" + langGeoStart + "'")
                 .add("leiSiglum='" + leiSiglum + "'")
                 .add("rowId=" + rowId)
                 .add("siglumId=" + siglumId)
+                .add("siglumInSource='" + siglumInSource + "'")
+                .add("siglumInSourceEnd='" + siglumInSourceEnd + "'")
+                .add("siglumInSourceStart='" + siglumInSourceStart + "'")
+                .add("siglumOnPaper='" + siglumOnPaper + "'")
+                .add("siglumTechnical='" + siglumTechnical + "'")
                 .add("stampId='" + stampId + "'")
-                .add("type='" + type + "'")
+                .add("type=" + type)
+                .add("year='" + year + "'")
                 .toString();
     }
 }
