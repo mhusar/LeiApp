@@ -28,6 +28,8 @@ import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.pages.AccessDeniedPage;
 import org.apache.wicket.settings.ExceptionSettings;
 
+import java.time.Duration;
+
 /**
  * A web application that does role-based authentication.
  */
@@ -54,6 +56,7 @@ public class WebApplication extends AuthenticatedWebApplication {
             getDebugSettings().setComponentPathAttributeName("data-wicket-path");
         }
 
+        getResourceSettings().setDefaultCacheDuration(Duration.ZERO);
         getSecuritySettings().setUnauthorizedComponentInstantiationListener(
                 component -> {
                     if (component instanceof Page) {
