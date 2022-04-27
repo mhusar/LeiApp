@@ -6,11 +6,16 @@
 </head>
 <body>
 <wicket:panel>
-    <table class="table table-borderless">
+    <table class="table table-borderless filter-panel">
         <tr>
             <wicket:container wicket:id="filters" id="filters">
                 <td wicket:id="cell">
-                    <input class="form-control" type="text" wicket:id="filter"/>
+                    <input wicket:id="textFilter" class="form-control" type="text"/>
+                    <select wicket:id="selectFilter" class="form-select">
+                    </select>
+                    <button wicket:id="clearButton" class="btn btn-secondary" type="button">
+                        <wicket:message key="Action.clear"/>
+                    </button>
                 </td>
             </wicket:container>
         </tr>

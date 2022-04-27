@@ -1,15 +1,19 @@
 package leiapp.ui.table;
 
 import leiapp.data.GenericDataProvider;
+import leiapp.ui.table.column.EnumFilterPropertyColumn;
 import org.apache.wicket.ajax.AjaxChannel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.ajax.attributes.ThrottlingSettings;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.AbstractColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
@@ -45,44 +49,40 @@ public class FilterPanel<T> extends Panel {
             protected void populateItem(ListItem<IColumn<T, String>> item) {
                 item.setRenderBodyOnly(true);
 
-                WebMarkupContainer cell = new WebMarkupContainer("cell") {
-                    @Override
-                    protected void onComponentTag(ComponentTag tag) {
-                        super.onComponentTag(tag);
+                WebMarkupContainer cell = createCell(item);
+                TextField<String> filterTextField = createFilterTextField(item);
+                DropDownChoice<?> filterDropDownChoice = createFilterDropDownChoice(item);
+                AjaxLink<Void> clearButton = createClearButton();
 
-                        if (item.getModelObject() instanceof PropertyColumn) {
-                            PropertyColumn<?, ?> propertyColumn = (PropertyColumn<?, ?>) item.getModelObject();
-                            String cssClass = propertyColumn.getCssClass();
+                if (item.getModelObject() instanceof EnumFilterPropertyColumn) {
+                    EnumFilterPropertyColumn<?, ?> propertyColumn = (EnumFilterPropertyColumn<?, ?>)
+                            item.getModelObject();
+                    FilterUpdatingBehavior<T> behavior = new FilterUpdatingBehavior<>(filterDropDownChoice,
+                            propertyColumn.getPropertyExpression(), dataTable, dataProvider, container);
 
-                            if (cssClass != null) {
-                                tag.put("class", cssClass);
-                            }
-                        }
-                    }
-                };
-                TextField<String> filterTextField = new TextField<>("filter", Model.of("")) {
-                    @Override
-                    protected void onComponentTag(ComponentTag tag) {
-                        super.onComponentTag(tag);
-
-                        if (item.getModelObject() instanceof PropertyColumn) {
-                            PropertyColumn<?, ?> propertyColumn = (PropertyColumn<?, ?>) item.getModelObject();
-                            IModel<String> displayModel = propertyColumn.getDisplayModel();
-                            tag.put("placeholder", displayModel.getObject());
-                        }
-                    }
-                };
-
-                if (item.getModelObject() instanceof PropertyColumn) {
+                    filterDropDownChoice.add(behavior);
+                    filterTextField.setEnabled(false).setVisible(false);
+                    clearButton.setEnabled(false).setVisible(false);
+                } else if (item.getModelObject() instanceof PropertyColumn) {
                     PropertyColumn<?, ?> propertyColumn = (PropertyColumn<?, ?>) item.getModelObject();
-                    filterTextField.add(new FilterUpdatingBehavior<>(filterTextField,
-                            propertyColumn.getPropertyExpression(), dataTable, dataProvider, container));
+                    FilterUpdatingBehavior<T> behavior = new FilterUpdatingBehavior<>(filterTextField,
+                            propertyColumn.getPropertyExpression(), dataTable, dataProvider, container);
+
+                    filterTextField.add(behavior);
+                    filterDropDownChoice.setEnabled(false).setVisible(false);
+                    clearButton.setEnabled(false).setVisible(false);
+                } else if (item.getModelObject() instanceof ClearButtonColumn) {
+                    filterTextField.setEnabled(false).setVisible(false);
+                    filterDropDownChoice.setEnabled(false).setVisible(false);
                 } else {
-                    filterTextField.setEnabled(false);
-                    filterTextField.setVisible(false);
+                    filterTextField.setEnabled(false).setVisible(false);
+                    filterDropDownChoice.setEnabled(false).setVisible(false);
+                    clearButton.setEnabled(false).setVisible(false);
                 }
 
-                cell.add(filterTextField);
+                cell.add(filterTextField.setOutputMarkupId(true));
+                cell.add(filterDropDownChoice);
+                cell.add(clearButton);
                 item.add(cell);
             }
         };
@@ -92,15 +92,128 @@ public class FilterPanel<T> extends Panel {
     }
 
     /**
+     * Creates a table cell of the filter panel.
+     *
+     * @param item a list item
+     * @return A table cell.
+     */
+    private WebMarkupContainer createCell(ListItem<IColumn<T, String>> item) {
+        return new WebMarkupContainer("cell") {
+            @Override
+            protected void onComponentTag(ComponentTag tag) {
+                super.onComponentTag(tag);
+
+                if (item.getModelObject() instanceof AbstractColumn) {
+                    AbstractColumn<?, ?> propertyColumn = (AbstractColumn<?, ?>) item.getModelObject();
+                    String cssClass = propertyColumn.getCssClass();
+
+                    if (cssClass != null) {
+                        tag.put("class", cssClass);
+                    }
+                }
+            }
+        };
+    }
+
+    /**
+     * Creates a text field for filtering.
+     *
+     * @param item a list item
+     * @return A text field.
+     */
+    private TextField<String> createFilterTextField(ListItem<IColumn<T, String>> item) {
+        return new TextField<>("textFilter", Model.of("")) {
+            @Override
+            protected void onComponentTag(ComponentTag tag) {
+                super.onComponentTag(tag);
+
+                if (item.getModelObject() instanceof PropertyColumn) {
+                    PropertyColumn<?, ?> propertyColumn = (PropertyColumn<?, ?>) item.getModelObject();
+                    IModel<String> displayModel = propertyColumn.getDisplayModel();
+                    tag.put("placeholder", displayModel.getObject());
+                }
+            }
+        };
+    }
+
+    /**
+     * Creates a drop-down choice for filtering.
+     *
+     * @param item a list item
+     * @return A drop-down choice.
+     */
+    private DropDownChoice<?> createFilterDropDownChoice(ListItem<IColumn<T, String>> item) {
+        DropDownChoice<?> filterDropDownChoice;
+
+        if (item.getModelObject() instanceof EnumFilterPropertyColumn) {
+            EnumFilterPropertyColumn<?, ?> propertyColumn = (EnumFilterPropertyColumn<?, ?>)
+                    item.getModelObject();
+
+            filterDropDownChoice = propertyColumn.createDropDownChoice("selectFilter");
+        } else {
+            filterDropDownChoice = new DropDownChoice<>("selectFilter");
+        }
+
+        return filterDropDownChoice;
+    }
+
+    /**
+     * Creates a clear button
+     *
+     * @return A button.
+     */
+    private AjaxLink<Void> createClearButton() {
+        return new AjaxLink<>("clearButton") {
+            @Override
+            public void onClick(AjaxRequestTarget target) {
+                clear(target);
+            }
+        };
+    }
+
+    /**
+     * Clears all filter text fields.
+     *
+     * @param target request target
+     */
+    @SuppressWarnings("unchecked")
+    private void clear(AjaxRequestTarget target) {
+        visitChildren(TextField.class, (component, iVisit) -> {
+            TextField<String> textField = (TextField<String>) component;
+
+            textField.clearInput();
+            textField.setModelObject(null);
+            target.add(textField);
+
+            textField.getBehaviors().forEach(behavior -> {
+                if (behavior instanceof FilterUpdatingBehavior) {
+                    ((FilterUpdatingBehavior<?>) behavior).onUpdate(target);
+                }
+            });
+        });
+    }
+
+    /**
+     * An interface to mark a column to have a clear button.
+     */
+    public interface ClearButtonColumn {
+    }
+
+    /**
      * A filter updating behavior for multiple properties of an object.
      *
      * @param <T> data type
      */
     private static class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior {
         /**
-         * The text field used as value filter component.
+         * Drop-down choice used as filter component.
          */
-        final TextField<String> filterTextField;
+        DropDownChoice<?> dropDownChoice;
+
+        /**
+         * The text field used as filter component.
+         */
+        TextField<String> filterTextField;
 
         /**
          * The filter property.
@@ -125,7 +238,28 @@ public class FilterPanel<T> extends Panel {
         /**
          * Creates a behavior.
          *
-         * @param filterTextField text field used a value filter component
+         * @param dropDownChoice  drop-down choice used as filter component
+         * @param filterProperty  the filter property
+         * @param dataTable       data table displaying filtered data
+         * @param dataProvider    data provider which delivers data for the table.
+         * @param container       a container with data table controls
+         */
+        public FilterUpdatingBehavior(DropDownChoice<?> dropDownChoice,
+                                      String filterProperty,
+                                      GenericDataTable<T> dataTable, GenericDataProvider<T> dataProvider,
+                                      WebMarkupContainer container) {
+            super("change");
+            this.dropDownChoice = dropDownChoice;
+            this.filterProperty = filterProperty;
+            this.dataTable = dataTable;
+            this.dataProvider = dataProvider;
+            this.container = container;
+        }
+
+        /**
+         * Creates a behavior.
+         *
+         * @param filterTextField text field used as filter component
          * @param filterProperty  the filter property
          * @param dataTable       data table displaying filtered data
          * @param dataProvider    data provider which delivers data for the table.
@@ -150,12 +284,26 @@ public class FilterPanel<T> extends Panel {
          */
         @Override
         protected void onUpdate(AjaxRequestTarget target) {
-            Map<String, String> filter = dataProvider.getFilter();
+            Map<String, Object> filter = dataProvider.getFilter();
 
-            if (filterTextField.getModelObject() != null && !filterTextField.getModelObject().isEmpty()) {
-                filter.put(filterProperty, filterTextField.getModelObject());
-            } else {
-                filter.remove(filterProperty);
+            if (dropDownChoice != null) {
+                if (dropDownChoice.getModelObject() != null) {
+                    if (dropDownChoice.getModelObject().toString().equals("NONE")) {
+                        filter.remove(filterProperty);
+                    } else {
+                        filter.put(filterProperty, dropDownChoice.getModelObject());
+                    }
+                } else {
+                    filter.remove(filterProperty);
+                }
+            }
+
+            if (filterTextField != null) {
+                if (filterTextField.getModelObject() != null && !filterTextField.getModelObject().isEmpty()) {
+                    filter.put(filterProperty, filterTextField.getModelObject());
+                } else {
+                    filter.remove(filterProperty);
+                }
             }
 
             dataProvider.setFilter(filter);
