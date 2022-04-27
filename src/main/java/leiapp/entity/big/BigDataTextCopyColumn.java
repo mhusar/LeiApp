@@ -22,6 +22,16 @@ public class BigDataTextCopyColumn extends AbstractColumn<BigData, String> {
     }
 
     /**
+     * Returns a CSS class.
+     *
+     * @return A CSS class string.
+     */
+    @Override
+    public String getCssClass() {
+        return "w-5";
+    }
+
+    /**
      * Populates cell items with components.
      *
      * @param cellItem    cell item that is populated
@@ -51,7 +61,7 @@ public class BigDataTextCopyColumn extends AbstractColumn<BigData, String> {
                 protected void onComponentTag(ComponentTag tag) {
                     super.onComponentTag(tag);
                     BigData bigDataObject = model.getObject();
-                    String bigDataText = String.format("%s\t%d\t%s\t%s\t%s\t'%s\t%s\t%s", bigDataObject.getType(),
+                    String bigDataText = String.format("%s\t%d\t%s\t%s\t\t%s\t'%s\t%s\t%s", bigDataObject.getType(),
                             bigDataObject.getRowId(), t(bigDataObject.getSiglumInSource()),
                             t(bigDataObject.getLeiSiglum()), t(bigDataObject.getDating()),
                             t(bigDataObject.getLangGeoCode()), t(bigDataObject.getLangGeoArea()),
