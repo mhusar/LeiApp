@@ -36,6 +36,8 @@ public class BigDataIndexPage extends BasePage {
         FilterPanel<BigData> filterPanel = new FilterPanel<>(dataTable, dataProvider, container);
 
         add(new FeedbackPanel());
+        add(new BigDataBibliographyMessagePanel());
+        add(new BigDataInformationMessagePanel());
         container.add(navigatorFormPanel);
         container.add(navigatorLabel);
         container.add(pagingNavigator);
