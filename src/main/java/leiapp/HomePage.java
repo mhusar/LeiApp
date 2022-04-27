@@ -23,17 +23,17 @@ public class HomePage extends BasePage {
      * Initializes a home page.
      */
     public HomePage() {
-        BookmarkablePageLink<Void> authorIndexPageLink = new BookmarkablePageLink<>("authorIndexPageLink",
+        BookmarkablePageLink<Void> authorIndexPageLink = new AdminBookmarkablePageLink("authorIndexPageLink",
                 AuthorIndexPage.class);
         BookmarkablePageLink<Void> bigIndexPageLink = new BookmarkablePageLink<>("bigIndexPageLink",
                 BigDataIndexPage.class);
-        BookmarkablePageLink<Void> editableAuthorIndexPageLink = new BookmarkablePageLink<>("editableAuthorIndexPageLink",
+        BookmarkablePageLink<Void> editableAuthorIndexPageLink = new AdminBookmarkablePageLink("editableAuthorIndexPageLink",
                 EditableAuthorIndexPage.class);
-        BookmarkablePageLink<Void> diaphasiaIndexPageLink = new BookmarkablePageLink<>("diaphasiaIndexPageLink",
+        BookmarkablePageLink<Void> diaphasiaIndexPageLink = new AdminBookmarkablePageLink("diaphasiaIndexPageLink",
                 DiaphasiaIndexPage.class);
-        BookmarkablePageLink<Void> grammCatIndexPageLink = new BookmarkablePageLink<>("grammCatIndexPageLink",
+        BookmarkablePageLink<Void> grammCatIndexPageLink = new AdminBookmarkablePageLink("grammCatIndexPageLink",
                 GrammCatIndexPage.class);
-        BookmarkablePageLink<Void> langGeoIndexPageLink = new BookmarkablePageLink<>("langGeoIndexPageLink",
+        BookmarkablePageLink<Void> langGeoIndexPageLink = new AdminBookmarkablePageLink("langGeoIndexPageLink",
                 LangGeoIndexPage.class);
         BookmarkablePageLink<Void> userEditPageLink = new BookmarkablePageLink<>("userEditPageLink",
                 UserEditPage.class);
