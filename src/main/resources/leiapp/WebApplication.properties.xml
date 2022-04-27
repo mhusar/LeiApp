@@ -54,13 +54,14 @@
     <entry key="BigData.information">Information</entry>
     <entry key="BigData.langGeoArea">Area</entry>
     <entry key="BigData.langGeoCode">Geo Code</entry>
+    <entry key="BigData.hyperlink">Link</entry>
+    <entry key="BigData.langGeoPoint">Point</entry>
+    <entry key="BigData.leiSiglum">Siglum</entry>
+    <entry key="BigData.rowId">Row ID</entry>
     <entry key="BigData.siglumInSource">Siglum in source</entry>
     <entry key="BigData.siglumInSourceEnd">End</entry>
     <entry key="BigData.siglumInSourceStart">Start</entry>
     <entry key="BigData.siglumOnPaper">Siglum on paper</entry>
-    <entry key="BigData.langGeoPoint">Point</entry>
-    <entry key="BigData.leiSiglum">Siglum</entry>
-    <entry key="BigData.rowId">Row ID</entry>
     <entry key="BigData.type">Type</entry>
     <entry key="BigDataBibliographyMessagePanel.message">{0}</entry>
     <entry key="BigDataBibliographyMessagePanel.noInformation">No information available.</entry>
