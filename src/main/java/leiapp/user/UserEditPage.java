@@ -28,8 +28,11 @@ public class UserEditPage extends BasePage {
      * Creates a user edit page.
      */
     public UserEditPage() {
+        // reload user object to prevent a StaleObjectStateException
         User sessionUser = WebSession.get().getUser();
-        model = new CompoundPropertyModel<>(sessionUser);
+        User user = new UserService().find(sessionUser.getId());
+
+        model = new CompoundPropertyModel<>(user);
     }
 
     /**
