@@ -18,6 +18,12 @@
     <entry key="BigData.type">Provenienza</entry>
     <entry key="BigDataIndexPage.header">BiG data</entry>
     <entry key="BigDataInformationMessagePanel.title">Meta</entry>
+    <entry key="HomePage.authors">Autori</entry>
+    <entry key="Homepage.bigData">BiG</entry>
+    <entry key="HomePage.dataImport">Data import</entry>
+    <entry key="HomePage.diaphasia">Marche d’uso</entry>
+    <entry key="HomePage.grammCats">Morpfosigle</entry>
+    <entry key="HomePage.langGeos">Geosigle</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
     <entry key="Type.ATLISOR">ATLiSOr</entry>
     <entry key="Type.BATTAGLIA">Battaglia</entry>
