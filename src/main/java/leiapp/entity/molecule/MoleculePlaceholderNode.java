@@ -60,12 +60,6 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     private Integer index;
 
     /**
-     * Determines if a node is a default node.
-     */
-    @Column(name = "is_default", nullable = false)
-    private Boolean isDefault;
-
-    /**
      * The article a molecule placeholder belongs to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
@@ -215,24 +209,6 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     }
 
     /**
-     * Returns the default state of a node.
-     *
-     * @return True or false.
-     */
-    public Boolean getDefault() {
-        return isDefault;
-    }
-
-    /**
-     * Sets the default state of a node.
-     *
-     * @param isDefault default state
-     */
-    public void setDefault(Boolean isDefault) {
-        this.isDefault = isDefault;
-    }
-
-    /**
      * Returns the article of a molecule placeholder.
      *
      * @return An article.
@@ -327,7 +303,6 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
                 .add("classifier=" + classifier)
                 .add("differentiator='" + differentiator + "'")
                 .add("index=" + index)
-                .add("parent=" + parent)
                 .toString();
     }
 }
