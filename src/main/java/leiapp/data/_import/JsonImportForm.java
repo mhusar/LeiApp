@@ -14,6 +14,8 @@ import leiapp.entity.geography.LangGeoService;
 import leiapp.entity.geography.WikidataEntity;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
+import leiapp.entity.molecule.MoleculeClassifier;
+import leiapp.entity.molecule.MoleculeClassifierService;
 import org.apache.commons.fileupload.FileItem;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
@@ -44,7 +46,7 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, BigData.class, Diaphasia.class,
-            GrammCat.class, LangGeo.class};
+            GrammCat.class, LangGeo.class, MoleculeClassifier.class};
 
     /**
      * A dropdown choice for entity types.
@@ -147,6 +149,8 @@ public class JsonImportForm extends Form<Void> {
             new GrammCatService().batchPersist((List<GrammCat>) values);
         } else if (entityType.equals(LangGeo.class)) {
             persistLangGeoEntities((List<LangGeo>) values);
+        } else if (entityType.equals(MoleculeClassifier.class)) {
+            new MoleculeClassifierService().batchPersist((List<MoleculeClassifier>) values);
         }
     }
 
