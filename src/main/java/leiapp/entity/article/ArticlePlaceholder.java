@@ -51,14 +51,14 @@ public class ArticlePlaceholder extends DatedEntity implements Serializable {
      * Molecule placeholders attached to an article.
      */
     @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "article")
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "article")
     private final List<MoleculePlaceholder> molecules = new ArrayList<>();
 
     /**
      * Molecule nodes attached to an article.
      */
     @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "article")
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "article")
     private final List<MoleculePlaceholderNode> nodes = new ArrayList<>();
 
     /**
