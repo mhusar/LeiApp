@@ -11,6 +11,11 @@
     <entry key="Action.go">Go</entry>
     <entry key="Action.ok">OK</entry>
     <entry key="Action.save">Save</entry>
+    <entry key="Article.identifier">Identifier</entry>
+    <entry key="ArticlePlaceholderCreatePanel.createTitle">Create article</entry>
+    <entry key="ArticlePlaceholderCreatePanel.identifier-is-non-unique">An article with this identifier already
+        exists.
+    </entry>
     <entry key="Author.firstName">First name</entry>
     <entry key="Author.lastName">Last name</entry>
     <entry key="Author.byname1">First byname</entry>
