@@ -110,12 +110,17 @@ public class ArticlePlaceholderEditPanel extends Panel {
         /**
          * Creates an identifier validator.
          *
-         * @param form  form
+         * @param form form
          */
         public IdentifierValidator(Form<ArticlePlaceholder> form) {
             this.form = form;
         }
 
+        /**
+         * Validates value of a form component.
+         *
+         * @param validatable IValidatable instance that is validated
+         */
         @Override
         public void validate(IValidatable<String> validatable) {
             String identifier = validatable.getValue();
