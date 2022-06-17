@@ -3,6 +3,7 @@ package leiapp.ui.page;
 import leiapp.ui.panel.HeaderPanel;
 import org.apache.wicket.devutils.debugbar.DebugBar;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
+import org.apache.wicket.model.IModel;
 
 /**
  * A base page with a header panel.
@@ -13,6 +14,15 @@ public class BasePage extends EmptyBasePage {
      */
     protected BasePage() {
         super();
+    }
+
+    /**
+     * Creates a base page with a default model.
+     *
+     * @param model a model
+     */
+    protected BasePage(IModel<?> model) {
+        super(model);
     }
 
     /**
