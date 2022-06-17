@@ -109,6 +109,8 @@ public class WikidataEntityEditPage extends BasePage {
 
         /**
          * Called on button click.
+         *
+         * @param target target that produces an Ajax response
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
