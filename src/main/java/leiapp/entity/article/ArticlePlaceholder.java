@@ -1,6 +1,7 @@
 package leiapp.entity.article;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import leiapp.entity.molecule.MoleculePlaceholder;
 import leiapp.entity.molecule.MoleculePlaceholderNode;
 import org.hibernate.annotations.NaturalId;
@@ -8,6 +9,7 @@ import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -16,7 +18,7 @@ import java.util.*;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "article_placeholder")
-public class ArticlePlaceholder {
+public class ArticlePlaceholder extends DatedEntity implements Serializable {
     /**
      * ID associated with an article placeholder.
      */
