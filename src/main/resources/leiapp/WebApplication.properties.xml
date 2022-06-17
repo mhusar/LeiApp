@@ -16,6 +16,15 @@
     <entry key="ArticlePlaceholderCreatePanel.identifier-is-non-unique">An article with this identifier already
         exists.
     </entry>
+    <entry key="ArticlePlaceholderDeleteConfirmPanel.title">Delete article</entry>
+    <entry key="ArticlePlaceholderDeleteConfirmPanel.message">Are you sure you want to delete the article “{0}”?</entry>
+    <entry key="ArticlePlaceholderEditPage.header">Article: {0}</entry>
+    <entry key="ArticlePlaceholderEditPanel.identifier-is-non-unique">An article with this identifier already
+        exists.
+    </entry>
+    <entry key="ArticlePlaceholderIndexPage.create">Create article</entry>
+    <entry key="ArticlePlaceholderIndexPage.header">Articles</entry>
+    <entry key="ArticlePlaceholderTab.title">Article</entry>
     <entry key="Author.firstName">First name</entry>
     <entry key="Author.lastName">Last name</entry>
     <entry key="Author.byname1">First byname</entry>
@@ -112,6 +121,7 @@
     <entry key="HeaderPanel.logout">Logout</entry>
     <entry key="HeaderPanel.overview">Dashboard</entry>
     <entry key="HeaderPanel.userManagement">User management</entry>
+    <entry key="HomePage.articles">Articles</entry>
     <entry key="HomePage.authors">Authors</entry>
     <entry key="Homepage.bigData">BiG data</entry>
     <entry key="HomePage.dataImport">Data import</entry>
