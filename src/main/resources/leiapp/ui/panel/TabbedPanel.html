@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div wicket:id="tabs-container" class="tabs-container">
+    <ul class="nav nav-tabs" role="tablist">
+      <li wicket:id="tabs" class="nav-item">
+        <a href="#" wicket:id="link" class="nav-link">
+          <span wicket:id="title">[[tab title]]</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div wicket:id="panel" class="tab-panel mt-3"><!-- no panel --></div>
+</wicket:panel>
+</body>
+</html>
