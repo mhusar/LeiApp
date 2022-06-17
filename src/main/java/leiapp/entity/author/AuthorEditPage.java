@@ -55,9 +55,9 @@ public class AuthorEditPage extends BasePage {
         this.nextPageClass = nextPageClass;
 
         if (model != null) {
-            Author Author = model.getObject();
+            Author author = model.getObject();
             this.model = new CompoundPropertyModel<>(model);
-            new AuthorService().refresh(Author);
+            new AuthorService().refresh(author);
         }
     }
 
