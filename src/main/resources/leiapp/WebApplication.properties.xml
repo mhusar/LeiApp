@@ -128,6 +128,7 @@
     <entry key="HomePage.diaphasia">Diaphasia</entry>
     <entry key="HomePage.grammCats">Grammatical categories</entry>
     <entry key="HomePage.langGeos">Language geography</entry>
+    <entry key="HomePage.moleculeClassifiers">Molecule classifiers</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
@@ -156,6 +157,22 @@
     <entry key="LangGeoEditPage.editHeader">Edit language geography entity</entry>
     <entry key="LangGeoIndexPage.create">Create entity</entry>
     <entry key="LangGeoIndexPage.header">Language Geography</entry>
+    <entry key="MoleculeClassifier.identifier">Identifier</entry>
+    <entry key="MoleculeClassifier.description">Description</entry>
+    <entry key="MoleculeClassifierDeleteConfirmPanel.message">Are you sure you want to delete the molecule classifier
+        “{0}”?
+    </entry>
+    <entry key="MoleculeClassifierDeleteConfirmPanel.title">Delete molecule classifier</entry>
+    <entry key="MoleculeClassifierEditPanel.createTitle">Create molecule classifier</entry>
+    <entry key="MoleculeClassifierEditPanel.description-is-non-unique">A molecule classifier with this description
+        already exists.
+    </entry>
+    <entry key="MoleculeClassifierEditPanel.editTitle">Edit molecule classifier</entry>
+    <entry key="MoleculeClassifierEditPanel.identifier-is-non-unique">A molecule classifier with this identifier already
+        exists.
+    </entry>
+    <entry key="MoleculeClassifierIndexPage.create">Create classifier</entry>
+    <entry key="MoleculeClassifierIndexPage.header">Molecule classifiers</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
     <entry key="PagingNavigator.nextItem">Next</entry>

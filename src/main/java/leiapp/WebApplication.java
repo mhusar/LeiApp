@@ -16,6 +16,7 @@ import leiapp.entity.geography.LangGeoEditPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatEditPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
+import leiapp.entity.molecule.MoleculeClassifierIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
@@ -93,6 +94,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/data/ImportPage", ImportPage.class);
         mountPage("/geography/LangGeoEditPage", LangGeoEditPage.class);
         mountPage("/geography/LangGeoIndexPage", LangGeoIndexPage.class);
+        mountPage("/molecule/MoleculeClassifierIndexPage", MoleculeClassifierIndexPage.class);
         mountPage("/user/UserEditPage", UserEditPage.class);
     }
 

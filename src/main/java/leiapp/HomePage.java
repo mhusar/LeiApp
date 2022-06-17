@@ -8,6 +8,7 @@ import leiapp.entity.big.BigDataIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
+import leiapp.entity.molecule.MoleculeClassifierIndexPage;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.link.AdminBookmarkablePageLink;
 import leiapp.ui.page.BasePage;
@@ -24,8 +25,10 @@ public class HomePage extends BasePage {
      * Initializes a home page.
      */
     public HomePage() {
-        BookmarkablePageLink<Void> articlePlaceholderIndexPageLink = new BookmarkablePageLink("articlePlaceholderIndexPageLink",
+        BookmarkablePageLink<Void> articlePlaceholderIndexPageLink = new BookmarkablePageLink<>("articlePlaceholderIndexPageLink",
                 ArticlePlaceholderIndexPage.class);
+        BookmarkablePageLink<Void> moleculeClassifierIndexPageLink = new BookmarkablePageLink<>("moleculeClassifierIndexPageLink",
+                MoleculeClassifierIndexPage.class);
         BookmarkablePageLink<Void> authorIndexPageLink = new AdminBookmarkablePageLink("authorIndexPageLink",
                 AuthorIndexPage.class);
         BookmarkablePageLink<Void> bigIndexPageLink = new BookmarkablePageLink<>("bigIndexPageLink",
@@ -44,6 +47,7 @@ public class HomePage extends BasePage {
                 ImportPage.class);
 
         add(articlePlaceholderIndexPageLink);
+        add(moleculeClassifierIndexPageLink);
         add(authorIndexPageLink);
         add(bigIndexPageLink);
         add(editableAuthorIndexPageLink);
