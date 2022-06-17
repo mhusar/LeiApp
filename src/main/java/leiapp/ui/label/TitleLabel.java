@@ -15,7 +15,7 @@ public class TitleLabel extends Label {
     /**
      * Creates a title label.
      */
-    private TitleLabel(IModel<?> model) {
+    public TitleLabel(IModel<?> model) {
         super("title", model);
     }
 
