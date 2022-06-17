@@ -180,7 +180,7 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      *
      * @return True or false.
      */
-    public Boolean getDefault() {
+    public Boolean getIsDefault() {
         return isDefault;
     }
 
@@ -189,7 +189,7 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      *
      * @param isDefault default state
      */
-    public void setDefault(Boolean isDefault) {
+    public void setIsDefault(Boolean isDefault) {
         this.isDefault = isDefault;
     }
 
