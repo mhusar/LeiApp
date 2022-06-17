@@ -1,0 +1,60 @@
+package leiapp.entity.article;
+
+import leiapp.ui.label.TitleLabel;
+import leiapp.ui.page.BasePage;
+import leiapp.ui.panel.FeedbackPanel;
+import leiapp.ui.panel.TabbedPanel;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
+import org.apache.wicket.extensions.markup.html.tabs.ITab;
+import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.model.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A page with panels to edit an article.
+ */
+@AuthorizeInstantiation({"SIGNED_IN"})
+public class ArticlePlaceholderEditPage extends BasePage {
+    /**
+     * Creates an article edit page.
+     *
+     * @param model model of the edited article object
+     */
+    public ArticlePlaceholderEditPage(IModel<ArticlePlaceholder> model) {
+        super(model);
+
+        ArticlePlaceholder article = model.getObject();
+        new ArticlePlaceholderService().refresh(article);
+        TabbedPanel<ITab> tabbedPanel = new TabbedPanel<>("tabbedPanel", getTabs());
+
+        add(tabbedPanel);
+        add(new FeedbackPanel());
+    }
+
+    /**
+     * Called when an article edit page is initialized.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
+        add(new TitleLabel(new PropertyModel<>(getDefaultModel(), "identifier")).setOutputMarkupId(true));
+        add(new Label("header", new PropertyModel<>(getDefaultModel(), "identifier")).setOutputMarkupId(true));
+    }
+
+    /**
+     * Returns a list of tabs.
+     *
+     * @return A list of tabs.
+     */
+    @SuppressWarnings("unchecked")
+    private List<ITab> getTabs() {
+        List<ITab> tabs = new ArrayList<>();
+        IModel<ArticlePlaceholder> model = (IModel<ArticlePlaceholder>) getDefaultModel();
+
+        tabs.add(new ArticlePlaceholderTab(model, Model.of(getString("ArticlePlaceholderTab.title"))));
+
+        return tabs;
+    }
+}

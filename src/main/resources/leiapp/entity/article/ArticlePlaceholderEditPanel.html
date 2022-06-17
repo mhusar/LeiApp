@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <form wicket:id="form">
+    <div class="row mb-3">
+      <div class="col">
+        <label for="identifier" class="form-label">
+          <wicket:message key="Article.identifier"/>
+        </label>
+        <input type="text" wicket:id="identifier" id="identifier" class="form-control" maxlength="100"
+               autofocus="autofocus"/>
+      </div>
+    </div>
+  </form>
+  <div class="row">
+    <div class="col">
+      <button type="submit" wicket:id="submitButton" class="btn btn-primary float-end">
+        <wicket:message key="Action.save"/>
+      </button>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
