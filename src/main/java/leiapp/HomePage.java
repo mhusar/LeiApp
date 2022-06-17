@@ -1,6 +1,7 @@
 package leiapp;
 
 import leiapp.data._import.ImportPage;
+import leiapp.entity.article.ArticlePlaceholderIndexPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.entity.big.BigDataIndexPage;
@@ -23,6 +24,8 @@ public class HomePage extends BasePage {
      * Initializes a home page.
      */
     public HomePage() {
+        BookmarkablePageLink<Void> articlePlaceholderIndexPageLink = new BookmarkablePageLink("articlePlaceholderIndexPageLink",
+                ArticlePlaceholderIndexPage.class);
         BookmarkablePageLink<Void> authorIndexPageLink = new AdminBookmarkablePageLink("authorIndexPageLink",
                 AuthorIndexPage.class);
         BookmarkablePageLink<Void> bigIndexPageLink = new BookmarkablePageLink<>("bigIndexPageLink",
@@ -40,6 +43,7 @@ public class HomePage extends BasePage {
         BookmarkablePageLink<Void> importPageLink = new AdminBookmarkablePageLink("importPageLink",
                 ImportPage.class);
 
+        add(articlePlaceholderIndexPageLink);
         add(authorIndexPageLink);
         add(bigIndexPageLink);
         add(editableAuthorIndexPageLink);

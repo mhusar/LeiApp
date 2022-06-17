@@ -3,6 +3,8 @@ package leiapp;
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
 import leiapp.data._import.ImportPage;
+import leiapp.entity.article.ArticlePlaceholderEditPage;
+import leiapp.entity.article.ArticlePlaceholderIndexPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.AuthorNameEditPage;
@@ -77,6 +79,8 @@ public class WebApplication extends AuthenticatedWebApplication {
                 .add(CSPDirective.STYLE_SRC, "'self'");
 
         mountPage("/SignInPage", SignInPage.class);
+        mountPage("/article/ArticlePlaceholderEditPage", ArticlePlaceholderEditPage.class);
+        mountPage("/article/ArticlePlaceholderIndexPage", ArticlePlaceholderIndexPage.class);
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
         mountPage("/author/AuthorEditPage", AuthorEditPage.class);
         mountPage("/author/AuthorNameEditPage", AuthorNameEditPage.class);
