@@ -49,12 +49,6 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     private String identifier;
 
     /**
-     * An index value used to order molecule placeholders attached to a node.
-     */
-    @Column(name = "index", nullable = false)
-    private Integer index;
-
-    /**
      * Determines if a molecule is a default molecule.
      */
     @Column(name = "is_default", nullable = false)
@@ -71,7 +65,10 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      * The node a molecule placeholder is attached to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "node_id")
+    @JoinTable(name="molecule_placeholder__molecule_placeholder_node",
+            joinColumns={@JoinColumn(name="molecule_id")},
+            inverseJoinColumns={@JoinColumn(name="node_id")})
+    @OrderColumn(name = "index")
     private MoleculePlaceholderNode node;
 
     /**
@@ -155,24 +152,6 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      */
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
-    }
-
-    /**
-     * Returns the index of a molecule placeholder.
-     *
-     * @return Returns the index of a molecule placeholder.
-     */
-    public Integer getIndex() {
-        return index;
-    }
-
-    /**
-     * Sets the index of a molecule placeholder.
-     *
-     * @param index molecule placeholder index
-     */
-    public void setIndex(Integer index) {
-        this.index = index;
     }
 
     /**
@@ -268,7 +247,6 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("identifier='" + identifier + "'")
-                .add("index=" + index)
                 .add("isDefault=" + isDefault)
                 .toString();
     }

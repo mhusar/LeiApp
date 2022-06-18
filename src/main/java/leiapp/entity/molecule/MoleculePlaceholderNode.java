@@ -86,7 +86,6 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
      */
     @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "node")
-    @OrderBy("index")
     private final List<MoleculePlaceholder> moleculePlaceholders = new ArrayList<>();
 
     /**
