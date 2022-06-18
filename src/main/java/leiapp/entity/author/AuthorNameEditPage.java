@@ -13,10 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColu
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
-import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.Model;
-import org.apache.wicket.model.StringResourceModel;
+import org.apache.wicket.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -77,8 +74,8 @@ public class AuthorNameEditPage extends BasePage {
     private List<IColumn<AuthorName, String>> getColumns() {
         List<IColumn<AuthorName, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("AuthorName.firstName")), "firstName", "firstName"));
-        columns.add(new PropertyColumn<>(Model.of(getString("AuthorName.lastName")), "lastName", "lastName"));
+        columns.add(new PropertyColumn<>(new ResourceModel("AuthorName.firstName"), "firstName", "firstName"));
+        columns.add(new PropertyColumn<>(new ResourceModel("AuthorName.lastName"), "lastName", "lastName"));
         columns.add(new AuthorNameActionPanelColumn(Model.of("")));
 
         return columns;

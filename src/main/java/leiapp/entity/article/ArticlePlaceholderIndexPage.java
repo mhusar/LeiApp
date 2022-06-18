@@ -16,6 +16,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,7 +69,7 @@ public class ArticlePlaceholderIndexPage extends BasePage {
     private List<IColumn<ArticlePlaceholder, String>> getColumns() {
         List<IColumn<ArticlePlaceholder, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("Article.identifier")), "identifier", "identifier"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Article.identifier"), "identifier", "identifier"));
         columns.add(new ArticlePlaceholderActionPanelColumn(Model.of("")));
 
         return columns;

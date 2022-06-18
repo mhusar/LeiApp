@@ -13,6 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,8 +65,9 @@ public class GrammCatIndexPage extends BasePage {
     private List<IColumn<GrammCat, String>> getColumns() {
         List<IColumn<GrammCat, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("GrammCat.name")), "name", "name"));
-        columns.add(new PropertyColumn<>(Model.of(getString("GrammCat.abbreviation")), "abbreviation", "abbreviation"));
+        columns.add(new PropertyColumn<>(new ResourceModel("GrammCat.name"), "name", "name"));
+        columns.add(new PropertyColumn<>(new ResourceModel("GrammCat.abbreviation"), "abbreviation",
+                "abbreviation"));
         columns.add(new GrammCatActionPanelColumn(Model.of("")));
 
         return columns;

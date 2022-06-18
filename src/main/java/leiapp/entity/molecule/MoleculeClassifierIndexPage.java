@@ -16,17 +16,18 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * An edit page for molecule classifiers.
+ * An index page that lists all available molecule classifiers in a data table.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculeClassifierIndexPage extends BasePage {
     /**
-     * Creates a molecule classifier edit page.
+     * Creates a molecule classifier index page.
      */
     public MoleculeClassifierIndexPage() {
         GenericDataProvider<MoleculeClassifier> dataProvider = new GenericDataProvider<>(MoleculeClassifier.class,
@@ -58,9 +59,9 @@ public class MoleculeClassifierIndexPage extends BasePage {
     private List<IColumn<MoleculeClassifier, String>> getColumns() {
         List<IColumn<MoleculeClassifier, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("MoleculeClassifier.identifier")), "identifier",
+        columns.add(new PropertyColumn<>(new ResourceModel("MoleculeClassifier.identifier"), "identifier",
                 "identifier"));
-        columns.add(new PropertyColumn<>(Model.of(getString("MoleculeClassifier.description")), "description",
+        columns.add(new PropertyColumn<>(new ResourceModel("MoleculeClassifier.description"), "description",
                 "description"));
         columns.add(new MoleculeClassifierActionPanelColumn(Model.of("")));
 
@@ -68,7 +69,7 @@ public class MoleculeClassifierIndexPage extends BasePage {
     }
 
     /**
-     * Called when a molecule classifier edit page is initialized.
+     * Called when a molecule classifier index page is initialized.
      */
     @Override
     protected void onInitialize() {

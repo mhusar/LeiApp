@@ -16,7 +16,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -79,29 +79,28 @@ public class EditableAuthorIndexPage extends BasePage {
     private List<IColumn<Author, String>> getColumns() {
         List<IColumn<Author, String>> columns = new ArrayList<>();
 
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.firstName")), "firstName", "firstName"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.lastName")), "lastName", "lastName"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.label")), "label", "label"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.byname1")), "byname1", "byname1"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.byname2")), "byname2", "byname2"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.dateOfBirth")), "dateOfBirth",
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.firstName"), "firstName", "firstName"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.lastName"), "lastName", "lastName"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.label"), "label", "label"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.byname1"), "byname1", "byname1"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.byname2"), "byname2", "byname2"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.dateOfBirth"), "dateOfBirth",
                 "dateOfBirth"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.placeOfBirth")), "placeOfBirth",
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.placeOfBirth"), "placeOfBirth",
                 "placeOfBirth"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.dateOfDeath")), "dateOfDeath",
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.dateOfDeath"), "dateOfDeath",
                 "dateOfDeath"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.placeOfDeath")), "placeOfDeath",
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.placeOfDeath"), "placeOfDeath",
                 "placeOfDeath"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.link")), "link", "link"));
-        columns.add(new TextFieldPropertyColumn(Model.of(getString("Author.sources")), "sources", "sources"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isAuthor")), "isAuthor", "isAuthor"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isDictionaryAuthor")), "isDictionaryAuthor",
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.link"), "link", "link"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Author.sources"), "sources", "sources"));
+        columns.add(new CheckBoxPropertyColumn(new ResourceModel("Author.isAuthor"), "isAuthor", "isAuthor"));
+        columns.add(new CheckBoxPropertyColumn(new ResourceModel("Author.isDictionaryAuthor"), "isDictionaryAuthor",
                 "isDictionaryAuthor"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditor")), "isEditor", "isEditor"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isEditorOfRecords")), "isEditorOfRecords",
+        columns.add(new CheckBoxPropertyColumn(new ResourceModel("Author.isEditor"), "isEditor", "isEditor"));
+        columns.add(new CheckBoxPropertyColumn(new ResourceModel("Author.isEditorOfRecords"), "isEditorOfRecords",
                 "isEditorOfRecords"));
-        columns.add(new CheckBoxPropertyColumn(Model.of(getString("Author.isLeiAuthor")), "isLeiAuthor",
-                "isLeiAuthor"));
+        columns.add(new CheckBoxPropertyColumn(new ResourceModel("Author.isLeiAuthor"), "isLeiAuthor", "isLeiAuthor"));
 
         return columns;
     }

@@ -13,10 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColu
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
-import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.Model;
-import org.apache.wicket.model.StringResourceModel;
+import org.apache.wicket.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,9 +75,9 @@ public class WikidataEntityEditPage extends BasePage {
     private List<IColumn<WikidataEntity, String>> getColumns() {
         List<IColumn<WikidataEntity, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("WikidataEntity.qid")), "qid", "qid"));
-        columns.add(new PropertyColumn<>(Model.of(getString("WikidataEntity.label")), "label", "label"));
-        columns.add(new PropertyColumn<>(Model.of(getString("WikidataEntity.wikidataClass")), "wikidataClass",
+        columns.add(new PropertyColumn<>(new ResourceModel("WikidataEntity.qid"), "qid", "qid"));
+        columns.add(new PropertyColumn<>(new ResourceModel("WikidataEntity.label"), "label", "label"));
+        columns.add(new PropertyColumn<>(new ResourceModel("WikidataEntity.wikidataClass"), "wikidataClass",
                 "wikidataClass"));
         columns.add(new WikidataEntityActionPanelColumn(Model.of("")));
 

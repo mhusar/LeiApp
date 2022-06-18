@@ -13,6 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,11 +65,11 @@ public class AuthorIndexPage extends BasePage {
     private List<IColumn<Author, String>> getColumns() {
         List<IColumn<Author, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("Author.firstName")), "firstName", "firstName"));
-        columns.add(new PropertyColumn<>(Model.of(getString("Author.lastName")), "lastName", "lastName"));
-        columns.add(new PropertyColumn<>(Model.of(getString("Author.label")), "label", "label"));
-        columns.add(new PropertyColumn<>(Model.of(getString("Author.dateOfBirth")), "dateOfBirth", "dateOfBirth"));
-        columns.add(new PropertyColumn<>(Model.of(getString("Author.dateOfDeath")), "dateOfDeath", "dateOfDeath"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Author.firstName"), "firstName", "firstName"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Author.lastName"), "lastName", "lastName"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Author.label"), "label", "label"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Author.dateOfBirth"), "dateOfBirth", "dateOfBirth"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Author.dateOfDeath"), "dateOfDeath", "dateOfDeath"));
         columns.add(new AuthorActionPanelColumn(Model.of("")));
 
         return columns;

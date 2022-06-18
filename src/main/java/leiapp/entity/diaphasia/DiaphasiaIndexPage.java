@@ -13,6 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,9 +66,8 @@ public class DiaphasiaIndexPage extends BasePage {
     private List<IColumn<Diaphasia, String>> getColumns() {
         List<IColumn<Diaphasia, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("Diaphasia.name")), "name", "name"));
-        columns.add(new PropertyColumn<>(Model.of(getString("Diaphasia.abbreviation")), "abbreviation",
-                "abbreviation"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Diaphasia.name"), "name", "name"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Diaphasia.abbreviation"), "abbreviation", "abbreviation"));
         columns.add(new DiaphasiaActionPanelColumn(Model.of("")));
 
         return columns;

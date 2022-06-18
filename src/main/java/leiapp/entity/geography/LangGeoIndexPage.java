@@ -13,6 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,11 +65,11 @@ public class LangGeoIndexPage extends BasePage {
     private List<IColumn<LangGeo, String>> getColumns() {
         List<IColumn<LangGeo, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.languageName")), "languageName", "languageName"));
-        columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.area")), "area", "area"));
-        columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.point")), "point", "point"));
-        columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.originalCode")), "originalCode", "originalCode"));
-        columns.add(new PropertyColumn<>(Model.of(getString("LangGeo.code")), "code", "code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.languageName"), "languageName", "languageName"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.area"), "area", "area"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.point"), "point", "point"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.originalCode"), "originalCode", "originalCode"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "code", "code"));
         columns.add(new LangGeoActionPanelColumn(Model.of("")));
 
         return columns;
