@@ -16,6 +16,8 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 
+import java.util.List;
+
 /**
  * A panel to edit articles.
  */
@@ -126,13 +128,16 @@ public class ArticlePlaceholderEditPanel extends Panel {
             String identifier = validatable.getValue();
             ArticlePlaceholderService articlePlaceholderService = new ArticlePlaceholderService();
             ArticlePlaceholder articlePlaceholder = (ArticlePlaceholder) form.getDefaultModelObject();
-            ArticlePlaceholder foundArticlePlaceholder = articlePlaceholderService.findByIdentifier(identifier);
+            List<ArticlePlaceholder> foundArticlePlaceholders = articlePlaceholderService.findByIdentifier(identifier);
 
-            if (foundArticlePlaceholder != null && !articlePlaceholder.equals(foundArticlePlaceholder)) {
-                ValidationError error = new ValidationError();
+            for (ArticlePlaceholder foundArticlePlaceholder : foundArticlePlaceholders) {
+                if (foundArticlePlaceholder != null && !articlePlaceholder.equals(foundArticlePlaceholder)) {
+                    ValidationError error = new ValidationError();
 
-                error.addKey("ArticlePlaceholderEditPanel.identifier-is-non-unique");
-                validatable.error(error);
+                    error.addKey("ArticlePlaceholderEditPanel.identifier-is-non-unique");
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }

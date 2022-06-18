@@ -24,9 +24,9 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
      * Finds an article by identifier.
      *
      * @param identifier identifier
-     * @return An ArticlePlaceholder object or null.
+     * @return An list of ArticlePlaceholder objects.
      */
-    public ArticlePlaceholder findByIdentifier(String identifier) throws RuntimeException {
+    public List<ArticlePlaceholder> findByIdentifier(String identifier) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -39,11 +39,7 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
             List<ArticlePlaceholder> resultList = query.setParameter("identifier", identifier).getResultList();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
-            }
+            return resultList;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -85,7 +81,6 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
         EntityTransaction transaction = null;
         MoleculePlaceholder molecule = new MoleculePlaceholder();
 
-        molecule.setIndex(-1);
         molecule.setIsDefault(Boolean.TRUE);
         molecule.setIdentifier("");
         molecule.setArticle(article);

@@ -15,6 +15,8 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 
+import java.util.List;
+
 /**
  * A panel containing a modal window dialog to create an article.
  */
@@ -119,9 +121,9 @@ public class ArticlePlaceholderCreatePanel extends ModalFormPanel<ArticlePlaceho
         public void validate(IValidatable<String> validatable) {
             String identifier = validatable.getValue();
             ArticlePlaceholderService articlePlaceholderService = new ArticlePlaceholderService();
-            ArticlePlaceholder articlePlaceholder = articlePlaceholderService.findByIdentifier(identifier);
+            List<ArticlePlaceholder> articlePlaceholders = articlePlaceholderService.findByIdentifier(identifier);
 
-            if (articlePlaceholder != null) {
+            if (articlePlaceholders.size() > 0) {
                 ValidationError error = new ValidationError();
 
                 error.addKey("ArticlePlaceholderCreatePanel.identifier-is-non-unique");
