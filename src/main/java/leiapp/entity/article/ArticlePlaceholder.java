@@ -3,7 +3,7 @@ package leiapp.entity.article;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.molecule.MoleculePlaceholder;
-import leiapp.entity.molecule.MoleculePlaceholderNode;
+import leiapp.entity.molecule.node.MoleculePlaceholderNode;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;

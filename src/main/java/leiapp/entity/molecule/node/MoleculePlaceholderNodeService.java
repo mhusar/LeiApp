@@ -1,4 +1,4 @@
-package leiapp.entity.molecule;
+package leiapp.entity.molecule.node;
 
 import leiapp.data.GenericService;
 

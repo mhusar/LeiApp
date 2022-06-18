@@ -1,8 +1,9 @@
-package leiapp.entity.molecule;
+package leiapp.entity.molecule.node;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholder;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
