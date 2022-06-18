@@ -1,6 +1,7 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
 import leiapp.data.GenericDataProvider;
+import leiapp.entity.geography.LangGeo;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
 

@@ -1,5 +1,6 @@
 package leiapp.entity.geography;
 
+import leiapp.entity.geography.wikidata.WikidataEntityEditPage;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;

@@ -1,7 +1,8 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.geography.LangGeo;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;

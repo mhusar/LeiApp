@@ -1,6 +1,7 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
 import leiapp.auth.WebSession;
+import leiapp.entity.geography.LangGeoService;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
 import leiapp.ui.table.GenericDataTable;

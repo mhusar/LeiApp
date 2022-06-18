@@ -1,5 +1,7 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
+import leiapp.entity.geography.LangGeo;
+import leiapp.entity.geography.LangGeoService;
 import leiapp.ui.panel.ModalMessagePanel;
 import leiapp.ui.table.GenericDataTable;
 import org.apache.wicket.ajax.AjaxRequestTarget;

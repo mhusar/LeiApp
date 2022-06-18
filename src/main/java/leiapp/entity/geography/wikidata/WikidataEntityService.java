@@ -1,4 +1,4 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
 import leiapp.data.GenericService;
 

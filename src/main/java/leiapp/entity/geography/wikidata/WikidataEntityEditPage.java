@@ -1,5 +1,7 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
+import leiapp.entity.geography.LangGeo;
+import leiapp.entity.geography.LangGeoService;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.table.*;

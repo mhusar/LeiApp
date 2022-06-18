@@ -11,7 +11,7 @@ import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoService;
-import leiapp.entity.geography.WikidataEntity;
+import leiapp.entity.geography.wikidata.WikidataEntity;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;

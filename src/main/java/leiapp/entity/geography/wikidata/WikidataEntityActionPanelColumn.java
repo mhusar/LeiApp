@@ -1,4 +1,4 @@
-package leiapp.entity.geography;
+package leiapp.entity.geography.wikidata;
 
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
