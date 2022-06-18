@@ -1,6 +1,7 @@
 package leiapp.entity.article;
 
 import leiapp.entity.molecule.MoleculePlaceholderTab;
+import leiapp.entity.molecule.node.MoleculePlaceholderNodeTab;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -56,6 +57,7 @@ public class ArticlePlaceholderEditPage extends BasePage {
 
         tabs.add(new ArticlePlaceholderTab(model, new ResourceModel("ArticlePlaceholderTab.title")));
         tabs.add(new MoleculePlaceholderTab(model, new ResourceModel("MoleculePlaceholderTab.title")));
+        tabs.add(new MoleculePlaceholderNodeTab(model, new ResourceModel("MoleculePlaceholderNodeTab.title")));
 
         return tabs;
     }

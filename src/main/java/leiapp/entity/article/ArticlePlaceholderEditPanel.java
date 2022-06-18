@@ -19,7 +19,7 @@ import org.apache.wicket.validation.ValidationError;
 import java.util.List;
 
 /**
- * A panel to edit articles.
+ * A panel used to edit articles.
  */
 public class ArticlePlaceholderEditPanel extends Panel {
     /**
