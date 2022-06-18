@@ -20,6 +20,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * A form for editing users.
@@ -222,20 +223,23 @@ class UserEditForm extends Form<User> {
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
             UserService userService = new UserService();
-            User user = userService.findByRealName(validatable.getValue());
+            List<User> users = userService.findByRealName(validatable.getValue());
 
-            if (userService.isTransient(model.getObject())) {
-                if (user != null) {
-                    error.addKey("UserEditForm.realName-is-non-unique");
+            for (User user : users) {
+                if (userService.isTransient(model.getObject())) {
+                    if (user != null) {
+                        error.addKey("UserEditForm.realName-is-non-unique");
+                    }
+                } else if (user != null) {
+                    if (!(user.equals(model.getObject()))) {
+                        error.addKey("UserEditForm.realName-is-non-unique");
+                    }
                 }
-            } else if (user != null) {
-                if (!(user.equals(model.getObject()))) {
-                    error.addKey("UserEditForm.realName-is-non-unique");
-                }
-            }
 
-            if (!(error.getKeys().isEmpty())) {
-                validatable.error(error);
+                if (!(error.getKeys().isEmpty())) {
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }
@@ -267,20 +271,23 @@ class UserEditForm extends Form<User> {
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
             UserService userService = new UserService();
-            User user = userService.findByUsername(validatable.getValue());
+            List<User> users = userService.findByUsername(validatable.getValue());
 
-            if (userService.isTransient(model.getObject())) {
-                if (user != null) {
-                    error.addKey("UserEditForm.username-is-non-unique");
+            for (User user : users) {
+                if (userService.isTransient(model.getObject())) {
+                    if (user != null) {
+                        error.addKey("UserEditForm.username-is-non-unique");
+                    }
+                } else if (user != null) {
+                    if (!(user.equals(model.getObject()))) {
+                        error.addKey("UserEditForm.username-is-non-unique");
+                    }
                 }
-            } else if (user != null) {
-                if (!(user.equals(model.getObject()))) {
-                    error.addKey("UserEditForm.username-is-non-unique");
-                }
-            }
 
-            if (!(error.getKeys().isEmpty())) {
-                validatable.error(error);
+                if (!(error.getKeys().isEmpty())) {
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }

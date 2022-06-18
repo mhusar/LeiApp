@@ -10,6 +10,8 @@ import org.apache.wicket.request.Request;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
+
 /**
  * Represents an authenticated web session.
  */
@@ -97,13 +99,13 @@ public class WebSession extends AuthenticatedWebSession {
             }
         }
 
-        User user = new UserService().findByUsername(username);
+        List<User> users = new UserService().findByUsername(username);
 
-        if (user != null) {
+        if (users.size() > 0) {
             try {
-                if (AuthUtil.authenticate(user, password)) {
+                if (AuthUtil.authenticate(users.get(0), password)) {
                     bind();
-                    this.user = user;
+                    this.user = users.get(0);
                     return true;
                 } else {
                     return false;

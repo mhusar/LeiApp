@@ -13,6 +13,8 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
+
 /**
  * The sign-in page of the application.
  */
@@ -69,10 +71,10 @@ public class SignInPage extends EmptyBasePage {
                 continueToOriginalDestination();
                 setResponsePage(HomePage.class);
             } else {
-                User matchingUser = new UserService().findByUsername(username);
+                List<User> matchingUsers = new UserService().findByUsername(username);
 
-                if (matchingUser != null) {
-                    if (matchingUser.getEnabled()) {
+                if (matchingUsers.size() > 0) {
+                    if (matchingUsers.get(0).getEnabled()) {
                         error(getString("SignInPage.passwordWrongMessage"));
                         logger.info("Password wrong for user " + username + ".");
                     } else {
