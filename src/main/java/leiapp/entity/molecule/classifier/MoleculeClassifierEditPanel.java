@@ -1,4 +1,4 @@
-package leiapp.entity.molecule;
+package leiapp.entity.molecule.classifier;
 
 import leiapp.auth.WebSession;
 import leiapp.ui.panel.FeedbackPanel;

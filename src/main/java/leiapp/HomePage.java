@@ -8,7 +8,7 @@ import leiapp.entity.big.BigDataIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
-import leiapp.entity.molecule.MoleculeClassifierIndexPage;
+import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.link.AdminBookmarkablePageLink;
 import leiapp.ui.page.BasePage;

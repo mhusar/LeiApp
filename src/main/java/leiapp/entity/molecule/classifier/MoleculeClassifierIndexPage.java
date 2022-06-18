@@ -1,4 +1,4 @@
-package leiapp.entity.molecule;
+package leiapp.entity.molecule.classifier;
 
 import leiapp.data.GenericDataProvider;
 import leiapp.ui.label.TitleLabel;

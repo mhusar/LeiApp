@@ -1,4 +1,4 @@
-package leiapp.entity.molecule;
+package leiapp.entity.molecule.classifier;
 
 import leiapp.ui.panel.ModalMessagePanel;
 import leiapp.ui.table.GenericDataTable;

@@ -16,7 +16,7 @@ import leiapp.entity.geography.LangGeoEditPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatEditPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
-import leiapp.entity.molecule.MoleculeClassifierIndexPage;
+import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
