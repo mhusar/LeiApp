@@ -157,6 +157,7 @@
     <entry key="LangGeoEditPage.editHeader">Edit language geography entity</entry>
     <entry key="LangGeoIndexPage.create">Create entity</entry>
     <entry key="LangGeoIndexPage.header">Language Geography</entry>
+    <entry key="Molecule.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.description">Description</entry>
     <entry key="MoleculeClassifierDeleteConfirmPanel.message">Are you sure you want to delete the molecule classifier
@@ -173,6 +174,15 @@
     </entry>
     <entry key="MoleculeClassifierIndexPage.create">Create classifier</entry>
     <entry key="MoleculeClassifierIndexPage.header">Molecule classifiers</entry>
+    <entry key="MoleculePlaceholder.identifier">Identifier</entry>
+    <entry key="MoleculePlaceholderDeleteConfirmPanel.message">Are you sure you want to delete the molecule “{0}”?
+    </entry>
+    <entry key="MoleculePlaceholderDeleteConfirmPanel.title">Delete molecule</entry>
+    <entry key="MoleculePlaceholderEditPanel.createTitle">Create molecule</entry>
+    <entry key="MoleculePlaceholderEditPanel.editTitle">Edit Molecule</entry>
+    <entry key="MoleculePlaceholderIndexPage.header">Molecules</entry>
+    <entry key="MoleculePlaceholderIndexPanel.create">Create molecule</entry>
+    <entry key="MoleculePlaceholderTab.title">Molecules</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
     <entry key="PagingNavigator.nextItem">Next</entry>

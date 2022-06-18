@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+  <div wicket:id="feedbackPanel"></div>
+  <div class="row mb-3">
+    <div class="col">
+      <label for="identifier" class="form-label">
+        <wicket:message key="Molecule.identifier"/>
+      </label>
+      <input type="text" wicket:id="identifier" id="identifier" class="form-control" maxlength="100"
+             autofocus="autofocus"/>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>
