@@ -16,6 +16,8 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 
+import java.util.List;
+
 /**
  * A panel containing a modal window dialog to edit a molecule classifier.
  */
@@ -160,13 +162,16 @@ public class MoleculeClassifierEditPanel extends ModalFormPanel<MoleculeClassifi
             String description = validatable.getValue();
             MoleculeClassifierService moleculeClassifierService = new MoleculeClassifierService();
             MoleculeClassifier moleculeClassifier = (MoleculeClassifier) form.getDefaultModelObject();
-            MoleculeClassifier foundMoleculeClassifier = moleculeClassifierService.findByDescription(description);
+            List<MoleculeClassifier> foundMoleculeClassifiers = moleculeClassifierService.findByDescription(description);
 
-            if (foundMoleculeClassifier != null && !moleculeClassifier.equals(foundMoleculeClassifier)) {
-                ValidationError error = new ValidationError();
+            for (MoleculeClassifier foundMoleculeClassifier : foundMoleculeClassifiers) {
+                if (foundMoleculeClassifier != null && !moleculeClassifier.equals(foundMoleculeClassifier)) {
+                    ValidationError error = new ValidationError();
 
-                error.addKey("MoleculeClassifierEditPanel.description-is-non-unique");
-                validatable.error(error);
+                    error.addKey("MoleculeClassifierEditPanel.description-is-non-unique");
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }
@@ -199,13 +204,16 @@ public class MoleculeClassifierEditPanel extends ModalFormPanel<MoleculeClassifi
             Integer identifier = validatable.getValue();
             MoleculeClassifierService moleculeClassifierService = new MoleculeClassifierService();
             MoleculeClassifier moleculeClassifier = (MoleculeClassifier) form.getDefaultModelObject();
-            MoleculeClassifier foundMoleculeClassifier = moleculeClassifierService.findByIdentifier(identifier);
+            List<MoleculeClassifier> foundMoleculeClassifiers = moleculeClassifierService.findByIdentifier(identifier);
 
-            if (foundMoleculeClassifier != null && !moleculeClassifier.equals(foundMoleculeClassifier)) {
-                ValidationError error = new ValidationError();
+            for (MoleculeClassifier foundMoleculeClassifier : foundMoleculeClassifiers) {
+                if (foundMoleculeClassifier != null && !moleculeClassifier.equals(foundMoleculeClassifier)) {
+                    ValidationError error = new ValidationError();
 
-                error.addKey("MoleculeClassifierEditPanel.identifier-is-non-unique");
-                validatable.error(error);
+                    error.addKey("MoleculeClassifierEditPanel.identifier-is-non-unique");
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }

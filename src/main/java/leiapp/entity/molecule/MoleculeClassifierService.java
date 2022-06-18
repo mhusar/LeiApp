@@ -23,9 +23,9 @@ public class MoleculeClassifierService extends GenericService<MoleculeClassifier
      * Finds a molecule classifier by description.
      *
      * @param description description
-     * @return A MoleculeClassifier object or null.
+     * @return A list of MoleculeClassifier objects.
      */
-    public MoleculeClassifier findByDescription(String description) throws RuntimeException {
+    public List<MoleculeClassifier> findByDescription(String description) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -38,11 +38,7 @@ public class MoleculeClassifierService extends GenericService<MoleculeClassifier
             List<MoleculeClassifier> resultList = query.setParameter("description", description).getResultList();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
-            }
+            return resultList;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -61,9 +57,9 @@ public class MoleculeClassifierService extends GenericService<MoleculeClassifier
      * Finds a molecule classifier by identifier.
      *
      * @param identifier identifier
-     * @return A MoleculeClassifier object or null.
+     * @return A list of MoleculeClassifier objects.
      */
-    public MoleculeClassifier findByIdentifier(Integer identifier) throws RuntimeException {
+    public List<MoleculeClassifier> findByIdentifier(Integer identifier) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -76,11 +72,7 @@ public class MoleculeClassifierService extends GenericService<MoleculeClassifier
             List<MoleculeClassifier> resultList = query.setParameter("identifier", identifier).getResultList();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
-            }
+            return resultList;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
