@@ -23,9 +23,9 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
      * Finds a language geography entity by its area.
      *
      * @param area area
-     * @return A language geography object or null.
+     * @return A list of language geography entities.
      */
-    public LangGeo findByArea(String area) throws RuntimeException {
+    public List<LangGeo> findByArea(String area) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -37,11 +37,7 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
             List<LangGeo> resultList = query.setParameter("area", area).getResultList();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
-            }
+            return resultList;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -60,9 +56,9 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
      * Finds a language geography entity by its point.
      *
      * @param point point
-     * @return A language geography object or null.
+     * @return A list of language geography entities.
      */
-    public LangGeo findByPoint(String point) throws RuntimeException {
+    public List<LangGeo> findByPoint(String point) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -74,11 +70,7 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
             List<LangGeo> resultList = query.setParameter("point", point).getResultList();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
-            }
+            return resultList;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 

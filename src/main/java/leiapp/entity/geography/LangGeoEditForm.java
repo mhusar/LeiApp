@@ -13,6 +13,8 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 
+import java.util.List;
+
 /**
  * A form for editing language geography entities.
  */
@@ -167,20 +169,19 @@ class LangGeoEditForm extends Form<LangGeo> {
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
             LangGeoService langGeoService = new LangGeoService();
-            LangGeo langGeo = langGeoService.findByArea(validatable.getValue());
+            List<LangGeo> langGeos = langGeoService.findByArea(validatable.getValue());
 
-            if (langGeoService.isTransient(model.getObject())) {
-                if (langGeo != null) {
+            for (LangGeo langGeo : langGeos) {
+                if (langGeoService.isTransient(model.getObject())) {
+                    error.addKey("LangGeoEditForm.area-is-non-unique");
+                } else if (!(langGeo.equals(model.getObject()))) {
                     error.addKey("LangGeoEditForm.area-is-non-unique");
                 }
-            } else if (langGeo != null) {
-                if (!(langGeo.equals(model.getObject()))) {
-                    error.addKey("LangGeoEditForm.area-is-non-unique");
-                }
-            }
 
-            if (!(error.getKeys().isEmpty())) {
-                validatable.error(error);
+                if (!(error.getKeys().isEmpty())) {
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }
@@ -212,20 +213,19 @@ class LangGeoEditForm extends Form<LangGeo> {
         public void validate(IValidatable<String> validatable) {
             ValidationError error = new ValidationError();
             LangGeoService langGeoService = new LangGeoService();
-            LangGeo langGeo = langGeoService.findByPoint(validatable.getValue());
+            List<LangGeo> langGeos = langGeoService.findByPoint(validatable.getValue());
 
-            if (langGeoService.isTransient(model.getObject())) {
-                if (langGeo != null) {
+            for (LangGeo langGeo : langGeos) {
+                if (langGeoService.isTransient(model.getObject())) {
+                    error.addKey("LangGeoEditForm.point-is-non-unique");
+                } else if (!(langGeo.equals(model.getObject()))) {
                     error.addKey("LangGeoEditForm.point-is-non-unique");
                 }
-            } else if (langGeo != null) {
-                if (!(langGeo.equals(model.getObject()))) {
-                    error.addKey("LangGeoEditForm.point-is-non-unique");
-                }
-            }
 
-            if (!(error.getKeys().isEmpty())) {
-                validatable.error(error);
+                if (!(error.getKeys().isEmpty())) {
+                    validatable.error(error);
+                    break;
+                }
             }
         }
     }
