@@ -1,0 +1,101 @@
+package leiapp.entity.molecule;
+
+import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.ui.table.*;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
+import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.panel.Panel;
+import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * An index panel that lists molecule placeholders of an article in a data table.
+ */
+public class MoleculePlaceholderIndexPanel extends Panel {
+    /**
+     * Model of an article.
+     */
+    private final IModel<ArticlePlaceholder> model;
+
+    /**
+     * Creates a molecule placeholder index panel.
+     *
+     * @param id ID of the panel
+     * @param model model of an article
+     */
+    public MoleculePlaceholderIndexPanel(String id, IModel<ArticlePlaceholder> model) {
+        super(id);
+        this.model = model;
+        MoleculePlaceholderDataProvider dataProvider = new MoleculePlaceholderDataProvider(model,
+                new SortParam<>("identifier", true));
+        GenericDataTable<MoleculePlaceholder> dataTable = new GenericDataTable<>("moleculePlaceholderDataTable",
+                getColumns(), dataProvider);
+
+        WebMarkupContainer container = new ControlsContainer(dataTable);
+        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
+        PagingNavigatorFormPanel<MoleculePlaceholder> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable,
+                container);
+
+        add(new MoleculePlaceholderDeleteConfirmPanel(dataTable, container));
+        add(new MoleculePlaceholderEditPanel(dataTable, container));
+        add(new FilterPropertyChoicePanel<>(dataTable, container));
+        add(new NewButton());
+        container.add(navigatorFormPanel);
+        container.add(navigatorLabel);
+        container.add(pagingNavigator);
+        add(container.setOutputMarkupId(true));
+        add(dataTable);
+    }
+
+    /**
+     * Returns the list of columns of the data table.
+     *
+     * @return A list of columns.
+     */
+    private List<IColumn<MoleculePlaceholder, String>> getColumns() {
+        List<IColumn<MoleculePlaceholder, String>> columns = new ArrayList<>();
+
+        columns.add(new PropertyColumn<>(new ResourceModel("MoleculePlaceholder.identifier"), "identifier",
+                "identifier"));
+        columns.add(new MoleculePlaceholderActionPanelColumn(Model.of("")));
+
+        return columns;
+    }
+
+    /**
+     * A button which runs a molecule placeholder edit form to create a new molecule placeholder.
+     */
+    private class NewButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public NewButton() {
+            super("new");
+        }
+
+        /**
+         * Called on button click.
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            MoleculePlaceholder moleculePlaceholder = new MoleculePlaceholder();
+            moleculePlaceholder.setArticle(model.getObject());
+
+            CompoundPropertyModel<MoleculePlaceholder> model = new CompoundPropertyModel<>(moleculePlaceholder);
+            MoleculePlaceholderEditPanel moleculePlaceholderEditPanel = (MoleculePlaceholderEditPanel)
+                    MoleculePlaceholderIndexPanel.this.get("moleculePlaceholderEditPanel");
+            moleculePlaceholderEditPanel.show(target, model);
+        }
+    }
+}
