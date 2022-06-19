@@ -182,6 +182,11 @@
     <entry key="MoleculePlaceholderEditPanel.editTitle">Edit Molecule</entry>
     <entry key="MoleculePlaceholderIndexPage.header">Molecules</entry>
     <entry key="MoleculePlaceholderIndexPanel.create">Create molecule</entry>
+    <entry key="MoleculeNode.classifier">Classifier</entry>
+    <entry key="MoleculeNode.differentiator">Differentiator</entry>
+    <entry key="MoleculePlaceholderNodeEditPanel.createTitle">Create molecule node</entry>
+    <entry key="MoleculePlaceholderNodeEditPanel.editTitle">Edit molecule node</entry>
+    <entry key="MoleculePlaceholderNodeIndexPanel.create">Create molecule node</entry>
     <entry key="MoleculePlaceholderNodeTab.title">Structure</entry>
     <entry key="MoleculePlaceholderTab.title">Molecules</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
