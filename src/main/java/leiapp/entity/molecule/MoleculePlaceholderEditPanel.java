@@ -47,8 +47,8 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
         super("moleculePlaceholderEditPanel");
         this.dataTable = dataTable;
         this.container = container;
+        this.feedbackPanel = new FeedbackPanel();
         TextField<String> identifierTextField = new RequiredTextField<>("identifier");
-        feedbackPanel = new FeedbackPanel();
 
         identifierTextField.add(new IdentifierValidator(getForm()));
         getForm().add(feedbackPanel);
@@ -94,7 +94,7 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
     }
 
     /**
-     * Persists or merges the author name of the parent author.
+     * Persists or merges a molecule placeholder.
      *
      * @param target target that produces an Ajax response
      */
