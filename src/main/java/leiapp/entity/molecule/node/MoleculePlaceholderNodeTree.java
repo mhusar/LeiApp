@@ -49,7 +49,7 @@ public class MoleculePlaceholderNodeTree extends NestedTree<MoleculePlaceholderN
         return new Folder<>(id, MoleculePlaceholderNodeTree.this, model) {
             protected Component newLabelComponent(String id, IModel<MoleculePlaceholderNode> model) {
                 MoleculeClassifier classifier = model.getObject().getClassifier();
-                String labelString = String.format("<b>%d</b> %s", classifier.getIdentifier(),
+                String labelString = String.format("<b>%d.</b> %s", classifier.getIdentifier(),
                         classifier.getDescription());
 
                 return new Label(id, Model.of(labelString)).setEscapeModelStrings(false);

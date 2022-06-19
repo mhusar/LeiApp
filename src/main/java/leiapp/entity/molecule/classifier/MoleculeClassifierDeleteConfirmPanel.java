@@ -51,7 +51,7 @@ public class MoleculeClassifierDeleteConfirmPanel extends ModalMessagePanel {
     public StringResourceModel getMessageModel() {
         MoleculeClassifier moleculeClassifier = (MoleculeClassifier) getDefaultModelObject();
         String moleculeClassifierString = String
-                .format("<b>%d</b> %s", moleculeClassifier.getIdentifier(), moleculeClassifier.getDescription());
+                .format("<b>%d.</b> %s", moleculeClassifier.getIdentifier(), moleculeClassifier.getDescription());
 
         return new StringResourceModel("MoleculeClassifierDeleteConfirmPanel.message", this, getDefaultModel())
                 .setParameters(moleculeClassifierString);
