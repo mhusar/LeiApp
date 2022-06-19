@@ -1,6 +1,8 @@
 package leiapp.entity.molecule.node;
 
 import leiapp.entity.article.ArticlePlaceholder;
+import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
+import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.IModel;
 
@@ -22,5 +24,9 @@ public class MoleculePlaceholderNodeEditPanel extends Panel {
     public MoleculePlaceholderNodeEditPanel(String id, IModel<ArticlePlaceholder> model) {
         super(id);
         this.model = model;
+        ITreeProvider<MoleculePlaceholderNode> treeProvider = new MoleculePlaceholderNodeTreeProvider(model);
+        NestedTree<MoleculePlaceholderNode> nestedTree = new MoleculePlaceholderNodeTree("tree", treeProvider);
+
+        add(nestedTree.setOutputMarkupId(true));
     }
 }
