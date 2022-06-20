@@ -16,10 +16,13 @@
   <div class="row mb-3">
     <div class="col">
       <div class="btn-group">
-        <a wicket:id="new" class="btn btn-secondary">
+        <a wicket:id="createButton" class="btn btn-secondary">
           <wicket:message key="MoleculePlaceholderNodeIndexPanel.create"/>
         </a>
       </div>
+      <a wicket:id="deleteButton" class="btn btn-danger float-end">
+        <wicket:message key="Action.delete"/>
+      </a>
     </div>
   </div>
 </wicket:panel>

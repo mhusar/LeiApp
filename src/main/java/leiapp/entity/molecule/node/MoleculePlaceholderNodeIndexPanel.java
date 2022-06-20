@@ -52,18 +52,50 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
 
         add(this.tree.setOutputMarkupId(true));
         add(editPanel);
-        add(new NewButton());
+        add(new DeleteButton());
+        add(new CreateButton());
+    }
+
+    /**
+     * A button which deletes a molecule placeholder node.
+     */
+    private class DeleteButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public DeleteButton() {
+            super("deleteButton");
+        }
+
+        /**
+         * Called on button click.
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            IModel<MoleculePlaceholderNode> selectedNodeModel = content.getSelected();
+            MoleculePlaceholderNode selectedNode = selectedNodeModel.getObject();
+
+            if (selectedNodeModel != null) {
+                boolean hasChildren = tree.getProvider().hasChildren(selectedNode);
+
+                if (!hasChildren) {
+                    content.clearSelected();
+                    new MoleculePlaceholderNodeService().remove(selectedNode);
+                    target.add(tree);
+                }
+            }
+        }
     }
 
     /**
      * A button which runs a molecule placeholder node edit form to create a new molecule placeholder node.
      */
-    private class NewButton extends AjaxLink<Void> {
+    private class CreateButton extends AjaxLink<Void> {
         /**
          * Creates a button.
          */
-        public NewButton() {
-            super("new");
+        public CreateButton() {
+            super("createButton");
         }
 
         /**
