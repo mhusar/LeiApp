@@ -1,6 +1,7 @@
 package leiapp.entity.molecule.node;
 
 import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
@@ -28,7 +29,12 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     /**
      * A selectable nested tree for molecule placeholders.
      */
-    private final NestedTree<MoleculePlaceholderNode> nestedTree;
+    private final NestedTree<MoleculePlaceholderNode> tree;
+
+    /**
+     * Manages the selected node of a tree.
+     */
+    private final SelectableTreeContent<MoleculePlaceholderNode> content;
 
     /**
      * Creates a molecule placeholder node edit panel.
@@ -40,10 +46,11 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         super(id);
         this.model = model;
         ITreeProvider<MoleculePlaceholderNode> treeProvider = new MoleculePlaceholderNodeTreeProvider(model);
-        nestedTree = new MoleculePlaceholderNodeTree("tree", treeProvider);
-        editPanel = new MoleculePlaceholderNodeEditPanel(nestedTree);
+        content = new MoleculePlaceholderNodeTreeContent(treeProvider);
+        tree = new MoleculePlaceholderNodeTree("tree", content, treeProvider);
+        editPanel = new MoleculePlaceholderNodeEditPanel(tree);
 
-        add(this.nestedTree.setOutputMarkupId(true));
+        add(this.tree.setOutputMarkupId(true));
         add(editPanel);
         add(new NewButton());
     }
@@ -65,18 +72,29 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         @Override
         public void onClick(AjaxRequestTarget target) {
             MoleculePlaceholderNode node = new MoleculePlaceholderNode();
-            Iterator<? extends MoleculePlaceholderNode> rootIterator = nestedTree.getProvider().getRoots();
+            IModel<MoleculePlaceholderNode> selectedNodeModel = content.getSelected();
+            Iterator<? extends MoleculePlaceholderNode> iterator;
 
             node.setArticle(model.getObject());
 
-            if (rootIterator.hasNext()) {
-                MoleculePlaceholderNode lastRootNode = null;
+            if (selectedNodeModel != null) { // will be a child node
+                MoleculePlaceholderNode parentNode = selectedNodeModel.getObject();
+                iterator = tree.getProvider().getChildren(parentNode);
 
-                while (rootIterator.hasNext()) {
-                    lastRootNode = rootIterator.next();
+                node.setParent(parentNode);
+            } else { // will be a root node
+                iterator = tree.getProvider().getRoots();
+            }
+
+            // set node index
+            if (iterator.hasNext()) {
+                MoleculePlaceholderNode lastNode = null;
+
+                while (iterator.hasNext()) {
+                    lastNode = iterator.next();
                 }
 
-                node.setIndex(lastRootNode.getIndex() + 1);
+                node.setIndex(lastNode.getIndex() + 1);
             } else {
                 node.setIndex(0);
             }

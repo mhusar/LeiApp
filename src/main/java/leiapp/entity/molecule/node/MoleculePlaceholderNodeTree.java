@@ -1,13 +1,10 @@
 package leiapp.entity.molecule.node;
 
-import leiapp.entity.molecule.classifier.MoleculeClassifier;
+import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
-import org.apache.wicket.extensions.markup.html.repeater.tree.content.Folder;
-import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.Model;
 
 import java.util.Set;
 
@@ -16,25 +13,35 @@ import java.util.Set;
  */
 public class MoleculePlaceholderNodeTree extends NestedTree<MoleculePlaceholderNode> {
     /**
+     * Manages the selected node of a tree.
+     */
+    private final SelectableTreeContent<MoleculePlaceholderNode> content;
+
+    /**
      * Creates a nested tree.
      *
      * @param id       ID of the tree
+     * @param content  folder content manager
      * @param provider tree provider
      */
-    public MoleculePlaceholderNodeTree(String id, ITreeProvider<MoleculePlaceholderNode> provider) {
-        super(id, provider);
+    public MoleculePlaceholderNodeTree(String id, SelectableTreeContent<MoleculePlaceholderNode> content,
+                                       ITreeProvider<MoleculePlaceholderNode> provider) {
+        this(id, content, provider, null);
     }
 
     /**
      * Creates a nested tree.
      *
      * @param id       ID of the tree
+     * @param content  folder content manager
      * @param provider tree provider
      * @param state    initial state
      */
-    public MoleculePlaceholderNodeTree(String id, ITreeProvider<MoleculePlaceholderNode> provider,
+    public MoleculePlaceholderNodeTree(String id, SelectableTreeContent<MoleculePlaceholderNode> content,
+                                       ITreeProvider<MoleculePlaceholderNode> provider,
                                        IModel<? extends Set<MoleculePlaceholderNode>> state) {
         super(id, provider, state);
+        this.content = content;
     }
 
     /**
@@ -46,22 +53,6 @@ public class MoleculePlaceholderNodeTree extends NestedTree<MoleculePlaceholderN
      */
     @Override
     protected Component newContentComponent(String id, IModel<MoleculePlaceholderNode> model) {
-        return new Folder<>(id, MoleculePlaceholderNodeTree.this, model) {
-            protected Component newLabelComponent(String id, IModel<MoleculePlaceholderNode> model) {
-                MoleculeClassifier classifier = model.getObject().getClassifier();
-                String differentiator = model.getObject().getDifferentiator();
-                String labelString;
-
-                if (differentiator != null) {
-                    labelString = String.format("<b>%d.</b> %s: <b>%s</b>", classifier.getIdentifier(),
-                            classifier.getDescription(), differentiator);
-                } else {
-                    labelString = String.format("<b>%d.</b> %s", classifier.getIdentifier(),
-                            classifier.getDescription());
-                }
-
-                return new Label(id, Model.of(labelString)).setEscapeModelStrings(false);
-            }
-        };
+        return content.newContentComponent(id, MoleculePlaceholderNodeTree.this, model);
     }
 }
