@@ -103,10 +103,11 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
             moleculePlaceholderNodeService.merge(moleculePlaceholderNode);
         }
 
-        if (tree != null) {
-            target.add(tree);
+        if (moleculePlaceholderNode.getParent() != null) {
+            tree.expand(moleculePlaceholderNode.getParent());
         }
 
+        target.add(tree);
         target.add(feedbackPanel);
     }
 
