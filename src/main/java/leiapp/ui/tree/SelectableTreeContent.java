@@ -11,6 +11,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.PackageResourceReference;
 
+import java.io.Serializable;
 import java.util.Optional;
 
 /**
@@ -18,7 +19,7 @@ import java.util.Optional;
  *
  * @param <T> entity type
  */
-public class SelectableTreeContent<T> {
+public class SelectableTreeContent<T> implements Serializable {
     /**
      * A tree provider.
      */
@@ -45,6 +46,14 @@ public class SelectableTreeContent<T> {
      */
     public IModel<T> getSelected() {
         return selectedNode;
+    }
+
+    /**
+     * Clears the selected node.
+     */
+    public void clearSelected() {
+        selectedNode.detach();
+        selectedNode = null;
     }
 
     /**
