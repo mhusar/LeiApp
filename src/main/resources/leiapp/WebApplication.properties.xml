@@ -160,6 +160,7 @@
     <entry key="Molecule.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.description">Description</entry>
+    <entry key="MoleculeClassifier.shortDescription">Short description</entry>
     <entry key="MoleculeClassifierDeleteConfirmPanel.message">Are you sure you want to delete the molecule classifier
         “{0}”?
     </entry>

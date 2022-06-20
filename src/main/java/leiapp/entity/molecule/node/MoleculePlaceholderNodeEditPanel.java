@@ -154,7 +154,7 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
             return new ChoiceRenderer<>() {
                 @Override
                 public Object getDisplayValue(MoleculeClassifier classifier) {
-                    return String.format("%d. %s", classifier.getIdentifier(), classifier.getDescription());
+                    return String.format("%d. %s", classifier.getIdentifier(), classifier.getShortDescription());
                 }
 
                 @Override

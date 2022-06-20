@@ -49,14 +49,17 @@ public class MoleculeClassifierEditPanel extends ModalFormPanel<MoleculeClassifi
         this.dataTable = dataTable;
         this.container = container;
         NumberTextField<Integer> identifierTextField = new NumberTextField<>("identifier", Integer.class);
+        TextField<String> shortDescriptionTextField = new RequiredTextField<>("shortDescription");
         TextField<String> descriptionTextField = new RequiredTextField<>("description");
         feedbackPanel = new FeedbackPanel();
 
         identifierTextField.setRequired(true);
         identifierTextField.add(new IdentifierValidator(form));
+        shortDescriptionTextField.add(new ShortDescriptionValidator(form));
         descriptionTextField.add(new DescriptionValidator(form));
         getForm().add(feedbackPanel);
         getForm().add(identifierTextField);
+        getForm().add(shortDescriptionTextField);
         getForm().add(descriptionTextField);
     }
 
@@ -211,6 +214,49 @@ public class MoleculeClassifierEditPanel extends ModalFormPanel<MoleculeClassifi
                     ValidationError error = new ValidationError();
 
                     error.addKey("MoleculeClassifierEditPanel.identifier-is-non-unique");
+                    validatable.error(error);
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
+     * Validates if a short description is unique.
+     */
+    private static class ShortDescriptionValidator implements IValidator<String> {
+        /**
+         * The form of the validated text field.
+         */
+        private final Form<MoleculeClassifier> form;
+
+        /**
+         * Creates a short description validator.
+         *
+         * @param form form
+         */
+        public ShortDescriptionValidator(Form<MoleculeClassifier> form) {
+            this.form = form;
+        }
+
+        /**
+         * Validates value of a form component.
+         *
+         * @param validatable IValidatable instance that is validated
+         */
+        @Override
+        public void validate(IValidatable<String> validatable) {
+            String shortDescription = validatable.getValue();
+            MoleculeClassifierService moleculeClassifierService = new MoleculeClassifierService();
+            MoleculeClassifier moleculeClassifier = (MoleculeClassifier) form.getDefaultModelObject();
+            List<MoleculeClassifier> foundMoleculeClassifiers = moleculeClassifierService
+                    .findByShortDescription(shortDescription);
+
+            for (MoleculeClassifier foundMoleculeClassifier : foundMoleculeClassifiers) {
+                if (foundMoleculeClassifier != null && !moleculeClassifier.equals(foundMoleculeClassifier)) {
+                    ValidationError error = new ValidationError();
+
+                    error.addKey("MoleculeClassifierEditPanel.short-description-is-non-unique");
                     validatable.error(error);
                     break;
                 }

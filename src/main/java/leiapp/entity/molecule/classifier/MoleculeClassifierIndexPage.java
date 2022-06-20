@@ -61,6 +61,8 @@ public class MoleculeClassifierIndexPage extends BasePage {
 
         columns.add(new PropertyColumn<>(new ResourceModel("MoleculeClassifier.identifier"), "identifier",
                 "identifier"));
+        columns.add(new PropertyColumn<>(new ResourceModel("MoleculeClassifier.shortDescription"), "shortDescription",
+                "shortDescription"));
         columns.add(new PropertyColumn<>(new ResourceModel("MoleculeClassifier.description"), "description",
                 "description"));
         columns.add(new MoleculeClassifierActionPanelColumn(Model.of("")));

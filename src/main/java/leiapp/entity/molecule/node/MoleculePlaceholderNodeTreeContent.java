@@ -37,10 +37,10 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
 
                 if (differentiator != null) {
                     labelString = String.format("<b>%d.</b> %s: <b>%s</b>", classifier.getIdentifier(),
-                            classifier.getDescription(), differentiator);
+                            classifier.getShortDescription(), differentiator);
                 } else {
                     labelString = String.format("<b>%d.</b> %s", classifier.getIdentifier(),
-                            classifier.getDescription());
+                            classifier.getShortDescription());
                 }
 
                 return new Label(id, Model.of(labelString)).setEscapeModelStrings(false);

@@ -54,6 +54,12 @@ public class MoleculeClassifier extends DatedEntity implements Serializable {
     private Integer identifier;
 
     /**
+     * Description of a classifier.
+     */
+    @Column(name = "short_description", nullable = false, unique = true)
+    private String shortDescription;
+
+    /**
      * Creates a classifier.
      */
     public MoleculeClassifier() {
@@ -121,7 +127,7 @@ public class MoleculeClassifier extends DatedEntity implements Serializable {
     /**
      * Returns the description of a classifier.
      *
-     * @return Identifier string.
+     * @return Description string.
      */
     public String getDescription() {
         return description;
@@ -130,7 +136,7 @@ public class MoleculeClassifier extends DatedEntity implements Serializable {
     /**
      * Sets the description of a classifier.
      *
-     * @param description identifier string
+     * @param description description string
      */
     public void setDescription(String description) {
         this.description = description;
@@ -152,6 +158,24 @@ public class MoleculeClassifier extends DatedEntity implements Serializable {
      */
     public void setIdentifier(Integer identifier) {
         this.identifier = identifier;
+    }
+
+    /**
+     * Returns the short description of a classifier.
+     *
+     * @return Short description string.
+     */
+    public String getShortDescription() {
+        return shortDescription;
+    }
+
+    /**
+     * Sets the short description of a classifier.
+     *
+     * @param shortDescription short description string
+     */
+    public void setShortDescription(String shortDescription) {
+        this.shortDescription = shortDescription;
     }
 
     /**
@@ -194,6 +218,7 @@ public class MoleculeClassifier extends DatedEntity implements Serializable {
                 .add("version=" + version)
                 .add("description='" + description + "'")
                 .add("identifier=" + identifier)
+                .add("shortDescription=" + shortDescription)
                 .toString();
     }
 }
