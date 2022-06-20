@@ -79,7 +79,7 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
      * Child nodes of a node.
      */
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "parent")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "parent")
     @OrderBy("index")
     private final List<MoleculePlaceholderNode> children = new ArrayList<>();
 
@@ -87,7 +87,7 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
      * Molecule placeholders attached to a node.
      */
     @JsonIgnore
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "node")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "node")
     private final List<MoleculePlaceholder> moleculePlaceholders = new ArrayList<>();
 
     /**
