@@ -31,12 +31,12 @@ public class MoleculePlaceholderService extends GenericService<MoleculePlacehold
                                                           String identifier) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
-        String queryString = "FROM MoleculePlaceholder WHERE article = :article AND identifier = :identifier "
-            + "ORDER BY identifier";
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+            String queryString = "FROM MoleculePlaceholder WHERE article = :article AND identifier = :identifier "
+                    + "ORDER BY identifier";
             TypedQuery<MoleculePlaceholder> query = getEntityManager().createQuery(queryString,
                     MoleculePlaceholder.class);
             List<MoleculePlaceholder> resultList = query.setParameter("article", article)
