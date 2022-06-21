@@ -77,18 +77,14 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     private ArticlePlaceholder article;
 
     /**
-     * ID of the parent node. May be null for a root node.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "parent_id")
-    private MoleculePlaceholderNode parent;
-
-    /**
      * Child nodes of a node.
      */
     @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "parent")
-    @OrderBy("index")
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "molecule_placeholder_node__molecule_placeholder_node",
+            joinColumns = {@JoinColumn(name = "parent_id")},
+            inverseJoinColumns = {@JoinColumn(name = "child_id")})
+    @OrderColumn(name = "index")
     private final List<MoleculePlaceholderNode> children = new ArrayList<>();
 
     /**
@@ -96,6 +92,7 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
      */
     @JsonIgnore
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "node")
+    @OrderColumn(name = "index")
     private final List<MoleculePlaceholder> moleculePlaceholders = new ArrayList<>();
 
     /**
@@ -233,24 +230,6 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
      */
     public void setArticle(ArticlePlaceholder article) {
         this.article = article;
-    }
-
-    /**
-     * Returns the parent node.
-     *
-     * @return A node or null.
-     */
-    public MoleculePlaceholderNode getParent() {
-        return parent;
-    }
-
-    /**
-     * Sets the parent node.
-     *
-     * @param parent a parent node
-     */
-    public void setParent(MoleculePlaceholderNode parent) {
-        this.parent = parent;
     }
 
     /**
