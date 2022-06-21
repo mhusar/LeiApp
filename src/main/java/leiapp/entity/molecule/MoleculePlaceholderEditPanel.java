@@ -105,7 +105,7 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
         MoleculePlaceholder moleculePlaceholder = (MoleculePlaceholder) getForm().getDefaultModelObject();
 
         if (moleculePlaceholderService.isTransient(moleculePlaceholder)) {
-            moleculePlaceholder.setIsDefault(false);
+            moleculePlaceholder.setType(MoleculePlaceholder.Type.NORMAL);
             moleculePlaceholderService.persist(moleculePlaceholder);
         } else {
             moleculePlaceholderService.merge(moleculePlaceholder);
