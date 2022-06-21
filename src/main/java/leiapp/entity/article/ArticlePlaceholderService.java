@@ -3,6 +3,7 @@ package leiapp.entity.article;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.molecule.MoleculePlaceholder;
+import leiapp.entity.molecule.node.MoleculePlaceholderNode;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -71,7 +72,7 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
     }
 
     /**
-     * Makes an article managed and persistent. A default molecule is created, too.
+     * Makes an article managed and persistent. Root/default nodes and a default molecule are also created.
      *
      * @param article an article
      */
@@ -79,17 +80,28 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
     public void persist(ArticlePlaceholder article) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
-        MoleculePlaceholder molecule = new MoleculePlaceholder();
+        MoleculePlaceholder defaultMolecule = new MoleculePlaceholder();
+        MoleculePlaceholderNode defaultNode = new MoleculePlaceholderNode();
+        MoleculePlaceholderNode rootNode = new MoleculePlaceholderNode();
 
-        molecule.setIsDefault(Boolean.TRUE);
-        molecule.setIdentifier("");
-        molecule.setArticle(article);
+        defaultMolecule.setArticle(article);
+        defaultMolecule.setIdentifier("");
+        defaultMolecule.setType(MoleculePlaceholder.Type.DEFAULT);
+
+        defaultNode.setArticle(article);
+        defaultNode.setType(MoleculePlaceholderNode.Type.DEFAULT);
+
+        rootNode.setArticle(article);
+        rootNode.setType(MoleculePlaceholderNode.Type.ROOT);
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
             entityManager.persist(article);
-            entityManager.persist(molecule);
+            entityManager.persist(defaultMolecule);
+            entityManager.persist(defaultNode);
+            rootNode.getChildren().add(defaultNode);
+            entityManager.persist(rootNode);
 
             transaction.commit();
         } catch (RuntimeException e) {
