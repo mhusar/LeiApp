@@ -39,7 +39,8 @@ public class MoleculePlaceholderDataProvider extends GenericDataProvider<Molecul
                                                  Map<String, Join<?, ?>> joins) {
         Expression<Boolean> restriction = super.getRestriction(criteriaBuilder, root, joins);
         Expression<Boolean> articleRestriction = criteriaBuilder.equal(root.get("article"), model.getObject().getId());
-        Expression<Boolean> isDefaultRestriction = criteriaBuilder.isFalse(root.get("isDefault"));
+        Expression<Boolean> isDefaultRestriction = criteriaBuilder
+                .equal(root.get("type"), MoleculePlaceholder.Type.NORMAL);
 
         if (restriction != null) {
             return criteriaBuilder.and(criteriaBuilder.and(restriction, articleRestriction), isDefaultRestriction);
