@@ -37,6 +37,7 @@ public class SelectableTreeContent<T> implements Serializable {
      */
     public SelectableTreeContent(ITreeProvider<T> provider) {
         this.provider = provider;
+        selectedNode = provider.model(provider.getRoots().next());
     }
 
     /**
@@ -49,11 +50,27 @@ public class SelectableTreeContent<T> implements Serializable {
     }
 
     /**
-     * Clears the selected node.
+     * A callback method which is called when a node is selected.
+     *
+     * @param selectedNode the selected node
+     * @param target target that produces an Ajax response
      */
-    public void clearSelected() {
-        selectedNode.detach();
-        selectedNode = null;
+    public void onSelect(IModel<T> selectedNode, AjaxRequestTarget target) {
+        // override this method
+    }
+
+    /**
+     * Resets the selected node to the root node.
+     *
+     * @param target target that produces an Ajax response
+     */
+    public void resetSelected(AjaxRequestTarget target) {
+        if (selectedNode != null) {
+            selectedNode.detach();
+        }
+
+        selectedNode = provider.model(provider.getRoots().next());
+        onSelect(selectedNode, target);
     }
 
     /**
@@ -73,7 +90,7 @@ public class SelectableTreeContent<T> implements Serializable {
      * @param tree           a tree
      * @param targetOptional an optional target
      */
-    protected void select(T nodeObject, AbstractTree<T> tree, final Optional<AjaxRequestTarget> targetOptional) {
+    public void select(T nodeObject, AbstractTree<T> tree, final Optional<AjaxRequestTarget> targetOptional) {
         if (selectedNode != null) {
             targetOptional.ifPresent(target -> tree.updateNode(selectedNode.getObject(), target));
 
@@ -82,7 +99,7 @@ public class SelectableTreeContent<T> implements Serializable {
         }
 
         selectedNode = provider.model(nodeObject);
-
+        targetOptional.ifPresent(target -> onSelect(selectedNode, target));
         targetOptional.ifPresent(target -> tree.updateNode(nodeObject, target));
     }
 
@@ -99,7 +116,7 @@ public class SelectableTreeContent<T> implements Serializable {
     }
 
     /**
-     * A selectable folder for tree nodes.
+     * A selectable and draggable folder for tree nodes.
      */
     public class SelectableFolder extends Folder<T> {
         /**
@@ -117,6 +134,11 @@ public class SelectableTreeContent<T> implements Serializable {
             this.tree = tree;
         }
 
+        /**
+         * Renders header items to the web response.
+         *
+         * @param response the response object
+         */
         @Override
         public void renderHead(IHeaderResponse response) {
             super.renderHead(response);
@@ -202,7 +224,7 @@ public class SelectableTreeContent<T> implements Serializable {
          * @param targetOptional optional target that produces an Ajax response
          */
         @Override
-        protected void onClick(Optional<AjaxRequestTarget> targetOptional) {
+        public void onClick(Optional<AjaxRequestTarget> targetOptional) {
             SelectableTreeContent.this.select(getModelObject(), tree, targetOptional);
         }
     }
