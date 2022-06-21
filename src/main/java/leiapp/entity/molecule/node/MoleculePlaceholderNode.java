@@ -21,6 +21,13 @@ import java.util.*;
 @Table(name = "molecule_placeholder_node")
 public class MoleculePlaceholderNode extends DatedEntity implements Serializable {
     /**
+     * Types of nodes.
+     */
+    public enum Type {
+        NORMAL, DEFAULT, ROOT
+    }
+
+    /**
      * ID associated with a node.
      */
     @Id
@@ -56,10 +63,11 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     private String differentiator;
 
     /**
-     * An index value used to order root nodes or child nodes of a node.
+     * Type of node.
      */
-    @Column(name = "index", nullable = false)
-    private Integer index;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private Type type;
 
     /**
      * The article a molecule placeholder belongs to.
@@ -192,21 +200,21 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     }
 
     /**
-     * Returns the index of a node.
+     * Returns the node type.
      *
-     * @return Returns the index of a node.
+     * @return A node type.
      */
-    public Integer getIndex() {
-        return index;
+    public Type getType() {
+        return type;
     }
 
     /**
-     * Sets the index of a node.
+     * Sets a node type.
      *
-     * @param index node index
+     * @param type a node type
      */
-    public void setIndex(Integer index) {
-        this.index = index;
+    public void setType(Type type) {
+        this.type = type;
     }
 
     /**
@@ -303,7 +311,7 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
                 .add("version=" + version)
                 .add("classifier=" + classifier)
                 .add("differentiator='" + differentiator + "'")
-                .add("index=" + index)
+                .add("type=" + type)
                 .toString();
     }
 }
