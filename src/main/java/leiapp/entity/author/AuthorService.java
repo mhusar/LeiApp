@@ -24,6 +24,7 @@ public class AuthorService extends GenericService<Author> {
      * @param id author ID
      * @return An author object or null.
      */
+    // TODO: Use a single result.
     public Author initialize(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
