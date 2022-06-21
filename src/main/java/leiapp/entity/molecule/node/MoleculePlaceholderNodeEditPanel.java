@@ -5,6 +5,7 @@ import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.classifier.MoleculeClassifierService;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
+import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
@@ -15,6 +16,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * A panel containing a modal window dialog to edit a molecule placeholder nodes.
@@ -27,6 +29,11 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
     private final NestedTree<MoleculePlaceholderNode> tree;
 
     /**
+     * Manages the selected node of a tree.
+     */
+    private final SelectableTreeContent<MoleculePlaceholderNode> content;
+
+    /**
      * A feedback panel.
      */
     private final FeedbackPanel feedbackPanel;
@@ -35,10 +42,13 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
      * Creates a panel.
      *
      * @param tree nested tree that is refreshed
+     * @param content tree content helper
      */
-    public MoleculePlaceholderNodeEditPanel(NestedTree<MoleculePlaceholderNode> tree) {
+    public MoleculePlaceholderNodeEditPanel(NestedTree<MoleculePlaceholderNode> tree,
+                                            SelectableTreeContent<MoleculePlaceholderNode> content) {
         super("moleculePlaceholderNodeEditPanel");
         this.tree = tree;
+        this.content = content;
         feedbackPanel = new FeedbackPanel();
         DropDownChoice<MoleculeClassifier> classifierChoice = MoleculeClassifierChoiceBuilder.build(null);
         TextField<String> differentiatorTextField = new TextField<>("differentiator");
@@ -96,17 +106,17 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
     public void onConfirm(AjaxRequestTarget target, Form<?> form) {
         MoleculePlaceholderNodeService moleculePlaceholderNodeService = new MoleculePlaceholderNodeService();
         MoleculePlaceholderNode moleculePlaceholderNode = (MoleculePlaceholderNode) getForm().getDefaultModelObject();
+        MoleculePlaceholderNode selectedNode = content.getSelected().getObject();
 
         if (moleculePlaceholderNodeService.isTransient(moleculePlaceholderNode)) {
             moleculePlaceholderNodeService.persist(moleculePlaceholderNode);
+            moleculePlaceholderNodeService.addToParent(moleculePlaceholderNode, selectedNode);
         } else {
-            moleculePlaceholderNodeService.merge(moleculePlaceholderNode);
+            MoleculePlaceholderNode mergedNode = moleculePlaceholderNodeService.merge(moleculePlaceholderNode);
+            content.select(mergedNode, tree, Optional.of(target));
         }
 
-        if (moleculePlaceholderNode.getParent() != null) {
-            tree.expand(moleculePlaceholderNode.getParent());
-        }
-
+        tree.expand(selectedNode);
         target.add(tree);
         target.add(feedbackPanel);
     }
