@@ -22,6 +22,13 @@ import java.util.UUID;
 @Table(name = "molecule_placeholder")
 public class MoleculePlaceholder extends DatedEntity implements Serializable {
     /**
+     * Types of molecules.
+     */
+    public enum Type {
+        NORMAL, DEFAULT
+    }
+
+    /**
      * ID associated with a molecule placeholder.
      */
     @Id
@@ -50,10 +57,11 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     private String identifier;
 
     /**
-     * Determines if a molecule is a default molecule.
+     * Type of node.
      */
-    @Column(name = "is_default", nullable = false)
-    private Boolean isDefault;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private Type type;
 
     /**
      * The article a molecule placeholder belongs to.
@@ -69,7 +77,6 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     @JoinTable(name="molecule_placeholder__molecule_placeholder_node",
             joinColumns={@JoinColumn(name="molecule_id")},
             inverseJoinColumns={@JoinColumn(name="node_id")})
-    @OrderColumn(name = "index")
     private MoleculePlaceholderNode node;
 
     /**
@@ -156,21 +163,21 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the default state of a molecule placeholder.
+     * Returns the node type.
      *
-     * @return True or false.
+     * @return A node type.
      */
-    public Boolean getIsDefault() {
-        return isDefault;
+    public Type getType() {
+        return type;
     }
 
     /**
-     * Sets the default state of a molecule placeholder.
+     * Sets a node type.
      *
-     * @param isDefault default state
+     * @param type a node type
      */
-    public void setIsDefault(Boolean isDefault) {
-        this.isDefault = isDefault;
+    public void setType(Type type) {
+        this.type = type;
     }
 
     /**
@@ -248,7 +255,7 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("identifier='" + identifier + "'")
-                .add("isDefault=" + isDefault)
+                .add("type=" + type)
                 .toString();
     }
 }
