@@ -31,11 +31,16 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
         return new SelectableFolder(id, tree, model) {
             @Override
             protected Component newLabelComponent(String id, IModel<MoleculePlaceholderNode> model) {
-                MoleculeClassifier classifier = model.getObject().getClassifier();
-                String differentiator = model.getObject().getDifferentiator();
+                MoleculePlaceholderNode modelObject = model.getObject();
+                MoleculeClassifier classifier = modelObject.getClassifier();
+                String differentiator = modelObject.getDifferentiator();
                 String labelString;
 
-                if (differentiator != null) {
+                if (modelObject.getType().equals(MoleculePlaceholderNode.Type.DEFAULT)) {
+                    labelString = "[?]";
+                } else if (modelObject.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
+                    labelString = "[ROOT]";
+                } else if (differentiator != null) {
                     labelString = String.format("<b>%d.</b> %s: <b>%s</b>", classifier.getIdentifier(),
                             classifier.getShortDescription(), differentiator);
                 } else {
