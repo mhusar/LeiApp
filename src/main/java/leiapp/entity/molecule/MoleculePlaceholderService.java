@@ -1,13 +1,8 @@
 package leiapp.entity.molecule;
 
-import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
-import leiapp.entity.article.ArticlePlaceholder;
 
 import javax.persistence.EntityManager;
-import javax.persistence.EntityTransaction;
-import javax.persistence.TypedQuery;
-import java.util.List;
 
 /**
  * A molecule placeholder service for data access.
@@ -18,44 +13,6 @@ public class MoleculePlaceholderService extends GenericService<MoleculePlacehold
      */
     public MoleculePlaceholderService() {
         super(MoleculePlaceholder.class);
-    }
-
-    /**
-     * Finds a molecule by identifier.
-     *
-     * @param article    article
-     * @param identifier identifier
-     * @return A list of MoleculePlaceholder objects.
-     */
-    public List<MoleculePlaceholder> findByArticleAndIdentifier(ArticlePlaceholder article,
-                                                          String identifier) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            String queryString = "FROM MoleculePlaceholder WHERE article = :article AND identifier = :identifier "
-                    + "ORDER BY identifier";
-            TypedQuery<MoleculePlaceholder> query = getEntityManager().createQuery(queryString,
-                    MoleculePlaceholder.class);
-            List<MoleculePlaceholder> resultList = query.setParameter("article", article)
-                    .setParameter("identifier", identifier).getResultList();
-            transaction.commit();
-
-            return resultList;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
     }
 
     /**
