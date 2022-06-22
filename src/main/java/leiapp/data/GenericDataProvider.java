@@ -232,7 +232,7 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      * @param joins           map of joins
      * @return A list of order objects.
      */
-    private List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String, Join<?, ?>> joins) {
+    protected List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String, Join<?, ?>> joins) {
         String property = getSort().getProperty();
         boolean isAscending = getSort().isAscending();
 
