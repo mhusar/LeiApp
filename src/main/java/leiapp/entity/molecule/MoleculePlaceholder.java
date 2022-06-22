@@ -65,7 +65,7 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     /**
      * A definition string.
      */
-    @Column(name = "definition", nullable = false)
+    @Column(name = "definition", length = 1000, nullable = false)
     private String definition;
 
     /**
