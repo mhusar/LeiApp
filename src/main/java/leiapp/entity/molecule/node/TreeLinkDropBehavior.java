@@ -1,26 +1,40 @@
 package leiapp.entity.molecule.node;
 
+import leiapp.entity.molecule.MoleculePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholderService;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
+import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.request.Request;
 
 /**
  * Adds a behavior to tree links to be able to react to drop events.
  */
 public class TreeLinkDropBehavior extends AjaxEventBehavior {
-    private final AbstractTree<MoleculePlaceholderNode> tree;
+    /**
+     * A tree for molecule nodes.
+     */
+    private final AbstractTree<MoleculePlaceholderNode> nodeTree;
+
+    /**
+     * A data view for molecules.
+     */
+    private final DataView<MoleculePlaceholder> moleculeDataView;
 
     /**
      * Creates a behavior.
      *
-     * @param tree a tree.
+     * @param nodeTree a tree for nodes
+     * @param moleculeDataView a data view for molecules
      */
-    public TreeLinkDropBehavior(AbstractTree<MoleculePlaceholderNode> tree) {
+    public TreeLinkDropBehavior(AbstractTree<MoleculePlaceholderNode> nodeTree,
+                                DataView<MoleculePlaceholder> moleculeDataView) {
         super("drop");
-        this.tree = tree;
+        this.nodeTree = nodeTree;
+        this.moleculeDataView = moleculeDataView;
     }
 
     /**
@@ -38,10 +52,18 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
                 .findParent(SelectableTreeContent.SelectableFolder.class);
         MoleculePlaceholderNode destination = (MoleculePlaceholderNode) folder.getModelObject();
 
-        if (sourceClassName.equals(MoleculePlaceholderNode.class.getSimpleName())) {
+        if (sourceClassName.equals(MoleculePlaceholder.class.getSimpleName())) {
+            MoleculePlaceholder source = new MoleculePlaceholderService().find(sourceId);
+
+            if (addMoleculeToNode(source, destination)) {
+                target.add(nodeTree);
+                target.add(moleculeDataView.getParent());
+            }
+        } else if (sourceClassName.equals(MoleculePlaceholderNode.class.getSimpleName())) {
             MoleculePlaceholderNode source = new MoleculePlaceholderNodeService().find(sourceId);
-            if (moveSourceToDestination(source, destination)) {
-                target.add(tree);
+
+            if (moveNodeToNode(source, destination)) {
+                target.add(nodeTree);
             }
         }
     }
@@ -62,13 +84,30 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
     }
 
     /**
+     * Adds a molecule to a node.
+     *
+     * @param source      a source molecule
+     * @param destination a destination node
+     * @return True if it worked, false otherwise.
+     */
+    private boolean addMoleculeToNode(MoleculePlaceholder source, MoleculePlaceholderNode destination) {
+        if (source.getNode().equals(destination) || destination.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
+            return false;
+        }
+
+        source.setNode(destination);
+        new MoleculePlaceholderService().merge(source);
+        return true;
+    }
+
+    /**
      * Moves a source node to a destination node.
      *
      * @param source      a source node
      * @param destination a destination node
-     * @return True if something has happened, false otherwise.
+     * @return True if it worked, false otherwise.
      */
-    private boolean moveSourceToDestination(MoleculePlaceholderNode source, MoleculePlaceholderNode destination) {
+    private boolean moveNodeToNode(MoleculePlaceholderNode source, MoleculePlaceholderNode destination) {
         MoleculePlaceholderNodeService moleculePlaceholderNodeService = new MoleculePlaceholderNodeService();
         MoleculePlaceholderNode parent = moleculePlaceholderNodeService.getParent(source);
 
