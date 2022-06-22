@@ -140,11 +140,12 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
     public List<MoleculePlaceholderNode> getRoots(ArticlePlaceholder article) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
-        String queryString = "FROM MoleculePlaceholderNode WHERE article = :article AND type = :type";
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
+            String queryString = "FROM MoleculePlaceholderNode WHERE article = :article AND type = :type";
             TypedQuery<MoleculePlaceholderNode> query = getEntityManager().createQuery(queryString,
                     MoleculePlaceholderNode.class);
             List<MoleculePlaceholderNode> resultList = query.setParameter("article", article)
