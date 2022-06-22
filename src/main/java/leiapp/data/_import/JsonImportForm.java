@@ -2,6 +2,8 @@ package leiapp.data._import;
 
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.article.ArticlePlaceholderService;
 import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorName;
 import leiapp.entity.author.AuthorService;
@@ -14,6 +16,8 @@ import leiapp.entity.geography.LangGeoService;
 import leiapp.entity.geography.wikidata.WikidataEntity;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
+import leiapp.entity.molecule.MoleculePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholderService;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.classifier.MoleculeClassifierService;
 import org.apache.commons.fileupload.FileItem;
@@ -31,9 +35,11 @@ import org.apache.wicket.protocol.http.servlet.ServletWebRequest;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.util.lang.Bytes;
 
+import javax.json.*;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
@@ -46,7 +52,7 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, BigData.class, Diaphasia.class,
-            GrammCat.class, LangGeo.class, MoleculeClassifier.class};
+            GrammCat.class, LangGeo.class, MoleculeClassifier.class, MoleculePlaceholder.class};
 
     /**
      * A dropdown choice for entity types.
@@ -132,6 +138,19 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Persists a list of molecule placeholders.
+     *
+     * @param moleculePlaceholders list of molecule placeholders
+     */
+    private void persistsMoleculePlaceholders(List<MoleculePlaceholder> moleculePlaceholders) {
+        MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
+
+        for (MoleculePlaceholder moleculePlaceholder : moleculePlaceholders) {
+            moleculePlaceholderService.persist(moleculePlaceholder);
+        }
+    }
+
+    /**
      * Persists a list of values.
      *
      * @param values     list of values
@@ -165,6 +184,48 @@ public class JsonImportForm extends Form<Void> {
         JavaType type = mapper.getTypeFactory().constructCollectionType(List.class, entityType);
 
         persistValues(mapper.readValue(fileItem.getInputStream(), type), entityType);
+    }
+
+    /**
+     * Imports a file of molecule placeholders.
+     *
+     * @param fileItem file item
+     */
+    protected void importMoleculePlaceholders(FileItem fileItem) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        ArticlePlaceholderService articlePlaceholderService = new ArticlePlaceholderService();
+        JsonReader jsonReader = Json.createReader(fileItem.getInputStream());
+        JsonArray jsonArray = jsonReader.readArray();
+        List<MoleculePlaceholder> moleculePlaceholders = new ArrayList<>();
+
+        for (JsonValue value : jsonArray) {
+            if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
+                JsonObject jsonObject = value.asJsonObject();
+                String articleIdentifier = jsonObject.getString("article");
+                List<ArticlePlaceholder> articlePlaceholders = articlePlaceholderService
+                        .findByIdentifier(articleIdentifier);
+                ArticlePlaceholder articlePlaceholder;
+
+                if (articlePlaceholders.isEmpty()) {
+                    articlePlaceholder = new ArticlePlaceholder();
+
+                    articlePlaceholder.setIdentifier(articleIdentifier);
+                    articlePlaceholderService.persist(articlePlaceholder);
+                } else {
+                    articlePlaceholder = articlePlaceholders.get(0);
+                }
+
+                jsonObject = Json.createObjectBuilder(jsonObject).remove("article").build();
+                MoleculePlaceholder moleculePlaceholder = mapper.readValue(jsonObject.toString(),
+                        MoleculePlaceholder.class);
+
+                moleculePlaceholder.setArticle(articlePlaceholder);
+                moleculePlaceholder.setType(MoleculePlaceholder.Type.NORMAL);
+                moleculePlaceholders.add(moleculePlaceholder);
+            }
+        }
+
+        persistsMoleculePlaceholders(moleculePlaceholders);
     }
 
     /**
@@ -239,7 +300,11 @@ public class JsonImportForm extends Form<Void> {
                     entityType = (Class<?>) entityChoice.getDefaultModelObject();
 
                     if (fileItems != null && fileItems.size() > 0) {
-                        importFile(fileItems.get(0), entityType);
+                        if (entityType.equals(MoleculePlaceholder.class)) {
+                            importMoleculePlaceholders(fileItems.get(0));
+                        } else {
+                            importFile(fileItems.get(0), entityType);
+                        }
                     }
                 }
 
