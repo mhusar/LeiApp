@@ -7,6 +7,7 @@ import leiapp.entity.article.ArticlePlaceholder;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -34,18 +35,13 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String queryString = "FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children c WHERE m = :parent";
+            String queryString = "FROM MoleculePlaceholderNode m JOIN FETCH m.children c WHERE m = :parent";
             parent = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
                     .setParameter("parent", parent).getSingleResult();
-
             List<MoleculePlaceholderNode> children = parent.getChildren();
 
-            if (parent.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
-                children.add(children.size() - 1, node); // add before default node
-            } else {
-                children.add(node);
-            }
-
+            children.add(node);
+            children.sort(new MoleculeNodeComparator());
             entityManager.merge(parent);
             transaction.commit();
         } catch (RuntimeException e) {
@@ -109,7 +105,7 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN m.children c WHERE c.id = :id";
+            String queryString = "SELECT m FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
             List<MoleculePlaceholderNode> parentNodes = entityManager
                     .createQuery(queryString, MoleculePlaceholderNode.class)
                     .setParameter("id", node.getId()).getResultList();
@@ -239,6 +235,63 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
     /**
      * {@inheritDoc}
      */
+    public MoleculePlaceholderNode merge(MoleculePlaceholderNode node) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        if (isTransient(node)) {
+            throw new IllegalArgumentException("Merging a transient entity is not allowed.");
+        }
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            if (isRemoved(entityManager, node)) {
+                throw new IllegalArgumentException("Merging a removed entity is not allowed.");
+            }
+
+            MoleculePlaceholderNode mergedNode = entityManager.merge(node);
+            String queryString = "SELECT m FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
+            List<MoleculePlaceholderNode> parentNodes = entityManager
+                    .createQuery(queryString, MoleculePlaceholderNode.class)
+                    .setParameter("id", mergedNode.getId()).getResultList();
+
+            if (parentNodes.size() > 0) { // sort children of parent node
+                MoleculePlaceholderNode parentNode = parentNodes.get(0);
+                queryString = "FROM MoleculePlaceholderNode m JOIN FETCH m.children c WHERE m.id = :id";
+                parentNode = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
+                        .setParameter("id", parentNode.getId()).getSingleResult();
+                List<MoleculePlaceholderNode> children = parentNode.getChildren();
+                List<MoleculePlaceholderNode> childrenCopy = new ArrayList<>(children);
+
+                childrenCopy.sort(new MoleculeNodeComparator());
+                children.clear();
+                entityManager.merge(parentNode);
+                entityManager.flush();
+                children.addAll(childrenCopy);
+                entityManager.merge(parentNode);
+            }
+
+            transaction.commit();
+            return mergedNode;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, node);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, node);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public void remove(MoleculePlaceholderNode node) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
@@ -255,10 +308,10 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
                 throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
             }
 
-            String queryString = "SELECT m.id FROM MoleculePlaceholderNode m LEFT JOIN m.children c WHERE c.id = :id";
+            String queryString = "SELECT m.id FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
             Integer parentId = entityManager.createQuery(queryString, Integer.class)
                     .setParameter("id", node.getId()).getSingleResult();
-            queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children WHERE m.id = :id";
+            queryString = "SELECT m FROM MoleculePlaceholderNode m JOIN FETCH m.children WHERE m.id = :id";
             MoleculePlaceholderNode joinedParent = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
                     .setParameter("id", parentId).getSingleResult();
 
@@ -292,13 +345,13 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "SELECT m.id FROM MoleculePlaceholderNode m LEFT JOIN m.children c WHERE c.id = :id";
+            String queryString = "SELECT m.id FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
             List<Integer> parentIds = entityManager.createQuery(queryString, Integer.class)
                     .setParameter("id", node.getId()).getResultList();
 
             if (parentIds.size() > 0) {
                 int parentId = parentIds.get(0);
-                queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children WHERE m.id = :id";
+                queryString = "SELECT m FROM MoleculePlaceholderNode m JOIN FETCH m.children WHERE m.id = :id";
                 MoleculePlaceholderNode joinedParent = entityManager
                         .createQuery(queryString, MoleculePlaceholderNode.class)
                         .setParameter("id", parentId).getSingleResult();
