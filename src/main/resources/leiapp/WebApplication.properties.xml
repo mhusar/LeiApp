@@ -157,6 +157,9 @@
     <entry key="LangGeoEditPage.editHeader">Edit language geography entity</entry>
     <entry key="LangGeoIndexPage.create">Create entity</entry>
     <entry key="LangGeoIndexPage.header">Language Geography</entry>
+    <entry key="Molecule.code">Code</entry>
+    <entry key="Molecule.dating">Dating</entry>
+    <entry key="Molecule.definition">Definition</entry>
     <entry key="Molecule.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.description">Description</entry>
@@ -175,7 +178,6 @@
     </entry>
     <entry key="MoleculeClassifierIndexPage.create">Create classifier</entry>
     <entry key="MoleculeClassifierIndexPage.header">Molecule classifiers</entry>
-    <entry key="MoleculePlaceholder.identifier">Identifier</entry>
     <entry key="MoleculePlaceholderDeleteConfirmPanel.message">Are you sure you want to delete the molecule “{0}”?
     </entry>
     <entry key="MoleculePlaceholderDeleteConfirmPanel.title">Delete molecule</entry>

@@ -51,6 +51,24 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * A language geography code.
+     */
+    @Column(name = "code", nullable = false)
+    private String code;
+
+    /**
+     * A dating string.
+     */
+    @Column(name = "dating", nullable = false)
+    private String dating;
+
+    /**
+     * A definition string.
+     */
+    @Column(name = "definition", nullable = false)
+    private String definition;
+
+    /**
      * An identifier string used to identify real molecules.
      */
     @Column(name = "identifier", nullable = false)
@@ -140,6 +158,60 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Returns the language geography code.
+     *
+     * @return A language geography code.
+     */
+    public String getCode() {
+        return code;
+    }
+
+    /**
+     * Sets the language geography code.
+     *
+     * @param code a language geography code
+     */
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    /**
+     * Returns the dating string.
+     *
+     * @return A dating string.
+     */
+    public String getDating() {
+        return dating;
+    }
+
+    /**
+     * Sets the dating string.
+     *
+     * @param dating a dating string
+     */
+    public void setDating(String dating) {
+        this.dating = dating;
+    }
+
+    /**
+     * Returns the definition string.
+     *
+     * @return A definition string.
+     */
+    public String getDefinition() {
+        return definition;
+    }
+
+    /**
+     * Sets the definition string.
+     *
+     * @param definition a definition string
+     */
+    public void setDefinition(String definition) {
+        this.definition = definition;
     }
 
     /**
@@ -252,6 +324,9 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("code=" + code)
+                .add("dating=" + dating)
+                .add("definition=" + definition)
                 .add("identifier='" + identifier + "'")
                 .add("type=" + type)
                 .toString();

@@ -66,8 +66,14 @@ public class MoleculePlaceholderIndexPanel extends Panel {
     private List<IColumn<MoleculePlaceholder, String>> getColumns() {
         List<IColumn<MoleculePlaceholder, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(new ResourceModel("MoleculePlaceholder.identifier"), "identifier",
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
                 "identifier"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
+                "definition"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
+                "code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",
+                "dating"));
         columns.add(new MoleculePlaceholderActionPanelColumn(Model.of("")));
 
         return columns;

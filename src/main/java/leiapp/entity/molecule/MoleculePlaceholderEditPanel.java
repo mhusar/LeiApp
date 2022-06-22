@@ -11,11 +11,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.RequiredTextField;
 import org.apache.wicket.markup.html.form.TextField;
-import org.apache.wicket.validation.IValidatable;
-import org.apache.wicket.validation.IValidator;
-import org.apache.wicket.validation.ValidationError;
-
-import java.util.List;
 
 /**
  * A panel containing a modal window dialog to edit a molecule placeholder.
@@ -49,10 +44,15 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
         TextField<String> identifierTextField = new RequiredTextField<>("identifier");
+        TextField<String> definitionTextField = new RequiredTextField<>("definition");
+        TextField<String> codeTextField = new RequiredTextField<>("code");
+        TextField<String> datingTextField = new RequiredTextField<>("dating");
 
-        identifierTextField.add(new IdentifierValidator(getForm()));
         getForm().add(feedbackPanel);
         getForm().add(identifierTextField);
+        getForm().add(definitionTextField);
+        getForm().add(codeTextField);
+        getForm().add(datingTextField);
     }
 
     /**
@@ -128,48 +128,5 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
     @Override
     protected void onError(AjaxRequestTarget target, Form<?> form) {
         target.add(feedbackPanel);
-    }
-
-    /**
-     * Validates if an molecule identifier is unique per article.
-     */
-    private static class IdentifierValidator implements IValidator<String> {
-        /**
-         * The form of the validated text field.
-         */
-        private final Form<?> form;
-
-        /**
-         * Creates an identifier validator.
-         *
-         * @param form form
-         */
-        public IdentifierValidator(Form<?> form) {
-            this.form = form;
-        }
-
-        /**
-         * Validates value of a form component.
-         *
-         * @param validatable IValidatable instance that is validated
-         */
-        @Override
-        public void validate(IValidatable<String> validatable) {
-            String identifier = validatable.getValue();
-            MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
-            MoleculePlaceholder moleculePlaceholder = (MoleculePlaceholder) form.getDefaultModelObject();
-            List<MoleculePlaceholder> foundMoleculePlaceholders = moleculePlaceholderService
-                    .findByArticleAndIdentifier(moleculePlaceholder.getArticle(), identifier);
-
-            for (MoleculePlaceholder foundMoleculePlaceholder : foundMoleculePlaceholders) {
-                if (foundMoleculePlaceholder != null && !moleculePlaceholder.equals(foundMoleculePlaceholder)) {
-                    ValidationError error = new ValidationError();
-
-                    error.addKey("MoleculePlaceholderEditPanel.identifier-is-non-unique");
-                    validatable.error(error);
-                    break;
-                }
-            }
-        }
     }
 }

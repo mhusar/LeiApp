@@ -84,24 +84,28 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
         MoleculePlaceholderNode defaultNode = new MoleculePlaceholderNode();
         MoleculePlaceholderNode rootNode = new MoleculePlaceholderNode();
 
-        defaultMolecule.setArticle(article);
-        defaultMolecule.setIdentifier("");
-        defaultMolecule.setType(MoleculePlaceholder.Type.DEFAULT);
-
         defaultNode.setArticle(article);
         defaultNode.setType(MoleculePlaceholderNode.Type.DEFAULT);
 
         rootNode.setArticle(article);
         rootNode.setType(MoleculePlaceholderNode.Type.ROOT);
 
+        defaultMolecule.setArticle(article);
+        defaultMolecule.setCode("");
+        defaultMolecule.setDating("");
+        defaultMolecule.setDefinition("");
+        defaultMolecule.setIdentifier("");
+        defaultMolecule.setNode(defaultNode);
+        defaultMolecule.setType(MoleculePlaceholder.Type.DEFAULT);
+
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
             entityManager.persist(article);
-            entityManager.persist(defaultMolecule);
             entityManager.persist(defaultNode);
             rootNode.getChildren().add(defaultNode);
             entityManager.persist(rootNode);
+            entityManager.persist(defaultMolecule);
 
             transaction.commit();
         } catch (RuntimeException e) {
