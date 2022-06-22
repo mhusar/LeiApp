@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * A data provider for molecule placeholders.
  */
-public class MoleculePlaceholderDataProvider extends GenericDataProvider<MoleculePlaceholder> {
+public class MoleculePlaceholderDataProviderForArticles extends GenericDataProvider<MoleculePlaceholder> {
     /**
      * Model of parent article.
      */
@@ -26,7 +26,7 @@ public class MoleculePlaceholderDataProvider extends GenericDataProvider<Molecul
      * @param model            model of parent article
      * @param defaultSortParam default sort param
      */
-    public MoleculePlaceholderDataProvider(IModel<ArticlePlaceholder> model, SortParam<String> defaultSortParam) {
+    public MoleculePlaceholderDataProviderForArticles(IModel<ArticlePlaceholder> model, SortParam<String> defaultSortParam) {
         super(MoleculePlaceholder.class, defaultSortParam);
         this.model = model;
     }

@@ -36,7 +36,7 @@ public class MoleculePlaceholderIndexPanel extends Panel {
     public MoleculePlaceholderIndexPanel(String id, IModel<ArticlePlaceholder> model) {
         super(id);
         this.model = model;
-        MoleculePlaceholderDataProvider dataProvider = new MoleculePlaceholderDataProvider(model,
+        MoleculePlaceholderDataProviderForArticles dataProvider = new MoleculePlaceholderDataProviderForArticles(model,
                 new SortParam<>("identifier", true));
         GenericDataTable<MoleculePlaceholder> dataTable = new GenericDataTable<>("moleculePlaceholderDataTable",
                 getColumns(), dataProvider);
