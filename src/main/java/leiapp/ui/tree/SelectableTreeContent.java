@@ -23,12 +23,12 @@ public class SelectableTreeContent<T> implements Serializable {
     /**
      * A tree provider.
      */
-    private final ITreeProvider<T> provider;
+    protected final ITreeProvider<T> provider;
 
     /**
      * The selected node.
      */
-    private IModel<T> selectedNode;
+    protected IModel<T> selectedNode;
 
     /**
      * Creates a manager for tree content.
@@ -37,7 +37,16 @@ public class SelectableTreeContent<T> implements Serializable {
      */
     public SelectableTreeContent(ITreeProvider<T> provider) {
         this.provider = provider;
-        selectedNode = provider.model(provider.getRoots().next());
+        selectedNode = getDefaultSelected();
+    }
+
+    /**
+     * Returns the model of the default selected node.
+     *
+     * @return A node that should always exist.
+     */
+    public IModel<T> getDefaultSelected() {
+        return provider.model(provider.getRoots().next());
     }
 
     /**
@@ -69,7 +78,7 @@ public class SelectableTreeContent<T> implements Serializable {
             selectedNode.detach();
         }
 
-        selectedNode = provider.model(provider.getRoots().next());
+        selectedNode = getDefaultSelected();
         onSelect(selectedNode, target);
     }
 
