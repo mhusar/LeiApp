@@ -74,9 +74,7 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      * The node a molecule placeholder is attached to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinTable(name="molecule_placeholder__molecule_placeholder_node",
-            joinColumns={@JoinColumn(name="molecule_id")},
-            inverseJoinColumns={@JoinColumn(name="node_id")})
+    @JoinColumn(name = "node_id", nullable = false)
     private MoleculePlaceholderNode node;
 
     /**
