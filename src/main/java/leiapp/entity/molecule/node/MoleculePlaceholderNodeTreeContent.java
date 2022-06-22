@@ -1,5 +1,6 @@
 package leiapp.entity.molecule.node;
 
+import leiapp.entity.molecule.MoleculePlaceholder;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
@@ -10,6 +11,7 @@ import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 
@@ -20,12 +22,31 @@ import java.util.Optional;
  */
 public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<MoleculePlaceholderNode> {
     /**
+     * A data view listing molecules of a node.
+     */
+    private final DataView<MoleculePlaceholder> moleculeDataView;
+
+    /**
      * Creates a manager for tree content.
      *
-     * @param provider a tree provider
+     * @param treeProvider a tree provider
      */
-    public MoleculePlaceholderNodeTreeContent(ITreeProvider<MoleculePlaceholderNode> provider) {
-        super(provider);
+    public MoleculePlaceholderNodeTreeContent(ITreeProvider<MoleculePlaceholderNode> treeProvider,
+                                              DataView<MoleculePlaceholder> moleculeDataView) {
+        super(treeProvider);
+        this.moleculeDataView = moleculeDataView;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public IModel<MoleculePlaceholderNode> getDefaultSelected() {
+        ITreeProvider<MoleculePlaceholderNode> treeProvider = super.provider;
+        MoleculePlaceholderNode rootNode = treeProvider.getRoots().next();
+        MoleculePlaceholderNode firstChildOfRootNode = treeProvider.getChildren(rootNode).next();
+
+        return treeProvider.model(firstChildOfRootNode);
     }
 
     /**
@@ -71,7 +92,7 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
                     @Override
                     protected void onInitialize() {
                         super.onInitialize();
-                        add(new TreeLinkDropBehavior(tree));
+                        add(new TreeLinkDropBehavior(tree, moleculeDataView));
                     }
 
                     @Override

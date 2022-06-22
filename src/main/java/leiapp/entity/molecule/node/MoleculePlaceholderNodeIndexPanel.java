@@ -1,12 +1,20 @@
 package leiapp.entity.molecule.node;
 
 import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholderDataProviderForNodes;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
+import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 
@@ -22,17 +30,22 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     /**
      * An edit panel for molecule placeholder nodes.
      */
-    private MoleculePlaceholderNodeEditPanel editPanel;
+    private final MoleculePlaceholderNodeEditPanel editPanel;
 
     /**
-     * A selectable nested tree for molecule placeholders.
+     * A selectable nested tree for molecule placeholder nodes.
      */
-    private NestedTree<MoleculePlaceholderNode> tree;
+    private final NestedTree<MoleculePlaceholderNode> nodeTree;
 
     /**
      * Manages the selected node of a tree.
      */
-    private SelectableTreeContent<MoleculePlaceholderNode> content;
+    private final SelectableTreeContent<MoleculePlaceholderNode> content;
+
+    /**
+     * A data view for molecules of a node.
+     */
+    private DataView<MoleculePlaceholder> moleculeDataView = null;
 
     /**
      * Creates a molecule placeholder node edit panel.
@@ -43,14 +56,58 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     public MoleculePlaceholderNodeIndexPanel(String id, IModel<ArticlePlaceholder> model) {
         super(id);
         this.model = model;
+        ITreeProvider<MoleculePlaceholderNode> treeProvider = new MoleculePlaceholderNodeTreeProvider(model);
+        WebMarkupContainer moleculeContainer = new WebMarkupContainer("container");
+        content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataView) {
+            @Override
+            public void onSelect(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
+                super.onSelect(selectedNodeModel, target);
+                setButtonState(selectedNodeModel, target);
+
+                MoleculePlaceholderDataProviderForNodes dataProvider = (MoleculePlaceholderDataProviderForNodes) moleculeDataView.getDataProvider();
+                dataProvider.setModel(selectedNodeModel);
+                target.add(moleculeContainer);
+            }
+        };
+        moleculeDataView = new DataView<>("molecules", new MoleculePlaceholderDataProviderForNodes(content.getDefaultSelected(),
+                new SortParam<>("identifier", true))) {
+            @Override
+            protected Item<MoleculePlaceholder> newItem(String id, int index, IModel<MoleculePlaceholder> model) {
+                MoleculePlaceholder modelObject = model.getObject();
+
+                return new Item<>(id, index, model) {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
+                        tag.put("draggable", "true");
+                        tag.put("ondragstart", String.format("event.dataTransfer.setData('text/plain', '%s#%s')",
+                                modelObject.getId(), modelObject.getClass().getSimpleName()));
+                    }
+                };
+            }
+
+            @Override
+            protected void populateItem(Item<MoleculePlaceholder> item) {
+                item.setDefaultModel(new CompoundPropertyModel<>(item.getModel()));
+                item.add(new Label("identifier"));
+                item.add(new Label("definition"));
+                item.add(new Label("code"));
+                item.add(new Label("dating"));
+            }
+        };
+        nodeTree = new MoleculePlaceholderNodeTree("tree", content, treeProvider);
+        editPanel = new MoleculePlaceholderNodeEditPanel(nodeTree, content);
         AjaxLink<Void> createButton = new CreateButton();
         AjaxLink<Void> deleteButton = new DeleteButton();
         AjaxLink<Void> editButton = new EditButton();
 
-        // initial state of the buttons
+        add(nodeTree.setOutputMarkupId(true));
+        add(editPanel);
         add(createButton.setOutputMarkupId(true));
-        add(deleteButton.setEnabled(false).setOutputMarkupId(true));
-        add(editButton.setEnabled(false).setOutputMarkupId(true));
+        add(deleteButton.setOutputMarkupId(true));
+        add(editButton.setOutputMarkupId(true));
+        moleculeContainer.add(moleculeDataView);
+        add(moleculeContainer.setOutputMarkupId(true));
     }
 
     /**
@@ -59,30 +116,36 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     @Override
     protected void onInitialize() {
         super.onInitialize();
+        ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
+        MoleculePlaceholderNode rootNode = treeProvider.getRoots().next();
 
-        ITreeProvider<MoleculePlaceholderNode> treeProvider = new MoleculePlaceholderNodeTreeProvider(model);
-        content = new MoleculePlaceholderNodeTreeContent(treeProvider) {
-            @Override
-            public void onSelect(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
-                super.onSelect(selectedNodeModel, target);
-                setButtonState(selectedNodeModel, target);
-            }
-        };
-        tree = new MoleculePlaceholderNodeTree("tree", content, treeProvider);
-        editPanel = new MoleculePlaceholderNodeEditPanel(tree, content);
-
-        add(tree.setOutputMarkupId(true));
-        add(editPanel);
+        setButtonState(content.getDefaultSelected());
+        nodeTree.expand(rootNode);
     }
 
     /**
      * Changes the state of buttons depending on the selected node.
      *
      * @param selectedNodeModel model of the selected node
-     * @param target target that produces an Ajax response
+     * @param target            target that produces an Ajax response
      */
-    private void setButtonState(IModel<MoleculePlaceholderNode> selectedNodeModel,
-                                AjaxRequestTarget target) {
+    private void setButtonState(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
+        CreateButton createButton = (CreateButton) get("createButton");
+        DeleteButton deleteButton = (DeleteButton) get("deleteButton");
+        EditButton editButton = (EditButton) get("editButton");
+
+        setButtonState(selectedNodeModel);
+        target.add(createButton);
+        target.add(deleteButton);
+        target.add(editButton);
+    }
+
+    /**
+     * Changes the state of buttons depending on the selected node.
+     *
+     * @param selectedNodeModel model of the selected node
+     */
+    private void setButtonState(IModel<MoleculePlaceholderNode> selectedNodeModel) {
         MoleculePlaceholderNode selectedNode = selectedNodeModel.getObject();
         CreateButton createButton = (CreateButton) get("createButton");
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
@@ -102,13 +165,9 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
             editButton.setEnabled(true);
         }
 
-        if (tree.getProvider().hasChildren(selectedNode)) {
+        if (nodeTree.getProvider().hasChildren(selectedNode)) {
             deleteButton.setEnabled(false);
         }
-
-        target.add(createButton);
-        target.add(deleteButton);
-        target.add(editButton);
     }
 
     /**
@@ -158,12 +217,12 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
             IModel<MoleculePlaceholderNode> selectedNodeModel = content.getSelected();
             MoleculePlaceholderNode selectedNode = selectedNodeModel.getObject();
 
-            boolean hasChildren = tree.getProvider().hasChildren(selectedNode);
+            boolean hasChildren = nodeTree.getProvider().hasChildren(selectedNode);
 
             if (!hasChildren) {
                 content.resetSelected(target);
                 new MoleculePlaceholderNodeService().remove(selectedNode);
-                target.add(tree);
+                target.add(nodeTree);
             }
         }
     }
