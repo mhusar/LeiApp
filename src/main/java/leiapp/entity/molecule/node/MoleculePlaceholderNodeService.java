@@ -35,7 +35,7 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String queryString = "FROM MoleculePlaceholderNode m JOIN FETCH m.children c WHERE m = :parent";
+            String queryString = "FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children c WHERE m = :parent";
             parent = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
                     .setParameter("parent", parent).getSingleResult();
             List<MoleculePlaceholderNode> children = parent.getChildren();
@@ -260,7 +260,7 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
 
             if (parentNodes.size() > 0) { // sort children of parent node
                 MoleculePlaceholderNode parentNode = parentNodes.get(0);
-                queryString = "FROM MoleculePlaceholderNode m JOIN FETCH m.children c WHERE m.id = :id";
+                queryString = "FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children c WHERE m.id = :id";
                 parentNode = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
                         .setParameter("id", parentNode.getId()).getSingleResult();
                 List<MoleculePlaceholderNode> children = parentNode.getChildren();
@@ -312,7 +312,7 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
             String queryString = "SELECT m.id FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
             Integer parentId = entityManager.createQuery(queryString, Integer.class)
                     .setParameter("id", node.getId()).getSingleResult();
-            queryString = "SELECT m FROM MoleculePlaceholderNode m JOIN FETCH m.children WHERE m.id = :id";
+            queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children WHERE m.id = :id";
             MoleculePlaceholderNode joinedParent = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
                     .setParameter("id", parentId).getSingleResult();
 
@@ -352,7 +352,7 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
 
             if (parentIds.size() > 0) {
                 int parentId = parentIds.get(0);
-                queryString = "SELECT m FROM MoleculePlaceholderNode m JOIN FETCH m.children WHERE m.id = :id";
+                queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children WHERE m.id = :id";
                 MoleculePlaceholderNode joinedParent = entityManager
                         .createQuery(queryString, MoleculePlaceholderNode.class)
                         .setParameter("id", parentId).getSingleResult();
