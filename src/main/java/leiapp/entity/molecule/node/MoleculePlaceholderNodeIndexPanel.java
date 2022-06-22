@@ -84,18 +84,29 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     private void setButtonState(IModel<MoleculePlaceholderNode> selectedNodeModel,
                                 AjaxRequestTarget target) {
         MoleculePlaceholderNode selectedNode = selectedNodeModel.getObject();
+        CreateButton createButton = (CreateButton) get("createButton");
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
         EditButton editButton = (EditButton) get("editButton");
 
-        if (selectedNode.getType().equals(MoleculePlaceholderNode.Type.DEFAULT)
-            || selectedNode.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
+        if (selectedNode.getType().equals(MoleculePlaceholderNode.Type.DEFAULT)) {
+            createButton.setEnabled(false);
+            deleteButton.setEnabled(false);
+            editButton.setEnabled(false);
+        } else if (selectedNode.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
+            createButton.setEnabled(true);
             deleteButton.setEnabled(false);
             editButton.setEnabled(false);
         } else {
+            createButton.setEnabled(true);
             deleteButton.setEnabled(true);
             editButton.setEnabled(true);
         }
 
+        if (tree.getProvider().hasChildren(selectedNode)) {
+            deleteButton.setEnabled(false);
+        }
+
+        target.add(createButton);
         target.add(deleteButton);
         target.add(editButton);
     }
