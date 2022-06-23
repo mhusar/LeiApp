@@ -47,10 +47,17 @@ public class MoleculePlaceholderDataProviderForNodes extends GenericDataProvider
     protected List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<MoleculePlaceholder> root,
                                    Map<String, Join<?, ?>> joins) {
         List<Order> orderList = new ArrayList<>();
+        boolean isAscending = getSort().isAscending();
 
-        orderList.add(criteriaBuilder.asc(root.get("identifier")));
-        orderList.add(criteriaBuilder.asc(root.get("code")));
-        orderList.add(criteriaBuilder.asc(root.get("dating")));
+        if (isAscending) {
+            orderList.add(criteriaBuilder.asc(root.get("identifier")));
+            orderList.add(criteriaBuilder.asc(root.get("code")));
+            orderList.add(criteriaBuilder.asc(root.get("dating")));
+        } else {
+            orderList.add(criteriaBuilder.desc(root.get("identifier")));
+            orderList.add(criteriaBuilder.desc(root.get("code")));
+            orderList.add(criteriaBuilder.desc(root.get("dating")));
+        }
 
         return orderList;
     }
