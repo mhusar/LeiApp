@@ -51,12 +51,26 @@
 
 .table.selectable {
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .table .checkbox-invisible {
     position: absolute;
     transform: scale: 0;
     visibility: hidden !important;
+}
+
+.table column-nowrap {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table .column-500 {
+    max-width: 500px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .wicket_orderNone {
