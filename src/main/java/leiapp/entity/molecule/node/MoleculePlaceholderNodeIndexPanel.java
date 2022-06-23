@@ -3,7 +3,9 @@ package leiapp.entity.molecule.node;
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.entity.molecule.MoleculePlaceholder;
 import leiapp.entity.molecule.MoleculePlaceholderDataProviderForNodes;
+import leiapp.entity.molecule.MoleculePlaceholderDataView;
 import leiapp.ui.tree.SelectableTreeContent;
+import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
@@ -11,9 +13,7 @@ import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
-import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
@@ -63,33 +63,9 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         IModel<MoleculePlaceholderNode> firstChildOfRootNodeModel = treeProvider
                 .model(treeProvider.getChildren(rootNode).next());
 
-        moleculeDataView = new DataView<>("molecules",
+        moleculeDataView = new MoleculePlaceholderDataView("molecules",
                 new MoleculePlaceholderDataProviderForNodes(firstChildOfRootNodeModel,
-                        new SortParam<>("identifier", true))) {
-            @Override
-            protected Item<MoleculePlaceholder> newItem(String id, int index, IModel<MoleculePlaceholder> model) {
-                MoleculePlaceholder modelObject = model.getObject();
-
-                return new Item<>(id, index, model) {
-                    @Override
-                    protected void onComponentTag(ComponentTag tag) {
-                        super.onComponentTag(tag);
-                        tag.put("draggable", "true");
-                        tag.put("ondragstart", String.format("event.dataTransfer.setData('text/plain', '%s#%s')",
-                                modelObject.getId(), modelObject.getClass().getSimpleName()));
-                    }
-                };
-            }
-
-            @Override
-            protected void populateItem(Item<MoleculePlaceholder> item) {
-                item.setDefaultModel(new CompoundPropertyModel<>(item.getModel()));
-                item.add(new Label("identifier"));
-                item.add(new Label("definition"));
-                item.add(new Label("code"));
-                item.add(new Label("dating"));
-            }
-        };
+                        new SortParam<>("identifier", true)));
         content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataView) {
             @Override
             public void onSelect(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
