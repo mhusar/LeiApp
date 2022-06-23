@@ -7,8 +7,11 @@ import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
+import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.request.Request;
+
+import java.util.Iterator;
 
 /**
  * Adds a behavior to tree links to be able to react to drop events.
@@ -46,6 +49,48 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
     protected void onEvent(AjaxRequestTarget target) {
         Request request = getComponent().getRequest();
         String data = request.getRequestParameters().getParameterValue("data").toString();
+
+        if (data.contains("#")) {
+            onSourceDestinationEvent(target, data);
+        } else if (data.equals("molecules")) {
+            onMoleculeMoveEvent(target);
+        }
+    }
+
+    /**
+     * Called when multiple modules are dragged with a drag handle to a destination.
+     *
+     * @param target target that produces an Ajax response
+     */
+    protected void onMoleculeMoveEvent(AjaxRequestTarget target) {
+        SelectableTreeContent<?>.SelectableFolder folder = getComponent()
+                .findParent(SelectableTreeContent.SelectableFolder.class);
+        MoleculePlaceholderNode destination = (MoleculePlaceholderNode) folder.getModelObject();
+        MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
+        Iterator<Item<MoleculePlaceholder>> itemIterator = moleculeDataView.getItems();
+
+        while (itemIterator.hasNext()) {
+            Item<MoleculePlaceholder> item = itemIterator.next();
+            MoleculePlaceholder molecule = item.getModelObject();
+
+            if (molecule.getSelected()) {
+                molecule.setNode(destination);
+                molecule.setSelected(false);
+                moleculePlaceholderService.merge(molecule);
+            }
+        }
+
+        target.add(nodeTree);
+        target.add(moleculeDataView.getParent());
+    }
+
+    /**
+     * Called when something is dragged from a source to a destination.
+     *
+     * @param target target that produces an Ajax response
+     * @param data   data of the drop event
+     */
+    protected void onSourceDestinationEvent(AjaxRequestTarget target, String data) {
         Integer sourceId = Integer.valueOf(data.split("#")[0]);
         String sourceClassName = data.split("#")[1];
         SelectableTreeContent<?>.SelectableFolder folder = getComponent()

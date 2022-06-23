@@ -89,6 +89,7 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         add(createButton.setOutputMarkupId(true));
         add(deleteButton.setOutputMarkupId(true));
         add(editButton.setOutputMarkupId(true));
+        add(new MoleculeMoveDragHandle());
         moleculeContainer.add(moleculeDataView);
         add(moleculeContainer.setOutputMarkupId(true));
     }
@@ -229,6 +230,30 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         @Override
         public void onClick(AjaxRequestTarget target) {
             editPanel.show(target, new CompoundPropertyModel<>(content.getSelected()));
+        }
+    }
+
+    /**
+     * A drag handle which moves molecules to nodes.
+     */
+    private static class MoleculeMoveDragHandle extends MarkupContainer {
+        /**
+         * Creates a drag handle.
+         */
+        public MoleculeMoveDragHandle() {
+            super("moleculeMoveDragHandle");
+        }
+
+        /**
+         * Called on component tag.
+         *
+         * @param tag component tag
+         */
+        @Override
+        protected void onComponentTag(ComponentTag tag) {
+            super.onComponentTag(tag);
+            tag.put("draggable", "true");
+            tag.put("ondragstart", "event.dataTransfer.setData('text/plain', 'molecules')");
         }
     }
 }
