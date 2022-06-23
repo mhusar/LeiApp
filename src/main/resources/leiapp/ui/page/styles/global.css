@@ -6,11 +6,6 @@
     white-space: nowrap;
 }
 
-table .column-empty {
-    padding: 0;
-    padding-right: 0;
-}
-
 .container {
     max-width: 1620px;
 }
@@ -52,6 +47,16 @@ table .column-empty {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.table.selectable {
+    cursor: pointer;
+}
+
+.table .checkbox-invisible {
+    position: absolute;
+    transform: scale: 0;
+    visibility: hidden !important;
 }
 
 .wicket_orderNone {
