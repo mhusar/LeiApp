@@ -18,6 +18,8 @@ import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 
+import java.util.Iterator;
+
 /**
  * A panel used to edit molecule placeholder nodes.
  */
@@ -84,6 +86,8 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         AjaxLink<Void> deleteButton = new DeleteButton();
         AjaxLink<Void> editButton = new EditButton();
 
+        add(new ExpandAllLink());
+        add(new CollapseAllLink());
         add(nodeTree.setOutputMarkupId(true));
         add(editPanel);
         add(createButton.setOutputMarkupId(true));
@@ -230,6 +234,104 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         @Override
         public void onClick(AjaxRequestTarget target) {
             editPanel.show(target, new CompoundPropertyModel<>(content.getSelected()));
+        }
+    }
+
+    /**
+     * A link which collapses all nodes of the nested tree.
+     */
+    private class CollapseAllLink extends AjaxLink<Void> {
+        /**
+         * Creates a link.
+         */
+        public CollapseAllLink() {
+            super("collapseAllLink");
+        }
+
+        /**
+         * Called on link click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
+            Iterator<? extends MoleculePlaceholderNode> rootIterator = treeProvider.getRoots();
+
+            while (rootIterator.hasNext()) {
+                MoleculePlaceholderNode rootNode = rootIterator.next();
+
+                nodeTree.collapse(rootNode);
+                collapseChildren(rootNode);
+            }
+        }
+
+        /**
+         * Collapses children of a node recursively.
+         *
+         * @param node a node
+         */
+        private void collapseChildren(MoleculePlaceholderNode node) {
+            ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
+
+            if (treeProvider.hasChildren(node)) {
+                Iterator<? extends MoleculePlaceholderNode> childIterator = treeProvider.getChildren(node);
+
+                while (childIterator.hasNext()) {
+                    MoleculePlaceholderNode child = childIterator.next();
+                    nodeTree.collapse(child);
+                    collapseChildren(child);
+                }
+            }
+        }
+    }
+
+    /**
+     * A link which expands all nodes of the nested tree.
+     */
+    private class ExpandAllLink extends AjaxLink<Void> {
+        /**
+         * Creates a link.
+         */
+        public ExpandAllLink() {
+            super("expandAllLink");
+        }
+
+        /**
+         * Called on link click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
+            Iterator<? extends MoleculePlaceholderNode> rootIterator = treeProvider.getRoots();
+
+            while (rootIterator.hasNext()) {
+                MoleculePlaceholderNode rootNode = rootIterator.next();
+
+                nodeTree.expand(rootNode);
+                expandChildren(rootNode);
+            }
+        }
+
+        /**
+         * Expand children of a node recursively.
+         *
+         * @param node a node
+         */
+        private void expandChildren(MoleculePlaceholderNode node) {
+            ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
+
+            if (treeProvider.hasChildren(node)) {
+                Iterator<? extends MoleculePlaceholderNode> childIterator = treeProvider.getChildren(node);
+
+                while (childIterator.hasNext()) {
+                    MoleculePlaceholderNode child = childIterator.next();
+                    nodeTree.expand(child);
+                    expandChildren(child);
+                }
+            }
         }
     }
 

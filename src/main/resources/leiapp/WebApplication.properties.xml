@@ -193,8 +193,10 @@
     <entry key="MoleculePlaceholderNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an
         identifier.
     </entry>
+    <entry key="MoleculePlaceholderNodeIndexPanel.collapseAll">Collapse all</entry>
     <entry key="MoleculePlaceholderNodeIndexPanel.create">Create molecule node</entry>
     <entry key="MoleculePlaceholderNodeIndexPanel.edit">Edit molecule node</entry>
+    <entry key="MoleculePlaceholderNodeIndexPanel.expandAll">Expand all</entry>
     <entry key="MoleculePlaceholderNodeTab.title">Structure</entry>
     <entry key="MoleculePlaceholderTab.title">Molecules</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
