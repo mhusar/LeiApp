@@ -38,6 +38,11 @@
     margin-top: 0;
 }
 
+.tab-panel {
+    overflow: hidden;
+    overflow-y: scroll;
+}
+
 .table td {
     outline: none !important;
     user-select: none; // prevent td to be selected
@@ -81,8 +86,8 @@ table td * {
     white-space: nowrap;
 }
 
-.table .column-500 {
-    max-width: 500px;
+.table .column-400 {
+    max-width: 400px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

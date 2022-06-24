@@ -17,3 +17,14 @@ jQuery(document).on("click", ".text-copy-icon", function() {
         changeIcon(element, "bi-x text-danger");
     });
 });
+
+jQuery(document).ready(function() {
+    let tabPanel = jQuery('.tab-panel');
+
+    if (tabPanel.length) {
+        let maxHeight = (window.innerHeight - tabPanel.offset().top) + "px";
+        let style = jQuery(`<style>.tab-panel { max-height: ${maxHeight} }</style>`);
+
+        jQuery("html > head").append(style);
+    }
+});

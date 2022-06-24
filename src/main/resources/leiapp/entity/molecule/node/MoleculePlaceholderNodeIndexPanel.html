@@ -10,34 +10,40 @@
   <div wicket:id="moleculePlaceholderNodeEditPanel"></div>
   <div class="row">
     <div class="col-5">
-      <div class="row mb-2">
-        <div class="col">
-          <a wicket:id="expandAllLink" class="me-2">
-            <small><wicket:message key="MoleculePlaceholderNodeIndexPanel.expandAll"/></small>
-          </a>
-          <a wicket:id="collapseAllLink">
-            <small><wicket:message key="MoleculePlaceholderNodeIndexPanel.collapseAll"/></small>
-          </a>
+      <div class="sticky-top">
+        <div class="row mb-2">
+          <div class="col">
+            <a wicket:id="expandAllLink" class="me-2">
+              <small>
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.expandAll"/>
+              </small>
+            </a>
+            <a wicket:id="collapseAllLink">
+              <small>
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.collapseAll"/>
+              </small>
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="row mb-3">
-        <div class="col">
-          <div wicket:id="tree"></div>
+        <div class="row mb-3">
+          <div class="col">
+            <div wicket:id="tree"></div>
+          </div>
         </div>
-      </div>
-      <div class="row mb-3">
-        <div class="col">
-          <div class="btn-group">
-            <button wicket:id="createButton" class="btn btn-secondary">
-              <wicket:message key="MoleculePlaceholderNodeIndexPanel.create"/>
-            </button>
-            <button wicket:id="editButton" class="btn btn-secondary">
-              <wicket:message key="MoleculePlaceholderNodeIndexPanel.edit"/>
+        <div class="row mb-3">
+          <div class="col">
+            <div class="btn-group">
+              <button wicket:id="createButton" class="btn btn-secondary">
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.create"/>
+              </button>
+              <button wicket:id="editButton" class="btn btn-secondary">
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.edit"/>
+              </button>
+            </div>
+            <button wicket:id="deleteButton" class="btn btn-danger">
+              <wicket:message key="Action.delete"/>
             </button>
           </div>
-          <button wicket:id="deleteButton" class="btn btn-danger">
-            <wicket:message key="Action.delete"/>
-          </button>
         </div>
       </div>
     </div>
@@ -50,13 +56,16 @@
         </div>
       </div>
       <div class="row mb-3">
-        <div class="col" style="max-height: 900px; overflow: hidden; overflow-y: scroll;">
-          <table wicket:id="container" class="table table-hover table-striped selectable">
+        <div class="col">
+          <table wicket:id="container" class="table table-hover table-striped table-sm selectable">
             <thead>
             <tr>
               <th></th>
               <th>
                 <wicket:message key="Molecule.identifier"/>
+              </th>
+              <th>
+                <wicket:message key="Molecule.grammCat"/>
               </th>
               <th>
                 <wicket:message key="Molecule.definition"/>
@@ -78,7 +87,8 @@
                 <input type="checkbox" wicket:id="selected" class="checkbox-invisible"/>
               </td>
               <td class="column-nowrap"><span wicket:id="identifier"></span></td>
-              <td class="column-500"><span wicket:id="definition"></span></td>
+              <td class="column-nowrap"><span wicket:id="grammCat"></span></td>
+              <td class="column-400"><span wicket:id="definition"></span></td>
               <td class="column-nowrap"><span wicket:id="code"></span></td>
               <td class="column-nowrap"><span wicket:id="dating"></span></td>
             </tr>
