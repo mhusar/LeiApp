@@ -10,6 +10,7 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.RequiredTextField;
+import org.apache.wicket.markup.html.form.TextArea;
 import org.apache.wicket.markup.html.form.TextField;
 
 /**
@@ -44,15 +45,17 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
         TextField<String> identifierTextField = new RequiredTextField<>("identifier");
-        TextField<String> definitionTextField = new RequiredTextField<>("definition");
+        TextField<String> grammCatTextField = new RequiredTextField<>("grammCat");
+        TextArea<String> definitionTextarea = new TextArea<>("definition");
         TextField<String> codeTextField = new RequiredTextField<>("code");
         TextField<String> datingTextField = new RequiredTextField<>("dating");
 
         getForm().add(feedbackPanel);
         getForm().add(identifierTextField);
-        getForm().add(definitionTextField);
+        getForm().add(definitionTextarea.setRequired(true));
         getForm().add(codeTextField);
         getForm().add(datingTextField);
+        getForm().add(grammCatTextField);
     }
 
     /**

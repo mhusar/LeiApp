@@ -68,6 +68,7 @@ public class MoleculePlaceholderDataView extends DataView<MoleculePlaceholder> {
     protected void populateItem(Item<MoleculePlaceholder> item) {
         item.setDefaultModel(new CompoundPropertyModel<>(item.getModel()));
         item.add(new Label("identifier"));
+        item.add(new Label("grammCat"));
         item.add(new Label("definition"));
         item.add(new Label("code"));
         item.add(new Label("dating"));

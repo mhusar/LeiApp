@@ -69,6 +69,12 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     private String definition;
 
     /**
+     * A grammatical category.
+     */
+    @Column(name = "gramm_cat", nullable = false)
+    private String grammCat;
+
+    /**
      * An identifier string used to identify real molecules.
      */
     @Column(name = "identifier", nullable = false)
@@ -221,6 +227,24 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the grammatical category string.
+     *
+     * @return A string.
+     */
+    public String getGrammCat() {
+        return grammCat;
+    }
+
+    /**
+     * Sets the grammatical category string.
+     *
+     * @param grammCat a grammatical category string
+     */
+    public void setGrammCat(String grammCat) {
+        this.grammCat = grammCat;
+    }
+
+    /**
      * Returns the identifier string used to identify real molecules.
      *
      * @return Identifier string.
@@ -351,6 +375,7 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
                 .add("code=" + code)
                 .add("dating=" + dating)
                 .add("definition=" + definition)
+                .add("grammCat=" + grammCat)
                 .add("identifier='" + identifier + "'")
                 .add("type=" + type)
                 .toString();

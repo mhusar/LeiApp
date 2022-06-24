@@ -68,6 +68,8 @@ public class MoleculePlaceholderIndexPanel extends Panel {
 
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
                 "identifier"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.grammCat"), "grammCat",
+                "grammCat"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
                 "definition"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
