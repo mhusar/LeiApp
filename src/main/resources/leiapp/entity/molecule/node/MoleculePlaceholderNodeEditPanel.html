@@ -7,21 +7,35 @@
 <body>
 <wicket:extend>
   <div wicket:id="feedbackPanel"></div>
-  <div class="row mb-3">
+  <div class="row">
     <div class="col">
-      <label for="moleculeClassifierChoice" class="form-label">
-        <wicket:message key="MoleculeNode.classifier"/>
-      </label>
-      <select wicket:id="moleculeClassifierChoice" id="moleculeClassifierChoice" class="form-select"
-              autofocus="autofocus"></select>
+      <div class="row mb-3">
+        <div class="col">
+          <label for="numbering" class="form-label">
+            <wicket:message key="MoleculeNode.numbering"/>
+          </label>
+          <input type="text" wicket:id="numbering" id="numbering" class="form-control" maxlength="100"/>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="row mb-3">
     <div class="col">
-      <label for="differentiator" class="form-label">
-        <wicket:message key="MoleculeNode.differentiator"/>
-      </label>
-      <input type="text" wicket:id="differentiator" id="differentiator" class="form-control" maxlength="100"/>
+      <div class="row mb-3">
+        <div class="col">
+          <label for="moleculeClassifierChoice" class="form-label">
+            <wicket:message key="MoleculeNode.classifier"/>
+          </label>
+          <select wicket:id="moleculeClassifierChoice" id="moleculeClassifierChoice" class="form-select"
+                  autofocus="autofocus"></select>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col">
+          <label for="differentiator" class="form-label">
+            <wicket:message key="MoleculeNode.differentiator"/>
+          </label>
+          <input type="text" wicket:id="differentiator" id="differentiator" class="form-control" maxlength="100"/>
+        </div>
+      </div>
     </div>
   </div>
 </wicket:extend>

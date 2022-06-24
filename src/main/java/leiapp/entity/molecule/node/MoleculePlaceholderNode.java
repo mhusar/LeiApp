@@ -63,6 +63,12 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     private String differentiator;
 
     /**
+     * For numbering nodes which don’t have a classifier.
+     */
+    @Column(name = "numbering")
+    private String numbering;
+
+    /**
      * Type of node.
      */
     @Enumerated(EnumType.STRING)
@@ -196,6 +202,24 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
     }
 
     /**
+     * Returns the numbering of a node.
+     *
+     * @return A string or null.
+     */
+    public String getNumbering() {
+        return numbering;
+    }
+
+    /**
+     * Sets the numbering of a node.
+     *
+     * @param numbering node numbering
+     */
+    public void setNumbering(String numbering) {
+        this.numbering = numbering;
+    }
+
+    /**
      * Returns the node type.
      *
      * @return A node type.
@@ -289,6 +313,7 @@ public class MoleculePlaceholderNode extends DatedEntity implements Serializable
                 .add("version=" + version)
                 .add("classifier=" + classifier)
                 .add("differentiator='" + differentiator + "'")
+                .add("numbering='" + numbering + "'")
                 .add("type=" + type)
                 .toString();
     }

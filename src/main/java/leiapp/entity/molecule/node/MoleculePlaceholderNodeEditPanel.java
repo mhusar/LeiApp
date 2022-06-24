@@ -11,9 +11,11 @@ import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.PropertyModel;
+import org.apache.wicket.validation.ValidationError;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +43,7 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
     /**
      * Creates a panel.
      *
-     * @param tree nested tree that is refreshed
+     * @param tree    nested tree that is refreshed
      * @param content tree content helper
      */
     public MoleculePlaceholderNodeEditPanel(NestedTree<MoleculePlaceholderNode> tree,
@@ -52,10 +54,13 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
         feedbackPanel = new FeedbackPanel();
         DropDownChoice<MoleculeClassifier> classifierChoice = MoleculeClassifierChoiceBuilder.build(null);
         TextField<String> differentiatorTextField = new TextField<>("differentiator");
+        TextField<String> numberingTextField = new TextField<>("numbering");
 
         getForm().add(feedbackPanel);
+        getForm().add(numberingTextField);
         getForm().add(classifierChoice);
         getForm().add(differentiatorTextField);
+        getForm().add(new NumberingClassifierValidator(numberingTextField, classifierChoice));
     }
 
     /**
@@ -181,6 +186,52 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
          */
         public static DropDownChoice<MoleculeClassifier> build(IModel<MoleculeClassifier> model) {
             return new DropDownChoice<>("moleculeClassifierChoice", model, getChoices(), getRenderer());
+        }
+    }
+
+    /**
+     * Validates that a node has either numbering or a classifier.
+     */
+    private static class NumberingClassifierValidator extends AbstractFormValidator {
+        private final FormComponent<?>[] components;
+
+        /**
+         * Creates a validator for text fields
+         *
+         * @param numberingTextField numbering field
+         * @param classifierChoice   classifier choice
+         */
+        public NumberingClassifierValidator(TextField<String> numberingTextField,
+                                            DropDownChoice<MoleculeClassifier> classifierChoice) {
+            components = new FormComponent<?>[]{numberingTextField, classifierChoice};
+        }
+
+        /**
+         * Returns an array of dependent form components.
+         *
+         * @return Form components.
+         */
+        @Override
+        public FormComponent<?>[] getDependentFormComponents() {
+            return components;
+        }
+
+        /**
+         * Validates the form.
+         *
+         * @param form a form
+         */
+        @Override
+        public void validate(Form<?> form) {
+            final FormComponent<?> formComponent0 = components[0];
+            final FormComponent<?> formComponent1 = components[1];
+
+            if (formComponent0.getInput().equals("") && formComponent1.getInput().equals("")) {
+                ValidationError error = new ValidationError();
+
+                error.addKey("MoleculePlaceholderNodeEditPanel.numberingOrIdentifierRequired");
+                formComponent0.error(error);
+            }
         }
     }
 }

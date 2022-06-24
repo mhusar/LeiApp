@@ -69,18 +69,23 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
                 MoleculePlaceholderNode modelObject = model.getObject();
                 MoleculeClassifier classifier = modelObject.getClassifier();
                 String differentiator = modelObject.getDifferentiator();
-                String labelString;
+                String numbering = modelObject.getNumbering();
+                String labelString = "";
 
                 if (modelObject.getType().equals(MoleculePlaceholderNode.Type.DEFAULT)) {
                     labelString = "[?]";
                 } else if (modelObject.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
                     labelString = "[ROOT]";
-                } else if (differentiator != null) {
-                    labelString = String.format("<b>%d.</b> %s: <b>%s</b>", classifier.getIdentifier(),
-                            classifier.getShortDescription(), differentiator);
                 } else {
-                    labelString = String.format("<b>%d.</b> %s", classifier.getIdentifier(),
-                            classifier.getShortDescription());
+                    if (numbering != null) {
+                        labelString = String.format("<b>%s</b>", numbering);
+                    } else if (classifier != null && differentiator != null) {
+                        labelString = String.format("<b>%d.</b> %s: <b>%s</b>", classifier.getIdentifier(),
+                                classifier.getShortDescription(), differentiator);
+                    } else if (classifier != null) {
+                        labelString = String.format("<b>%d.</b> %s", classifier.getIdentifier(),
+                                classifier.getShortDescription());
+                    }
                 }
 
                 return new Label(id, Model.of(labelString)).setEscapeModelStrings(false);

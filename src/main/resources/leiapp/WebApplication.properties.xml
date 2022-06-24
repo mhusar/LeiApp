@@ -187,8 +187,12 @@
     <entry key="MoleculePlaceholderIndexPanel.create">Create molecule</entry>
     <entry key="MoleculeNode.classifier">Classifier</entry>
     <entry key="MoleculeNode.differentiator">Differentiator</entry>
+    <entry key="MoleculeNode.numbering">Numbering</entry>
     <entry key="MoleculePlaceholderNodeEditPanel.createTitle">Create molecule node</entry>
     <entry key="MoleculePlaceholderNodeEditPanel.editTitle">Edit molecule node</entry>
+    <entry key="MoleculePlaceholderNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an
+        identifier.
+    </entry>
     <entry key="MoleculePlaceholderNodeIndexPanel.create">Create molecule node</entry>
     <entry key="MoleculePlaceholderNodeIndexPanel.edit">Edit molecule node</entry>
     <entry key="MoleculePlaceholderNodeTab.title">Structure</entry>
