@@ -226,7 +226,8 @@ public class MoleculePlaceholderNodeEditPanel extends ModalFormPanel<MoleculePla
             final FormComponent<?> formComponent0 = components[0];
             final FormComponent<?> formComponent1 = components[1];
 
-            if (formComponent0.getInput().equals("") && formComponent1.getInput().equals("")) {
+            if (formComponent0.getInput().isEmpty() && formComponent1.getInput().isEmpty()
+                    || !formComponent0.getInput().isEmpty() && !formComponent1.getInput().isEmpty()) {
                 ValidationError error = new ValidationError();
 
                 error.addKey("MoleculePlaceholderNodeEditPanel.numberingOrIdentifierRequired");

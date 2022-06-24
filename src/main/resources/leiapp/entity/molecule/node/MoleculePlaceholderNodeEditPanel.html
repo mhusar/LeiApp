@@ -24,8 +24,14 @@
           <label for="moleculeClassifierChoice" class="form-label">
             <wicket:message key="MoleculeNode.classifier"/>
           </label>
-          <select wicket:id="moleculeClassifierChoice" id="moleculeClassifierChoice" class="form-select"
-                  autofocus="autofocus"></select>
+          <div class="input-group">
+            <select wicket:id="moleculeClassifierChoice" id="moleculeClassifierChoice" class="form-select"
+                    autofocus="autofocus"></select>
+            <button class="btn btn-outline-secondary" type="button"
+                    onclick="jQuery('#moleculeClassifierChoice option').prop('selected', false)">
+              <i class="bi-x-lg"></i>
+            </button>
+          </div>
         </div>
       </div>
       <div class="row mb-3">
