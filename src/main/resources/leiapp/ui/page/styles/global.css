@@ -15,6 +15,12 @@
     padding-left: 0;
 }
 
+.fill-height {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
 .filter-panel input:not(:focus):not(:placeholder-shown) {
     color: #212529;
     background-color: #fff;
@@ -30,6 +36,15 @@
 .pagination {
     margin-bottom: 0;
     margin-top: 0;
+}
+
+.table td {
+    outline: none !important;
+    user-select: none; // prevent td to be selected
+}
+
+table td * {
+    user-select: text; // make text in label selectable
 }
 
 .table > thead > tr > th {
