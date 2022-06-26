@@ -94,6 +94,7 @@ public class ArticlePlaceholderService extends GenericService<ArticlePlaceholder
         defaultMolecule.setCode("");
         defaultMolecule.setDating("");
         defaultMolecule.setDefinition("");
+        defaultMolecule.setGrammCat("");
         defaultMolecule.setIdentifier("");
         defaultMolecule.setNode(defaultNode);
         defaultMolecule.setType(MoleculePlaceholder.Type.DEFAULT);
