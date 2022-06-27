@@ -3,6 +3,7 @@ package leiapp.entity.molecule.node;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholder;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -309,7 +310,21 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
                 throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
             }
 
-            String queryString = "SELECT m.id FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
+            // fetch molecules
+            String queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.moleculePlaceholders "
+                    + "WHERE m.id = :id";
+            MoleculePlaceholderNode joinedNode = entityManager.createQuery(queryString, MoleculePlaceholderNode.class)
+                    .setParameter("id", node.getId()).getSingleResult();
+
+            // find default node
+            queryString = "FROM MoleculePlaceholderNode WHERE article = :article AND type = :type";
+            TypedQuery<MoleculePlaceholderNode> query = getEntityManager().createQuery(queryString,
+                    MoleculePlaceholderNode.class);
+            MoleculePlaceholderNode defaultNode = query.setParameter("article", node.getArticle())
+                    .setParameter("type", MoleculePlaceholderNode.Type.DEFAULT).getSingleResult();
+
+            //  get parent and fetch child nodes
+            queryString = "SELECT m.id FROM MoleculePlaceholderNode m INNER JOIN m.children c WHERE c.id = :id";
             Integer parentId = entityManager.createQuery(queryString, Integer.class)
                     .setParameter("id", node.getId()).getSingleResult();
             queryString = "SELECT m FROM MoleculePlaceholderNode m LEFT JOIN FETCH m.children WHERE m.id = :id";
@@ -318,6 +333,12 @@ public class MoleculePlaceholderNodeService extends GenericService<MoleculePlace
 
             joinedParent.getChildren().remove(node);
             entityManager.merge(joinedParent);
+
+            for (MoleculePlaceholder molecule : joinedNode.getMoleculePlaceholders()) {
+                molecule.setNode(defaultNode);
+                entityManager.merge(molecule);
+            }
+
             entityManager.remove(entityManager.contains(node) ? node : entityManager.merge(node));
             transaction.commit();
         } catch (RuntimeException e) {
