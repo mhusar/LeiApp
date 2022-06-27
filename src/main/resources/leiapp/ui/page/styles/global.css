@@ -46,7 +46,7 @@
 
 .tab-panel {
     overflow: hidden;
-    overflow-y: scroll;
+    overflow-y: auto;
 }
 
 .table td {
