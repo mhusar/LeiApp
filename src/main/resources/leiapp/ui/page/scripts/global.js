@@ -18,6 +18,27 @@ jQuery(document).on("click", ".text-copy-icon", function() {
     });
 });
 
+// handle dragging events
+
+jQuery(document).on("dragstart", ".draggable", function() {
+    jQuery(this).css("opacity", "0.4");
+});
+
+jQuery(document).on("dragend", ".draggable", function() {
+    jQuery(this).css("opacity", "1.0");
+});
+
+jQuery(document).on("dragenter", "[data-droppable='true']", function(event) {
+     jQuery(this).addClass("drag-over");
+     event.preventDefault();
+});
+
+jQuery(document).on("dragleave", "[data-droppable='true']", function() {
+    jQuery(this).removeClass("drag-over");
+});
+
+// set height of tab panels
+
 jQuery(document).ready(function() {
     let tabPanel = jQuery('.tab-panel');
 

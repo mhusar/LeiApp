@@ -10,6 +10,12 @@
     max-width: 1620px;
 }
 
+.drag-over {
+    border: dotted 2px #0dcaf0;
+    margin: -2px; -3px -2px;
+    padding: 0px 1px 0px;
+}
+
 .feedbackPanel {
     list-style: none;
     padding-left: 0;
