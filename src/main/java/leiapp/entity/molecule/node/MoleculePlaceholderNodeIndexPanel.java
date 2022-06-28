@@ -129,11 +129,13 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         CreateButton createButton = (CreateButton) get("createButton");
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
         EditButton editButton = (EditButton) get("editButton");
+        SubmitButton submitButton = (SubmitButton) get("form:submitButton");
 
         setButtonState(selectedNodeModel);
         target.add(createButton);
         target.add(deleteButton);
         target.add(editButton);
+        target.add(submitButton);
     }
 
     /**
@@ -146,19 +148,23 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         CreateButton createButton = (CreateButton) get("createButton");
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
         EditButton editButton = (EditButton) get("editButton");
+        SubmitButton submitButton = (SubmitButton) get("form:submitButton");
 
         if (selectedNode.getType().equals(MoleculePlaceholderNode.Type.DEFAULT)) {
             createButton.setEnabled(false);
             deleteButton.setEnabled(false);
             editButton.setEnabled(false);
+            submitButton.setEnabled(false);
         } else if (selectedNode.getType().equals(MoleculePlaceholderNode.Type.ROOT)) {
             createButton.setEnabled(true);
             deleteButton.setEnabled(false);
             editButton.setEnabled(false);
+            submitButton.setEnabled(false);
         } else {
             createButton.setEnabled(true);
             deleteButton.setEnabled(true);
             editButton.setEnabled(true);
+            submitButton.setEnabled(true);
         }
 
         if (nodeTree.getProvider().hasChildren(selectedNode)) {
