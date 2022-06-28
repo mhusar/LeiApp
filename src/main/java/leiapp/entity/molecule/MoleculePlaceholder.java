@@ -3,6 +3,7 @@ package leiapp.entity.molecule;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.node.MoleculePlaceholderNode;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
@@ -79,6 +80,12 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      */
     @Column(name = "identifier", nullable = false)
     private String identifier;
+
+    /**
+     * The classifier of a node a molecule placeholder will be attached to.
+     */
+    @Transient
+    private MoleculeClassifier nextClassifier;
 
     /**
      * A field used to mark molecules as selected.
@@ -314,6 +321,24 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      */
     public void setArticle(ArticlePlaceholder article) {
         this.article = article;
+    }
+
+    /**
+     * Returns the classifier of the next node.
+     *
+     * @return A molecule classifier.
+     */
+    public MoleculeClassifier getNextClassifier() {
+        return nextClassifier;
+    }
+
+    /**
+     * Sets the classifier of the next node.
+     *
+     * @param nextClassifier the next classifier
+     */
+    public void setNextClassifier(MoleculeClassifier nextClassifier) {
+        this.nextClassifier = nextClassifier;
     }
 
     /**

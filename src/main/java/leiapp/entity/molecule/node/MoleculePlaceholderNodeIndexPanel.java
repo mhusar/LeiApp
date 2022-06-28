@@ -4,16 +4,21 @@ import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.entity.molecule.MoleculePlaceholder;
 import leiapp.entity.molecule.MoleculePlaceholderDataProviderForNodes;
 import leiapp.entity.molecule.MoleculePlaceholderDataView;
+import leiapp.entity.molecule.MoleculePlaceholderService;
+import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
@@ -85,6 +90,7 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         AjaxLink<Void> createButton = new CreateButton();
         AjaxLink<Void> deleteButton = new DeleteButton();
         AjaxLink<Void> editButton = new EditButton();
+        Form<MoleculePlaceholder> form = new Form<>("form");
 
         add(new ExpandAllLink());
         add(new CollapseAllLink());
@@ -93,9 +99,11 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         add(createButton.setOutputMarkupId(true));
         add(deleteButton.setOutputMarkupId(true));
         add(editButton.setOutputMarkupId(true));
-        add(new MoleculeMoveDragHandle());
         moleculeContainer.add(moleculeDataView);
-        add(moleculeContainer.setOutputMarkupId(true));
+        form.add(moleculeContainer.setOutputMarkupId(true));
+        form.add(new MoleculeMoveDragHandle());
+        form.add(new SubmitButton());
+        add(form);
     }
 
     /**
@@ -356,6 +364,74 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
             super.onComponentTag(tag);
             tag.put("draggable", "true");
             tag.put("ondragstart", "event.dataTransfer.setData('text/plain', 'molecules')");
+        }
+    }
+
+    /**
+     * Submits the form of molecules.
+     */
+    private class SubmitButton extends AjaxButton {
+        /**
+         * Creates a submit button.
+         */
+        public SubmitButton() {
+            super("submitButton");
+        }
+
+        /**
+         * Called on form submit.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        protected void onSubmit(AjaxRequestTarget target) {
+            ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
+            MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
+            MoleculePlaceholderNodeService moleculePlaceholderNodeService = new MoleculePlaceholderNodeService();
+            Iterator<Item<MoleculePlaceholder>> itemIterator = moleculeDataView.getItems();
+
+            while (itemIterator.hasNext()) {
+                Item<MoleculePlaceholder> item = itemIterator.next();
+                MoleculePlaceholder moleculePlaceholder = item.getModelObject();
+                MoleculeClassifier nextClassifier = moleculePlaceholder.getNextClassifier();
+
+                if (nextClassifier != null) {
+                    MoleculePlaceholderNode node = moleculePlaceholder.getNode();
+                    boolean childFound = false;
+
+                    if (treeProvider.hasChildren(node)) { // try to find a child node with this classifier
+                        Iterator<? extends MoleculePlaceholderNode> childIterator = treeProvider.getChildren(node);
+
+                        while (childIterator.hasNext()) {
+                            MoleculePlaceholderNode childNode = childIterator.next();
+
+                            if (childNode.getClassifier().equals(nextClassifier)) {
+                                moleculePlaceholder.setNode(childNode);
+                                moleculePlaceholder.setNextClassifier(null);
+                                moleculePlaceholderService.merge(moleculePlaceholder);
+
+                                childFound = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (!childFound) { // if no child was found, create one
+                        MoleculePlaceholderNode childNode = new MoleculePlaceholderNode();
+
+                        childNode.setArticle(node.getArticle());
+                        childNode.setClassifier(nextClassifier);
+                        childNode.setType(MoleculePlaceholderNode.Type.NORMAL);
+                        moleculePlaceholderNodeService.persist(childNode);
+                        moleculePlaceholderNodeService.addToParent(childNode, node);
+                        moleculePlaceholder.setNode(childNode);
+                        moleculePlaceholderService.merge(moleculePlaceholder);
+                    }
+                }
+
+                target.add(nodeTree);
+                target.add(moleculeDataView.getParent());
+            }
         }
     }
 }

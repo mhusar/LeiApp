@@ -1,5 +1,7 @@
 package leiapp.entity.molecule;
 
+import leiapp.entity.molecule.classifier.MoleculeClassifier;
+import leiapp.entity.molecule.classifier.MoleculeClassifierService;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
@@ -10,6 +12,7 @@ import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
@@ -17,6 +20,11 @@ import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import org.apache.wicket.request.resource.PackageResourceReference;
+import org.apache.wicket.util.convert.ConversionException;
+import org.apache.wicket.util.convert.IConverter;
+
+import java.util.List;
+import java.util.Locale;
 
 /**
  * A data view for molecules.
@@ -67,6 +75,12 @@ public class MoleculePlaceholderDataView extends DataView<MoleculePlaceholder> {
     @Override
     protected void populateItem(Item<MoleculePlaceholder> item) {
         item.setDefaultModel(new CompoundPropertyModel<>(item.getModel()));
+        item.add(new TextField<MoleculeClassifier>("nextClassifier") {
+            @Override
+            public <C> IConverter<C> getConverter(Class<C> type) {
+                return (IConverter<C>) new MoleculeClassifierConverter();
+            }
+        });
         item.add(new Label("identifier"));
         item.add(new Label("grammCat"));
         item.add(new Label("definition"));
@@ -114,6 +128,51 @@ public class MoleculePlaceholderDataView extends DataView<MoleculePlaceholder> {
          */
         public MoleculeMoveDragHandle() {
             super("moleculeMoveDragHandle");
+        }
+    }
+
+    /**
+     * An object to text converter for molecules.
+     */
+    private static class MoleculeClassifierConverter implements IConverter<MoleculeClassifier> {
+        /**
+         * Converts a string to an object.
+         *
+         * @param value  a string value
+         * @param locale a locale
+         * @return A molecule or null.
+         * @throws ConversionException thrown when conversion fails
+         */
+        @Override
+        public MoleculeClassifier convertToObject(String value, Locale locale) throws ConversionException {
+            if (value.equals("")) {
+                return null;
+            }
+
+            List<MoleculeClassifier> classifiers = new MoleculeClassifierService()
+                    .findByIdentifier(Integer.valueOf(value));
+
+            if (classifiers.isEmpty()) {
+                return null;
+            } else {
+                return classifiers.get(0);
+            }
+        }
+
+        /**
+         * Converts an object to a string.
+         *
+         * @param classifier a classifier
+         * @param locale     a locale
+         * @return A string.
+         */
+        @Override
+        public String convertToString(MoleculeClassifier classifier, Locale locale) {
+            if (classifier == null) {
+                return "";
+            }
+
+            return String.valueOf(classifier.getIdentifier());
         }
     }
 }

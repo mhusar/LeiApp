@@ -48,54 +48,65 @@
       </div>
     </div>
     <div class="col-7">
-      <div class="row mb-3">
-        <div class="col">
-          <div wicket:id="moleculeMoveDragHandle" class="btn btn-info" onfocus="this.blur()">
-            <i class="bi-grip-vertical"></i>
+      <form wicket:id="form">
+        <div class="sticky-top">
+          <div class="row mb-3">
+            <div class="col">
+              <div wicket:id="moleculeMoveDragHandle" class="btn btn-info" onfocus="this.blur()">
+                <i class="bi-grip-vertical"></i>
+              </div>
+              <button wicket:id="submitButton" class="btn btn-primary">
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.createNodes"/>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="row mb-3">
-        <div class="col">
-          <table wicket:id="container" class="table table-hover table-striped table-sm selectable">
-            <thead>
-            <tr>
-              <th></th>
-              <th>
-                <wicket:message key="Molecule.identifier"/>
-              </th>
-              <th>
-                <wicket:message key="Molecule.grammCat"/>
-              </th>
-              <th>
-                <wicket:message key="Molecule.definition"/>
-              </th>
-              <th>
-                <wicket:message key="Molecule.code"/>
-              </th>
-              <th>
-                <wicket:message key="Molecule.dating"/>
-              </th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr wicket:id="molecules">
-              <td>
-                <div wicket:id="moleculeMoveDragHandle" class="btn btn-info btn-sm" onfocus="this.blur()">
-                  <i class="bi-grip-vertical"></i>
-                </div>
-                <input type="checkbox" wicket:id="selected" class="checkbox-invisible"/>
-              </td>
-              <td class="column-nowrap"><span wicket:id="identifier"></span></td>
-              <td class="column-nowrap"><span wicket:id="grammCat"></span></td>
-              <td class="column-400"><span wicket:id="definition"></span></td>
-              <td class="column-nowrap"><span wicket:id="code"></span></td>
-              <td class="column-nowrap"><span wicket:id="dating"></span></td>
-            </tr>
-            </tbody>
-          </table>
+        <div class="row mb-3">
+          <div class="col">
+            <table wicket:id="container" class="table table-hover table-striped table-sm selectable">
+              <thead>
+              <tr>
+                <th></th>
+                <th>#</th>
+                <th>
+                  <wicket:message key="Molecule.identifier"/>
+                </th>
+                <th>
+                  <wicket:message key="Molecule.grammCat"/>
+                </th>
+                <th>
+                  <wicket:message key="Molecule.definition"/>
+                </th>
+                <th>
+                  <wicket:message key="Molecule.code"/>
+                </th>
+                <th>
+                  <wicket:message key="Molecule.dating"/>
+                </th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr wicket:id="molecules">
+                <td>
+                  <div wicket:id="moleculeMoveDragHandle" class="btn btn-info btn-sm" onfocus="this.blur()">
+                    <i class="bi-grip-vertical"></i>
+                  </div>
+                  <input type="checkbox" wicket:id="selected" class="checkbox-invisible"/>
+                </td>
+                <td class="column-50">
+                  <input type="text" wicket:id="nextClassifier" class="form-control form-control-sm"/>
+                </td>
+                <td class="column-nowrap"><span wicket:id="identifier"></span></td>
+                <td class="column-nowrap"><span wicket:id="grammCat"></span></td>
+                <td class="column-400"><span wicket:id="definition"></span></td>
+                <td class="column-nowrap"><span wicket:id="code"></span></td>
+                <td class="column-nowrap"><span wicket:id="dating"></span></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 </wicket:panel>
