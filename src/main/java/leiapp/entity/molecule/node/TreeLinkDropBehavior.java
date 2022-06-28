@@ -162,7 +162,7 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
             return false;
         }
 
-        if ((parent != null && parent.equals(destination))
+        if (source.equals(destination) || (parent != null && parent.equals(destination))
                 || moleculePlaceholderNodeService.isChildOfParent(destination, source)) {
             return false;
         }
