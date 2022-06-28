@@ -30,6 +30,10 @@ jQuery(document).on("click", "table.selectable tbody tr button", function(event)
     event.stopPropagation();
 });
 
+jQuery(document).on("click", "table.selectable tbody tr input", function(event) {
+    event.stopPropagation();
+});
+
 function checkFromTo(checkedCheckbox, checkbox) {
     let checkedCheckboxRow = checkedCheckbox.closest("tr");
     let checkboxRow = checkbox.closest("tr");
