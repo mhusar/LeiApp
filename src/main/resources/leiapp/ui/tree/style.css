@@ -26,6 +26,8 @@
 .tree-content .selected .tree-label {
   background-color: #00e;
   color: #fff;
+  margin-right: -2px;
+  padding-right: 2px;
 }
 
 .tree-folder-closed {
