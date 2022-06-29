@@ -11,9 +11,9 @@
 }
 
 .drag-over {
-    border: dotted 2px #0dcaf0;
-    margin: -2px; -3px -2px;
-    padding: 0px 1px 0px;
+    border: dashed 2px #dc3545;
+    margin: -2px -4px -2px -2px;
+    padding: 0 2px 0 0;
 }
 
 .feedbackPanel {
