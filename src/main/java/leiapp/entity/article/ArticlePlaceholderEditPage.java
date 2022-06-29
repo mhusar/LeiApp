@@ -3,12 +3,17 @@ package leiapp.entity.article;
 import leiapp.entity.molecule.MoleculePlaceholderTab;
 import leiapp.entity.molecule.node.MoleculePlaceholderNodeTab;
 import leiapp.ui.label.TitleLabel;
-import leiapp.ui.page.BasePage;
+import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
+import leiapp.ui.panel.HeaderPanel;
 import leiapp.ui.panel.TabbedPanel;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
+import org.apache.wicket.devutils.debugbar.DebugBar;
 import org.apache.wicket.extensions.markup.html.tabs.ITab;
+import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.model.*;
 
 import java.util.ArrayList;
@@ -18,7 +23,7 @@ import java.util.List;
  * A page with panels to edit an article.
  */
 @AuthorizeInstantiation({"SIGNED_IN"})
-public class ArticlePlaceholderEditPage extends BasePage {
+public class ArticlePlaceholderEditPage extends EmptyBasePage {
     /**
      * Creates an article edit page.
      *
@@ -41,8 +46,18 @@ public class ArticlePlaceholderEditPage extends BasePage {
     @Override
     protected void onInitialize() {
         super.onInitialize();
-        add(new TitleLabel(new PropertyModel<>(getDefaultModel(), "identifier")).setOutputMarkupId(true));
-        add(new Label("header", new PropertyModel<>(getDefaultModel(), "identifier")).setOutputMarkupId(true));
+        add(new TitleLabel(new PropertyModel<>(getDefaultModel(), "identifier"))
+                .setOutputMarkupId(true));
+        add(new HeaderPanel(getPage().getClass(), false));
+        add(new Label("header", new PropertyModel<>(getDefaultModel(), "identifier"))
+                .setOutputMarkupId(true));
+
+        // add development utilities
+        if (getApplication().getDebugSettings().isDevelopmentUtilitiesEnabled()) {
+            add(new DebugBar("dev"));
+        } else {
+            add(new EmptyPanel("dev").setVisible(false));
+        }
     }
 
     /**

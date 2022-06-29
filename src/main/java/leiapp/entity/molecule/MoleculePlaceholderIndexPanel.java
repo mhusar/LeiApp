@@ -2,6 +2,7 @@ package leiapp.entity.molecule;
 
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.ui.table.*;
+import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
@@ -56,6 +57,7 @@ public class MoleculePlaceholderIndexPanel extends Panel {
         container.add(pagingNavigator);
         add(container.setOutputMarkupId(true));
         add(dataTable);
+        add(AttributeModifier.append("class", "overflow-y-auto fill-available"));
     }
 
     /**

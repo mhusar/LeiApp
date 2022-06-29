@@ -21,12 +21,6 @@
     padding-left: 0;
 }
 
-.fill-height {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-}
-
 .filter-panel input:not(:focus):not(:placeholder-shown) {
     color: #212529;
     background-color: #fff;
@@ -39,6 +33,11 @@
     padding-top: 80px;
 }
 
+.overflow-y-auto {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
 .pagination {
     margin-bottom: 0;
     margin-top: 0;
@@ -46,7 +45,6 @@
 
 .tab-panel {
     overflow: hidden;
-    overflow-y: auto;
 }
 
 .table td {

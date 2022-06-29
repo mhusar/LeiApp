@@ -5,8 +5,9 @@
   <title wicket:id="title"></title>
   <meta charset="utf-8"/>
 </head>
-<body>
-<wicket:extend>
+<body class="navbar-fixed-top overflow-hidden">
+<header wicket:id="headerPanel"></header>
+<main class="mb-5">
   <div class="container mb-4">
     <h1>
       <wicket:label wicket:id="header"/>
@@ -18,6 +19,7 @@
   <div class="container">
     <div wicket:id="tabbedPanel"></div>
   </div>
-</wicket:extend>
+</main>
+<div wicket:id="dev"></div>
 </body>
 </html>

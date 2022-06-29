@@ -64,7 +64,10 @@ public class TabbedPanel<T extends ITab> extends AjaxTabbedPanel<T> {
             @Override
             public void onClick(Optional<AjaxRequestTarget> targetOptional) {
                 setSelectedTab(index);
-                targetOptional.ifPresent(target -> target.add(TabbedPanel.this));
+                targetOptional.ifPresent(target -> {
+                    target.add(TabbedPanel.this);
+                    target.appendJavaScript("jQuery(window).trigger('resize');");
+                });
                 onAjaxUpdate(targetOptional);
             }
         };

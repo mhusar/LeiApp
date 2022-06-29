@@ -6,25 +6,25 @@ function changeIcon(element, iconClass) {
         });
 }
 
-jQuery(document).on("click", ".text-copy-icon", function() {
+jQuery(document).on("click", ".text-copy-icon", function () {
     let element = jQuery(this);
     let clipboardText = element.data("clipboard");
 
-    navigator.clipboard.writeText(clipboardText).then(function() {
+    navigator.clipboard.writeText(clipboardText).then(function () {
         changeIcon(element, "bi-check text-success");
     },
-    function() {
+    function () {
         changeIcon(element, "bi-x text-danger");
     });
 });
 
 // handle dragging events
 
-jQuery(document).on("dragstart", ".draggable", function() {
+jQuery(document).on("dragstart", ".draggable", function () {
     jQuery(this).css("opacity", "0.4");
 });
 
-jQuery(document).on("dragend", ".draggable", function() {
+jQuery(document).on("dragend", ".draggable", function () {
     jQuery(this).css("opacity", "1.0");
 });
 
@@ -33,19 +33,21 @@ jQuery(document).on("dragenter", "[data-droppable='true']", function(event) {
      event.preventDefault();
 });
 
-jQuery(document).on("dragleave", "[data-droppable='true']", function() {
+jQuery(document).on("dragleave", "[data-droppable='true']", function () {
     jQuery(this).removeClass("drag-over");
 });
 
-// set height of tab panels
+function fillAvailable() {
+    jQuery('.fill-available').each(function () {
+        let maxHeight = (window.innerHeight - jQuery(this).offset().top) + "px";
+        jQuery(this).css({ "maxHeight": maxHeight });
+    });
+}
 
-jQuery(document).ready(function() {
-    let tabPanel = jQuery('.tab-panel');
+jQuery(document).ready(function () {
+    fillAvailable();
+});
 
-    if (tabPanel.length) {
-        let maxHeight = (window.innerHeight - tabPanel.offset().top) + "px";
-        let style = jQuery(`<style>.tab-panel { max-height: ${maxHeight} }</style>`);
-
-        jQuery("html > head").append(style);
-    }
+jQuery(window).on("resize", function () {
+    fillAvailable();
 });
