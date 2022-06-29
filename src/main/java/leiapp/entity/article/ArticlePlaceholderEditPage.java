@@ -1,5 +1,6 @@
 package leiapp.entity.article;
 
+import leiapp.HomePage;
 import leiapp.entity.molecule.MoleculePlaceholderTab;
 import leiapp.entity.molecule.node.MoleculePlaceholderNodeTab;
 import leiapp.ui.label.TitleLabel;
@@ -10,8 +11,6 @@ import leiapp.ui.panel.TabbedPanel;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.devutils.debugbar.DebugBar;
 import org.apache.wicket.extensions.markup.html.tabs.ITab;
-import org.apache.wicket.markup.ComponentTag;
-import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.EmptyPanel;
 import org.apache.wicket.model.*;
@@ -24,6 +23,13 @@ import java.util.List;
  */
 @AuthorizeInstantiation({"SIGNED_IN"})
 public class ArticlePlaceholderEditPage extends EmptyBasePage {
+    /**
+     * Default constructor.
+     */
+    public ArticlePlaceholderEditPage() {
+        setResponsePage(HomePage.class);
+    }
+
     /**
      * Creates an article edit page.
      *
