@@ -126,7 +126,6 @@ public class AuthUtil {
         defaultUser.setSalt(saltBytes);
         defaultUser.setEnabled(true);
         defaultUser.setRole(DefaultUser.ROLE);
-        userSettings.setUser(defaultUser);
         defaultUser.setSettings(userSettings);
         logger.info("Default user created");
         return defaultUser;

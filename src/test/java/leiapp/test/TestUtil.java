@@ -26,7 +26,6 @@ public class TestUtil {
         user.setUsername(username);
         user.setRole(role);
         user.setEnabled(true);
-        userSettings.setUser(user);
         user.setSettings(userSettings);
 
         try {

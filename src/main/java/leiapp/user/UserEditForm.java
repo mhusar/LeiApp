@@ -106,7 +106,11 @@ class UserEditForm extends Form<User> {
         if (userService.isTransient(user)) {
             userService.persist(user);
         } else {
-            userService.merge(user);
+            User mergedUser = userService.merge(user);
+
+            if (mergedUser.equals(WebSession.get().getUser())) {
+                WebSession.get().getUser().getSettings().setRowsPerPage(mergedUser.getSettings().getRowsPerPage());
+            }
         }
 
         if (WebSession.get().getUser().getRole().equals(UserRoles.Role.ADMIN)) {

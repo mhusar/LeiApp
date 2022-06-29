@@ -120,7 +120,6 @@ public class UserService extends GenericService<User> {
                 throw new IllegalArgumentException("Merging a removed entity is not allowed.");
             }
 
-            user.setSettings(entityManager.merge(user.getSettings()));
             User mergedUser = entityManager.merge(user);
             transaction.commit();
             return mergedUser;

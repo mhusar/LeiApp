@@ -95,7 +95,6 @@ public class UserEditPage extends BasePage {
             UserSettings userSettings = new UserSettings();
             Component userEditForm = new UserEditForm(new CompoundPropertyModel<>(user));
 
-            userSettings.setUser(user);
             user.setSettings(userSettings);
             target.add(userListViewPanel.addOrReplace(userListView));
             target.add(userEditPanel.addOrReplace(userEditForm));

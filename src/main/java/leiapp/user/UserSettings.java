@@ -40,12 +40,6 @@ public class UserSettings extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * User owning the settings.
-     */
-    @OneToOne(mappedBy = "settings")
-    private User user;
-
-    /**
      * Rows per page displayed in data tables.
      */
     @Column(name = "rows_per_page")
@@ -118,24 +112,6 @@ public class UserSettings extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the user.
-     *
-     * @return A user object.
-     */
-    public User getUser() {
-        return user;
-    }
-
-    /**
-     * Sets the user
-     *
-     * @param user a user object
-     */
-    public void setUser(User user) {
-        this.user = user;
-    }
-
-    /**
      * Returns rows per page displayed in data tables.
      */
     public Long getRowsPerPage() {
@@ -190,7 +166,6 @@ public class UserSettings extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("user=" + user)
                 .add("rowsPerPage=" + rowsPerPage)
                 .toString();
     }
