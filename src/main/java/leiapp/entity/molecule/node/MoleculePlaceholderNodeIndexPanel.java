@@ -23,7 +23,9 @@ import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 /**
  * A panel used to edit molecule placeholder nodes.
@@ -70,9 +72,13 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         IModel<MoleculePlaceholderNode> firstChildOfRootNodeModel = treeProvider
                 .model(treeProvider.getChildren(rootNode).next());
 
+        List<SortParam<String>> sortParams = new ArrayList<>();
+        sortParams.add(new SortParam<>("identifier", true));
+        sortParams.add(new SortParam<>("code", true));
+        sortParams.add(new SortParam<>("dating", true));
+
         moleculeDataView = new MoleculePlaceholderDataView("molecules",
-                new MoleculePlaceholderDataProviderForNodes(firstChildOfRootNodeModel,
-                        new SortParam<>("identifier", true)));
+                new MoleculePlaceholderDataProviderForNodes(firstChildOfRootNodeModel, sortParams));
         content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataView) {
             @Override
             public void onSelect(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
