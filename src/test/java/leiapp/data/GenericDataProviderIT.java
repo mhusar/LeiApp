@@ -57,19 +57,6 @@ public class GenericDataProviderIT extends TestCase {
     }
 
     /**
-     * Tests method getFilterState().
-     *
-     * @see GenericDataProvider#getFilterState()
-     */
-    @Test
-    public void testGetFilterState() {
-        SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = new GenericDataProvider<>(User.class, defaultSortParam);
-
-        assertNull(dataProvider.getFilterState());
-    }
-
-    /**
      * Tests method iterator(long, long) with restriction.
      *
      * @see GenericDataProvider#iterator(long, long)

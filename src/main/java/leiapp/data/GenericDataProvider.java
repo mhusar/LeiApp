@@ -1,6 +1,5 @@
 package leiapp.data;
 
-import org.apache.wicket.extensions.markup.html.repeater.data.table.filter.IFilterStateLocator;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvider;
 import org.apache.wicket.model.IModel;
@@ -19,7 +18,7 @@ import java.util.Map;
  *
  * @param <T> data type that is provided
  */
-public class GenericDataProvider<T> extends SortableDataProvider<T, String> implements IFilterStateLocator<T> {
+public class GenericDataProvider<T> extends SortableDataProvider<T, String> implements IFilterLocator {
     /**
      * The data type that is provided.
      */
@@ -157,25 +156,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
         } finally {
             entityManager.close();
         }
-    }
-
-    /**
-     * Returns the state defined by a filter form.
-     *
-     * @return A state object.
-     */
-    @Override
-    public T getFilterState() {
-        return null;
-    }
-
-    /**
-     * Sets the state defined by a filter form.
-     *
-     * @param state state object
-     */
-    @Override
-    public void setFilterState(T state) {
     }
 
     /**
