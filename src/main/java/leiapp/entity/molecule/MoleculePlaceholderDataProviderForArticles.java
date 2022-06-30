@@ -1,6 +1,6 @@
 package leiapp.entity.molecule;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.entity.article.ArticlePlaceholder;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * A data provider for molecule placeholders.
  */
-public class MoleculePlaceholderDataProviderForArticles extends GenericDataProvider<MoleculePlaceholder> {
+public class MoleculePlaceholderDataProviderForArticles extends SortableDataProvider<MoleculePlaceholder> {
     /**
      * Model of parent article.
      */

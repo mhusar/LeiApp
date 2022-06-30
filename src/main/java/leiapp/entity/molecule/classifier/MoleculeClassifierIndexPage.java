@@ -1,6 +1,6 @@
 package leiapp.entity.molecule.classifier;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.table.*;
@@ -30,7 +30,7 @@ public class MoleculeClassifierIndexPage extends BasePage {
      * Creates a molecule classifier index page.
      */
     public MoleculeClassifierIndexPage() {
-        GenericDataProvider<MoleculeClassifier> dataProvider = new GenericDataProvider<>(MoleculeClassifier.class,
+        SortableDataProvider<MoleculeClassifier> dataProvider = new SortableDataProvider<>(MoleculeClassifier.class,
                 new SortParam<>("identifier", true));
         GenericDataTable<MoleculeClassifier> dataTable = new GenericDataTable<>("moleculeClassifierDataTable",
                 getColumns(), dataProvider);

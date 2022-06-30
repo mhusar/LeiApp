@@ -1,6 +1,6 @@
 package leiapp.entity.author;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -27,7 +27,7 @@ public class AuthorIndexPage extends BasePage {
      * Creates an author index page.
      */
     public AuthorIndexPage() {
-        GenericDataProvider<Author> dataProvider = new GenericDataProvider<>(Author.class,
+        SortableDataProvider<Author> dataProvider = new SortableDataProvider<>(Author.class,
                 new SortParam<>("firstName", true));
         GenericDataTable<Author> dataTable = new GenericDataTable<>("authorDataTable", getColumns(), dataProvider);
 

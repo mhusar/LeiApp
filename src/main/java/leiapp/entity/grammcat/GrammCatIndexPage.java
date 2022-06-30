@@ -1,6 +1,6 @@
 package leiapp.entity.grammcat;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -27,7 +27,7 @@ public class GrammCatIndexPage extends BasePage {
      * Creates a grammatical category index page.
      */
     public GrammCatIndexPage() {
-        GenericDataProvider<GrammCat> dataProvider = new GenericDataProvider<>(GrammCat.class,
+        SortableDataProvider<GrammCat> dataProvider = new SortableDataProvider<>(GrammCat.class,
                 new SortParam<>("name", true));
         GenericDataTable<GrammCat> dataTable = new GenericDataTable<>("grammCatDataTable", getColumns(), dataProvider);
 

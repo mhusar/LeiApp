@@ -21,9 +21,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
- * Integration tests for class GenericDataProvider.
+ * Integration tests for class SortableDataProvider.
  */
-public class GenericDataProviderIT extends TestCase {
+public class SortableDataProviderIT extends TestCase {
     /**
      * Executed after each test.
      */
@@ -41,7 +41,7 @@ public class GenericDataProviderIT extends TestCase {
     @Test
     public void testUpdateFilter() {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = new GenericDataProvider<>(User.class, defaultSortParam);
+        GenericDataProvider<User> dataProvider = new SortableDataProvider<>(User.class, defaultSortParam);
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         Map<String, Object> filter = new HashMap<>();
@@ -64,7 +64,7 @@ public class GenericDataProviderIT extends TestCase {
     @Test
     public void testIteratorWithRestriction() {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
+        GenericDataProvider<User> dataProvider = spy(new SortableDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
         Map<String, Object> filter = new HashMap<>();
@@ -83,7 +83,7 @@ public class GenericDataProviderIT extends TestCase {
     @Test
     public void testIteratorWithoutRestriction() {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
+        GenericDataProvider<User> dataProvider = spy(new SortableDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
@@ -100,7 +100,7 @@ public class GenericDataProviderIT extends TestCase {
     @Test
     public void testIteratorWithException() {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
+        GenericDataProvider<User> dataProvider = spy(new SortableDataProvider<>(User.class, defaultSortParam));
         EntityManager entityManager = EntityManagerListener.createEntityManager();
         EntityManager mockEntityManager = mock(EntityManager.class);
 
@@ -129,7 +129,7 @@ public class GenericDataProviderIT extends TestCase {
     @Test
     public void testSize() {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
+        GenericDataProvider<User> dataProvider = spy(new SortableDataProvider<>(User.class, defaultSortParam));
         UserService userService = new UserService();
         User user = TestUtil.createUser("John Doe", "john", "password", UserRoles.Role.STUDENT);
 
@@ -145,7 +145,7 @@ public class GenericDataProviderIT extends TestCase {
     @Test
     public void testSizeWithException() {
         SortParam<String> defaultSortParam = new SortParam<>("username", true);
-        GenericDataProvider<User> dataProvider = spy(new GenericDataProvider<>(User.class, defaultSortParam));
+        GenericDataProvider<User> dataProvider = spy(new SortableDataProvider<>(User.class, defaultSortParam));
         EntityManager entityManager = EntityManagerListener.createEntityManager();
         EntityManager mockEntityManager = mock(EntityManager.class);
 

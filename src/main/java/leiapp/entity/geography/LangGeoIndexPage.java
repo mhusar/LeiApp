@@ -1,6 +1,6 @@
 package leiapp.entity.geography;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -27,7 +27,7 @@ public class LangGeoIndexPage extends BasePage {
      * Creates a language geography index page.
      */
     public LangGeoIndexPage() {
-        GenericDataProvider<LangGeo> dataProvider = new GenericDataProvider<>(LangGeo.class,
+        SortableDataProvider<LangGeo> dataProvider = new SortableDataProvider<>(LangGeo.class,
                 new SortParam<>("languageName", true));
         GenericDataTable<LangGeo> dataTable = new GenericDataTable<>("langGeoDataTable", getColumns(), dataProvider);
 

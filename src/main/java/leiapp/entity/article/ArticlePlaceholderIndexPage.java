@@ -1,7 +1,6 @@
 package leiapp.entity.article;
 
-import leiapp.data.GenericDataProvider;
-
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -30,7 +29,7 @@ public class ArticlePlaceholderIndexPage extends BasePage {
      * Creates an article index page.
      */
     public ArticlePlaceholderIndexPage() {
-        GenericDataProvider<ArticlePlaceholder> dataProvider = new GenericDataProvider<>(ArticlePlaceholder.class,
+        SortableDataProvider<ArticlePlaceholder> dataProvider = new SortableDataProvider<>(ArticlePlaceholder.class,
                 new SortParam<>("identifier", true));
         GenericDataTable<ArticlePlaceholder> dataTable = new GenericDataTable<>("articlePlaceholderDataTable",
                 getColumns(), dataProvider);

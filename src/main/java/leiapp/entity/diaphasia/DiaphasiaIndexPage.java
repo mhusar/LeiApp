@@ -1,6 +1,6 @@
 package leiapp.entity.diaphasia;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -27,7 +27,7 @@ public class DiaphasiaIndexPage extends BasePage {
      * Creates a diaphasia index page.
      */
     public DiaphasiaIndexPage() {
-        GenericDataProvider<Diaphasia> dataProvider = new GenericDataProvider<>(Diaphasia.class,
+        SortableDataProvider<Diaphasia> dataProvider = new SortableDataProvider<>(Diaphasia.class,
                 new SortParam<>("name", true));
         GenericDataTable<Diaphasia> dataTable = new GenericDataTable<>("diaphasiaDataTable", getColumns(),
                 dataProvider);

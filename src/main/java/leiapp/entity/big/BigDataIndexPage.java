@@ -1,6 +1,6 @@
 package leiapp.entity.big;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
@@ -29,7 +29,7 @@ public class BigDataIndexPage extends BasePage {
      * Creates an BiG data index page.
      */
     public BigDataIndexPage() {
-        GenericDataProvider<BigData> dataProvider = new GenericDataProvider<>(BigData.class,
+        SortableDataProvider<BigData> dataProvider = new SortableDataProvider<>(BigData.class,
                 new SortParam<>("rowId", true));
         GenericDataTable<BigData> dataTable = new GenericDataTable<>("bigDataTable", getColumns(), dataProvider);
 

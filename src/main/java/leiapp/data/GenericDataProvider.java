@@ -1,24 +1,22 @@
 package leiapp.data;
 
-import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
-import org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvider;
+import org.apache.wicket.markup.repeater.data.IDataProvider;
+import org.apache.wicket.model.IDetachable;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.util.io.IClusterable;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.*;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Provides data for data table views.
  *
  * @param <T> data type that is provided
  */
-public class GenericDataProvider<T> extends SortableDataProvider<T, String> implements IFilterLocator {
+public abstract class GenericDataProvider<T> implements IClusterable, IDataProvider<T>, IDetachable, IFilterLocator {
     /**
      * The data type that is provided.
      */
@@ -33,11 +31,9 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      * Creates a data provider.
      *
      * @param typeClass        class type that is provided
-     * @param defaultSortParam default sort param
      */
-    public GenericDataProvider(Class<T> typeClass, SortParam<String> defaultSortParam) {
+    public GenericDataProvider(Class<T> typeClass) {
         this.typeClass = typeClass;
-        setSort(defaultSortParam);
     }
 
     /**
@@ -212,10 +208,6 @@ public class GenericDataProvider<T> extends SortableDataProvider<T, String> impl
      * @param joins           map of joins
      * @return A list of order objects.
      */
-    protected List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String, Join<?, ?>> joins) {
-        String property = getSort().getProperty();
-        boolean isAscending = getSort().isAscending();
-
-        return CriteriaUtil.getOrder(criteriaBuilder, root, joins, property, isAscending);
-    }
+    protected abstract List<Order> getOrder(CriteriaBuilder criteriaBuilder, Root<T> root, Map<String,
+            Join<?, ?>> joins);
 }

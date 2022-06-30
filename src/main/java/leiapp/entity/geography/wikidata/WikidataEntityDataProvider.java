@@ -1,6 +1,6 @@
 package leiapp.entity.geography.wikidata;
 
-import leiapp.data.GenericDataProvider;
+import leiapp.data.SortableDataProvider;
 import leiapp.entity.geography.LangGeo;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * A data provider for Wikidata entities.
  */
-public class WikidataEntityDataProvider extends GenericDataProvider<WikidataEntity> {
+public class WikidataEntityDataProvider extends SortableDataProvider<WikidataEntity> {
     /**
      * Model of parent language geography object.
      */
