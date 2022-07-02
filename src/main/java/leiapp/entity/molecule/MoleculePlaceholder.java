@@ -88,12 +88,6 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
     private MoleculeClassifier nextClassifier;
 
     /**
-     * A field used to mark molecules as selected.
-     */
-    @Transient
-    private boolean selected;
-
-    /**
      * Type of node.
      */
     @Enumerated(EnumType.STRING)
@@ -267,24 +261,6 @@ public class MoleculePlaceholder extends DatedEntity implements Serializable {
      */
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
-    }
-
-    /**
-     * Returns the selected state.
-     *
-     * @return True or false.
-     */
-    public boolean getSelected() {
-        return selected;
-    }
-
-    /**
-     * Sets the selected state.
-     *
-     * @param selected selected state
-     */
-    public void setSelected(boolean selected) {
-        this.selected = selected;
     }
 
     /**
