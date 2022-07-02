@@ -20,6 +20,13 @@ public class MultiSortState<T> implements ISortState<T>, IClusterable {
     List<SortParam<T>> sortParams = new ArrayList<>();
 
     /**
+     * Clears the list of sort params.
+     */
+    public void clear() {
+        sortParams.clear();
+    }
+
+    /**
      * Return the sort order of a property.
      *
      * @param property a property
@@ -48,19 +55,29 @@ public class MultiSortState<T> implements ISortState<T>, IClusterable {
      */
     @Override
     public void setPropertySortOrder(final T property, final SortOrder sortOrder) {
+        boolean propertyFound = false;
+
         for (SortParam<T> sortParam : sortParams) {
             int index = sortParams.indexOf(sortParam);
 
-            if (sortParam.getProperty().equals(property)) {
+            if (sortParam.getProperty().equals(property)) { // change sort param
                 if (sortOrder == SortOrder.NONE) {
-                    if (property.equals(sortParam.getProperty())) {
-                        sortParams.remove(sortParam);
-                    }
+                    sortParams.remove(sortParam);
                 } else {
                     sortParam = new SortParam<>(property, sortOrder == SortOrder.ASCENDING);
-                    sortParams.set(index, sortParam);
+
+                    sortParams.remove(index);
+                    sortParams.add(index, sortParam);
                 }
+
+                propertyFound = true;
+                break;
             }
+        }
+
+        if (!propertyFound && sortOrder != SortOrder.NONE) { // add sort param
+            SortParam<T> sortParam = new SortParam<>(property, sortOrder == SortOrder.ASCENDING);
+            sortParams.add(sortParam);
         }
     }
 
