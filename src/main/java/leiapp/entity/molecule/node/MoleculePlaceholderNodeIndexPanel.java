@@ -1,27 +1,25 @@
 package leiapp.entity.molecule.node;
 
 import leiapp.entity.article.ArticlePlaceholder;
-import leiapp.entity.molecule.MoleculePlaceholder;
-import leiapp.entity.molecule.MoleculePlaceholderDataProviderForNodes;
-import leiapp.entity.molecule.MoleculePlaceholderDataView;
-import leiapp.entity.molecule.MoleculePlaceholderService;
+import leiapp.entity.molecule.*;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.ComponentTag;
-import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
-import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -54,7 +52,7 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     /**
      * A data view for molecules of a node.
      */
-    private final DataView<MoleculePlaceholder> moleculeDataView;
+    private final MoleculePlaceholderDataTable moleculeDataTable;
 
     /**
      * Creates a molecule placeholder node edit panel.
@@ -66,8 +64,6 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         super(id);
         this.model = model;
         ITreeProvider<MoleculePlaceholderNode> treeProvider = new MoleculePlaceholderNodeTreeProvider(model);
-        WebMarkupContainer moleculeContainer = new WebMarkupContainer("container");
-
         MoleculePlaceholderNode rootNode = treeProvider.getRoots().next();
         IModel<MoleculePlaceholderNode> firstChildOfRootNodeModel = treeProvider
                 .model(treeProvider.getChildren(rootNode).next());
@@ -77,17 +73,17 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         sortParams.add(new SortParam<>("code", true));
         sortParams.add(new SortParam<>("dating", true));
 
-        moleculeDataView = new MoleculePlaceholderDataView("molecules",
-                new MoleculePlaceholderDataProviderForNodes(firstChildOfRootNodeModel, sortParams));
-        content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataView) {
+        MoleculePlaceholderDataProviderForNodes dataProvider = new MoleculePlaceholderDataProviderForNodes(
+                firstChildOfRootNodeModel, sortParams);
+        moleculeDataTable = new MoleculePlaceholderDataTable(getColumns(), dataProvider);
+        content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataTable) {
             @Override
             public void onSelect(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
                 super.onSelect(selectedNodeModel, target);
                 setButtonState(selectedNodeModel, target);
 
-                MoleculePlaceholderDataProviderForNodes dataProvider = (MoleculePlaceholderDataProviderForNodes) moleculeDataView.getDataProvider();
                 dataProvider.setModel(selectedNodeModel);
-                target.add(moleculeContainer);
+                target.add(moleculeDataTable);
             }
         };
 
@@ -105,10 +101,9 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         add(createButton.setOutputMarkupId(true));
         add(deleteButton.setOutputMarkupId(true));
         add(editButton.setOutputMarkupId(true));
-        moleculeContainer.add(moleculeDataView);
-        form.add(moleculeContainer.setOutputMarkupId(true));
         form.add(new MoleculeMoveDragHandle());
         form.add(new SubmitButton());
+        form.add(moleculeDataTable.setOutputMarkupId(true));
         add(form);
     }
 
@@ -123,6 +118,30 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
 
         setButtonState(content.getDefaultSelected());
         nodeTree.expand(rootNode);
+    }
+
+    /**
+     * Returns the list of columns of the data table.
+     *
+     * @return A list of columns.
+     */
+    private List<IColumn<MoleculePlaceholder, String>> getColumns() {
+        List<IColumn<MoleculePlaceholder, String>> columns = new ArrayList<>();
+
+        columns.add(new MoleculeDragColumn());
+        columns.add(new NextClassifierPropertyColumn());
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
+                "identifier"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.grammCat"), "grammCat",
+                "grammCat"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
+                "definition"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
+                "code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",
+                "dating"));
+
+        return columns;
     }
 
     /**
@@ -374,8 +393,6 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         @Override
         protected void onComponentTag(ComponentTag tag) {
             super.onComponentTag(tag);
-            tag.put("draggable", "true");
-            tag.put("ondragstart", "event.dataTransfer.setData('text/plain', 'molecules')");
         }
     }
 
@@ -400,11 +417,10 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
             ITreeProvider<MoleculePlaceholderNode> treeProvider = nodeTree.getProvider();
             MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
             MoleculePlaceholderNodeService moleculePlaceholderNodeService = new MoleculePlaceholderNodeService();
-            Iterator<Item<MoleculePlaceholder>> itemIterator = moleculeDataView.getItems();
+            List<Item<MoleculePlaceholder>> rowItems = moleculeDataTable.getRowItems();
 
-            while (itemIterator.hasNext()) {
-                Item<MoleculePlaceholder> item = itemIterator.next();
-                MoleculePlaceholder moleculePlaceholder = item.getModelObject();
+            for (Item<MoleculePlaceholder> rowItem : rowItems) {
+                MoleculePlaceholder moleculePlaceholder = rowItem.getModelObject();
                 MoleculeClassifier nextClassifier = moleculePlaceholder.getNextClassifier();
 
                 if (nextClassifier != null) {
@@ -437,12 +453,13 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
                         moleculePlaceholderNodeService.persist(childNode);
                         moleculePlaceholderNodeService.addToParent(childNode, node);
                         moleculePlaceholder.setNode(childNode);
+                        moleculePlaceholder.setNextClassifier(null);
                         moleculePlaceholderService.merge(moleculePlaceholder);
                     }
                 }
 
                 target.add(nodeTree);
-                target.add(moleculeDataView.getParent());
+                target.add(moleculeDataTable);
             }
         }
     }
