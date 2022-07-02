@@ -1,7 +1,7 @@
 package leiapp.data;
 
-import leiapp.data.multisort.IMultiSortStateLocator;
-import leiapp.data.multisort.MultiSortState;
+import leiapp.ui.table.multisort.IMultiSortStateLocator;
+import leiapp.ui.table.multisort.MultiSortState;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 
 import javax.persistence.criteria.CriteriaBuilder;

@@ -1,7 +1,6 @@
-package leiapp.data.multisort;
+package leiapp.ui.table.multisort;
 
 import leiapp.ui.page.EmptyBasePage;
-import leiapp.ui.table.multisort.MultiSortableDataTable;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;

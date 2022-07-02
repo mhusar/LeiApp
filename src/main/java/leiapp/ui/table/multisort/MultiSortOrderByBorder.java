@@ -1,7 +1,5 @@
 package leiapp.ui.table.multisort;
 
-import leiapp.data.multisort.IMultiSortStateLocator;
-import leiapp.data.multisort.MultiOrderByLink;
 import org.apache.wicket.core.util.string.CssUtils;
 import org.apache.wicket.extensions.markup.html.repeater.data.sort.ISortState;
 import org.apache.wicket.extensions.markup.html.repeater.data.sort.OrderByLink;

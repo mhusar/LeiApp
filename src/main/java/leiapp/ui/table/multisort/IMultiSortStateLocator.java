@@ -1,4 +1,4 @@
-package leiapp.data.multisort;
+package leiapp.ui.table.multisort;
 
 import org.apache.wicket.util.io.IClusterable;
 

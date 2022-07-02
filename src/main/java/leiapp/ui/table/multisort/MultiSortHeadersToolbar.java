@@ -1,6 +1,5 @@
 package leiapp.ui.table.multisort;
 
-import leiapp.data.multisort.IMultiSortStateLocator;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
 import org.apache.wicket.behavior.Behavior;
