@@ -1,6 +1,5 @@
 package leiapp.entity.molecule.node;
 
-import leiapp.entity.molecule.MoleculePlaceholder;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
@@ -11,7 +10,6 @@ import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.basic.Label;
-import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 
@@ -22,9 +20,9 @@ import java.util.Optional;
  */
 public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<MoleculePlaceholderNode> {
     /**
-     * A data view listing molecules of a node.
+     * A component which is added to a request target.
      */
-    private final DataView<MoleculePlaceholder> moleculeDataView;
+    private final Component component;
 
     /**
      * Creates a manager for tree content.
@@ -32,9 +30,9 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
      * @param treeProvider a tree provider
      */
     public MoleculePlaceholderNodeTreeContent(ITreeProvider<MoleculePlaceholderNode> treeProvider,
-                                              DataView<MoleculePlaceholder> moleculeDataView) {
+                                              Component component) {
         super(treeProvider);
-        this.moleculeDataView = moleculeDataView;
+        this.component = component;
     }
 
     /**
@@ -97,7 +95,7 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
                     @Override
                     protected void onInitialize() {
                         super.onInitialize();
-                        add(new TreeLinkDropBehavior(tree, moleculeDataView));
+                        add(new TreeLinkDropBehavior(tree, component));
                     }
 
                     @Override
