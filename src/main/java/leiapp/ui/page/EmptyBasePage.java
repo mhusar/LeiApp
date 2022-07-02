@@ -1,9 +1,14 @@
 package leiapp.ui.page;
 
+import org.apache.wicket.ajax.AjaxEventBehavior;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
 import org.apache.wicket.markup.head.*;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.request.Request;
+import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.http.WebResponse;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
@@ -13,6 +18,16 @@ import org.apache.wicket.request.resource.PackageResourceReference;
  * An empty base page without any panel.
  */
 public class EmptyBasePage extends WebPage {
+    /**
+     * Control pressed state.
+     */
+    private boolean controlPressed = false;
+
+    /**
+     * Shift pressed state.
+     */
+    private boolean shiftPressed = false;
+
     /**
      * Creates a base page.
      */
@@ -27,6 +42,16 @@ public class EmptyBasePage extends WebPage {
      */
     protected EmptyBasePage(IModel<?> model) {
         super(model);
+    }
+
+    /**
+     * Called when the page is initialized.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
+        add(new OnKeydownBehavior());
+        add(new OnKeyupBehavior());
     }
 
     /**
@@ -68,5 +93,109 @@ public class EmptyBasePage extends WebPage {
         response.render(globalStyleItem);
         response.render(bootstrapScriptItem);
         response.render(globalScriptItem);
+    }
+
+    /**
+     * Returns the control pressed state.
+     *
+     * @return True or false.
+     */
+    public boolean isControlPressed() {
+        return controlPressed;
+    }
+
+    /**
+     * Returns the shift pressed state.
+     *
+     * @return True or false.
+     */
+    public boolean isShiftPressed() {
+        return shiftPressed;
+    }
+
+    /**
+     * A behavior for keydown events.
+     */
+    private class OnKeydownBehavior extends AjaxEventBehavior {
+        /**
+         * Creates a behavior.
+         */
+        public OnKeydownBehavior() {
+            super("keydown");
+        }
+
+        /**
+         * Called on event.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        protected void onEvent(AjaxRequestTarget target) {
+            Request request = RequestCycle.get().getRequest();
+            int keyCode = request.getRequestParameters().getParameterValue("keyCode").toInt();
+
+            if (keyCode == 16) {
+                shiftPressed = true;
+            }
+
+            if (keyCode == 17) {
+                controlPressed = true;
+            }
+        }
+
+        /**
+         * Updates request attributes.
+         *
+         * @param attributes request attributes
+         */
+        @Override
+        protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
+            super.updateAjaxAttributes(attributes);
+            attributes.getDynamicExtraParameters().add("let keyCode = Wicket.Event.keyCode(attrs.event); "
+                    + "return {keyCode: keyCode};");
+        }
+    }
+
+    /**
+     * A behavior for keyup events.
+     */
+    private class OnKeyupBehavior extends AjaxEventBehavior {
+        /**
+         * Creates a behavior.
+         */
+        public OnKeyupBehavior() {
+            super("keyup");
+        }
+
+        /**
+         * Called on event.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        protected void onEvent(AjaxRequestTarget target) {
+            Request request = RequestCycle.get().getRequest();
+            int keyCode = request.getRequestParameters().getParameterValue("keyCode").toInt();
+
+            if (keyCode == 16) {
+                shiftPressed = false;
+            }
+
+            if (keyCode == 17) {
+                controlPressed = false;
+            }
+        }
+
+        /**
+         * Updates request attributes.
+         *
+         * @param attributes request attributes
+         */
+        @Override
+        protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
+            super.updateAjaxAttributes(attributes);
+            attributes.getDynamicExtraParameters().add("let keyCode = Wicket.Event.keyCode(attrs.event); "
+                    + "return {keyCode: keyCode};");
+        }
     }
 }
