@@ -4,7 +4,6 @@ import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.classifier.MoleculeClassifierConverter;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
-import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
@@ -22,6 +21,16 @@ public class NextClassifierPropertyColumn extends PropertyColumn<MoleculePlaceho
      */
     public NextClassifierPropertyColumn() {
         super(Model.of("#"), "nextClassifier");
+    }
+
+    /**
+     * Returns the CSS class of the column.
+     *
+     * @return A CSS class string.
+     */
+    @Override
+    public String getCssClass() {
+        return "column-1";
     }
 
     /**
@@ -56,11 +65,6 @@ public class NextClassifierPropertyColumn extends PropertyColumn<MoleculePlaceho
                 @Override
                 public <C> IConverter<C> getConverter(Class<C> type) {
                     return (IConverter<C>) new MoleculeClassifierConverter();
-                }
-
-                @Override
-                protected void onComponentTag(ComponentTag tag) {
-                    super.onComponentTag(tag);
                 }
             };
             add(moleculeClassifierTextField);

@@ -20,6 +20,16 @@ public class MoleculeDragColumn extends AbstractColumn<MoleculePlaceholder, Stri
     }
 
     /**
+     * Returns the CSS class of the column.
+     *
+     * @return A CSS class string.
+     */
+    @Override
+    public String getCssClass() {
+        return "column-1";
+    }
+
+    /**
      * Populates the current table cell item.
      *
      * @param item        item representing the current table cell being rendered
