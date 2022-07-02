@@ -3,6 +3,7 @@ package leiapp.entity.molecule.node;
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.entity.molecule.*;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
+import leiapp.ui.table.column.CssPropertyColumn;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -130,12 +131,12 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
 
         columns.add(new MoleculeDragColumn());
         columns.add(new NextClassifierPropertyColumn());
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
-                "identifier"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
+                "identifier", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.grammCat"), "grammCat",
                 "grammCat"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
-                "definition"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
+                "definition", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
                 "code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",

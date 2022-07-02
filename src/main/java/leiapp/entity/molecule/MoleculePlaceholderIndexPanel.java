@@ -2,13 +2,14 @@ package leiapp.entity.molecule;
 
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.ui.table.*;
-import org.apache.wicket.AttributeModifier;
+import leiapp.ui.table.column.CssPropertyColumn;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
@@ -57,7 +58,17 @@ public class MoleculePlaceholderIndexPanel extends Panel {
         container.add(pagingNavigator);
         add(container.setOutputMarkupId(true));
         add(dataTable);
-        add(AttributeModifier.append("class", "overflow-y-auto fill-available"));
+    }
+
+    /**
+     * Called on component tag.
+     *
+     * @param tag component tag.
+     */
+    @Override
+    protected void onComponentTag(ComponentTag tag) {
+        super.onComponentTag(tag);
+        tag.put("class", "overflow-y-auto fill-available");
     }
 
     /**
@@ -68,12 +79,12 @@ public class MoleculePlaceholderIndexPanel extends Panel {
     private List<IColumn<MoleculePlaceholder, String>> getColumns() {
         List<IColumn<MoleculePlaceholder, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
-                "identifier"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
+                "identifier", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.grammCat"), "grammCat",
                 "grammCat"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
-                "definition"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
+                "definition", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
                 "code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",

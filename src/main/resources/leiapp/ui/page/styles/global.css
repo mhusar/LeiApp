@@ -73,26 +73,18 @@ table td * {
     white-space: nowrap;
 }
 
+.table-shrinkable td div {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .table.selectable {
     cursor: pointer;
     white-space: nowrap;
 }
 
 .table column-nowrap {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.table .column-400 {
-    max-width: 400px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.table .column-50 {
-    max-width: 50px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
