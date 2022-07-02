@@ -78,12 +78,6 @@ table td * {
     white-space: nowrap;
 }
 
-.table .checkbox-invisible {
-    position: absolute;
-    transform: scale: 0;
-    visibility: hidden !important;
-}
-
 .table column-nowrap {
     overflow: hidden;
     text-overflow: ellipsis;
