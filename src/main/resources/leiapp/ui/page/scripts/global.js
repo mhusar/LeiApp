@@ -67,7 +67,6 @@ function autoShrinkTable(table) {
             let column = jQuery("td", this).get(columnIndex);
 
             jQuery(column).css({ "maxWidth": columnWidth + "px" });
-            jQuery(column).attr("title", jQuery(column).text().trim());
         });
     });
 }
