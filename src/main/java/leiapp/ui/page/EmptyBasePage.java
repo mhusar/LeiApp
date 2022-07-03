@@ -1,8 +1,11 @@
 package leiapp.ui.page;
 
+import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.attributes.AjaxCallListener;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
+import org.apache.wicket.ajax.attributes.IAjaxCallListener;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
 import org.apache.wicket.markup.head.*;
 import org.apache.wicket.markup.html.WebPage;
@@ -133,13 +136,17 @@ public class EmptyBasePage extends WebPage {
         @Override
         protected void onEvent(AjaxRequestTarget target) {
             Request request = RequestCycle.get().getRequest();
-            String keyCode = request.getRequestParameters().getParameterValue("keyCode").toString();
+            StringValue keyCodeValue = request.getRequestParameters().getParameterValue("keyCode");
 
-            if (keyCode.equals("16")) {
+            if (keyCodeValue == null) {
+                return;
+            }
+
+            if (keyCodeValue.toString().equals("16")) {
                 shiftPressed = true;
             }
 
-            if (keyCode.equals("17")) {
+            if (keyCodeValue.toString().equals("17")) {
                 controlPressed = true;
             }
         }
@@ -152,6 +159,16 @@ public class EmptyBasePage extends WebPage {
         @Override
         protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
             super.updateAjaxAttributes(attributes);
+
+            IAjaxCallListener listener = new AjaxCallListener() {
+                @Override
+                public CharSequence getPrecondition(Component component) {
+                    return "let keyCode = Wicket.Event.keyCode(attrs.event); "
+                            + "if (keyCode == 16 || keyCode == 17) { return true; } else { return false; }";
+                }
+            };
+
+            attributes.getAjaxCallListeners().add(listener);
             attributes.getDynamicExtraParameters().add("let keyCode = Wicket.Event.keyCode(attrs.event); "
                     + "return {keyCode: keyCode};");
         }
@@ -176,13 +193,17 @@ public class EmptyBasePage extends WebPage {
         @Override
         protected void onEvent(AjaxRequestTarget target) {
             Request request = RequestCycle.get().getRequest();
-            String keyCode = request.getRequestParameters().getParameterValue("keyCode").toString();
+            StringValue keyCodeValue = request.getRequestParameters().getParameterValue("keyCode");
 
-            if (keyCode.equals("16")) {
+            if (keyCodeValue == null) {
+                return;
+            }
+
+            if (keyCodeValue.toString().equals("16")) {
                 shiftPressed = false;
             }
 
-            if (keyCode.equals("17")) {
+            if (keyCodeValue.toString().equals("17")) {
                 controlPressed = false;
             }
         }
@@ -195,6 +216,16 @@ public class EmptyBasePage extends WebPage {
         @Override
         protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
             super.updateAjaxAttributes(attributes);
+
+            IAjaxCallListener listener = new AjaxCallListener() {
+                @Override
+                public CharSequence getPrecondition(Component component) {
+                    return "let keyCode = Wicket.Event.keyCode(attrs.event); "
+                            + "if (keyCode == 16 || keyCode == 17) { return true; } else { return false; }";
+                }
+            };
+
+            attributes.getAjaxCallListeners().add(listener);
             attributes.getDynamicExtraParameters().add("let keyCode = Wicket.Event.keyCode(attrs.event); "
                     + "return {keyCode: keyCode};");
         }
