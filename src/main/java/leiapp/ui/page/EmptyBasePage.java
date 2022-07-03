@@ -13,6 +13,7 @@ import org.apache.wicket.request.http.WebResponse;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import org.apache.wicket.request.resource.PackageResourceReference;
+import org.apache.wicket.util.string.StringValue;
 
 /**
  * An empty base page without any panel.
@@ -132,13 +133,13 @@ public class EmptyBasePage extends WebPage {
         @Override
         protected void onEvent(AjaxRequestTarget target) {
             Request request = RequestCycle.get().getRequest();
-            int keyCode = request.getRequestParameters().getParameterValue("keyCode").toInt();
+            String keyCode = request.getRequestParameters().getParameterValue("keyCode").toString();
 
-            if (keyCode == 16) {
+            if (keyCode.equals("16")) {
                 shiftPressed = true;
             }
 
-            if (keyCode == 17) {
+            if (keyCode.equals("17")) {
                 controlPressed = true;
             }
         }
@@ -175,13 +176,13 @@ public class EmptyBasePage extends WebPage {
         @Override
         protected void onEvent(AjaxRequestTarget target) {
             Request request = RequestCycle.get().getRequest();
-            int keyCode = request.getRequestParameters().getParameterValue("keyCode").toInt();
+            String keyCode = request.getRequestParameters().getParameterValue("keyCode").toString();
 
-            if (keyCode == 16) {
+            if (keyCode.equals("16")) {
                 shiftPressed = false;
             }
 
-            if (keyCode == 17) {
+            if (keyCode.equals("17")) {
                 controlPressed = false;
             }
         }
