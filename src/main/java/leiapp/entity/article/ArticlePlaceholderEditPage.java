@@ -5,7 +5,6 @@ import leiapp.entity.molecule.MoleculePlaceholderTab;
 import leiapp.entity.molecule.node.MoleculePlaceholderNodeTab;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
-import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.HeaderPanel;
 import leiapp.ui.panel.TabbedPanel;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
@@ -43,7 +42,6 @@ public class ArticlePlaceholderEditPage extends EmptyBasePage {
         TabbedPanel<ITab> tabbedPanel = new TabbedPanel<>("tabbedPanel", getTabs());
 
         add(tabbedPanel);
-        add(new FeedbackPanel());
     }
 
     /**

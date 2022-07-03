@@ -35,6 +35,7 @@ public class ArticlePlaceholderEditPanel extends Panel {
 
         identifierTextField.add(new IdentifierValidator(form));
         form.add(identifierTextField);
+        form.add(new FeedbackPanel());
         add(new SubmitButton(form));
         add(form);
     }
@@ -59,7 +60,7 @@ public class ArticlePlaceholderEditPanel extends Panel {
          */
         @Override
         protected void onError(AjaxRequestTarget target) {
-            target.add(getPage().get("feedbackPanel"));
+            target.add(getForm().get("feedbackPanel"));
         }
 
         /**
@@ -78,7 +79,7 @@ public class ArticlePlaceholderEditPanel extends Panel {
             getForm().modelChanged();
 
             ArticlePlaceholderEditPage articlePlaceholderEditPage = (ArticlePlaceholderEditPage) getPage();
-            FeedbackPanel feedbackPanel = (FeedbackPanel) articlePlaceholderEditPage.get("feedbackPanel");
+            FeedbackPanel feedbackPanel = (FeedbackPanel) getForm().get("feedbackPanel");
             Label headerLabel = (Label) articlePlaceholderEditPage.get("header");
             Label titleLabel = (Label) articlePlaceholderEditPage.get("title");
 
