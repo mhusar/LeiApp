@@ -1,5 +1,6 @@
 package leiapp.ui.table;
 
+import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 
 /**
@@ -7,15 +8,36 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
  */
 public class ControlsContainer extends WebMarkupContainer {
     /**
+     * A data table.
+     */
+    private final DataTable<?, ?> dataTable;
+
+    /**
      * Creates a controls container.
      *
      * @param dataTable a data table
      */
-    public ControlsContainer(GenericDataTable<?> dataTable) {
+    public ControlsContainer(DataTable<?, ?> dataTable) {
         super("container");
+        this.dataTable = dataTable;
+    }
 
-        if (dataTable.getPageCount() < 2) {
-            setVisible(false);
-        }
+    /**
+     * Called on initialize.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
+        // needed for visibility changes
+        setOutputMarkupPlaceholderTag(true);
+    }
+
+    /**
+     * Called when container is configured.
+     */
+    @Override
+    protected void onConfigure() {
+        super.onConfigure();
+        setVisible(dataTable.getDataProvider().size() > dataTable.getItemsPerPage());
     }
 }

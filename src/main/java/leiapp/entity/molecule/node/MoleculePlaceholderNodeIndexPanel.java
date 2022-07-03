@@ -3,6 +3,8 @@ package leiapp.entity.molecule.node;
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.entity.molecule.*;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
+import leiapp.ui.table.ControlsContainer;
+import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.MarkupContainer;
@@ -10,11 +12,13 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
@@ -56,6 +60,11 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
     private final MoleculePlaceholderDataTable moleculeDataTable;
 
     /**
+     * Container of data table controls.
+     */
+    private final WebMarkupContainer container;
+
+    /**
      * Creates a molecule placeholder node edit panel.
      *
      * @param id    ID of the panel
@@ -85,8 +94,12 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
 
                 dataProvider.setModel(selectedNodeModel);
                 target.add(moleculeDataTable);
+                target.add(container);
             }
         };
+        container = new ControlsContainer(moleculeDataTable);
+        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", moleculeDataTable);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", moleculeDataTable, container);
 
         nodeTree = new MoleculePlaceholderNodeTree("tree", content, treeProvider);
         editPanel = new MoleculePlaceholderNodeEditPanel(nodeTree, content);
@@ -102,8 +115,12 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         add(createButton.setOutputMarkupId(true));
         add(deleteButton.setOutputMarkupId(true));
         add(editButton.setOutputMarkupId(true));
+        container.add(navigatorLabel);
+        container.add(pagingNavigator);
+        container.setOutputMarkupId(true);
         form.add(new MoleculeMoveDragHandle());
         form.add(new SubmitButton());
+        form.add(container);
         form.add(moleculeDataTable.setOutputMarkupId(true));
         add(form);
     }

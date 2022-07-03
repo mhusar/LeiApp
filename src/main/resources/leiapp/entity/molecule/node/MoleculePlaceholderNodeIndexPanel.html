@@ -54,7 +54,7 @@
         <form wicket:id="form">
           <div class="sticky-top bg-white">
             <div class="row pb-3">
-              <div class="col">
+              <div class="col align-self-end">
                 <div wicket:id="moleculeMoveDragHandle" id="moleculeMoveDragHandle" class="btn btn-info"
                      draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'molecules')"
                      onfocus="this.blur()">
@@ -63,6 +63,10 @@
                 <button wicket:id="submitButton" class="btn btn-primary">
                   <wicket:message key="MoleculePlaceholderNodeIndexPanel.createNodes"/>
                 </button>
+              </div>
+              <div wicket:id="container" class="col-md-auto align-self-end">
+                <div wicket:id="navigatorLabel"></div>
+                <div wicket:id="pagingNavigator"></div>
               </div>
             </div>
           </div>
