@@ -1,5 +1,6 @@
 package leiapp.entity.molecule.node;
 
+import leiapp.entity.molecule.MoleculePlaceholderDataTable;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
@@ -20,9 +21,9 @@ import java.util.Optional;
  */
 public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<MoleculePlaceholderNode> {
     /**
-     * A component which is added to a request target.
+     * A data table that is added to a request target.
      */
-    private final Component component;
+    private final MoleculePlaceholderDataTable dataTable;
 
     /**
      * Creates a manager for tree content.
@@ -30,9 +31,9 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
      * @param treeProvider a tree provider
      */
     public MoleculePlaceholderNodeTreeContent(ITreeProvider<MoleculePlaceholderNode> treeProvider,
-                                              Component component) {
+                                              MoleculePlaceholderDataTable dataTable) {
         super(treeProvider);
-        this.component = component;
+        this.dataTable = dataTable;
     }
 
     /**
@@ -95,7 +96,7 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
                     @Override
                     protected void onInitialize() {
                         super.onInitialize();
-                        add(new TreeLinkDropBehavior(tree, component));
+                        add(new TreeLinkDropBehavior(tree, dataTable));
                     }
 
                     @Override

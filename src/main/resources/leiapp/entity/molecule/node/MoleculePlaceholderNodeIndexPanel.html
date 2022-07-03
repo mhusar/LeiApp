@@ -56,7 +56,8 @@
             <div class="row pb-3">
               <div class="col">
                 <div wicket:id="moleculeMoveDragHandle" id="moleculeMoveDragHandle" class="btn btn-info"
-                     draggable="true" ondragstart="[]#MoleculePlaceholder" onfocus="this.blur()">
+                     draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'molecules')"
+                     onfocus="this.blur()">
                   <i class="bi-grip-vertical"></i>
                 </div>
                 <button wicket:id="submitButton" class="btn btn-primary">

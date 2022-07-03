@@ -1,16 +1,14 @@
 package leiapp.entity.molecule.node;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import leiapp.entity.molecule.MoleculePlaceholder;
+import leiapp.entity.molecule.MoleculePlaceholderDataTable;
 import leiapp.entity.molecule.MoleculePlaceholderService;
 import leiapp.ui.tree.SelectableTreeContent;
-import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
+import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.request.Request;
 
 import java.util.List;
@@ -25,19 +23,21 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
     private final AbstractTree<MoleculePlaceholderNode> nodeTree;
 
     /**
-     * A component that is added to a request target.
+     * A data table that is added to a request target.
      */
-    private final Component component;
+    private final MoleculePlaceholderDataTable dataTable;
 
     /**
      * Creates a behavior.
      *
      * @param nodeTree a tree for nodes
+     * @param dataTable a data table for molecules
      */
-    public TreeLinkDropBehavior(AbstractTree<MoleculePlaceholderNode> nodeTree, Component component) {
+    public TreeLinkDropBehavior(AbstractTree<MoleculePlaceholderNode> nodeTree,
+                                MoleculePlaceholderDataTable dataTable) {
         super("drop");
         this.nodeTree = nodeTree;
-        this.component = component;
+        this.dataTable = dataTable;
     }
 
     /**
@@ -51,44 +51,35 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
         String data = request.getRequestParameters().getParameterValue("data").toString();
 
         if (data.contains("#")) {
-            if (data.startsWith("[")) {
-                try {
-                    onSourceListDestinationEvent(target, data);
-                } catch (JsonProcessingException e) {
-                    e.printStackTrace();
-                }
-            } else {
-                onSourceDestinationEvent(target, data);
-            }
+            onSourceDestinationEvent(target, data);
+        } else if (data.equals("molecules")) {
+            onMoleculeMoveEvent(target);
         }
     }
 
     /**
-     * Called when multiple draggables are dragged with a drag handle to a destination.
+     * Called when multiple modules are dragged with a drag handle to a destination.
      *
      * @param target target that produces an Ajax response
      */
-    protected void onSourceListDestinationEvent(AjaxRequestTarget target, String data) throws JsonProcessingException {
+    protected void onMoleculeMoveEvent(AjaxRequestTarget target) {
         SelectableTreeContent<?>.SelectableFolder folder = getComponent()
                 .findParent(SelectableTreeContent.SelectableFolder.class);
         MoleculePlaceholderNode destination = (MoleculePlaceholderNode) folder.getModelObject();
-        String sourceIdJsonList = data.split("#")[0];
-        String sourceClassName = data.split("#")[1];
-        List<Integer> sourceIds = new ObjectMapper().readValue(sourceIdJsonList, new TypeReference<>() {});
+        MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
+        List<Item<MoleculePlaceholder>> rowItems = dataTable.getRowItems();
 
-        if (sourceClassName.equals(MoleculePlaceholder.class.getSimpleName())) {
-            MoleculePlaceholderService moleculePlaceholderService = new MoleculePlaceholderService();
+        for (Item<MoleculePlaceholder> rowItem : rowItems) {
+            MoleculePlaceholder molecule = rowItem.getModelObject();
 
-            for (Integer sourceId : sourceIds) {
-                MoleculePlaceholder molecule = moleculePlaceholderService.find(sourceId);
-
+            if (molecule.getSelected()) {
                 molecule.setNode(destination);
+                molecule.setSelected(false);
                 moleculePlaceholderService.merge(molecule);
             }
-
-            target.add(nodeTree);
-            target.add(component);
         }
+
+        target.add(dataTable);
     }
 
     /**
@@ -108,8 +99,7 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
             MoleculePlaceholder source = new MoleculePlaceholderService().find(sourceId);
 
             if (addMoleculeToNode(source, destination)) {
-                target.add(nodeTree);
-                target.add(component);
+                target.add(dataTable);
             }
         } else if (sourceClassName.equals(MoleculePlaceholderNode.class.getSimpleName())) {
             MoleculePlaceholderNode source = new MoleculePlaceholderNodeService().find(sourceId);

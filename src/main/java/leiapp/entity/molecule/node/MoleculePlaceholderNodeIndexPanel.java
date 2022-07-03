@@ -141,6 +141,7 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
                 "code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",
                 "dating"));
+        columns.add(new SelectedStatePropertyColumn());
 
         return columns;
     }

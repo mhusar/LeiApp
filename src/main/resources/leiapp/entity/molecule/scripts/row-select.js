@@ -30,93 +30,68 @@ jQuery(document).on("click", "table.selectable tbody tr input", function(event) 
     event.stopPropagation();
 });
 
-function updateSelectedRowsData(tableSelector, dragHandleSelector) {
-    let selectedRows = jQuery(tableSelector).find("[data-selected='true']");
-    let selectedIds = [];
+function clickCheckbox(checkbox) {
+    checkbox.click();
 
-    selectedRows.each(function() {
-        selectedIds.push(parseInt(jQuery(this).attr("data-id")));
-    });
-
-    let data = JSON.stringify(selectedIds) + "#MoleculePlaceholder";
-    jQuery(dragHandleSelector).attr("ondragstart", `event.dataTransfer.setData("text/plain", "${data}")`);
-}
-
-function setSelected(row, selected, dontUpdate) {
-    if (selected) {
-        row.addClass("table-info");
-        row.attr("data-selected", "true");
+    if (jQuery(checkbox).is(":checked")) {
+        jQuery(checkbox).closest('tr').addClass("table-info");
     } else {
-        row.removeClass("table-info");
-        row.attr("data-selected", "false");
+        jQuery(checkbox).closest('tr').removeClass("table-info");
     }
-
-    if (dontUpdate === true) {
-        return;
-    }
-
-    updateSelectedRowsData("#moleculePlaceholderDataTable", "#moleculeMoveDragHandle");
 }
 
-function selectFromTo(selectedRow, row) {
-    if (selectedRow.prevAll().filter(row).length !== 0) { // if row is before selected row
-        selectedRow.prevUntil(row).each(function() {
-            setSelected(jQuery(this), true, true);
+function checkFromTo(checkedCheckbox, checkbox) {
+    let checkedCheckboxRow = checkedCheckbox.closest("tr");
+    let checkboxRow = checkbox.closest("tr");
+
+    if (checkedCheckboxRow.prevAll().filter(checkboxRow).length !== 0) { // if checkbox is before checked checkbox
+        checkedCheckboxRow.prevUntil(checkboxRow).find(":checkbox").each(function() {
+            clickCheckbox(this);
         });
-        setSelected(row, true, true);
+        clickCheckbox(checkbox);
     } else {
-        selectedRow.nextUntil(row).each(function() {
-            setSelected(jQuery(this), true, true);
+        checkedCheckboxRow.nextUntil(checkboxRow).find(":checkbox").each(function() {
+            clickCheckbox(this);
         });
-        setSelected(row, true, true);
+        clickCheckbox(checkbox);
     }
-
-    updateSelectedRowsData("#moleculePlaceholderDataTable", "#moleculeMoveDragHandle");
 }
 
-jQuery(document).on("click", "#moleculePlaceholderDataTable tbody tr", function(event) {
-    let selectedRows = jQuery(this).closest('table').find("[data-selected='true']");
+jQuery(document).on("click", "table.selectable tbody tr", function(event) {
+    let checkbox = jQuery(this).find(":checkbox").first();
+    let checkedCheckboxes = jQuery(this).closest('table').find(":checked");
 
     if (controlPressed && shiftPressed) {
         return;
     } else if (controlPressed) {
-        if (jQuery(this).is("[data-selected='true']")) {
-            setSelected(jQuery(this), false);
-        } else {
-            setSelected(jQuery(this), true);
-        }
+        clickCheckbox(checkbox);
     } else if (shiftPressed) {
-        if (selectedRows.length == 0) {
-            setSelected(jQuery(this), true);
-        } else if (selectedRows.length == 1) {
-            selectFromTo(selectedRows.first(), jQuery(this));
-        } else { // selectedRows.length > 1
-            jQuery(this).closest("table").find("[data-selected='true']").not(jQuery(this)).each(function() {
-                setSelected(jQuery(this), false);
-            });
-            setSelected(jQuery(this), true);
-        }
-    } else { // nothing pressed
-        if (selectedRows.length == 0) {
-            setSelected(jQuery(this), true);
-        } else {
-            jQuery(this).closest("table").find("[data-selected='true']").not(jQuery(this)).each(function() {
-                setSelected(jQuery(this), false);
-            });
-            setSelected(jQuery(this), true);
-        }
-    }
-});
+        if (checkedCheckboxes.length == 0) {
+            clickCheckbox(checkbox);
+        } else if (checkedCheckboxes.length == 1) {
+            let checkedCheckbox = checkedCheckboxes.first();
 
-jQuery(document).ready(function(){
-    let parent = jQuery("#moleculePlaceholderDataTable").parent()[0];
-    let observer = new MutationObserver(function(mutations) {
-        for (const mutation of mutations) {
-            if (mutation.type === 'childList') {
-                updateSelectedRowsData("#moleculePlaceholderDataTable", "#moleculeMoveDragHandle");
+            checkFromTo(checkedCheckbox, checkbox);
+        } else { // checkedCheckboxes.length > 1
+            jQuery(this).closest("table").find(":checkbox:checked").not(checkbox).each(function() {
+                clickCheckbox(this);
+            });
+
+            if (!checkbox.is(":checked")) {
+                clickCheckbox(checkbox);
             }
         }
-    });
+    } else { // nothing pressed
+        if (checkedCheckboxes.length == 0) {
+            clickCheckbox(checkbox);
+        } else {
+            jQuery(this).closest("table").find(":checkbox:checked").not(checkbox).each(function() {
+                clickCheckbox(this);
+            });
 
-    observer.observe(parent, { childList: true });
+            if (!checkbox.is(":checked")) {
+                clickCheckbox(checkbox);
+            }
+        }
+    }
 });
