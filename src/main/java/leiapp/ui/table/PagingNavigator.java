@@ -35,6 +35,16 @@ public class PagingNavigator extends AjaxPagingNavigator {
      * @param id       ID of this navigator
      * @param pageable data table or data view that is paged
      */
+    public PagingNavigator(String id, IPageable pageable) {
+        super(id, pageable);
+    }
+
+    /**
+     * Creates a paging navigator.
+     *
+     * @param id       ID of this navigator
+     * @param pageable data table or data view that is paged
+     */
     public PagingNavigator(String id, IPageable pageable, WebMarkupContainer container) {
         super(id, pageable);
         this.container = container;
@@ -161,6 +171,9 @@ public class PagingNavigator extends AjaxPagingNavigator {
     @Override
     protected void onAjaxEvent(AjaxRequestTarget target) {
         super.onAjaxEvent(target);
-        target.add(container);
+
+        if (container != null) {
+            target.add(container);
+        }
     }
 }
