@@ -106,16 +106,18 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
 
                         if (modelObject.getType().equals(MoleculePlaceholderNode.Type.NORMAL)) {
                             tag.put("draggable", "true");
+                        }
+
+                        if (modelObject.getType().equals(MoleculePlaceholderNode.Type.NORMAL)
+                                || modelObject.getType().equals(MoleculePlaceholderNode.Type.DEFAULT)) {
                             tag.put("data-droppable", "true");
                         }
 
-                        //tag.put("ondragenter", "event.preventDefault()");
                         tag.put("ondragover", "event.preventDefault()");
                         tag.put("ondragstart", String.format("event.dataTransfer.setData('text/plain', '%s#%s')",
                                 modelObject.getId(), modelObject.getClass().getSimpleName()));
                         tag.put("ondrop", "event.preventDefault();");
                     }
-
 
                     /**
                      * Determines if a link is enabled.
