@@ -49,11 +49,12 @@
 
 .table td {
     outline: none !important;
-    user-select: none; // prevent td to be selected
+    user-select: none; /* prevent td to be selected */
+    vertical-align: middle;
 }
 
 table td * {
-    user-select: text; // make text in label selectable
+    user-select: text; /* make text in label selectable */
 }
 
 .table > thead > tr > th {
