@@ -21,8 +21,9 @@ public class MultiSortableDataTable<T> extends DataTable<T, String> {
      * @param columns      list of columns
      * @param dataProvider provides data for a table
      */
-    public MultiSortableDataTable(String id, List<IColumn<T, String>> columns, MultiSortableDataProvider<T> dataProvider) {
-        super(id, columns, dataProvider, WebSession.get().getUser().getSettings().getRowsPerPage());
+    public MultiSortableDataTable(String id, List<IColumn<T, String>> columns,
+                                  MultiSortableDataProvider<T> dataProvider) {
+        super(id, columns, dataProvider, WebSession.get().getUser().getSettings().getRowsPerPage() * 2);
         this.dataProvider = dataProvider;
     }
 
