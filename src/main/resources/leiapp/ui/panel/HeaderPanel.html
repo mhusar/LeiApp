@@ -13,10 +13,17 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarScroll">
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav">
                     <li wicket:id="homePageItem" class="nav-item">
                         <a wicket:id="homePageLink" class="nav-link">
                             <wicket:message key="HeaderPanel.overview"/>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav me-auto">
+                    <li wicket:id="articlePlaceholderIndexPageItem" class="nav-item">
+                        <a wicket:id="articlePlaceholderIndexPageLink" class="nav-link">
+                            <wicket:message key="HeaderPanel.articles"/>
                         </a>
                     </li>
                 </ul>

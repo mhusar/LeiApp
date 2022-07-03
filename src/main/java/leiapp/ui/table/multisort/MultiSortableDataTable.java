@@ -2,6 +2,7 @@ package leiapp.ui.table.multisort;
 
 import leiapp.auth.WebSession;
 import leiapp.data.MultiSortableDataProvider;
+import leiapp.ui.table.NavigationToolbar;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NoRecordsToolbar;
@@ -34,6 +35,7 @@ public class MultiSortableDataTable<T> extends DataTable<T, String> {
     protected void onInitialize() {
         super.onInitialize();
         setOutputMarkupId(true);
+        addTopToolbar(new NavigationToolbar(this));
         addTopToolbar(new MultiSortHeadersToolbar<>(this, dataProvider));
         addBottomToolbar(new NoRecordsToolbar(this));
     }

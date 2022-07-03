@@ -118,6 +118,7 @@
     <entry key="GrammCatEditPage.createHeader">Create grammatical category</entry>
     <entry key="GrammCatIndexPage.header">Grammatical categories</entry>
     <entry key="GrammCatIndexPage.create">Create category</entry>
+    <entry key="HeaderPanel.articles">Articles</entry>
     <entry key="HeaderPanel.logout">Logout</entry>
     <entry key="HeaderPanel.overview">Dashboard</entry>
     <entry key="HeaderPanel.userManagement">User management</entry>
