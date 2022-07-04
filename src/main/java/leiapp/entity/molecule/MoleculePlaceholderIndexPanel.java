@@ -3,6 +3,7 @@ package leiapp.entity.molecule;
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.ui.table.*;
 import leiapp.ui.table.column.CssPropertyColumn;
+import leiapp.ui.table.multisort.MultiSortableDataTable;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
@@ -38,10 +39,12 @@ public class MoleculePlaceholderIndexPanel extends Panel {
     public MoleculePlaceholderIndexPanel(String id, IModel<ArticlePlaceholder> model) {
         super(id);
         this.model = model;
+        List<SortParam<String>> sortParams = new ArrayList<>();
+        sortParams.add(new SortParam<>("identifier", true));
         MoleculePlaceholderDataProviderForArticles dataProvider = new MoleculePlaceholderDataProviderForArticles(model,
-                new SortParam<>("identifier", true));
-        GenericDataTable<MoleculePlaceholder> dataTable = new GenericDataTable<>("moleculePlaceholderDataTable",
-                getColumns(), dataProvider);
+                sortParams);
+        MultiSortableDataTable<MoleculePlaceholder> dataTable = new MultiSortableDataTable<>(
+                "moleculePlaceholderDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
@@ -57,7 +60,7 @@ public class MoleculePlaceholderIndexPanel extends Panel {
         container.add(navigatorLabel);
         container.add(pagingNavigator);
         add(container.setOutputMarkupId(true));
-        add(dataTable);
+        add(dataTable.setOutputMarkupId(true));
     }
 
     /**

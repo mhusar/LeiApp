@@ -3,10 +3,10 @@ package leiapp.entity.molecule;
 import leiapp.auth.WebSession;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
-import leiapp.ui.table.GenericDataTable;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.RequiredTextField;
@@ -21,7 +21,7 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
     /**
      * A data table.
      */
-    private final GenericDataTable<MoleculePlaceholder> dataTable;
+    private final DataTable<MoleculePlaceholder, String> dataTable;
 
     /**
      * A container with data table controls.
@@ -39,7 +39,8 @@ public class MoleculePlaceholderEditPanel extends ModalFormPanel<MoleculePlaceho
      * @param dataTable data table that is refreshed
      * @param container a container with data table controls.
      */
-    public MoleculePlaceholderEditPanel(GenericDataTable<MoleculePlaceholder> dataTable, WebMarkupContainer container) {
+    public MoleculePlaceholderEditPanel(DataTable<MoleculePlaceholder, String> dataTable,
+                                        WebMarkupContainer container) {
         super("moleculePlaceholderEditPanel");
         this.dataTable = dataTable;
         this.container = container;

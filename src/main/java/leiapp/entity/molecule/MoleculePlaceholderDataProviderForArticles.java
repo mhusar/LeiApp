@@ -1,6 +1,6 @@
 package leiapp.entity.molecule;
 
-import leiapp.data.SortableDataProvider;
+import leiapp.data.MultiSortableDataProvider;
 import leiapp.entity.article.ArticlePlaceholder;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
@@ -9,12 +9,13 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Expression;
 import javax.persistence.criteria.Join;
 import javax.persistence.criteria.Root;
+import java.util.List;
 import java.util.Map;
 
 /**
  * A data provider for molecule placeholders.
  */
-public class MoleculePlaceholderDataProviderForArticles extends SortableDataProvider<MoleculePlaceholder> {
+public class MoleculePlaceholderDataProviderForArticles extends MultiSortableDataProvider<MoleculePlaceholder> {
     /**
      * Model of parent article.
      */
@@ -24,10 +25,11 @@ public class MoleculePlaceholderDataProviderForArticles extends SortableDataProv
      * Creates a data provider for molecule placeholders.
      *
      * @param model            model of parent article
-     * @param defaultSortParam default sort param
+     * @param defaultSortParams list of default sort params
      */
-    public MoleculePlaceholderDataProviderForArticles(IModel<ArticlePlaceholder> model, SortParam<String> defaultSortParam) {
-        super(MoleculePlaceholder.class, defaultSortParam);
+    public MoleculePlaceholderDataProviderForArticles(IModel<ArticlePlaceholder> model,
+                                                      List<SortParam<String>> defaultSortParams) {
+        super(MoleculePlaceholder.class, defaultSortParams);
         this.model = model;
     }
 
