@@ -86,7 +86,7 @@ public class EmptyBasePage extends WebPage {
         HeaderItem bootstrapStyleItem = CssUrlReferenceHeaderItem
                 .forUrl("/webjars/bootstrap/5.1.3/css/bootstrap.min.css");
         HeaderItem bootStrapIconItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap-icons/1.8.1/font/bootstrap-icons.css");
+                .forUrl("/webjars/bootstrap-icons/1.8.3/font/bootstrap-icons.css");
         CssHeaderItem globalStyleItem = CssHeaderItem.forReference(globalStyle);
         HeaderItem bootstrapScriptItem = JavaScriptUrlReferenceHeaderItem
                 .forUrl("/webjars/bootstrap/5.1.3/js/bootstrap.bundle.js");
