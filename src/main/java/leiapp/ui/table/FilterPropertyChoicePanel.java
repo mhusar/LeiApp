@@ -2,6 +2,7 @@ package leiapp.ui.table;
 
 import leiapp.data.GenericDataProvider;
 import leiapp.util.Pair;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.TextField;
@@ -17,7 +18,7 @@ public class FilterPropertyChoicePanel<T> extends Panel {
     /**
      * A data table.
      */
-    private final GenericDataTable<T> dataTable;
+    private final DataTable<T, String> dataTable;
 
     /**
      * A container with data table controls.
@@ -30,7 +31,7 @@ public class FilterPropertyChoicePanel<T> extends Panel {
      * @param dataTable a data table
      * @param container a container with data table controls.
      */
-    public FilterPropertyChoicePanel(GenericDataTable<T> dataTable, WebMarkupContainer container) {
+    public FilterPropertyChoicePanel(DataTable<T, String> dataTable, WebMarkupContainer container) {
         super("filterPropertyChoicePanel");
         this.dataTable = dataTable;
         this.container = container;

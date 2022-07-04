@@ -7,6 +7,7 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.ajax.attributes.ThrottlingSettings;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.TextField;
@@ -31,7 +32,7 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
     /**
      * Data table displaying filtered data.
      */
-    final GenericDataTable<T> dataTable;
+    final DataTable<T, String> dataTable;
 
     /**
      * Data provider which delivers data for the table.
@@ -54,7 +55,7 @@ public class FilterUpdatingBehavior<T> extends AjaxFormComponentUpdatingBehavior
      */
     public FilterUpdatingBehavior(TextField<String> filterTextField,
                                   DropDownChoice<Pair<String, String>> filterPropertyChoice,
-                                  GenericDataTable<T> dataTable, GenericDataProvider<T> dataProvider,
+                                  DataTable<T, String> dataTable, GenericDataProvider<T> dataProvider,
                                   WebMarkupContainer container) {
         super("input");
         this.filterTextField = filterTextField;
