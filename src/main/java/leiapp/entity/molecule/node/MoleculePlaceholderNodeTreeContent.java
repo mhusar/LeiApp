@@ -10,6 +10,7 @@ import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
@@ -26,14 +27,20 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
     private final MoleculePlaceholderDataTable dataTable;
 
     /**
+     * A container for data table controls.
+     */
+    private final WebMarkupContainer container;
+
+    /**
      * Creates a manager for tree content.
      *
      * @param treeProvider a tree provider
      */
     public MoleculePlaceholderNodeTreeContent(ITreeProvider<MoleculePlaceholderNode> treeProvider,
-                                              MoleculePlaceholderDataTable dataTable) {
+                                              MoleculePlaceholderDataTable dataTable, WebMarkupContainer container) {
         super(treeProvider);
         this.dataTable = dataTable;
+        this.container = container;
     }
 
     /**
@@ -96,7 +103,7 @@ public class MoleculePlaceholderNodeTreeContent extends SelectableTreeContent<Mo
                     @Override
                     protected void onInitialize() {
                         super.onInitialize();
-                        add(new TreeLinkDropBehavior(tree, dataTable));
+                        add(new TreeLinkDropBehavior(tree, dataTable, container));
                     }
 
                     @Override

@@ -8,6 +8,7 @@ import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.request.Request;
 
@@ -28,16 +29,22 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
     private final MoleculePlaceholderDataTable dataTable;
 
     /**
+     * A container for data table controls.
+     */
+    private final WebMarkupContainer container;
+
+    /**
      * Creates a behavior.
      *
      * @param nodeTree a tree for nodes
      * @param dataTable a data table for molecules
      */
-    public TreeLinkDropBehavior(AbstractTree<MoleculePlaceholderNode> nodeTree,
-                                MoleculePlaceholderDataTable dataTable) {
+    public TreeLinkDropBehavior(AbstractTree<MoleculePlaceholderNode> nodeTree, MoleculePlaceholderDataTable dataTable,
+                                WebMarkupContainer container) {
         super("drop");
         this.nodeTree = nodeTree;
         this.dataTable = dataTable;
+        this.container = container;
     }
 
     /**
@@ -80,6 +87,7 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
         }
 
         target.add(dataTable);
+        target.add(container);
     }
 
     /**
@@ -100,6 +108,7 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
 
             if (addMoleculeToNode(source, destination)) {
                 target.add(dataTable);
+                target.add(container);
             }
         } else if (sourceClassName.equals(MoleculePlaceholderNode.class.getSimpleName())) {
             MoleculePlaceholderNode source = new MoleculePlaceholderNodeService().find(sourceId);

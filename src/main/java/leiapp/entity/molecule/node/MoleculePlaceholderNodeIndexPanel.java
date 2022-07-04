@@ -86,7 +86,8 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
         MoleculePlaceholderDataProviderForNodes dataProvider = new MoleculePlaceholderDataProviderForNodes(
                 firstChildOfRootNodeModel, sortParams);
         moleculeDataTable = new MoleculePlaceholderDataTable(getColumns(), dataProvider);
-        content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataTable) {
+        container = new ControlsContainer(moleculeDataTable);
+        content = new MoleculePlaceholderNodeTreeContent(treeProvider, moleculeDataTable, container) {
             @Override
             public void onSelect(IModel<MoleculePlaceholderNode> selectedNodeModel, AjaxRequestTarget target) {
                 super.onSelect(selectedNodeModel, target);
@@ -97,7 +98,6 @@ public class MoleculePlaceholderNodeIndexPanel extends Panel {
                 target.add(container);
             }
         };
-        container = new ControlsContainer(moleculeDataTable);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", moleculeDataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", moleculeDataTable, container);
 
