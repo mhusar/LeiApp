@@ -68,7 +68,7 @@ public class ArticlePlaceholderIndexPage extends BasePage {
     private List<IColumn<ArticlePlaceholder, String>> getColumns() {
         List<IColumn<ArticlePlaceholder, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(new ResourceModel("Article.identifier"), "identifier", "identifier"));
+        columns.add(new IdentifierPropertyColumn(new ResourceModel("Article.identifier"), "identifier", "identifier"));
         columns.add(new ArticlePlaceholderActionPanelColumn(Model.of("")));
 
         return columns;

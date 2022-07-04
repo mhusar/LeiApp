@@ -5,7 +5,6 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.AbstractColumn;
-import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
@@ -59,12 +58,6 @@ public class ArticlePlaceholderActionPanelColumn extends AbstractColumn<ArticleP
         public ActionPanel(String id, final IModel<ArticlePlaceholder> model) {
             super(id, model);
 
-            add(new Link<Void>("editLink") {
-                @Override
-                public void onClick() {
-                    setResponsePage(new ArticlePlaceholderEditPage(model));
-                }
-            });
             add(new AjaxLink<Void>("deleteLink") {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
