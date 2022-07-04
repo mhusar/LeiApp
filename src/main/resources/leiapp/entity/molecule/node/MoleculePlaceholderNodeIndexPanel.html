@@ -12,45 +12,39 @@
     <div class="col-4">
       <div class="overflow-y-auto fill-available">
         <div class="sticky-top bg-white">
-          <div class="row pb-2">
-            <div class="col">
-              <a wicket:id="expandAllLink" class="me-2">
-                <small>
-                  <wicket:message key="MoleculePlaceholderNodeIndexPanel.expandAll"/>
-                </small>
-              </a>
-              <a wicket:id="collapseAllLink">
-                <small>
-                  <wicket:message key="MoleculePlaceholderNodeIndexPanel.collapseAll"/>
-                </small>
-              </a>
-            </div>
+          <div class="pb-2">
+            <a wicket:id="expandAllLink" class="me-2">
+              <small>
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.expandAll"/>
+              </small>
+            </a>
+            <a wicket:id="collapseAllLink">
+              <small>
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.collapseAll"/>
+              </small>
+            </a>
           </div>
-          <div class="row mb-3">
-            <div class="col">
-              <div wicket:id="tree"></div>
-            </div>
+          <div class="mb-3">
+            <div wicket:id="tree"></div>
           </div>
-          <div class="row mb-3">
-            <div class="col">
-              <div class="btn-group">
-                <button wicket:id="createButton" class="btn btn-secondary">
-                  <wicket:message key="MoleculePlaceholderNodeIndexPanel.create"/>
-                </button>
-                <button wicket:id="editButton" class="btn btn-secondary">
-                  <wicket:message key="MoleculePlaceholderNodeIndexPanel.edit"/>
-                </button>
-              </div>
-              <button wicket:id="deleteButton" class="btn btn-danger">
-                <wicket:message key="Action.delete"/>
+          <div class="mb-3">
+            <div class="btn-group">
+              <button wicket:id="createButton" class="btn btn-secondary">
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.create"/>
+              </button>
+              <button wicket:id="editButton" class="btn btn-secondary">
+                <wicket:message key="MoleculePlaceholderNodeIndexPanel.edit"/>
               </button>
             </div>
+            <button wicket:id="deleteButton" class="btn btn-danger">
+              <wicket:message key="Action.delete"/>
+            </button>
           </div>
         </div>
       </div>
     </div>
     <div class="col-8">
-      <div class="overflow-y-auto fill-available">
+      <div class="overflow-x-clip overflow-y-auto fill-available">
         <form wicket:id="form">
           <div class="sticky-top bg-white">
             <div class="row pb-3">

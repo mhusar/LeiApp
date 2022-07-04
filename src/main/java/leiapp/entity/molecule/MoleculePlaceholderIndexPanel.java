@@ -71,7 +71,7 @@ public class MoleculePlaceholderIndexPanel extends Panel {
     @Override
     protected void onComponentTag(ComponentTag tag) {
         super.onComponentTag(tag);
-        tag.put("class", "overflow-y-auto fill-available");
+        tag.put("class", "overflow-x-clip overflow-y-auto fill-available");
     }
 
     /**

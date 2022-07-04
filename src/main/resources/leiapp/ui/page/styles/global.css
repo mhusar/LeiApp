@@ -33,8 +33,11 @@
     padding-top: 80px;
 }
 
-.overflow-y-auto {
+.overflow-x-clip {
     overflow-x: clip !important;
+}
+
+.overflow-y-auto {
     overflow-y: auto !important;
 }
 
