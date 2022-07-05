@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="modal" wicket:id="modalWindow" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form wicket:id="form">
+            <div wicket:id="feedbackPanel"></div>
+            <div class="row">
+              <div class="col">
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="card.folder" class="form-label">
+                      <wicket:message key="Card.folder"/>
+                    </label>
+                    <input type="text" wicket:id="card.folder" id="card.folder" class="form-control" maxlength="100"/>
+                  </div>
+                  <div class="col">
+                    <label for="card.folderIndex" class="form-label">
+                      <wicket:message key="Card.folderIndex"/>
+                    </label>
+                    <input type="number" wicket:id="card.folderIndex" id="card.folderIndex" class="form-control"/>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="card.form" class="form-label">
+                      <wicket:message key="Card.form"/>
+                    </label>
+                    <input type="text" wicket:id="card.form" id="card.form" class="form-control" maxlength="100"/>
+                  </div>
+                  <div class="col">
+                    <label for="card.grammCat" class="form-label">
+                      <wicket:message key="Card.grammCat"/>
+                    </label>
+                    <input type="text" wicket:id="card.grammCat" id="card.grammCat" class="form-control"/>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="card.definition" class="form-label">
+                      <wicket:message key="Card.definition"/>
+                    </label>
+                    <textarea wicket:id="card.definition" id="card.definition" class="form-control"
+                              maxlength="800"></textarea>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="card.siglum" class="form-label">
+                      <wicket:message key="Card.siglum"/>
+                    </label>
+                    <input type="text" wicket:id="card.siglum" id="card.siglum" class="form-control" maxlength="200"/>
+                  </div>
+                  <div class="col">
+                    <label for="card.textPassage" class="form-label">
+                      <wicket:message key="Card.textPassage"/>
+                    </label>
+                    <input type="text" wicket:id="card.textPassage" id="card.textPassage" class="form-control"/>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="card.context" class="form-label">
+                      <wicket:message key="Card.context"/>
+                    </label>
+                    <textarea wicket:id="card.context" id="card.context" class="form-control"
+                              maxlength="800"></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="etymon" class="form-label">
+                      <wicket:message key="Atom.etymon"/>
+                    </label>
+                    <input type="text" wicket:id="etymon" id="etymon" class="form-control" maxlength="100"
+                           autofocus="autofocus"/>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="form" class="form-label">
+                      <wicket:message key="Atom.form"/>
+                    </label>
+                    <input type="text" wicket:id="form" id="form" class="form-control" maxlength="100"/>
+                  </div>
+                  <div class="col">
+                    <label for="grammCat" class="form-label">
+                      <wicket:message key="Atom.grammCat"/>
+                    </label>
+                    <select wicket:id="grammCat" id="grammCat" class="form-select">
+                    </select>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="definition" class="form-label">
+                      <wicket:message key="Atom.definition"/>
+                    </label>
+                    <textarea wicket:id="definition" id="definition" class="form-control" maxlength="800"></textarea>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="bigData" class="form-label">
+                      <wicket:message key="Atom.siglum"/>
+                    </label>
+                    <input type="text" wicket:id="bigData" id="bigData" class="form-control" maxlength="200"/>
+                  </div>
+                  <div class="col">
+                    <label for="dating" class="form-label">
+                      <wicket:message key="Atom.dating"/>
+                    </label>
+                    <input type="text" wicket:id="dating" id="dating" class="form-control" maxlength="100"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" wicket:id="cancelButton" class="btn btn-default float-end">
+            <wicket:message key="Action.cancel"/>
+          </button>
+          <button type="submit" wicket:id="confirmButton" class="btn btn-primary float-end ms-2">
+            <span wicket:id="modalConfirm"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
