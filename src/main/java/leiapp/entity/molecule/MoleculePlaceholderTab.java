@@ -16,7 +16,7 @@ public class MoleculePlaceholderTab extends AbstractTab {
 
     /**
      * Creates a molecule tab.
-     *  @param model model of an article
+     * @param model model of an article
      * @param title title of the tab
      */
     public MoleculePlaceholderTab(IModel<ArticlePlaceholder> model, IModel<String> title) {
