@@ -1,8 +1,8 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
-import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
+import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.panel.FeedbackPanel;
@@ -10,7 +10,6 @@ import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
-import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTextField;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
@@ -53,16 +52,16 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         NumberTextField<Integer> cardFolderIndexTextField = new NumberTextField<>("card.folderIndex", Integer.class);
         TextField<String> cardFormTextField = new RequiredTextField<>("card.form");
         TextField<String> cardGrammCatTextField = new RequiredTextField<>("card.grammCat");
-        TextArea<String> cardDefinitionTextarea = new TextArea<>("card.definition");
         TextField<String> cardSiglumTextField = new RequiredTextField<>("card.siglum");
         TextField<String> cardTextPassageTextField = new TextField<>("card.textPassage");
+        TextArea<String> cardDefinitionTextarea = new TextArea<>("card.definition");
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
         TextField<String> etymonTextField = new RequiredTextField<>("etymon");
         TextField<String> formTextField = new RequiredTextField<>("form");
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
-        TextArea<String> definitionTextarea = new TextArea<>("definition");
-        AutoCompleteTextField<BigData> bigDataTextField = new BigDataAutoCompleteTextField("bigData");
+        BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
+        LangGeoAutoCompleteTextField langGeoTextField = new LangGeoAutoCompleteTextField("langGeo");
         TextField<String> datingTextField = new RequiredTextField<>("dating");
 
         getForm().add(feedbackPanel);
@@ -70,15 +69,15 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(cardFolderIndexTextField);
         getForm().add(cardFormTextField);
         getForm().add(cardGrammCatTextField);
-        getForm().add(cardDefinitionTextarea.setRequired(true));
         getForm().add(cardSiglumTextField);
         getForm().add(cardTextPassageTextField);
+        getForm().add(cardDefinitionTextarea.setRequired(true));
         getForm().add(cardContextTextarea);
         getForm().add(etymonTextField);
         getForm().add(formTextField);
         getForm().add(grammCatDropChoice);
-        getForm().add(definitionTextarea.setRequired(true));
-        getForm().add(bigDataTextField);
+        getForm().add(bigDataTextField.setRequired(true));
+        getForm().add(langGeoTextField);
         getForm().add(datingTextField);
     }
 

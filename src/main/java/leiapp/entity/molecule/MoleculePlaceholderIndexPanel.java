@@ -116,7 +116,7 @@ public class MoleculePlaceholderIndexPanel extends Panel {
         @Override
         public void onClick(AjaxRequestTarget target) {
             MoleculePlaceholder moleculePlaceholder = new MoleculePlaceholder();
-            moleculePlaceholder.setArticle(model.getObject());
+            moleculePlaceholder.setArticle(MoleculePlaceholderIndexPanel.this.model.getObject());
 
             CompoundPropertyModel<MoleculePlaceholder> model = new CompoundPropertyModel<>(moleculePlaceholder);
             MoleculePlaceholderEditPanel moleculePlaceholderEditPanel = (MoleculePlaceholderEditPanel)

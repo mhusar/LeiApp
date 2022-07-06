@@ -1,6 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.big.BigData;
 import leiapp.entity.card.Card;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.FilterPropertyChoicePanel;
@@ -89,7 +90,7 @@ public class AtomIndexPanel extends Panel {
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat.abbreviation"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Card.definition"), "card.definition", "card.definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.siglum"), "bigData.leiSiglum", "bigData.leiSiglum"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.langGeoCode"), "bigData.langGeoCode",
@@ -121,7 +122,7 @@ public class AtomIndexPanel extends Panel {
             Atom atom = new Atom();
             Card card = new Card();
 
-            atom.setArticle(model.getObject());
+            atom.setArticle(AtomIndexPanel.this.model.getObject());
             atom.setCard(card);
 
             CompoundPropertyModel<Atom> model = new CompoundPropertyModel<>(atom);

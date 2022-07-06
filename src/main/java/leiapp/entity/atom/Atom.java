@@ -5,6 +5,7 @@ import leiapp.data.DatedEntity;
 import leiapp.entity.article.ArticlePlaceholder;
 import leiapp.entity.big.BigData;
 import leiapp.entity.card.Card;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
@@ -49,12 +50,6 @@ public class Atom extends DatedEntity implements Serializable {
     private String dating;
 
     /**
-     * Definition of word form.
-     */
-    @Column(name = "definition", length = 1000, nullable = false)
-    private String definition;
-
-    /**
      * Etymon a word form is derived from.
      */
     @Column(name = "etymon", nullable = false)
@@ -93,6 +88,13 @@ public class Atom extends DatedEntity implements Serializable {
     @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "gramm_cat_id", nullable = false)
     private GrammCat grammCat;
+
+    /**
+     * Language geography entity of an atom.
+     */
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "lang_geo_id")
+    private LangGeo langGeo;
 
     /**
      * Creates an instance of an atom.
@@ -175,24 +177,6 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public void setDating(String dating) {
         this.dating = dating;
-    }
-
-    /**
-     * Returns the definition of the word form.
-     *
-     * @return A definition string.
-     */
-    public String getDefinition() {
-        return definition;
-    }
-
-    /**
-     * Sets the definition of the word form.
-     *
-     * @param definition a definition string
-     */
-    public void setDefinition(String definition) {
-        this.definition = definition;
     }
 
     /**
@@ -304,6 +288,24 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the language geography entity of an atom.
+     *
+     * @return A language geography object.
+     */
+    public LangGeo getLangGeo() {
+        return langGeo;
+    }
+
+    /**
+     * Sets the language geography entity of an atom.
+     *
+     * @param langGeo a language geography object
+     */
+    public void setLangGeo(LangGeo langGeo) {
+        this.langGeo = langGeo;
+    }
+
+    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -342,12 +344,12 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("dating='" + dating + "'")
-                .add("definition='" + definition + "'")
                 .add("etymon='" + etymon + "'")
                 .add("form='" + form + "'")
                 .add("bigData=" + bigData)
                 .add("card=" + card)
                 .add("grammCat=" + grammCat)
+                .add("langGeo=" + langGeo)
                 .toString();
     }
 }

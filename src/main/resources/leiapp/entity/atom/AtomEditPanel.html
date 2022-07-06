@@ -19,13 +19,13 @@
             <div class="row">
               <div class="col">
                 <div class="row mb-3">
-                  <div class="col">
+                  <div class="col-8">
                     <label for="card.folder" class="form-label">
                       <wicket:message key="Card.folder"/>
                     </label>
                     <input type="text" wicket:id="card.folder" id="card.folder" class="form-control" maxlength="100"/>
                   </div>
-                  <div class="col">
+                  <div class="col-4">
                     <label for="card.folderIndex" class="form-label">
                       <wicket:message key="Card.folderIndex"/>
                     </label>
@@ -33,17 +33,31 @@
                   </div>
                 </div>
                 <div class="row mb-3">
-                  <div class="col">
+                  <div class="col-8">
                     <label for="card.form" class="form-label">
                       <wicket:message key="Card.form"/>
                     </label>
                     <input type="text" wicket:id="card.form" id="card.form" class="form-control" maxlength="100"/>
                   </div>
-                  <div class="col">
+                  <div class="col-4">
                     <label for="card.grammCat" class="form-label">
                       <wicket:message key="Card.grammCat"/>
                     </label>
                     <input type="text" wicket:id="card.grammCat" id="card.grammCat" class="form-control"/>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-8">
+                    <label for="card.siglum" class="form-label">
+                      <wicket:message key="Card.siglum"/>
+                    </label>
+                    <input type="text" wicket:id="card.siglum" id="card.siglum" class="form-control" maxlength="200"/>
+                  </div>
+                  <div class="col-4">
+                    <label for="card.textPassage" class="form-label">
+                      <wicket:message key="Card.textPassage"/>
+                    </label>
+                    <input type="text" wicket:id="card.textPassage" id="card.textPassage" class="form-control"/>
                   </div>
                 </div>
                 <div class="row mb-3">
@@ -53,20 +67,6 @@
                     </label>
                     <textarea wicket:id="card.definition" id="card.definition" class="form-control"
                               maxlength="800"></textarea>
-                  </div>
-                </div>
-                <div class="row mb-3">
-                  <div class="col">
-                    <label for="card.siglum" class="form-label">
-                      <wicket:message key="Card.siglum"/>
-                    </label>
-                    <input type="text" wicket:id="card.siglum" id="card.siglum" class="form-control" maxlength="200"/>
-                  </div>
-                  <div class="col">
-                    <label for="card.textPassage" class="form-label">
-                      <wicket:message key="Card.textPassage"/>
-                    </label>
-                    <input type="text" wicket:id="card.textPassage" id="card.textPassage" class="form-control"/>
                   </div>
                 </div>
                 <div class="row mb-3">
@@ -90,13 +90,13 @@
                   </div>
                 </div>
                 <div class="row mb-3">
-                  <div class="col">
+                  <div class="col-8">
                     <label for="form" class="form-label">
                       <wicket:message key="Atom.form"/>
                     </label>
                     <input type="text" wicket:id="form" id="form" class="form-control" maxlength="100"/>
                   </div>
-                  <div class="col">
+                  <div class="col-4">
                     <label for="grammCat" class="form-label">
                       <wicket:message key="Atom.grammCat"/>
                     </label>
@@ -106,20 +106,20 @@
                 </div>
                 <div class="row mb-3">
                   <div class="col">
-                    <label for="definition" class="form-label">
-                      <wicket:message key="Atom.definition"/>
-                    </label>
-                    <textarea wicket:id="definition" id="definition" class="form-control" maxlength="800"></textarea>
-                  </div>
-                </div>
-                <div class="row mb-3">
-                  <div class="col">
                     <label for="bigData" class="form-label">
                       <wicket:message key="Atom.siglum"/>
                     </label>
                     <input type="text" wicket:id="bigData" id="bigData" class="form-control" maxlength="200"/>
                   </div>
-                  <div class="col">
+                </div>
+                <div class="row mb-3">
+                  <div class="col-8">
+                    <label for="langGeo" class="form-label">
+                      <wicket:message key="Atom.langGeo"/>
+                    </label>
+                    <input type="text" wicket:id="langGeo" id="langGeo" class="form-control" maxlength="100"/>
+                  </div>
+                  <div class="col-4">
                     <label for="dating" class="form-label">
                       <wicket:message key="Atom.dating"/>
                     </label>
