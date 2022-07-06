@@ -56,9 +56,10 @@ public class BigDataService extends GenericService<BigData> {
      * Finds a siglum by a string its name starts with.
      *
      * @param siglumStart a siglum string
+     * @param maxResults maximum number of results
      * @return A list of BigData objects.
      */
-    public List<BigData> findBySiglumStart(String siglumStart) throws RuntimeException {
+    public List<BigData> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -67,7 +68,8 @@ public class BigDataService extends GenericService<BigData> {
             transaction.begin();
             String queryString = "FROM BigData WHERE leiSiglum LIKE :leiSiglum ORDER BY leiSiglum";
             TypedQuery<BigData> query = getEntityManager().createQuery(queryString, BigData.class);
-            List<BigData> resultList = query.setParameter("leiSiglum", siglumStart + "%").getResultList();
+            List<BigData> resultList = query.setParameter("leiSiglum", siglumStart + "%")
+                    .setMaxResults(maxResults).getResultList();
             transaction.commit();
 
             return resultList;
