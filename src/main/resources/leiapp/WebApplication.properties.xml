@@ -34,9 +34,11 @@
     <entry key="Atom.siglum">Siglum</entry>
     <entry key="AtomDeleteConfirmPanel.message">Are you sure you want to delete the atom “{0}”?</entry>
     <entry key="AtomDeleteConfirmPanel.title">Delete atom</entry>
+    <entry key="AtomEditPanel.lang-geo-is-not-allowed-to-be-null">For each atom a language has to be specified.</entry>
     <entry key="AtomEditPanel.createTitle">Create atom</entry>
     <entry key="AtomEditPanel.editTitle">Edit atom</entry>
     <entry key="AtomEditPanel.header">Atoms</entry>
+    <entry key="AtomEditPanel.siglum-is-not-allowed-to-be-null">For each atom a siglum has to be specified.</entry>
     <entry key="AtomIndexPanel.create">Create atom</entry>
     <entry key="AtomTab.title">Atoms</entry>
     <entry key="Author.firstName">First name</entry>

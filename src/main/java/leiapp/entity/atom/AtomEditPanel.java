@@ -1,7 +1,9 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
+import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
@@ -13,6 +15,10 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.validation.INullAcceptingValidator;
+import org.apache.wicket.validation.IValidatable;
+import org.apache.wicket.validation.IValidator;
+import org.apache.wicket.validation.ValidationError;
 
 import java.util.List;
 
@@ -76,8 +82,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(etymonTextField);
         getForm().add(formTextField);
         getForm().add(grammCatDropChoice);
-        getForm().add(bigDataTextField.setRequired(true));
-        getForm().add(langGeoTextField);
+        getForm().add(bigDataTextField.add(new BigDataNotNullValidator()));
+        getForm().add(langGeoTextField.add(new LangGeoNotNullValidator()));
         getForm().add(datingTextField);
     }
 
@@ -184,6 +190,46 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          */
         public static DropDownChoice<GrammCat> build() {
             return new DropDownChoice<>("grammCat", getChoices(), getRenderer());
+        }
+    }
+
+    /**
+     * A validator which checks if a big data entity is not null.
+     */
+    private static class BigDataNotNullValidator implements IValidator<BigData>, INullAcceptingValidator<BigData> {
+        /**
+         * Validates the value of a validatable form component.
+         *
+         * @param validatable a validatable form component
+         */
+        @Override
+        public void validate(IValidatable<BigData> validatable) {
+            ValidationError error = new ValidationError();
+
+            if (validatable.getValue() == null) {
+                error.addKey("AtomEditPanel.siglum-is-not-allowed-to-be-null");
+                validatable.error(error);
+            }
+        }
+    }
+
+    /**
+     * A validator which checks if a language geography entity is not null.
+     */
+    private static class LangGeoNotNullValidator implements IValidator<LangGeo>, INullAcceptingValidator<LangGeo> {
+        /**
+         * Validates the value of a validatable form component.
+         *
+         * @param validatable a validatable form component
+         */
+        @Override
+        public void validate(IValidatable<LangGeo> validatable) {
+            ValidationError error = new ValidationError();
+
+            if (validatable.getValue() == null) {
+                error.addKey("AtomEditPanel.lang-geo-is-not-allowed-to-be-null");
+                validatable.error(error);
+            }
         }
     }
 }
