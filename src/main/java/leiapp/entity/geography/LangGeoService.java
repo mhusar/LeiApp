@@ -53,6 +53,78 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
     }
 
     /**
+     * Finds a language geography entity by its area.
+     *
+     * @param area  an area
+     * @param point a point
+     * @return A list of language geography entities.
+     */
+    public List<LangGeo> findByAreaAndPoint(String area, String point) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<LangGeo> query = getEntityManager()
+                    .createQuery("FROM LangGeo WHERE area = :area AND point = :point ORDER BY area, point",
+                            LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("area", area).setParameter("point", point)
+                    .getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a language geography entity by its area and point start.
+     *
+     * @param value a value
+     * @param maxResults maximum number of results
+     * @return A list of language geography entities.
+     */
+    public List<LangGeo> findByAreaAndPointStart(String value, int maxResults) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM LangGeo WHERE area LIKE :value OR CONCAT(area, ' (', point, ')') "
+                    + "LIKE :value ORDER BY area, point";
+            TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("value", value + "%").setMaxResults(maxResults)
+                    .getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Finds a language geography entity by its point.
      *
      * @param point point
