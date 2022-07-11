@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * A text field for BigData objects.
+ * A text field for BigData objects displaying the siglum.
  */
 public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData> {
     /**
