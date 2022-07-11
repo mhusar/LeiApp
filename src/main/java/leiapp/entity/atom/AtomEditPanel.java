@@ -3,6 +3,7 @@ package leiapp.entity.atom;
 import leiapp.auth.WebSession;
 import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
+import leiapp.entity.big.BigDataSearchPanel;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
@@ -10,11 +11,13 @@ import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.validation.INullAcceptingValidator;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
@@ -67,6 +70,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> formTextField = new RequiredTextField<>("form");
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
         BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
+        AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
         LangGeoAutoCompleteTextField langGeoTextField = new LangGeoAutoCompleteTextField("langGeo");
         TextField<String> datingTextField = new RequiredTextField<>("dating");
 
@@ -83,6 +87,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(formTextField);
         getForm().add(grammCatDropChoice);
         getForm().add(bigDataTextField.add(new BigDataNotNullValidator()));
+        getForm().add(bigDataSearchLink);
         getForm().add(langGeoTextField.add(new LangGeoNotNullValidator()));
         getForm().add(datingTextField);
     }
@@ -159,6 +164,32 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     @Override
     protected void onError(AjaxRequestTarget target, Form<?> form) {
         target.add(feedbackPanel);
+    }
+
+    /**
+     * Creates a link which opens a BigDataSearchPanel.
+     */
+    private class BigDataSearchLink extends AjaxLink<Void> {
+        /**
+         * Creates a link.
+         */
+        public BigDataSearchLink() {
+            super("bigDataSearchLink");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            BigDataSearchPanel bigDataSearchPanel = (BigDataSearchPanel) AtomEditPanel.this.getParent()
+                    .get("bigDataSearchPanel");
+
+            AtomEditPanel.this.hide(target);
+            bigDataSearchPanel.show(target, new CompoundPropertyModel<>(new BigData()));
+        }
     }
 
     /**

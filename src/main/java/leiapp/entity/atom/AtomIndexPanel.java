@@ -1,7 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.entity.article.ArticlePlaceholder;
-import leiapp.entity.big.BigData;
+import leiapp.entity.big.BigDataSearchPanel;
 import leiapp.entity.card.Card;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.FilterPropertyChoicePanel;
@@ -55,9 +55,12 @@ public class AtomIndexPanel extends Panel {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Atom> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable,
                 container);
+        AtomEditPanel atomEditPanel = new AtomEditPanel(dataTable, container);
+        BigDataSearchPanel bigDataSearchPanel = new BigDataSearchPanel(atomEditPanel);
 
         add(new AtomDeleteConfirmPanel(dataTable, container));
-        add(new AtomEditPanel(dataTable, container));
+        add(atomEditPanel);
+        add(bigDataSearchPanel);
         add(new FilterPropertyChoicePanel<>(dataTable, container));
         add(new NewButton());
         container.add(navigatorFormPanel);
