@@ -7,6 +7,7 @@ import leiapp.entity.big.BigData;
 import leiapp.entity.card.Card;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
+import leiapp.entity.molecule.Molecule;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -101,6 +102,13 @@ public class Atom extends DatedEntity implements Serializable {
     @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "lang_geo_id", nullable = false)
     private LangGeo langGeo;
+
+    /**
+     * The molecule an atom is attached to.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "molecule_id")
+    private Molecule molecule;
 
     /**
      * Creates an instance of an atom.
@@ -330,6 +338,24 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the molecule an atom is attached to.
+     *
+     * @return A molecule.
+     */
+    public Molecule getMolecule() {
+        return molecule;
+    }
+
+    /**
+     * Sets the molecule an atom is attached to.
+     *
+     * @param molecule a molecule
+     */
+    public void setMolecule(Molecule molecule) {
+        this.molecule = molecule;
+    }
+
+    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -375,6 +401,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("card=" + card)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
+                .add("molecule=" + molecule)
                 .toString();
     }
 }
