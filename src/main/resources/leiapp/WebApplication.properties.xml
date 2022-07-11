@@ -205,6 +205,9 @@
     </entry>
     <entry key="MoleculeClassifierIndexPage.create">Create classifier</entry>
     <entry key="MoleculeClassifierIndexPage.header">Molecule classifiers</entry>
+    <entry key="MoleculeNode.classifier">Classifier</entry>
+    <entry key="MoleculeNode.differentiator">Differentiator</entry>
+    <entry key="MoleculeNode.numbering">Numbering</entry>
     <entry key="MoleculePlaceholderDeleteConfirmPanel.message">Are you sure you want to delete the molecule “{0}”?
     </entry>
     <entry key="MoleculePlaceholderDeleteConfirmPanel.title">Delete molecule</entry>
@@ -212,9 +215,6 @@
     <entry key="MoleculePlaceholderEditPanel.editTitle">Edit Molecule</entry>
     <entry key="MoleculePlaceholderIndexPage.header">Molecules</entry>
     <entry key="MoleculePlaceholderIndexPanel.create">Create molecule</entry>
-    <entry key="MoleculeNode.classifier">Classifier</entry>
-    <entry key="MoleculeNode.differentiator">Differentiator</entry>
-    <entry key="MoleculeNode.numbering">Numbering</entry>
     <entry key="MoleculePlaceholderNodeEditPanel.createTitle">Create molecule node</entry>
     <entry key="MoleculePlaceholderNodeEditPanel.editTitle">Edit molecule node</entry>
     <entry key="MoleculePlaceholderNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an
@@ -225,7 +225,7 @@
     <entry key="MoleculePlaceholderNodeIndexPanel.createNodes">Create nodes from classifiers</entry>
     <entry key="MoleculePlaceholderNodeIndexPanel.edit">Edit node</entry>
     <entry key="MoleculePlaceholderNodeIndexPanel.expandAll">Expand all</entry>
-    <entry key="MoleculePlaceholderNodeTab.title">Structure</entry>
+    <entry key="MoleculePlaceholderNodeTab.title">Molecule structure</entry>
     <entry key="MoleculePlaceholderTab.title">Molecules</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
