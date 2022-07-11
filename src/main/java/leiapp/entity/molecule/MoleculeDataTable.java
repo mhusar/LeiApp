@@ -89,8 +89,8 @@ public class MoleculeDataTable extends MultiSortableDataTable<Molecule> {
          */
         @Override
         public void renderHead(Component component, IHeaderResponse response) {
-            PackageResourceReference javaScriptReference = new JavaScriptResourceReference(
-                    MoleculeDataTable.class, "scripts/row-select.js");
+            PackageResourceReference javaScriptReference = new JavaScriptResourceReference(MoleculeDataTable.class,
+                    "scripts/row-select.js");
             response.render(JavaScriptHeaderItem.forReference(javaScriptReference));
         }
     }
