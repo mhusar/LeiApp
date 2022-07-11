@@ -50,6 +50,12 @@ public class Atom extends DatedEntity implements Serializable {
     private String dating;
 
     /**
+     * Definition of word form.
+     */
+    @Column(name = "definition", length = 1000, nullable = false)
+    private String definition;
+
+    /**
      * Etymon a word form is derived from.
      */
     @Column(name = "etymon", nullable = false)
@@ -72,7 +78,7 @@ public class Atom extends DatedEntity implements Serializable {
      * Data representing an entry in the BiG.
      */
     @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "big_data_id", nullable = false)
+    @JoinColumn(name = "big_data_id")
     private BigData bigData;
 
     /**
@@ -93,7 +99,7 @@ public class Atom extends DatedEntity implements Serializable {
      * Language geography entity of an atom.
      */
     @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "lang_geo_id")
+    @JoinColumn(name = "lang_geo_id", nullable = false)
     private LangGeo langGeo;
 
     /**
@@ -177,6 +183,24 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public void setDating(String dating) {
         this.dating = dating;
+    }
+
+    /**
+     * Returns the definition of the word form.
+     *
+     * @return A definition string.
+     */
+    public String getDefinition() {
+        return definition;
+    }
+
+    /**
+     * Sets the definition of the word form.
+     *
+     * @param definition a definition string
+     */
+    public void setDefinition(String definition) {
+        this.definition = definition;
     }
 
     /**
@@ -344,6 +368,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("dating='" + dating + "'")
+                .add("definition='" + definition + "'")
                 .add("etymon='" + etymon + "'")
                 .add("form='" + form + "'")
                 .add("bigData=" + bigData)

@@ -70,6 +70,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
         BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
         AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
+        TextArea<String> definitionTextarea = new TextArea<>("definition");
         LangGeoAutoCompleteTextField langGeoTextField = new LangGeoAutoCompleteTextField("langGeo");
         TextField<String> datingTextField = new RequiredTextField<>("dating");
 
@@ -84,9 +85,10 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(cardContextTextarea);
         getForm().add(etymonTextField);
         getForm().add(formTextField);
-        getForm().add(grammCatDropChoice);
-        getForm().add(bigDataTextField.add(new BigDataNotNullValidator()));
+        getForm().add(grammCatDropChoice.setRequired(true));
+        getForm().add(bigDataTextField);
         getForm().add(bigDataSearchLink);
+        getForm().add(definitionTextarea.setRequired(true));
         getForm().add(langGeoTextField.add(new LangGeoNotNullValidator()));
         getForm().add(datingTextField);
     }
@@ -220,26 +222,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          */
         public static DropDownChoice<GrammCat> build() {
             return new DropDownChoice<>("grammCat", getChoices(), getRenderer());
-        }
-    }
-
-    /**
-     * A validator which checks if a big data entity is not null.
-     */
-    private static class BigDataNotNullValidator implements IValidator<BigData>, INullAcceptingValidator<BigData> {
-        /**
-         * Validates the value of a validatable form component.
-         *
-         * @param validatable a validatable form component
-         */
-        @Override
-        public void validate(IValidatable<BigData> validatable) {
-            ValidationError error = new ValidationError();
-
-            if (validatable.getValue() == null) {
-                error.addKey("AtomEditPanel.siglum-is-not-allowed-to-be-null");
-                validatable.error(error);
-            }
         }
     }
 
