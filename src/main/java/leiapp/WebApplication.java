@@ -3,8 +3,8 @@ package leiapp;
 import leiapp.auth.SignInPage;
 import leiapp.auth.WebSession;
 import leiapp.data._import.ImportPage;
-import leiapp.entity.article.ArticlePlaceholderEditPage;
-import leiapp.entity.article.ArticlePlaceholderIndexPage;
+import leiapp.entity.article.ArticleEditPage;
+import leiapp.entity.article.ArticleIndexPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.AuthorNameEditPage;
@@ -16,7 +16,7 @@ import leiapp.entity.geography.LangGeoEditPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatEditPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
-import leiapp.entity.moleculeplaceholder.classifier.MoleculeClassifierIndexPage;
+import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
 import leiapp.ui.panel.TabbedPanel;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
@@ -69,7 +69,7 @@ public class WebApplication extends AuthenticatedWebApplication {
                         if (WebSession.get().getUser() != null) {
                             throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
                         } else {
-                            if (component instanceof ArticlePlaceholderEditPage || component instanceof AuthorEditPage
+                            if (component instanceof ArticleEditPage || component instanceof AuthorEditPage
                                     || component instanceof DiaphasiaEditPage
                                     || component instanceof GrammCatEditPage) {
                                 component.setResponsePage(SignInPage.class);
@@ -92,8 +92,8 @@ public class WebApplication extends AuthenticatedWebApplication {
                 .add(CSPDirective.STYLE_SRC, "'self'");
 
         mountPage("/SignInPage", SignInPage.class);
-        mountPage("/article/ArticlePlaceholderEditPage", ArticlePlaceholderEditPage.class);
-        mountPage("/article/ArticlePlaceholderIndexPage", ArticlePlaceholderIndexPage.class);
+        mountPage("/article/ArticleEditPage", ArticleEditPage.class);
+        mountPage("/article/ArticleIndexPage", ArticleIndexPage.class);
         mountPage("/author/AuthorIndexPage", AuthorIndexPage.class);
         mountPage("/author/AuthorEditPage", AuthorEditPage.class);
         mountPage("/author/AuthorNameEditPage", AuthorNameEditPage.class);

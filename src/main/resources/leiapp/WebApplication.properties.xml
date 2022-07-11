@@ -12,19 +12,15 @@
     <entry key="Action.ok">OK</entry>
     <entry key="Action.save">Save</entry>
     <entry key="Article.identifier">Identifier</entry>
-    <entry key="ArticlePlaceholderCreatePanel.createTitle">Create article</entry>
-    <entry key="ArticlePlaceholderCreatePanel.identifier-is-non-unique">An article with this identifier already
-        exists.
-    </entry>
-    <entry key="ArticlePlaceholderDeleteConfirmPanel.title">Delete article</entry>
-    <entry key="ArticlePlaceholderDeleteConfirmPanel.message">Are you sure you want to delete the article “{0}”?</entry>
-    <entry key="ArticlePlaceholderEditPage.header">Article: {0}</entry>
-    <entry key="ArticlePlaceholderEditPanel.identifier-is-non-unique">An article with this identifier already
-        exists.
-    </entry>
-    <entry key="ArticlePlaceholderIndexPage.create">Create article</entry>
-    <entry key="ArticlePlaceholderIndexPage.header">Articles</entry>
-    <entry key="ArticlePlaceholderTab.title">Article</entry>
+    <entry key="ArticleCreatePanel.createTitle">Create article</entry>
+    <entry key="ArticleCreatePanel.identifier-is-non-unique">An article with this identifier already exists.</entry>
+    <entry key="ArticleDeleteConfirmPanel.title">Delete article</entry>
+    <entry key="ArticleDeleteConfirmPanel.message">Are you sure you want to delete the article “{0}”?</entry>
+    <entry key="ArticleEditPage.header">Article: {0}</entry>
+    <entry key="ArticleEditPanel.identifier-is-non-unique">An article with this identifier already exists.</entry>
+    <entry key="ArticleIndexPage.create">Create article</entry>
+    <entry key="ArticleIndexPage.header">Articles</entry>
+    <entry key="ArticleTab.title">Article</entry>
     <entry key="Atom.dating">Dating</entry>
     <entry key="Atom.definition">Definition</entry>
     <entry key="Atom.etymon">Etymon</entry>
@@ -208,25 +204,22 @@
     <entry key="MoleculeNode.classifier">Classifier</entry>
     <entry key="MoleculeNode.differentiator">Differentiator</entry>
     <entry key="MoleculeNode.numbering">Numbering</entry>
-    <entry key="MoleculePlaceholderDeleteConfirmPanel.message">Are you sure you want to delete the molecule “{0}”?
-    </entry>
-    <entry key="MoleculePlaceholderDeleteConfirmPanel.title">Delete molecule</entry>
-    <entry key="MoleculePlaceholderEditPanel.createTitle">Create molecule</entry>
-    <entry key="MoleculePlaceholderEditPanel.editTitle">Edit Molecule</entry>
-    <entry key="MoleculePlaceholderIndexPage.header">Molecules</entry>
-    <entry key="MoleculePlaceholderIndexPanel.create">Create molecule</entry>
-    <entry key="MoleculePlaceholderNodeEditPanel.createTitle">Create molecule node</entry>
-    <entry key="MoleculePlaceholderNodeEditPanel.editTitle">Edit molecule node</entry>
-    <entry key="MoleculePlaceholderNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an
-        identifier.
-    </entry>
-    <entry key="MoleculePlaceholderNodeIndexPanel.collapseAll">Collapse all</entry>
-    <entry key="MoleculePlaceholderNodeIndexPanel.create">Create node</entry>
-    <entry key="MoleculePlaceholderNodeIndexPanel.createNodes">Create nodes from classifiers</entry>
-    <entry key="MoleculePlaceholderNodeIndexPanel.edit">Edit node</entry>
-    <entry key="MoleculePlaceholderNodeIndexPanel.expandAll">Expand all</entry>
-    <entry key="MoleculePlaceholderNodeTab.title">Molecule structure</entry>
-    <entry key="MoleculePlaceholderTab.title">Molecules</entry>
+    <entry key="MoleculeDeleteConfirmPanel.message">Are you sure you want to delete the molecule “{0}”?</entry>
+    <entry key="MoleculeDeleteConfirmPanel.title">Delete molecule</entry>
+    <entry key="MoleculeEditPanel.createTitle">Create molecule</entry>
+    <entry key="MoleculeEditPanel.editTitle">Edit Molecule</entry>
+    <entry key="MoleculeIndexPage.header">Molecules</entry>
+    <entry key="MoleculeIndexPanel.create">Create molecule</entry>
+    <entry key="MoleculeNodeEditPanel.createTitle">Create molecule node</entry>
+    <entry key="MoleculeNodeEditPanel.editTitle">Edit molecule node</entry>
+    <entry key="MoleculeNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an identifier.</entry>
+    <entry key="MoleculeNodeIndexPanel.collapseAll">Collapse all</entry>
+    <entry key="MoleculeNodeIndexPanel.create">Create node</entry>
+    <entry key="MoleculeNodeIndexPanel.createNodes">Create nodes from classifiers</entry>
+    <entry key="MoleculeNodeIndexPanel.edit">Edit node</entry>
+    <entry key="MoleculeNodeIndexPanel.expandAll">Expand all</entry>
+    <entry key="MoleculeNodeTab.title">Molecule structure</entry>
+    <entry key="MoleculeTab.title">Molecules</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
     <entry key="PagingNavigator.nextItem">Next</entry>

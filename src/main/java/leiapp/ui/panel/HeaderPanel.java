@@ -2,7 +2,7 @@ package leiapp.ui.panel;
 
 import leiapp.HomePage;
 import leiapp.auth.AuthUtil;
-import leiapp.entity.article.ArticlePlaceholderIndexPage;
+import leiapp.entity.article.ArticleIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Page;
@@ -44,12 +44,12 @@ public class HeaderPanel extends Panel {
             }
         };
         WebMarkupContainer homePageItem = new WebMarkupContainer("homePageItem");
-        WebMarkupContainer articlePlaceholderIndexPageItem = new WebMarkupContainer("articlePlaceholderIndexPageItem");
+        WebMarkupContainer articleIndexPageItem = new WebMarkupContainer("articleIndexPageItem");
         WebMarkupContainer userEditItem = new WebMarkupContainer("userEditItem");
 
         BookmarkablePageLink<Void> homePageLink = new ActiveStateLink("homePageLink", HomePage.class);
-        BookmarkablePageLink<Void> articlePlaceholderIndexPageLink = new ActiveStateLink(
-                "articlePlaceholderIndexPageLink", ArticlePlaceholderIndexPage.class);
+        BookmarkablePageLink<Void> articleIndexPageLink = new ActiveStateLink("articleIndexPageLink",
+                ArticleIndexPage.class);
         BookmarkablePageLink<Void> userEditLink = new ActiveStateLink("userEditLink", UserEditPage.class);
         Link<Void> logoutLink = new Link<>("logoutLink") {
             public void onClick() {
@@ -58,12 +58,12 @@ public class HeaderPanel extends Panel {
         };
 
         homePageItem.add(homePageLink);
-        articlePlaceholderIndexPageItem.add(articlePlaceholderIndexPageLink);
+        articleIndexPageItem.add(articleIndexPageLink);
         userEditItem.add(userEditLink);
 
         add(container);
         container.add(homePageItem);
-        add(articlePlaceholderIndexPageItem);
+        add(articleIndexPageItem);
         container.add(userEditItem);
         container.add(logoutLink);
 

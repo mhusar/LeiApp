@@ -1,7 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
-import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.article.Article;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
 
@@ -19,7 +19,7 @@ public class AtomDataProviderForArticles extends MultiSortableDataProvider<Atom>
     /**
      * Model of parent article.
      */
-    private final IModel<ArticlePlaceholder> model;
+    private final IModel<Article> model;
 
     /**
      * Creates a data provider for atoms.
@@ -27,8 +27,7 @@ public class AtomDataProviderForArticles extends MultiSortableDataProvider<Atom>
      * @param model             model of parent article
      * @param defaultSortParams list of default sort params
      */
-    public AtomDataProviderForArticles(IModel<ArticlePlaceholder> model,
-                                       List<SortParam<String>> defaultSortParams) {
+    public AtomDataProviderForArticles(IModel<Article> model, List<SortParam<String>> defaultSortParams) {
         super(Atom.class, defaultSortParams);
         this.model = model;
     }

@@ -2,7 +2,7 @@ package leiapp.entity.atom;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.article.Article;
 import leiapp.entity.big.BigData;
 import leiapp.entity.card.Card;
 import leiapp.entity.geography.LangGeo;
@@ -72,7 +72,7 @@ public class Atom extends DatedEntity implements Serializable {
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "article_id", nullable = false)
-    private ArticlePlaceholder article;
+    private Article article;
 
     /**
      * Data representing an entry in the BiG.
@@ -244,7 +244,7 @@ public class Atom extends DatedEntity implements Serializable {
      *
      * @return An article.
      */
-    public ArticlePlaceholder getArticle() {
+    public Article getArticle() {
         return article;
     }
 
@@ -253,7 +253,7 @@ public class Atom extends DatedEntity implements Serializable {
      *
      * @param article an article
      */
-    public void setArticle(ArticlePlaceholder article) {
+    public void setArticle(Article article) {
         this.article = article;
     }
 

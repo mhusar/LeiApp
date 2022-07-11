@@ -5,7 +5,7 @@
              version="2.1">
     <persistence-unit name="persistence-test-unit">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-        <class>leiapp.entity.article.ArticlePlaceholder</class>
+        <class>leiapp.entity.article.Article</class>
         <class>leiapp.entity.atom.Atom</class>
         <class>leiapp.entity.author.Author</class>
         <class>leiapp.entity.author.AuthorName</class>
@@ -16,9 +16,9 @@
         <class>leiapp.entity.geography.LangGeo</class>
         <class>leiapp.entity.geography.wikidata.WikidataEntity</class>
         <class>leiapp.entity.grammcat.GrammCat</class>
-        <class>leiapp.entity.moleculeplaceholder.classifier.MoleculeClassifier</class>
-        <class>leiapp.entity.moleculeplaceholder.MoleculePlaceholder</class>
-        <class>leiapp.entity.moleculeplaceholder.node.MoleculePlaceholderNode</class>
+        <class>leiapp.entity.molecule.classifier.MoleculeClassifier</class>
+        <class>leiapp.entity.molecule.Molecule</class>
+        <class>leiapp.entity.molecule.node.MoleculeNode</class>
         <class>leiapp.user.User</class>
         <class>leiapp.user.UserSettings</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>

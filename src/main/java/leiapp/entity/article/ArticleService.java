@@ -1,0 +1,124 @@
+package leiapp.entity.article;
+
+import leiapp.data.ExceptionHandler;
+import leiapp.data.GenericService;
+import leiapp.entity.molecule.Molecule;
+import leiapp.entity.molecule.node.MoleculeNode;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import javax.persistence.TypedQuery;
+import java.util.List;
+
+/**
+ * A article service for data access.
+ */
+public class ArticleService extends GenericService<Article> {
+    /**
+     * Creates an article service.
+     */
+    public ArticleService() {
+        super(Article.class);
+    }
+
+    /**
+     * Finds an article by identifier.
+     *
+     * @param identifier identifier
+     * @return An list of Article objects.
+     */
+    public List<Article> findByIdentifier(String identifier) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<Article> query = getEntityManager()
+                    .createQuery("FROM Article WHERE identifier = :identifier ORDER BY identifier", Article.class);
+            List<Article> resultList = query.setParameter("identifier", identifier).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Boolean isRemoved(EntityManager entityManager, Article article) {
+        return article.getId() != null && entityManager.find(Article.class, article.getId()) == null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Boolean isTransient(Article article) {
+        return article.getId() == null;
+    }
+
+    /**
+     * Makes an article managed and persistent. Root/default nodes and a default molecule are also created.
+     *
+     * @param article an article
+     */
+    @Override
+    public void persist(Article article) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+        Molecule defaultMolecule = new Molecule();
+        MoleculeNode defaultNode = new MoleculeNode();
+        MoleculeNode rootNode = new MoleculeNode();
+
+        defaultNode.setArticle(article);
+        defaultNode.setType(MoleculeNode.Type.DEFAULT);
+
+        rootNode.setArticle(article);
+        rootNode.setType(MoleculeNode.Type.ROOT);
+
+        defaultMolecule.setArticle(article);
+        defaultMolecule.setCode("");
+        defaultMolecule.setDating("");
+        defaultMolecule.setDefinition("");
+        defaultMolecule.setGrammCat("");
+        defaultMolecule.setIdentifier("");
+        defaultMolecule.setNode(defaultNode);
+        defaultMolecule.setType(Molecule.Type.DEFAULT);
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            entityManager.persist(article);
+            entityManager.persist(defaultNode);
+            rootNode.getChildren().add(defaultNode);
+            entityManager.persist(rootNode);
+            entityManager.persist(defaultMolecule);
+
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, article);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, article);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+}

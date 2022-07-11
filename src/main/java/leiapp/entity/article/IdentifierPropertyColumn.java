@@ -11,7 +11,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A property column for article identifiers.
  */
-public class IdentifierPropertyColumn extends PropertyColumn<ArticlePlaceholder, String> {
+public class IdentifierPropertyColumn extends PropertyColumn<Article, String> {
     /**
      * Creates a property column for article identifiers.
      *
@@ -31,8 +31,7 @@ public class IdentifierPropertyColumn extends PropertyColumn<ArticlePlaceholder,
      * @param rowModel    model of the row item
      */
     @Override
-    public void populateItem(Item<ICellPopulator<ArticlePlaceholder>> item, String componentId,
-                             IModel<ArticlePlaceholder> rowModel) {
+    public void populateItem(Item<ICellPopulator<Article>> item, String componentId, IModel<Article> rowModel) {
         item.add(new ArticleLinkPanel(componentId, rowModel));
     }
 
@@ -46,13 +45,13 @@ public class IdentifierPropertyColumn extends PropertyColumn<ArticlePlaceholder,
          * @param id    ID of the panel
          * @param model article model of a cell item
          */
-        public ArticleLinkPanel(String id, final IModel<ArticlePlaceholder> model) {
+        public ArticleLinkPanel(String id, final IModel<Article> model) {
             super(id, model);
 
             Link<Void> link = new Link<>("editLink") {
                 @Override
                 public void onClick() {
-                    setResponsePage(new ArticlePlaceholderEditPage(model));
+                    setResponsePage(new ArticleEditPage(model));
                 }
             };
 

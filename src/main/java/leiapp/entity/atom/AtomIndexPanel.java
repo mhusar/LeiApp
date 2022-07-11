@@ -1,6 +1,6 @@
 package leiapp.entity.atom;
 
-import leiapp.entity.article.ArticlePlaceholder;
+import leiapp.entity.article.Article;
 import leiapp.entity.card.Card;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.FilterPropertyChoicePanel;
@@ -12,7 +12,6 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
-import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
@@ -36,7 +35,7 @@ public class AtomIndexPanel extends Panel {
     /**
      * Model of an article.
      */
-    private final IModel<ArticlePlaceholder> model;
+    private final IModel<Article> model;
 
     /**
      * Creates an atom index panel.
@@ -44,7 +43,7 @@ public class AtomIndexPanel extends Panel {
      * @param id ID of the panel
      * @param model model of an article
      */
-    public AtomIndexPanel(String id, IModel<ArticlePlaceholder> model) {
+    public AtomIndexPanel(String id, IModel<Article> model) {
         super(id);
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
@@ -56,8 +55,7 @@ public class AtomIndexPanel extends Panel {
         WebMarkupContainer container = new ControlsContainer(dataTable);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
-        PagingNavigatorFormPanel<Atom> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable,
-                container);
+        PagingNavigatorFormPanel<Atom> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
         AtomEditPanel atomEditPanel = new AtomEditPanel(dataTable, container);
         BigDataSearchPanel bigDataSearchPanel = new BigDataSearchPanel(atomEditPanel);
 
