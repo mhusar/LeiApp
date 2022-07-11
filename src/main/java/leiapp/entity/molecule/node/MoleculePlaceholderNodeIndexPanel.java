@@ -11,6 +11,8 @@ import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
+import org.apache.wicket.authorization.Action;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
@@ -33,6 +35,7 @@ import java.util.List;
 /**
  * A panel used to edit molecule placeholder nodes.
  */
+@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculePlaceholderNodeIndexPanel extends Panel {
     /**
      * Model of an article.

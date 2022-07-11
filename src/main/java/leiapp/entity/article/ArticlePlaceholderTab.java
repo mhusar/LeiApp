@@ -1,5 +1,7 @@
 package leiapp.entity.article;
 
+import org.apache.wicket.authorization.Action;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.tabs.AbstractTab;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.IModel;
@@ -7,6 +9,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A tab for articles.
  */
+@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class ArticlePlaceholderTab extends AbstractTab {
     /**
      * Model of an article.

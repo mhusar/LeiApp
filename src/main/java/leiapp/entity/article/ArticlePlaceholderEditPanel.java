@@ -3,6 +3,8 @@ package leiapp.entity.article;
 import leiapp.ui.panel.FeedbackPanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
+import org.apache.wicket.authorization.Action;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.RequiredTextField;
@@ -21,6 +23,7 @@ import java.util.List;
 /**
  * A panel used to edit articles.
  */
+@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class ArticlePlaceholderEditPanel extends Panel {
     /**
      * Creates panel to edit articles.

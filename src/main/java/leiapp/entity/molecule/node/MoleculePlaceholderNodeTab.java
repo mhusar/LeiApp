@@ -1,6 +1,8 @@
 package leiapp.entity.molecule.node;
 
 import leiapp.entity.article.ArticlePlaceholder;
+import org.apache.wicket.authorization.Action;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.tabs.AbstractTab;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.IModel;
@@ -8,6 +10,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A tab for molecule nodes.
  */
+@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculePlaceholderNodeTab extends AbstractTab {
     /**
      * Model of an article.
