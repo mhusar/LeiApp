@@ -1,7 +1,6 @@
 package leiapp.entity.atom;
 
 import leiapp.entity.article.ArticlePlaceholder;
-import leiapp.entity.big.BigDataSearchPanel;
 import leiapp.entity.card.Card;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.FilterPropertyChoicePanel;

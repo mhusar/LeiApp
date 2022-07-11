@@ -3,7 +3,6 @@ package leiapp.entity.atom;
 import leiapp.auth.WebSession;
 import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
-import leiapp.entity.big.BigDataSearchPanel;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;

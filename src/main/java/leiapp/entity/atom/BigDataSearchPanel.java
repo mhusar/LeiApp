@@ -1,8 +1,7 @@
-package leiapp.entity.big;
+package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
-import leiapp.entity.atom.Atom;
-import leiapp.entity.atom.AtomEditPanel;
+import leiapp.entity.big.BigData;
 import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
