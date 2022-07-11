@@ -50,10 +50,10 @@ public class MoleculeDeleteConfirmPanel extends ModalMessagePanel {
     @Override
     public StringResourceModel getMessageModel() {
         Molecule molecule = (Molecule) getDefaultModelObject();
-        String identifier = molecule.getIdentifier();
+        String definition = molecule.getDefinition();
 
         return new StringResourceModel("MoleculeDeleteConfirmPanel.message", this, getDefaultModel())
-                .setParameters(identifier);
+                .setParameters(definition);
     }
 
     /**
