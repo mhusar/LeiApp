@@ -17,7 +17,6 @@ import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatEditPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
-import leiapp.ui.panel.TabbedPanel;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
@@ -63,30 +62,23 @@ public class WebApplication extends AuthenticatedWebApplication {
         }
 
         getResourceSettings().setDefaultCacheDuration(Duration.ZERO);
-        getSecuritySettings().setUnauthorizedComponentInstantiationListener(
-                component -> {
-                    if (component instanceof Page) {
-                        if (WebSession.get().getUser() != null) {
-                            throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
-                        } else {
-                            if (component instanceof ArticleEditPage || component instanceof AuthorEditPage
-                                    || component instanceof DiaphasiaEditPage
-                                    || component instanceof GrammCatEditPage) {
-                                component.setResponsePage(SignInPage.class);
-                            } else {
-                                throw new RestartResponseAtInterceptPageException(SignInPage.class);
-                            }
-                        }
-                    } else if (component instanceof Panel) {
-                        if (WebSession.get().getUser() != null) {
-                            throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
-                        } else {
-                            if (component instanceof ITab || component instanceof TabbedPanel) {
-                                component.setResponsePage(SignInPage.class);
-                            }
-                        }
+        getSecuritySettings().setUnauthorizedComponentInstantiationListener(component -> {
+            if (WebSession.get().getUser() != null) {
+                throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
+            } else {
+                if (component instanceof Page) {
+                    if (component instanceof ArticleEditPage || component instanceof AuthorEditPage
+                            || component instanceof DiaphasiaEditPage
+                            || component instanceof GrammCatEditPage) {
+                        component.setResponsePage(SignInPage.class);
+                    } else {
+                        throw new RestartResponseAtInterceptPageException(SignInPage.class);
                     }
-                });
+                } else {
+                    component.setResponsePage(SignInPage.class);
+                }
+            }
+        });
 
         getCspSettings().blocking().unsafeInline().add(CSPDirective.IMG_SRC, "'self'", "data:")
                 .add(CSPDirective.STYLE_SRC, "'self'");
