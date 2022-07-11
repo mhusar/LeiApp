@@ -29,6 +29,22 @@
     box-shadow: 0 0 0 .25rem rgba(253,13,110,.25);
 }
 
+.modal-dialog {
+    max-width: 800px;
+}
+
+.modal-sm {
+    max-width: 500px;
+}
+
+.modal-lg {
+    max-width: 1140px;
+}
+
+.modal-xl {
+    max-width: 1620px;
+}
+
 .navbar-fixed-top {
     padding-top: 80px;
 }

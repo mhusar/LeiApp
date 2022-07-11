@@ -7,7 +7,7 @@
 <body>
 <wicket:panel>
     <div class="modal" wicket:id="modalWindow" tabindex="-1">
-        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-dialog modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
@@ -27,7 +27,7 @@
     <button type="button" wicket:id="confirmButton" class="btn btn-danger float-end ms-2">
         <span wicket:id="modalConfirm"></span>
     </button>
-    <button type="button" wicket:id="cancelButton" class="btn btn-default float-end">
+    <button type="button" wicket:id="cancelButton" class="btn btn-light float-end">
         <wicket:message key="Action.cancel"/>
     </button>
 </wicket:fragment>
