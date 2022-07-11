@@ -23,13 +23,6 @@ import java.util.UUID;
 @Table(name = "molecule")
 public class Molecule extends DatedEntity implements Serializable {
     /**
-     * Types of molecules.
-     */
-    public enum Type {
-        NORMAL, DEFAULT
-    }
-
-    /**
      * ID associated with a molecule.
      */
     @Id
@@ -92,13 +85,6 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     @Transient
     private boolean selected;
-
-    /**
-     * Type of node.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false)
-    private Type type;
 
     /**
      * The article a molecule belongs to.

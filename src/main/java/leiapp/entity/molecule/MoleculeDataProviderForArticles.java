@@ -27,8 +27,7 @@ public class MoleculeDataProviderForArticles extends MultiSortableDataProvider<M
      * @param model            model of parent article
      * @param defaultSortParams list of default sort params
      */
-    public MoleculeDataProviderForArticles(IModel<Article> model,
-                                           List<SortParam<String>> defaultSortParams) {
+    public MoleculeDataProviderForArticles(IModel<Article> model, List<SortParam<String>> defaultSortParams) {
         super(Molecule.class, defaultSortParams);
         this.model = model;
     }
@@ -41,11 +40,9 @@ public class MoleculeDataProviderForArticles extends MultiSortableDataProvider<M
                                                  Map<String, Join<?, ?>> joins) {
         Expression<Boolean> restriction = super.getRestriction(criteriaBuilder, root, joins);
         Expression<Boolean> articleRestriction = criteriaBuilder.equal(root.get("article"), model.getObject().getId());
-        Expression<Boolean> isDefaultRestriction = criteriaBuilder
-                .equal(root.get("type"), Molecule.Type.NORMAL);
 
         if (restriction != null) {
-            return criteriaBuilder.and(criteriaBuilder.and(restriction, articleRestriction), isDefaultRestriction);
+            return criteriaBuilder.and(restriction, articleRestriction);
         } else {
             return articleRestriction;
         }
