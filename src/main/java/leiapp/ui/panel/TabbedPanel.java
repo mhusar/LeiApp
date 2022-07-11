@@ -4,6 +4,7 @@ import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.ajax.markup.html.tabs.AjaxTabbedPanel;
 import org.apache.wicket.extensions.markup.html.tabs.ITab;
 import org.apache.wicket.markup.ComponentTag;
@@ -17,7 +18,7 @@ import java.util.Optional;
  *
  * @param <T> entity type
  */
-@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
+@AuthorizeInstantiation({"SIGNED_IN"})
 public class TabbedPanel<T extends ITab> extends AjaxTabbedPanel<T> {
     public TabbedPanel(String id, List<T> tabs) {
         super(id, tabs);

@@ -17,6 +17,7 @@ import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatEditPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
+import leiapp.ui.panel.TabbedPanel;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
@@ -26,9 +27,11 @@ import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSessio
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AnnotationsRoleAuthorizationStrategy;
 import org.apache.wicket.csp.CSPDirective;
+import org.apache.wicket.extensions.markup.html.tabs.ITab;
 import org.apache.wicket.markup.html.SecurePackageResourceGuard;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.pages.AccessDeniedPage;
+import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.settings.ExceptionSettings;
 
 import java.time.Duration;
@@ -66,11 +69,20 @@ public class WebApplication extends AuthenticatedWebApplication {
                         if (WebSession.get().getUser() != null) {
                             throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
                         } else {
-                            if (component instanceof AuthorEditPage || component instanceof DiaphasiaEditPage
+                            if (component instanceof ArticlePlaceholderEditPage || component instanceof AuthorEditPage
+                                    || component instanceof DiaphasiaEditPage
                                     || component instanceof GrammCatEditPage) {
                                 component.setResponsePage(SignInPage.class);
                             } else {
                                 throw new RestartResponseAtInterceptPageException(SignInPage.class);
+                            }
+                        }
+                    } else if (component instanceof Panel) {
+                        if (WebSession.get().getUser() != null) {
+                            throw new UnauthorizedInstantiationException(AccessDeniedPage.class);
+                        } else {
+                            if (component instanceof ITab || component instanceof TabbedPanel) {
+                                component.setResponsePage(SignInPage.class);
                             }
                         }
                     }
