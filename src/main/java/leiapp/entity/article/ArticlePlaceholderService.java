@@ -2,8 +2,8 @@ package leiapp.entity.article;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
-import leiapp.entity.molecule.MoleculePlaceholder;
-import leiapp.entity.molecule.node.MoleculePlaceholderNode;
+import leiapp.entity.moleculeplaceholder.MoleculePlaceholder;
+import leiapp.entity.moleculeplaceholder.node.MoleculePlaceholderNode;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;

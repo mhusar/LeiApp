@@ -16,9 +16,9 @@
         <class>leiapp.entity.geography.LangGeo</class>
         <class>leiapp.entity.geography.wikidata.WikidataEntity</class>
         <class>leiapp.entity.grammcat.GrammCat</class>
-        <class>leiapp.entity.molecule.classifier.MoleculeClassifier</class>
-        <class>leiapp.entity.molecule.MoleculePlaceholder</class>
-        <class>leiapp.entity.molecule.node.MoleculePlaceholderNode</class>
+        <class>leiapp.entity.moleculeplaceholder.classifier.MoleculeClassifier</class>
+        <class>leiapp.entity.moleculeplaceholder.MoleculePlaceholder</class>
+        <class>leiapp.entity.moleculeplaceholder.node.MoleculePlaceholderNode</class>
         <class>leiapp.user.User</class>
         <class>leiapp.user.UserSettings</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>

@@ -2,8 +2,8 @@ package leiapp.entity.article;
 
 import leiapp.HomePage;
 import leiapp.entity.atom.AtomTab;
-import leiapp.entity.molecule.MoleculePlaceholderTab;
-import leiapp.entity.molecule.node.MoleculePlaceholderNodeTab;
+import leiapp.entity.moleculeplaceholder.MoleculePlaceholderTab;
+import leiapp.entity.moleculeplaceholder.node.MoleculePlaceholderNodeTab;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.HeaderPanel;

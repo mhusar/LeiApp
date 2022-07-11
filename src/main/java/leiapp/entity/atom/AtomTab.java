@@ -1,7 +1,6 @@
 package leiapp.entity.atom;
 
 import leiapp.entity.article.ArticlePlaceholder;
-import leiapp.entity.molecule.MoleculePlaceholderIndexPanel;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.tabs.AbstractTab;
