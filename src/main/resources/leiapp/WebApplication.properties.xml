@@ -100,6 +100,7 @@
     <entry key="BigDataInformationMessagePanel.message">{0}</entry>
     <entry key="BigDataInformationMessagePanel.noInformation">No information available.</entry>
     <entry key="BigDataInformationMessagePanel.title">Information</entry>
+    <entry key="BigDataSearchPanel.title">Search siglum</entry>
     <entry key="Card.context">Context</entry>
     <entry key="Card.definition">Definition</entry>
     <entry key="Card.folder">Folder</entry>

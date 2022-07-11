@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="modal" wicket:id="modalWindow" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
+          <button type="button" wicket:id="closeButton" class="btn-close" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form wicket:id="form">
+            <table class="table table-sm table-striped table-fixed mb-0">
+              <thead>
+              <tr>
+                <th class="w-5"></th>
+                <th class="w-22-5">
+                  <wicket:message key="BigData.siglumInSource"/>
+                </th>
+                <th class="w-7-5">
+                  <wicket:message key="BigData.siglumInSourceStart"/>
+                </th>
+                <th class="w-7-5">
+                  <wicket:message key="BigData.siglumInSourceEnd"/>
+                </th>
+                <th class="w-22-5">
+                  <wicket:message key="BigData.leiSiglum"/>
+                </th>
+                <th class="w-10">
+                  <wicket:message key="BigData.dating"/>
+                </th>
+                <th class="w-12-5">
+                  <wicket:message key="BigData.langGeoArea"/>
+                </th>
+                <th class="w-12-5">
+                  <wicket:message key="BigData.langGeoPoint"/>
+                </th>
+              </tr>
+              </thead>
+              <tbody wicket:id="container">
+              <tr>
+                <td class="w-5"></td>
+                <td class="w-22-5">
+                  <input type="text" wicket:id="siglumInSource" class="form-control form-control-sm"/>
+                </td>
+                <td class="w-7-5">
+                  <input type="text" wicket:id="siglumInSourceStart" class="form-control form-control-sm"/>
+                </td>
+                <td class="w-7-5">
+                  <input type="text" wicket:id="siglumInSourceEnd" class="form-control form-control-sm"/>
+                </td>
+                <td class="w-22-5">
+                  <input type="text" wicket:id="leiSiglum" class="form-control form-control-sm"/>
+                </td>
+                <td class="w-10">
+                  <input type="text" wicket:id="dating" class="form-control form-control-sm"/>
+                </td>
+                <td class="w-12-5">
+                  <input type="text" wicket:id="langGeoArea" class="form-control form-control-sm"/>
+                </td>
+                <td class="w-12-5">
+                  <input type="text" wicket:id="langGeoPoint" class="form-control form-control-sm"/>
+                </td>
+              </tr>
+              <tr wicket:id="bigDataDataView">
+                <td class="w-5">
+                  <button type="button" wicket:id="selectButton" class="btn btn-secondary btn-sm">
+                    <i class="bi bi-check2"></i>
+                  </button>
+                </td>
+                <td class="w-22-5"><span wicket:id="siglumInSource"></span></td>
+                <td class="w-7-5"><span wicket:id="siglumInSourceStart"></span></td>
+                <td class="w-7-5"><span wicket:id="siglumInSourceEnd"></span></td>
+                <td class="w-22-5"><span wicket:id="leiSiglum"></span></td>
+                <td class="w-10"><span wicket:id="dating"></span></td>
+                <td class="w-12-5"><span wicket:id="langGeoArea"></span></td>
+                <td class="w-12-5"><span wicket:id="langGeoPoint"></span></td>
+              </tr>
+              </tbody>
+            </table>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" wicket:id="cancelButton" class="btn btn-light float-end">
+            <wicket:message key="Action.cancel"/>
+          </button>
+          <button type="submit" wicket:id="confirmButton" class="btn btn-primary float-end ms-2">
+            <span wicket:id="modalConfirm"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
