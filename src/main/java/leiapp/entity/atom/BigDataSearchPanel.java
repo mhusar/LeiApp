@@ -3,6 +3,7 @@ package leiapp.entity.atom;
 import leiapp.data.MultiSortableDataProvider;
 import leiapp.entity.big.BigData;
 import leiapp.ui.panel.ModalFormPanel;
+import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -129,10 +130,11 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
     @SuppressWarnings("unchecked")
     protected void onSelect(AjaxRequestTarget target, IModel<BigData> model) {
         IModel<Atom> atomModel = (IModel<Atom>) atomEditPanel.getForm().getDefaultModel();
+        Component bigDataTextField = atomEditPanel.getForm().get("bigData");
 
         atomModel.getObject().setBigData(model.getObject());
-        target.add(atomEditPanel);
         hide(target);
+        target.add(bigDataTextField);
         atomEditPanel.show(target);
     }
 
