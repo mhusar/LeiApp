@@ -1,5 +1,6 @@
 package leiapp.entity.molecule.node;
 
+import leiapp.ui.tree.ISelectableTreeProvider;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
@@ -25,7 +26,7 @@ public class MoleculeNodeTree extends NestedTree<MoleculeNode> {
      * @param provider tree provider
      */
     public MoleculeNodeTree(String id, SelectableTreeContent<MoleculeNode> content,
-                            ITreeProvider<MoleculeNode> provider) {
+                            ISelectableTreeProvider<MoleculeNode> provider) {
         this(id, content, provider, null);
     }
 
@@ -38,7 +39,7 @@ public class MoleculeNodeTree extends NestedTree<MoleculeNode> {
      * @param state    initial state
      */
     public MoleculeNodeTree(String id, SelectableTreeContent<MoleculeNode> content,
-                            ITreeProvider<MoleculeNode> provider, IModel<? extends Set<MoleculeNode>> state) {
+                            ISelectableTreeProvider<MoleculeNode> provider, IModel<? extends Set<MoleculeNode>> state) {
         super(id, provider, state);
         this.content = content;
     }

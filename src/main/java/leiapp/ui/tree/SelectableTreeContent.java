@@ -3,7 +3,6 @@ package leiapp.ui.tree;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
-import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.content.Folder;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
@@ -23,7 +22,7 @@ public class SelectableTreeContent<T> implements Serializable {
     /**
      * A tree provider.
      */
-    protected final ITreeProvider<T> provider;
+    protected final ISelectableTreeProvider<T> provider;
 
     /**
      * The selected node.
@@ -35,18 +34,9 @@ public class SelectableTreeContent<T> implements Serializable {
      *
      * @param provider a tree provider
      */
-    public SelectableTreeContent(ITreeProvider<T> provider) {
+    public SelectableTreeContent(ISelectableTreeProvider<T> provider) {
         this.provider = provider;
-        selectedNode = getDefaultSelected();
-    }
-
-    /**
-     * Returns the model of the default selected node.
-     *
-     * @return A node that should always exist.
-     */
-    public IModel<T> getDefaultSelected() {
-        return provider.model(provider.getRoots().next());
+        selectedNode = provider.getDefaultSelected();
     }
 
     /**
@@ -78,7 +68,7 @@ public class SelectableTreeContent<T> implements Serializable {
             selectedNode.detach();
         }
 
-        selectedNode = getDefaultSelected();
+        selectedNode = provider.getDefaultSelected();
         onSelect(selectedNode, target);
     }
 

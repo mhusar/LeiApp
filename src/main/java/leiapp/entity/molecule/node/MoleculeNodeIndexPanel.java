@@ -6,6 +6,7 @@ import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
+import leiapp.ui.tree.ISelectableTreeProvider;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -17,7 +18,6 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
-import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -50,7 +50,7 @@ public class MoleculeNodeIndexPanel extends Panel {
     /**
      * A selectable nested tree for molecule nodes.
      */
-    private final NestedTree<MoleculeNode> nodeTree;
+    private final MoleculeNodeTree nodeTree;
 
     /**
      * Manages the selected node of a tree.
@@ -76,19 +76,15 @@ public class MoleculeNodeIndexPanel extends Panel {
     public MoleculeNodeIndexPanel(String id, IModel<Article> model) {
         super(id);
         this.model = model;
-        ITreeProvider<MoleculeNode> treeProvider = new MoleculeNodeTreeProvider(model);
-        MoleculeNode rootNode = treeProvider.getRoots().next();
-        IModel<MoleculeNode> firstChildOfRootNodeModel = treeProvider
-                .model(treeProvider.getChildren(rootNode).next());
-
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("baseAtom.form", true));
         sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
         sortParams.add(new SortParam<>("baseAtom.dating", true));
         sortParams.add(new SortParam<>("definition", true));
 
-        MoleculeDataProviderForNodes dataProvider = new MoleculeDataProviderForNodes(
-                firstChildOfRootNodeModel, sortParams);
+        ISelectableTreeProvider<MoleculeNode> treeProvider = new MoleculeNodeTreeProvider(model);
+        MoleculeDataProviderForNodes dataProvider = new MoleculeDataProviderForNodes(treeProvider.getDefaultSelected(),
+                sortParams);
         moleculeDataTable = new MoleculeDataTable(getColumns(), dataProvider);
         container = new ControlsContainer(moleculeDataTable);
         content = new MoleculeNodeTreeContent(treeProvider, moleculeDataTable, container) {
@@ -104,7 +100,6 @@ public class MoleculeNodeIndexPanel extends Panel {
         };
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", moleculeDataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", moleculeDataTable, container);
-
         nodeTree = new MoleculeNodeTree("tree", content, treeProvider);
         editPanel = new MoleculeNodeEditPanel(nodeTree, content);
         AjaxLink<Void> createButton = new CreateButton();
@@ -135,10 +130,11 @@ public class MoleculeNodeIndexPanel extends Panel {
     @Override
     protected void onInitialize() {
         super.onInitialize();
-        ITreeProvider<MoleculeNode> treeProvider = nodeTree.getProvider();
+        ISelectableTreeProvider<MoleculeNode> treeProvider = (ISelectableTreeProvider<MoleculeNode>) nodeTree
+                .getProvider();
         MoleculeNode rootNode = treeProvider.getRoots().next();
 
-        setButtonState(content.getDefaultSelected());
+        setButtonState(treeProvider.getDefaultSelected());
         nodeTree.expand(rootNode);
     }
 

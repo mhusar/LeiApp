@@ -1,7 +1,7 @@
 package leiapp.entity.molecule.node;
 
 import leiapp.entity.article.Article;
-import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
+import leiapp.ui.tree.ISelectableTreeProvider;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 
@@ -10,7 +10,7 @@ import java.util.Iterator;
 /**
  * A tree provider for molecule nodes.
  */
-public class MoleculeNodeTreeProvider implements ITreeProvider<MoleculeNode> {
+public class MoleculeNodeTreeProvider implements ISelectableTreeProvider<MoleculeNode> {
     /**
      * Model of parent article.
      */
@@ -30,6 +30,17 @@ public class MoleculeNodeTreeProvider implements ITreeProvider<MoleculeNode> {
      */
     @Override
     public void detach() {
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public IModel<MoleculeNode> getDefaultSelected() {
+        MoleculeNode rootNode = getRoots().next();
+        MoleculeNode firstChildOfRootNode = getChildren(rootNode).next();
+
+        return model(firstChildOfRootNode);
     }
 
     /**

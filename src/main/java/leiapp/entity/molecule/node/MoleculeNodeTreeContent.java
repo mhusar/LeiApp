@@ -2,13 +2,13 @@ package leiapp.entity.molecule.node;
 
 import leiapp.entity.molecule.MoleculeDataTable;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
+import leiapp.ui.tree.ISelectableTreeProvider;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
 import org.apache.wicket.extensions.markup.html.repeater.tree.AbstractTree;
-import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
@@ -36,23 +36,11 @@ public class MoleculeNodeTreeContent extends SelectableTreeContent<MoleculeNode>
      *
      * @param treeProvider a tree provider
      */
-    public MoleculeNodeTreeContent(ITreeProvider<MoleculeNode> treeProvider, MoleculeDataTable dataTable,
+    public MoleculeNodeTreeContent(ISelectableTreeProvider<MoleculeNode> treeProvider, MoleculeDataTable dataTable,
                                    WebMarkupContainer container) {
         super(treeProvider);
         this.dataTable = dataTable;
         this.container = container;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public IModel<MoleculeNode> getDefaultSelected() {
-        ITreeProvider<MoleculeNode> treeProvider = super.provider;
-        MoleculeNode rootNode = treeProvider.getRoots().next();
-        MoleculeNode firstChildOfRootNode = treeProvider.getChildren(rootNode).next();
-
-        return treeProvider.model(firstChildOfRootNode);
     }
 
     /**
