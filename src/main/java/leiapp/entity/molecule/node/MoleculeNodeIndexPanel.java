@@ -82,9 +82,10 @@ public class MoleculeNodeIndexPanel extends Panel {
                 .model(treeProvider.getChildren(rootNode).next());
 
         List<SortParam<String>> sortParams = new ArrayList<>();
-        sortParams.add(new SortParam<>("identifier", true));
-        sortParams.add(new SortParam<>("code", true));
-        sortParams.add(new SortParam<>("dating", true));
+        sortParams.add(new SortParam<>("baseAtom.form", true));
+        sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
+        sortParams.add(new SortParam<>("baseAtom.dating", true));
+        sortParams.add(new SortParam<>("definition", true));
 
         MoleculeDataProviderForNodes dataProvider = new MoleculeDataProviderForNodes(
                 firstChildOfRootNodeModel, sortParams);
@@ -151,16 +152,16 @@ public class MoleculeNodeIndexPanel extends Panel {
 
         columns.add(new MoleculeDragColumn());
         columns.add(new NextClassifierPropertyColumn());
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
-                "identifier", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.grammCat"), "grammCat",
-                "grammCat"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
-                "definition", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
-                "code"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",
-                "dating"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.form"), "baseAtom.form", "baseAtom.form",
+                "shrinkable"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "baseAtom.grammCat.abbreviation",
+                "baseAtom.grammCat.abbreviation"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition", "definition",
+                "shrinkable"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "baseAtom.langGeo.code",
+                "baseAtom.langGeo.code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.dating"), "baseAtom.dating", "baseAtom.dating"));
+
         columns.add(new SelectedStatePropertyColumn());
 
         return columns;

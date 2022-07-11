@@ -1,10 +1,12 @@
 package leiapp.data;
 
 import leiapp.entity.big.BigData;
+import leiapp.entity.molecule.Molecule;
 
 import javax.persistence.criteria.*;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -99,6 +101,15 @@ final class CriteriaUtil {
      */
     @SuppressWarnings({"SameReturnValue", "unused"})
     public static Map<String, Join<?, ?>> getJoins(Root<?> root, Class<?> typeClass) {
+        Map<String,Join<?,?>> joins = new HashMap<>();
+
+        if (typeClass.equals(Molecule.class)) {
+            joins.put("baseAtom", root.join("baseAtom", JoinType.LEFT));
+            joins.put("baseAtom.langGeo", root.join("baseAtom", JoinType.LEFT).join("langGeo", JoinType.LEFT));
+
+            return joins;
+        }
+
         return null;
     }
 
@@ -124,6 +135,14 @@ final class CriteriaUtil {
 
             if (join != null) {
                 expression = join.get(splitProperty[1]);
+            } else {
+                throw new IllegalStateException("Join for sort property " + property + " is missing.");
+            }
+        } else if (Array.getLength(splitProperty) == 3) {
+            Join<?, ?> join = joins.get(splitProperty[0] + "." + splitProperty[1]);
+
+            if (join != null) {
+                expression = join.get(splitProperty[2]);
             } else {
                 throw new IllegalStateException("Join for sort property " + property + " is missing.");
             }

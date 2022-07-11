@@ -3,6 +3,7 @@ package leiapp.entity.molecule;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
+import leiapp.entity.atom.Atom;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.node.MoleculeNode;
 import org.hibernate.annotations.NaturalId;
@@ -45,34 +46,10 @@ public class Molecule extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * A language geography code.
-     */
-    @Column(name = "code", nullable = false)
-    private String code;
-
-    /**
-     * A dating string.
-     */
-    @Column(name = "dating", nullable = false)
-    private String dating;
-
-    /**
      * A definition string.
      */
     @Column(name = "definition", length = 1000, nullable = false)
     private String definition;
-
-    /**
-     * A grammatical category.
-     */
-    @Column(name = "gramm_cat", nullable = false)
-    private String grammCat;
-
-    /**
-     * An identifier string used to identify real molecules.
-     */
-    @Column(name = "identifier", nullable = false)
-    private String identifier;
 
     /**
      * The classifier of a node a molecule will be attached to.
@@ -92,6 +69,13 @@ public class Molecule extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "article_id", nullable = false)
     private Article article;
+
+    /**
+     * The base atom of a molecule.
+     */
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "base_atom_id")
+    private Atom baseAtom;
 
     /**
      * The node a molecule is attached to.
@@ -166,42 +150,6 @@ public class Molecule extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the language geography code.
-     *
-     * @return A language geography code.
-     */
-    public String getCode() {
-        return code;
-    }
-
-    /**
-     * Sets the language geography code.
-     *
-     * @param code a language geography code
-     */
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    /**
-     * Returns the dating string.
-     *
-     * @return A dating string.
-     */
-    public String getDating() {
-        return dating;
-    }
-
-    /**
-     * Sets the dating string.
-     *
-     * @param dating a dating string
-     */
-    public void setDating(String dating) {
-        this.dating = dating;
-    }
-
-    /**
      * Returns the definition string.
      *
      * @return A definition string.
@@ -217,78 +165,6 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     public void setDefinition(String definition) {
         this.definition = definition;
-    }
-
-    /**
-     * Returns the grammatical category string.
-     *
-     * @return A string.
-     */
-    public String getGrammCat() {
-        return grammCat;
-    }
-
-    /**
-     * Sets the grammatical category string.
-     *
-     * @param grammCat a grammatical category string
-     */
-    public void setGrammCat(String grammCat) {
-        this.grammCat = grammCat;
-    }
-
-    /**
-     * Returns the identifier string used to identify real molecules.
-     *
-     * @return Identifier string.
-     */
-    public String getIdentifier() {
-        return identifier;
-    }
-
-    /**
-     * Sets the identifier string used to identify real molecules.
-     *
-     * @param identifier identifier string
-     */
-    public void setIdentifier(String identifier) {
-        this.identifier = identifier;
-    }
-
-    /**
-     * Returns the node type.
-     *
-     * @return A node type.
-     */
-    public Type getType() {
-        return type;
-    }
-
-    /**
-     * Sets a node type.
-     *
-     * @param type a node type
-     */
-    public void setType(Type type) {
-        this.type = type;
-    }
-
-    /**
-     * Returns the article a molecule belongs to.
-     *
-     * @return An article.
-     */
-    public Article getArticle() {
-        return article;
-    }
-
-    /**
-     * Sets the article a molecule belongs to.
-     *
-     * @param article an article
-     */
-    public void setArticle(Article article) {
-        this.article = article;
     }
 
     /**
@@ -325,6 +201,42 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     public void setSelected(boolean selected) {
         this.selected = selected;
+    }
+
+    /**
+     * Returns the article a molecule belongs to.
+     *
+     * @return An article.
+     */
+    public Article getArticle() {
+        return article;
+    }
+
+    /**
+     * Sets the article a molecule belongs to.
+     *
+     * @param article an article
+     */
+    public void setArticle(Article article) {
+        this.article = article;
+    }
+
+    /**
+     * Returns the base atom of a molecule.
+     *
+     * @return An atom.
+     */
+    public Atom getBaseAtom() {
+        return baseAtom;
+    }
+
+    /**
+     * Sets the base atom of a molecule.
+     *
+     * @param baseAtom an atom
+     */
+    public void setBaseAtom(Atom baseAtom) {
+        this.baseAtom = baseAtom;
     }
 
     /**
@@ -383,12 +295,7 @@ public class Molecule extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("code=" + code)
-                .add("dating=" + dating)
                 .add("definition=" + definition)
-                .add("grammCat=" + grammCat)
-                .add("identifier='" + identifier + "'")
-                .add("type=" + type)
                 .toString();
     }
 }

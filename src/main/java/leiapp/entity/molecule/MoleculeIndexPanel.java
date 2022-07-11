@@ -43,7 +43,11 @@ public class MoleculeIndexPanel extends Panel {
         super(id);
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
-        sortParams.add(new SortParam<>("identifier", true));
+        sortParams.add(new SortParam<>("baseAtom.form", true));
+        sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
+        sortParams.add(new SortParam<>("baseAtom.dating", true));
+        sortParams.add(new SortParam<>("definition", true));
+
         MoleculeDataProviderForArticles dataProvider = new MoleculeDataProviderForArticles(model, sortParams);
         MultiSortableDataTable<Molecule> dataTable = new MultiSortableDataTable<>("moleculeDataTable", getColumns(),
                 dataProvider);
@@ -83,16 +87,15 @@ public class MoleculeIndexPanel extends Panel {
     private List<IColumn<Molecule, String>> getColumns() {
         List<IColumn<Molecule, String>> columns = new ArrayList<>();
 
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.identifier"), "identifier",
-                "identifier", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.grammCat"), "grammCat",
-                "grammCat"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition",
-                "definition", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.code"), "code",
-                "code"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Molecule.dating"), "dating",
-                "dating"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.form"), "baseAtom.form", "baseAtom.form",
+                "shrinkable"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "baseAtom.grammCat.abbreviation",
+                "baseAtom.grammCat.abbreviation"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition", "definition",
+                "shrinkable"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "baseAtom.langGeo.code",
+                "baseAtom.langGeo.code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.dating"), "baseAtom.dating", "baseAtom.dating"));
         columns.add(new MoleculeActionPanelColumn(Model.of("")));
 
         return columns;
@@ -121,6 +124,7 @@ public class MoleculeIndexPanel extends Panel {
 
             CompoundPropertyModel<Molecule> model = new CompoundPropertyModel<>(molecule);
             MoleculeEditPanel moleculeEditPanel = (MoleculeEditPanel) MoleculeIndexPanel.this.get("moleculeEditPanel");
+
             moleculeEditPanel.show(target, model);
         }
     }

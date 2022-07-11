@@ -9,9 +9,7 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.RequiredTextField;
 import org.apache.wicket.markup.html.form.TextArea;
-import org.apache.wicket.markup.html.form.TextField;
 
 /**
  * A panel containing a modal window dialog to edit a molecule.
@@ -39,24 +37,15 @@ public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
      * @param dataTable data table that is refreshed
      * @param container a container with data table controls.
      */
-    public MoleculeEditPanel(DataTable<Molecule, String> dataTable,
-                             WebMarkupContainer container) {
+    public MoleculeEditPanel(DataTable<Molecule, String> dataTable, WebMarkupContainer container) {
         super("moleculeEditPanel");
         this.dataTable = dataTable;
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
-        TextField<String> identifierTextField = new RequiredTextField<>("identifier");
-        TextField<String> grammCatTextField = new RequiredTextField<>("grammCat");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
-        TextField<String> codeTextField = new RequiredTextField<>("code");
-        TextField<String> datingTextField = new RequiredTextField<>("dating");
 
         getForm().add(feedbackPanel);
-        getForm().add(identifierTextField);
         getForm().add(definitionTextarea.setRequired(true));
-        getForm().add(codeTextField);
-        getForm().add(datingTextField);
-        getForm().add(grammCatTextField);
     }
 
     /**
@@ -109,7 +98,6 @@ public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
         Molecule molecule = (Molecule) getForm().getDefaultModelObject();
 
         if (moleculeService.isTransient(molecule)) {
-            molecule.setType(Molecule.Type.NORMAL);
             moleculeService.persist(molecule);
         } else {
             moleculeService.merge(molecule);
