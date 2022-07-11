@@ -17,6 +17,18 @@ import org.apache.wicket.model.CompoundPropertyModel;
  */
 public abstract class ModalFormPanel<T> extends Panel {
     /**
+     * Available dialog types.
+     */
+    public enum DialogType {
+        CONFIRM_CANCEL, CANCEL
+    }
+
+    /**
+     * Dialog type of the modal form panel.
+     */
+    private final DialogType dialogType;
+
+    /**
      * ID of the modal window.
      */
     private final String modalWindowId;
@@ -37,9 +49,20 @@ public abstract class ModalFormPanel<T> extends Panel {
      * @param id ID of the panel
      */
     protected ModalFormPanel(String id) {
+        this(id, DialogType.CONFIRM_CANCEL);
+    }
+
+    /**
+     * Creates a modal window with a form.
+     *
+     * @param id         ID of the panel
+     * @param dialogType dialog type of the panel
+     */
+    protected ModalFormPanel(String id, DialogType dialogType) {
         super(id);
         setOutputMarkupId(true);
 
+        this.dialogType = dialogType;
         modalWindowId = id + "-window";
         container = new WebMarkupContainer("modalWindow");
         form = new Form<>("form");
@@ -55,9 +78,17 @@ public abstract class ModalFormPanel<T> extends Panel {
     @Override
     protected void onInitialize() {
         super.onInitialize();
+        AjaxButton confirmButton = new ConfirmButton(getForm());
+
+        if (dialogType.equals(DialogType.CANCEL)) {
+            confirmButton.setVisible(false);
+        }
+
+        confirmButton.add(new Label("modalConfirm", getConfirmationString()));
         container.add(new Label("modalTitle", getTitleString()));
         container.add(new CancelButton());
-        container.add(new ConfirmButton(getForm()).add(new Label("modalConfirm", getConfirmationString())));
+        container.add(new CloseButton());
+        container.add(confirmButton);
     }
 
     /**
@@ -74,12 +105,21 @@ public abstract class ModalFormPanel<T> extends Panel {
      *
      * @return a form
      */
-    protected Form<?> getForm() {
+    public Form<?> getForm() {
         return form;
     }
 
     /**
-     * Shows a modal window and replaces the message label.
+     * Hides a modal window.
+     *
+     * @param target target that produces an Ajax response
+     */
+    public void hide(AjaxRequestTarget target) {
+        target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
+    }
+
+    /**
+     * Shows a modal window and replaces form content.
      *
      * @param target target that produces an Ajax response
      * @param model  model of the default object model
@@ -87,6 +127,15 @@ public abstract class ModalFormPanel<T> extends Panel {
     public void show(AjaxRequestTarget target, CompoundPropertyModel<T> model) {
         getForm().setDefaultModel(model);
         target.add(this);
+        target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('show');");
+    }
+
+    /**
+     * Shows a modal window.
+     *
+     * @param target target that produces an Ajax response
+     */
+    public void show(AjaxRequestTarget target) {
         target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('show');");
     }
 
@@ -138,6 +187,31 @@ public abstract class ModalFormPanel<T> extends Panel {
          */
         public CancelButton() {
             super("cancelButton");
+        }
+
+        /**
+         * Called when the button is clicked.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            onCancel(target);
+            getForm().setDefaultModel(null);
+            getForm().clearInput();
+            target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
+        }
+    }
+
+    /**
+     * Closes the dialog when clicked.
+     */
+    private class CloseButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public CloseButton() {
+            super("closeButton");
         }
 
         /**
