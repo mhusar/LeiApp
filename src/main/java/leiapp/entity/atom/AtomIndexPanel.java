@@ -100,8 +100,7 @@ public class AtomIndexPanel extends Panel {
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.siglum"), "bigData.leiSiglum", "bigData.leiSiglum"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.langGeoCode"), "bigData.langGeoCode",
-                "bigData.langGeoCode"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.langGeoCode"), "langGeo.code", "langGeo.code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.dating"), "dating", "dating"));
         columns.add(new AtomActionPanelColumn(Model.of("")));
 
