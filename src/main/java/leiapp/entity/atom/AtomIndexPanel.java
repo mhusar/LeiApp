@@ -47,7 +47,10 @@ public class AtomIndexPanel extends Panel {
         super(id);
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
-        sortParams.add(new SortParam<>("etymon", true));
+        sortParams.add(new SortParam<>("form", true));
+        sortParams.add(new SortParam<>("langGeo.code", true));
+        sortParams.add(new SortParam<>("dating", true));
+
         AtomDataProviderForArticles dataProvider = new AtomDataProviderForArticles(model, sortParams);
         MultiSortableDataTable<Atom> dataTable = new MultiSortableDataTable<>("atomDataTable", getColumns(),
                 dataProvider);
