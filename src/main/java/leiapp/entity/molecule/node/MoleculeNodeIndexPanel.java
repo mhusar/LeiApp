@@ -87,17 +87,7 @@ public class MoleculeNodeIndexPanel extends Panel {
                 sortParams);
         moleculeDataTable = new MoleculeDataTable(getColumns(), dataProvider);
         container = new ControlsContainer(moleculeDataTable);
-        content = new MoleculeNodeTreeContent(treeProvider, moleculeDataTable, container) {
-            @Override
-            public void onSelect(IModel<MoleculeNode> selectedNodeModel, AjaxRequestTarget target) {
-                super.onSelect(selectedNodeModel, target);
-                setButtonState(selectedNodeModel, target);
-
-                dataProvider.setModel(selectedNodeModel);
-                target.add(moleculeDataTable);
-                target.add(container);
-            }
-        };
+        content = getContent(treeProvider, dataProvider);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", moleculeDataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", moleculeDataTable, container);
         nodeTree = new MoleculeNodeTree("tree", content, treeProvider);
@@ -161,6 +151,28 @@ public class MoleculeNodeIndexPanel extends Panel {
         columns.add(new SelectedStatePropertyColumn());
 
         return columns;
+    }
+
+    /**
+     * Creates a manager for tree content.
+     *
+     * @param treeProvider a tree provider
+     * @param dataProvider a data provider
+     * @return A tree content manager.
+     */
+    private MoleculeNodeTreeContent getContent(ISelectableTreeProvider<MoleculeNode> treeProvider,
+                                               MoleculeDataProviderForNodes dataProvider) {
+        return new MoleculeNodeTreeContent(treeProvider, moleculeDataTable, container) {
+            @Override
+            public void onSelect(IModel<MoleculeNode> selectedNodeModel, AjaxRequestTarget target) {
+                super.onSelect(selectedNodeModel, target);
+                setButtonState(selectedNodeModel, target);
+
+                dataProvider.setModel(selectedNodeModel);
+                target.add(moleculeDataTable);
+                target.add(container);
+            }
+        };
     }
 
     /**
