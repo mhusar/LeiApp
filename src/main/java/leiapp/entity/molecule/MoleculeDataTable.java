@@ -1,11 +1,11 @@
 package leiapp.entity.molecule;
 
 import leiapp.data.MultiSortableDataProvider;
+import leiapp.ui.table.GenericDataTable;
 import leiapp.ui.table.multisort.MultiSortableDataTable;
 import org.apache.wicket.Component;
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
-import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.repeater.Item;
@@ -65,13 +65,7 @@ public class MoleculeDataTable extends MultiSortableDataTable<Molecule> {
      */
     @Override
     protected Item<Molecule> newRowItem(String id, int index, IModel<Molecule> model) {
-        Item<Molecule> item = new Item<>(id, index, model) {
-            @Override
-            protected void onComponentTag(ComponentTag tag) {
-                super.onComponentTag(tag);
-                tag.put("data-id", model.getObject().getId());
-            }
-        };
+        Item<Molecule> item = new Item<>(id, index, model);
 
         rowItems.add(item);
         return item;
@@ -89,7 +83,7 @@ public class MoleculeDataTable extends MultiSortableDataTable<Molecule> {
          */
         @Override
         public void renderHead(Component component, IHeaderResponse response) {
-            PackageResourceReference javaScriptReference = new JavaScriptResourceReference(MoleculeDataTable.class,
+            PackageResourceReference javaScriptReference = new JavaScriptResourceReference(GenericDataTable.class,
                     "scripts/row-select.js");
             response.render(JavaScriptHeaderItem.forReference(javaScriptReference));
         }
