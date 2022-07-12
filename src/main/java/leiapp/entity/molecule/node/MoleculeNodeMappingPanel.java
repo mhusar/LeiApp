@@ -33,10 +33,10 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * A panel used to edit molecule nodes.
+ * A panel used to map molecules to molecule nodes.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class MoleculeNodeIndexPanel extends Panel {
+public class MoleculeNodeMappingPanel extends Panel {
     /**
      * Model of an article.
      */
@@ -68,12 +68,12 @@ public class MoleculeNodeIndexPanel extends Panel {
     private final WebMarkupContainer container;
 
     /**
-     * Creates a molecule node edit panel.
+     * Creates a molecule node mapping panel.
      *
      * @param id    ID of the panel
      * @param model model of an article
      */
-    public MoleculeNodeIndexPanel(String id, IModel<Article> model) {
+    public MoleculeNodeMappingPanel(String id, IModel<Article> model) {
         super(id);
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();

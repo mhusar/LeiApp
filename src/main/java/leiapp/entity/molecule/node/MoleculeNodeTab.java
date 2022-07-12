@@ -35,6 +35,6 @@ public class MoleculeNodeTab extends AbstractTab {
      */
     @Override
     public WebMarkupContainer getPanel(String id) {
-        return new MoleculeNodeIndexPanel(id, model);
+        return new MoleculeNodeMappingPanel(id, model);
     }
 }
