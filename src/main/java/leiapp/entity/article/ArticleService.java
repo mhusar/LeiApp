@@ -22,10 +22,44 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
+     * Returns the default molecule of an article.
+     *
+     * @param article an article
+     * @return A molecule.
+     */
+    public Molecule getDefaultMolecule(Article article) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM Molecule WHERE article = :article AND type = :type";
+            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            Molecule molecule = query.setParameter("article", article).setParameter("type", Molecule.Type.DEFAULT)
+                    .getSingleResult();
+            transaction.commit();
+
+            return molecule;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Finds an article by identifier.
      *
      * @param identifier identifier
-     * @return An list of Article objects.
+     * @return A list of Article objects.
      */
     public List<Article> findByIdentifier(String identifier) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
