@@ -1,8 +1,13 @@
 package leiapp.entity.atom;
 
+import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.article.Article;
+import leiapp.entity.molecule.Molecule;
 
 import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import javax.persistence.TypedQuery;
 
 /**
  * An atom service for data access.
@@ -29,5 +34,40 @@ public class AtomService extends GenericService<Atom> {
     @Override
     public Boolean isTransient(Atom molecule) {
         return molecule.getId() == null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void persist(Atom atom) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            Article article = atom.getArticle();
+            String queryString = "FROM Molecule WHERE article = :article AND type = :type";
+            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            Molecule defaultMolecule = query.setParameter("article", article)
+                    .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
+
+            atom.setMolecule(defaultMolecule);
+            entityManager.persist(atom);
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, atom);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, atom);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 }

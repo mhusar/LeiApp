@@ -107,7 +107,7 @@ public class Atom extends DatedEntity implements Serializable {
      * The molecule an atom is attached to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "molecule_id")
+    @JoinColumn(name = "molecule_id", nullable = false)
     private Molecule molecule;
 
     /**

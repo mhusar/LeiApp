@@ -98,6 +98,7 @@ public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
         Molecule molecule = (Molecule) getForm().getDefaultModelObject();
 
         if (moleculeService.isTransient(molecule)) {
+            molecule.setType(Molecule.Type.NORMAL);
             moleculeService.persist(molecule);
         } else {
             moleculeService.merge(molecule);
