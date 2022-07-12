@@ -75,10 +75,11 @@ public class ArticleEditPage extends EmptyBasePage {
         List<ITab> tabs = new ArrayList<>();
         IModel<Article> model = (IModel<Article>) getDefaultModel();
 
-        tabs.add(new ArticleTab(model, new ResourceModel("ArticleTab.title")));
-        tabs.add(new AtomTab(model, new ResourceModel("AtomTab.title")));
-        tabs.add(new MoleculeTab(model, new ResourceModel("MoleculeTab.title")));
-        tabs.add(new MoleculeNodeTab(model, new ResourceModel("MoleculeNodeTab.title")));
+        tabs.add(new ArticleEditTab(model, new ResourceModel("ArticleEditTab.title")));
+        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title")));
+        tabs.add(new MoleculeMappingTab(model, new ResourceModel("MoleculeMappingTab.title")));
+        tabs.add(new MoleculeIndexTab(model, new ResourceModel("MoleculeIndexTab.title")));
+        tabs.add(new MoleculeNodeMappingTab(model, new ResourceModel("MoleculeNodeMappingTab.title")));
 
         return tabs;
     }
