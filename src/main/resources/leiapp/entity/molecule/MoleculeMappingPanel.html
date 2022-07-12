@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <title wicket:id="title"></title>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="row">
+    <div class="col-4">
+      <div class="overflow-y-auto fill-available">
+      </div>
+    </div>
+    <div class="col-8">
+      <div class="overflow-x-clip overflow-y-auto fill-available">
+        <form wicket:id="form">
+          <div class="sticky-top bg-white">
+            <div class="row pb-3">
+              <div class="col align-self-end">
+                <div wicket:id="atomMoveDragHandle" id="atomMoveDragHandle" class="btn btn-info"
+                     draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'atoms')"
+                     onfocus="this.blur()">
+                  <i class="bi-grip-vertical"></i>
+                </div>
+              </div>
+              <div wicket:id="container" class="col-md-auto align-self-end">
+                <div wicket:id="navigatorLabel"></div>
+                <div wicket:id="pagingNavigator"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <table wicket:id="atomDataTable" id="atomDataTable"
+                     class="table table-hover table-striped table-sm table-shrinkable selectable">
+              </table>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>

@@ -1,4 +1,4 @@
-package leiapp.entity.molecule;
+package leiapp.entity.atom;
 
 import leiapp.entity.article.Article;
 import org.apache.wicket.authorization.Action;
@@ -8,21 +8,22 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.IModel;
 
 /**
- * A tab for molecules.
+ * A tab for listing atoms of an article.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class MoleculeTab extends AbstractTab {
+public class AtomIndexTab extends AbstractTab {
     /**
      * Model of an article.
      */
     IModel<Article> model;
 
     /**
-     * Creates a molecule tab.
+     * Creates an atom tab.
+     *
      * @param model model of an article
      * @param title title of the tab
      */
-    public MoleculeTab(IModel<Article> model, IModel<String> title) {
+    public AtomIndexTab(IModel<Article> model, IModel<String> title) {
         super(title);
         this.model = model;
     }
@@ -35,6 +36,6 @@ public class MoleculeTab extends AbstractTab {
      */
     @Override
     public WebMarkupContainer getPanel(String id) {
-        return new MoleculeIndexPanel(id, model);
+        return new AtomIndexPanel(id, model);
     }
 }

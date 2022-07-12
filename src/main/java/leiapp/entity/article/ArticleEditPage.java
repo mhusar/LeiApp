@@ -1,9 +1,10 @@
 package leiapp.entity.article;
 
 import leiapp.HomePage;
-import leiapp.entity.atom.AtomTab;
-import leiapp.entity.molecule.MoleculeTab;
-import leiapp.entity.molecule.node.MoleculeNodeTab;
+import leiapp.entity.atom.AtomIndexTab;
+import leiapp.entity.molecule.MoleculeIndexTab;
+import leiapp.entity.molecule.MoleculeMappingTab;
+import leiapp.entity.molecule.node.MoleculeNodeMappingTab;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.HeaderPanel;

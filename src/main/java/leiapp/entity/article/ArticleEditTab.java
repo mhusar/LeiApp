@@ -10,7 +10,7 @@ import org.apache.wicket.model.IModel;
  * A tab for articles.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class ArticleTab extends AbstractTab {
+public class ArticleEditTab extends AbstractTab {
     /**
      * Model of an article.
      */
@@ -21,7 +21,7 @@ public class ArticleTab extends AbstractTab {
      *  @param model model of an article
      * @param title title of the tab
      */
-    public ArticleTab(IModel<Article> model, IModel<String> title) {
+    public ArticleEditTab(IModel<Article> model, IModel<String> title) {
         super(title);
         this.model = model;
     }

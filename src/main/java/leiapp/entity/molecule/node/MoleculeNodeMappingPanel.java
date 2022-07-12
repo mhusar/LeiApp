@@ -19,7 +19,6 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLab
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
-import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
@@ -58,7 +57,7 @@ public class MoleculeNodeMappingPanel extends Panel {
     private final SelectableTreeContent<MoleculeNode> content;
 
     /**
-     * A data view for molecules of a node.
+     * A data table for molecules of a node.
      */
     private final MoleculeDataTable moleculeDataTable;
 
@@ -80,7 +79,6 @@ public class MoleculeNodeMappingPanel extends Panel {
         sortParams.add(new SortParam<>("baseAtom.form", true));
         sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
         sortParams.add(new SortParam<>("baseAtom.dating", true));
-        sortParams.add(new SortParam<>("definition", true));
 
         ISelectableTreeProvider<MoleculeNode> treeProvider = new MoleculeNodeTreeProvider(model);
         MoleculeDataProviderForNodes dataProvider = new MoleculeDataProviderForNodes(treeProvider.getDefaultSelected(),
@@ -414,16 +412,6 @@ public class MoleculeNodeMappingPanel extends Panel {
          */
         public MoleculeMoveDragHandle() {
             super("moleculeMoveDragHandle");
-        }
-
-        /**
-         * Called on component tag.
-         *
-         * @param tag component tag
-         */
-        @Override
-        protected void onComponentTag(ComponentTag tag) {
-            super.onComponentTag(tag);
         }
     }
 
