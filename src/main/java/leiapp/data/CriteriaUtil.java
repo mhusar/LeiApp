@@ -1,5 +1,6 @@
 package leiapp.data;
 
+import leiapp.entity.atom.Atom;
 import leiapp.entity.big.BigData;
 import leiapp.entity.molecule.Molecule;
 
@@ -103,14 +104,14 @@ final class CriteriaUtil {
     public static Map<String, Join<?, ?>> getJoins(Root<?> root, Class<?> typeClass) {
         Map<String,Join<?,?>> joins = new HashMap<>();
 
-        if (typeClass.equals(Molecule.class)) {
+        if (typeClass.equals(Atom.class)) {
+            joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+        } else if (typeClass.equals(Molecule.class)) {
             joins.put("baseAtom", root.join("baseAtom", JoinType.LEFT));
             joins.put("baseAtom.langGeo", root.join("baseAtom", JoinType.LEFT).join("langGeo", JoinType.LEFT));
-
-            return joins;
         }
 
-        return null;
+        return (joins.isEmpty()) ? null : joins;
     }
 
     /**
