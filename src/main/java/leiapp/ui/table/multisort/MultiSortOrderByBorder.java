@@ -8,17 +8,44 @@ import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.border.Border;
 import org.apache.wicket.util.string.Strings;
 
+/**
+ * An order-by border.
+ *
+ * @param <S> sort entity type
+ */
 public class MultiSortOrderByBorder<S> extends Border {
+    /**
+     * Ascending CSS class key.
+     */
     public static final String SORT_ASCENDING_CSS_CLASS_KEY = CssUtils.key(OrderByLink.class, "ascending");
 
+    /**
+     * Descending CSS class key.
+     */
     public static final String SORT_DESCENDING_CSS_CLASS_KEY = CssUtils.key(OrderByLink.class, "descending");
 
+    /**
+     * None CSS class key.
+     */
     public static final String SORT_NONE_CSS_CLASS_KEY = CssUtils.key(OrderByLink.class, "none");
 
+    /**
+     * A state locator.
+     */
     private final IMultiSortStateLocator<S> stateLocator;
 
+    /**
+     * The sort property.
+     */
     private final S property;
 
+    /**
+     * Creates an order-by border.
+     *
+     * @param id           ID of the border
+     * @param property     sort property
+     * @param stateLocator state locator
+     */
     public MultiSortOrderByBorder(final String id, final S property, final IMultiSortStateLocator<S> stateLocator) {
         super(id);
 
@@ -32,7 +59,7 @@ public class MultiSortOrderByBorder<S> extends Border {
     /**
      * create new sort order toggling link
      *
-     * @param property sort property
+     * @param property     sort property
      * @param stateLocator sort state locator
      * @return link
      */
@@ -51,6 +78,11 @@ public class MultiSortOrderByBorder<S> extends Border {
     protected void onSortChanged() {
     }
 
+    /**
+     * Called on component tag.
+     *
+     * @param tag a component tag
+     */
     @Override
     public void onComponentTag(final ComponentTag tag) {
         super.onComponentTag(tag);
