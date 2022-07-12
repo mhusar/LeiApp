@@ -2,6 +2,7 @@ package leiapp.entity.article;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
 
 import javax.persistence.EntityManager;
@@ -78,6 +79,7 @@ public class ArticleService extends GenericService<Article> {
     public void persist(Article article) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
+        Molecule defaultMolecule = new Molecule();
         MoleculeNode defaultNode = new MoleculeNode();
         MoleculeNode rootNode = new MoleculeNode();
 
@@ -87,6 +89,11 @@ public class ArticleService extends GenericService<Article> {
         rootNode.setArticle(article);
         rootNode.setType(MoleculeNode.Type.ROOT);
 
+        defaultMolecule.setArticle(article);
+        defaultMolecule.setDefinition("");
+        defaultMolecule.setNode(defaultNode);
+        defaultMolecule.setType(Molecule.Type.DEFAULT);
+
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
@@ -94,6 +101,7 @@ public class ArticleService extends GenericService<Article> {
             entityManager.persist(defaultNode);
             rootNode.getChildren().add(defaultNode);
             entityManager.persist(rootNode);
+            entityManager.persist(defaultMolecule);
 
             transaction.commit();
         } catch (RuntimeException e) {

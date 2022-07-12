@@ -47,11 +47,12 @@ public class MoleculeDataProviderForNodes extends MultiSortableDataProvider<Mole
                                                  Map<String, Join<?, ?>> joins) {
         Expression<Boolean> restriction = super.getRestriction(criteriaBuilder, root, joins);
         Expression<Boolean> nodeRestriction = criteriaBuilder.equal(root.get("node"), model.getObject().getId());
+        Expression<Boolean> isNormalRestriction = criteriaBuilder.equal(root.get("type"), Molecule.Type.NORMAL);
 
         if (restriction != null) {
-            return criteriaBuilder.and(restriction, nodeRestriction);
+            return criteriaBuilder.and(criteriaBuilder.and(restriction, nodeRestriction), isNormalRestriction);
         } else {
-            return nodeRestriction;
+            return criteriaBuilder.and(nodeRestriction, isNormalRestriction);
         }
     }
 }

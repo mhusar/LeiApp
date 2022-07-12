@@ -24,6 +24,13 @@ import java.util.UUID;
 @Table(name = "molecule")
 public class Molecule extends DatedEntity implements Serializable {
     /**
+     * Types of molecules.
+     */
+    public enum Type {
+        NORMAL, DEFAULT
+    }
+
+    /**
      * ID associated with a molecule.
      */
     @Id
@@ -62,6 +69,13 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     @Transient
     private boolean selected;
+
+    /**
+     * Type of molecule.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private Type type;
 
     /**
      * The article a molecule belongs to.
@@ -204,6 +218,24 @@ public class Molecule extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the molecule type.
+     *
+     * @return A molecule type.
+     */
+    public Type getType() {
+        return type;
+    }
+
+    /**
+     * Sets a molecule type.
+     *
+     * @param type a molecule type
+     */
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    /**
      * Returns the article a molecule belongs to.
      *
      * @return An article.
@@ -295,7 +327,8 @@ public class Molecule extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("definition=" + definition)
+                .add("definition='" + definition + "'")
+                .add("type=" + type)
                 .toString();
     }
 }

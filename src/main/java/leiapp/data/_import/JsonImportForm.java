@@ -218,6 +218,7 @@ public class JsonImportForm extends Form<Void> {
                 Molecule molecule = mapper.readValue(jsonObject.toString(), Molecule.class);
 
                 molecule.setArticle(article);
+                molecule.setType(Molecule.Type.NORMAL);
                 molecules.add(molecule);
             }
         }
