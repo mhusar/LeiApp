@@ -3,6 +3,7 @@ package leiapp.entity.molecule;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
+import leiapp.entity.atom.Atom;
 import leiapp.entity.molecule.node.MoleculeNode;
 
 import javax.persistence.EntityManager;
@@ -55,6 +56,58 @@ public class MoleculeService extends GenericService<Molecule> {
 
             molecule.setNode(defaultNode);
             entityManager.persist(molecule);
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, molecule);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, molecule);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void remove(Molecule molecule) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        if (isTransient(molecule)) {
+            throw new IllegalArgumentException("Removing a transient entity is not allowed.");
+        }
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            if (isRemoved(entityManager, molecule)) {
+                throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
+            }
+
+            // fetch atoms
+            String queryString = "SELECT m FROM Molecule m LEFT JOIN FETCH m.atoms WHERE m.id = :id";
+            Molecule joinedMolecule = entityManager.createQuery(queryString, Molecule.class)
+                    .setParameter("id", molecule.getId()).getSingleResult();
+
+            // find default molecule
+            queryString = "FROM Molecule WHERE article = :article AND type = :type";
+            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            Molecule defaultMolecule = query.setParameter("article", molecule.getArticle())
+                    .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
+
+            for (Atom atom : joinedMolecule.getAtoms()) {
+                atom.setMolecule(defaultMolecule);
+                entityManager.merge(atom);
+            }
+
+            entityManager.remove(entityManager.contains(molecule) ? molecule : entityManager.merge(molecule));
             transaction.commit();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e, molecule);
