@@ -61,23 +61,42 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
      */
     @SuppressWarnings("unchecked")
     protected void onAtomMoveEvent(AjaxRequestTarget target) {
-        Item<Molecule> item = (Item<Molecule>) getComponent();
-        Molecule destination = item.getModelObject();
         AtomService atomService = new AtomService();
         List<Item<Atom>> rowItems = atomDataTable.getRowItems();
+        Molecule destination = null;
 
-        for (Item<Atom> rowItem : rowItems) {
-            Atom atom = rowItem.getModelObject();
-
-            if (atom.getSelected()) {
-                atom.setMolecule(destination);
-                atom.setSelected(false);
-                atomService.merge(atom);
-            }
+        if (getComponent() instanceof Item) {
+            Item<Molecule> item = (Item<Molecule>) getComponent();
+            destination = item.getModelObject();
+        } else if (getComponent() instanceof WebMarkupContainer) {
+            WebMarkupContainer container = (WebMarkupContainer) getComponent();
+            destination = (Molecule) container.getDefaultModelObject();
         }
 
-        target.add(atomDataTable);
-        target.add(container);
+        if (destination != null) {
+            for (Item<Atom> rowItem : rowItems) {
+                Atom atom = rowItem.getModelObject();
+
+                if (atom.getSelected()) {
+                    atom.setMolecule(destination);
+                    atom.setSelected(false);
+                    atomService.merge(atom);
+                }
+            }
+
+            if (destination.getType().equals(Molecule.Type.NORMAL)) {
+                MoleculeService moleculeService = new MoleculeService();
+                Atom newBaseAtom = moleculeService.computeBaseAtom(destination);
+
+                if (newBaseAtom != null && !newBaseAtom.equals(destination.getBaseAtom())) {
+                    destination.setBaseAtom(newBaseAtom);
+                    moleculeService.merge(destination);
+                }
+            }
+
+            target.add(atomDataTable);
+            target.add(container);
+        }
     }
 
     /**
@@ -138,13 +157,14 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
         }
 
         source.setMolecule(destination);
+        source.setSelected(false);
         new AtomService().merge(source);
 
         if (destination.getType().equals(Molecule.Type.NORMAL)) {
             MoleculeService moleculeService = new MoleculeService();
             Atom newBaseAtom = moleculeService.computeBaseAtom(destination);
 
-            if (!newBaseAtom.equals(destination.getBaseAtom())) {
+            if (newBaseAtom != null  && !newBaseAtom.equals(destination.getBaseAtom())) {
                 destination.setBaseAtom(newBaseAtom);
                 moleculeService.merge(destination);
             }
