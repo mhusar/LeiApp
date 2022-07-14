@@ -46,7 +46,6 @@ public class MoleculeService extends GenericService<Molecule> {
             } else {
                 return null;
             }
-
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e, molecule);
 
