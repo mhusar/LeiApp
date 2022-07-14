@@ -65,7 +65,7 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
     }
 
     /**
-     * Called when multiple modules are dragged with a drag handle to a destination.
+     * Called when multiple modules are dragged with a drag handle to a destination molecule node.
      *
      * @param target target that produces an Ajax response
      */
