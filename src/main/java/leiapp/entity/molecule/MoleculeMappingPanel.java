@@ -2,26 +2,31 @@ package leiapp.entity.molecule;
 
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
-import leiapp.entity.atom.Atom;
-import leiapp.entity.atom.AtomDataProviderForMolecules;
-import leiapp.entity.atom.AtomDataTable;
-import leiapp.entity.atom.AtomDragColumn;
 import leiapp.entity.atom.SelectedStatePropertyColumn;
+import leiapp.entity.atom.*;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
 import org.apache.wicket.MarkupContainer;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.form.AjaxCheckBox;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.markup.repeater.data.DataView;
+import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
 import java.util.ArrayList;
@@ -45,7 +50,7 @@ public class MoleculeMappingPanel extends Panel {
     /**
      * Container of data table controls.
      */
-    private final WebMarkupContainer container;
+    private final WebMarkupContainer atomContainer;
 
     /**
      * Creates a molecule node mapping panel.
@@ -56,27 +61,40 @@ public class MoleculeMappingPanel extends Panel {
     public MoleculeMappingPanel(String id, IModel<Article> model) {
         super(id);
         this.model = model;
-        List<SortParam<String>> sortParams = new ArrayList<>();
-        sortParams.add(new SortParam<>("form", true));
-        sortParams.add(new SortParam<>("langGeo.code", true));
-        sortParams.add(new SortParam<>("dating", true));
 
         Molecule defaultMolecule = new ArticleService().getDefaultMolecule(model.getObject());
-        AtomDataProviderForMolecules dataProvider = new AtomDataProviderForMolecules(Model.of(defaultMolecule),
-                sortParams);
-        atomDataTable = new AtomDataTable(getColumns(), dataProvider);
-        container = new ControlsContainer(atomDataTable);
-        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", atomDataTable);
-        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", atomDataTable, container);
-        Form<Molecule> form = new Form<>("form");
 
-        container.add(navigatorLabel);
-        container.add(pagingNavigator);
-        container.setOutputMarkupId(true);
-        form.add(new AtomMoveDragHandle());
-        form.add(container);
-        form.add(atomDataTable.setOutputMarkupId(true));
-        add(form);
+        List<SortParam<String>> moleculeSortParams = new ArrayList<>();
+        moleculeSortParams.add(new SortParam<>("definition", true));
+        MoleculeDataProviderForArticles moleculeDataProvider = new MoleculeDataProviderForArticles(model,
+                moleculeSortParams);
+        MoleculeDataView moleculeDataView = new MoleculeDataView(moleculeDataProvider);
+        WebMarkupContainer moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
+        Form<Molecule> moleculeForm = new Form<>("moleculeForm");
+
+        List<SortParam<String>> atomSortParams = new ArrayList<>();
+        atomSortParams.add(new SortParam<>("form", true));
+        atomSortParams.add(new SortParam<>("langGeo.code", true));
+        atomSortParams.add(new SortParam<>("dating", true));
+        AtomDataProviderForMolecules atomDataProvider = new AtomDataProviderForMolecules(Model.of(defaultMolecule),
+                atomSortParams);
+        atomDataTable = new AtomDataTable(getColumns(), atomDataProvider);
+        atomContainer = new ControlsContainer(atomDataTable);
+        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", atomDataTable);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", atomDataTable, atomContainer);
+        Form<Atom> atomForm = new Form<>("atomForm");
+
+        moleculeDataViewContainer.add(moleculeDataView);
+        moleculeForm.add(moleculeDataViewContainer.setOutputMarkupId(true));
+        add(moleculeForm);
+
+        atomContainer.add(navigatorLabel);
+        atomContainer.add(pagingNavigator);
+        atomContainer.setOutputMarkupId(true);
+        atomForm.add(new AtomMoveDragHandle());
+        atomForm.add(atomContainer);
+        atomForm.add(atomDataTable.setOutputMarkupId(true));
+        add(atomForm);
     }
 
     /**
@@ -108,6 +126,58 @@ public class MoleculeMappingPanel extends Panel {
          */
         public AtomMoveDragHandle() {
             super("atomMoveDragHandle");
+        }
+    }
+
+    /**
+     * A data view listing molecules of an article.
+     */
+    public class MoleculeDataView extends DataView<Molecule> {
+        /**
+         * Creates a data view.
+         *
+         * @param dataProvider a data provider
+         */
+        protected MoleculeDataView(IDataProvider<Molecule> dataProvider) {
+            super("moleculeDataView", dataProvider);
+        }
+
+        /**
+         * Creates a new item.
+         *
+         * @param id    ID of the item
+         * @param index index of the item
+         * @param model model of the item
+         * @return An item.
+         */
+        @Override
+        protected Item<Molecule> newItem(String id, int index, IModel<Molecule> model) {
+            return new Item<>(id, index, model) {
+                @Override
+                protected void onComponentTag(ComponentTag tag) {
+                    super.onComponentTag(tag);
+                    tag.put("data-droppable", "true");
+                    tag.put("ondragover", "event.preventDefault()");
+                    tag.put("ondrop", "event.preventDefault();");
+                }
+            };
+        }
+
+        /**
+         * Populates a row of the data view.
+         *
+         * @param item row item of the data view
+         */
+        @Override
+        protected void populateItem(Item<Molecule> item) {
+            item.add(new Label("definition", item.getModelObject().getDefinition()));
+            item.add(new AjaxCheckBox("selected", new PropertyModel<>(item.getModel(), "selected")) {
+                @Override
+                protected void onUpdate(AjaxRequestTarget target) {
+                }
+            });
+
+            item.add(new TableRowDropBehavior(atomDataTable, atomContainer));
         }
     }
 }

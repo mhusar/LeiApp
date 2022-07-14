@@ -1,0 +1,137 @@
+package leiapp.entity.molecule;
+
+import leiapp.entity.atom.Atom;
+import leiapp.entity.atom.AtomDataTable;
+import leiapp.entity.atom.AtomService;
+import org.apache.wicket.ajax.AjaxEventBehavior;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
+import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.request.Request;
+
+import java.util.List;
+
+/**
+ * Adds a behavior to table rows to be able to react to drop events.
+ */
+public class TableRowDropBehavior extends AjaxEventBehavior {
+    /**
+     * A data table that is added to a request target.
+     */
+    private final AtomDataTable atomDataTable;
+
+    /**
+     * A container for data table controls.
+     */
+    private final WebMarkupContainer container;
+
+    /**
+     * Creates a behavior.
+     *
+     * @param atomDataTable a data table for atoms
+     */
+    public TableRowDropBehavior(AtomDataTable atomDataTable, WebMarkupContainer container) {
+        super("drop");
+        this.atomDataTable = atomDataTable;
+        this.container = container;
+    }
+
+    /**
+     * Called when an event occurs.
+     *
+     * @param target target that produces an Ajax response
+     */
+    @Override
+    protected void onEvent(AjaxRequestTarget target) {
+        Request request = getComponent().getRequest();
+        String data = request.getRequestParameters().getParameterValue("data").toString();
+
+        if (data.contains("#")) {
+            onSourceDestinationEvent(target, data);
+        } else if (data.equals("atoms")) {
+            onAtomMoveEvent(target);
+        }
+    }
+
+    /**
+     * Called when multiple atoms are dragged with a drag handle to a destination molecule.
+     *
+     * @param target target that produces an Ajax response
+     */
+    @SuppressWarnings("unchecked")
+    protected void onAtomMoveEvent(AjaxRequestTarget target) {
+        Item<Molecule> item = (Item<Molecule>) getComponent();
+        Molecule destination = item.getModelObject();
+        AtomService atomService = new AtomService();
+        List<Item<Atom>> rowItems = atomDataTable.getRowItems();
+
+        for (Item<Atom> rowItem : rowItems) {
+            Atom atom = rowItem.getModelObject();
+
+            if (atom.getSelected()) {
+                atom.setMolecule(destination);
+                atom.setSelected(false);
+                atomService.merge(atom);
+            }
+        }
+
+        target.add(atomDataTable);
+        target.add(container);
+    }
+
+    /**
+     * Called when something is dragged from a source to a destination.
+     *
+     * @param target target that produces an Ajax response
+     * @param data   data of the drop event
+     */
+    @SuppressWarnings("unchecked")
+    protected void onSourceDestinationEvent(AjaxRequestTarget target, String data) {
+        Integer sourceId = Integer.valueOf(data.split("#")[0]);
+        String sourceClassName = data.split("#")[1];
+        Item<Molecule> item = (Item<Molecule>) getComponent();
+        Molecule destination = item.getModelObject();
+
+        if (sourceClassName.equals(Atom.class.getSimpleName())) {
+            Atom source = new AtomService().find(sourceId);
+
+            if (addAtomToMolecule(source, destination)) {
+                target.add(atomDataTable);
+                target.add(container);
+            }
+        }
+    }
+
+    /**
+     * Modifies Ajax request attributes.
+     *
+     * @param attributes Ajax request attributes
+     */
+    @Override
+    protected void updateAjaxAttributes(AjaxRequestAttributes attributes) {
+        super.updateAjaxAttributes(attributes);
+        StringBuilder buffer = new StringBuilder();
+
+        buffer.append("const dataTransfer = attrs.event.originalEvent.dataTransfer;");
+        buffer.append("return { data: (!dataTransfer ? '' : dataTransfer.getData('text/plain')) };");
+        attributes.getDynamicExtraParameters().add(buffer);
+    }
+
+    /**
+     * Adds an atom to a molecule.
+     *
+     * @param source      a source atom
+     * @param destination a destination molecule
+     * @return True if it worked, false otherwise.
+     */
+    private boolean addAtomToMolecule(Atom source, Molecule destination) {
+        if (source.getMolecule().equals(destination)) {
+            return false;
+        }
+
+        source.setMolecule(destination);
+        new AtomService().merge(source);
+        return true;
+    }
+}
