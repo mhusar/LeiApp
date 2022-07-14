@@ -38,6 +38,47 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     }
 
     /**
+     * Computes the base atom for the destination molecule.
+     *
+     * @param destinationMolecule the destination molecule
+     */
+    private void computeDestinationMoleculeBaseAtom(Molecule destinationMolecule) {
+        MoleculeService moleculeService = new MoleculeService();
+
+        if (destinationMolecule.getType().equals(Molecule.Type.NORMAL)) {
+            Atom newBaseAtom = moleculeService.computeBaseAtom(destinationMolecule);
+
+            if (!newBaseAtom.equals(destinationMolecule.getBaseAtom())) {
+                destinationMolecule.setBaseAtom(newBaseAtom);
+                moleculeService.merge(destinationMolecule);
+            }
+        }
+    }
+
+    /**
+     * Computes the base atom for the source molecule.
+     *
+     * @param sourceMolecule the source molecule
+     */
+    private void computeSourceMoleculeBaseAtom(Molecule sourceMolecule) {
+        MoleculeService moleculeService = new MoleculeService();
+
+        if (sourceMolecule.getType().equals(Molecule.Type.NORMAL)) {
+            Atom newBaseAtom = moleculeService.computeBaseAtom(sourceMolecule);
+
+            if (newBaseAtom != null) {
+                if (!newBaseAtom.equals(sourceMolecule.getBaseAtom())) {
+                    sourceMolecule.setBaseAtom(newBaseAtom);
+                    moleculeService.merge(sourceMolecule);
+                }
+            } else {
+                sourceMolecule.setBaseAtom(null);
+                moleculeService.merge(sourceMolecule);
+            }
+        }
+    }
+
+    /**
      * Called when an event occurs.
      *
      * @param target target that produces an Ajax response
@@ -62,8 +103,11 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     @SuppressWarnings("unchecked")
     protected void onAtomMoveEvent(AjaxRequestTarget target) {
         AtomService atomService = new AtomService();
+        MoleculeService moleculeService = new MoleculeService();
+
         List<Item<Atom>> rowItems = atomDataTable.getRowItems();
         Molecule destination = null;
+        Molecule sourceMolecule;
 
         if (getComponent() instanceof Item) {
             Item<Molecule> item = (Item<Molecule>) getComponent();
@@ -74,6 +118,12 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
         }
 
         if (destination != null) {
+            if (rowItems.size() > 0) {
+                sourceMolecule = rowItems.get(0).getModelObject().getMolecule();
+            } else {
+                return;
+            }
+
             for (Item<Atom> rowItem : rowItems) {
                 Atom atom = rowItem.getModelObject();
 
@@ -84,16 +134,8 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
                 }
             }
 
-            if (destination.getType().equals(Molecule.Type.NORMAL)) {
-                MoleculeService moleculeService = new MoleculeService();
-                Atom newBaseAtom = moleculeService.computeBaseAtom(destination);
-
-                if (newBaseAtom != null && !newBaseAtom.equals(destination.getBaseAtom())) {
-                    destination.setBaseAtom(newBaseAtom);
-                    moleculeService.merge(destination);
-                }
-            }
-
+            computeDestinationMoleculeBaseAtom(destination);
+            computeSourceMoleculeBaseAtom(sourceMolecule);
             target.add(atomDataTable);
             target.add(container);
         }
@@ -156,20 +198,14 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
             return false;
         }
 
+        Molecule sourceMolecule = source.getMolecule();
+
         source.setMolecule(destination);
         source.setSelected(false);
         new AtomService().merge(source);
 
-        if (destination.getType().equals(Molecule.Type.NORMAL)) {
-            MoleculeService moleculeService = new MoleculeService();
-            Atom newBaseAtom = moleculeService.computeBaseAtom(destination);
-
-            if (!newBaseAtom.equals(destination.getBaseAtom())) {
-                destination.setBaseAtom(newBaseAtom);
-                moleculeService.merge(destination);
-            }
-        }
-
+        computeDestinationMoleculeBaseAtom(destination);
+        computeSourceMoleculeBaseAtom(sourceMolecule);
         return true;
     }
 }
