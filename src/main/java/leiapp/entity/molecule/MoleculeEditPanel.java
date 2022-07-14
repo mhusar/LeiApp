@@ -6,7 +6,6 @@ import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextArea;
@@ -17,9 +16,9 @@ import org.apache.wicket.markup.html.form.TextArea;
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
     /**
-     * A data table.
+     * A data table or the container of a data view.
      */
-    private final DataTable<Molecule, String> dataTable;
+    private final WebMarkupContainer repeater;
 
     /**
      * A container with data table controls.
@@ -34,12 +33,12 @@ public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
     /**
      * Creates a panel.
      *
-     * @param dataTable data table that is refreshed
+     * @param repeater data table or data view container that is refreshed
      * @param container a container with data table controls.
      */
-    public MoleculeEditPanel(DataTable<Molecule, String> dataTable, WebMarkupContainer container) {
+    public MoleculeEditPanel(WebMarkupContainer repeater, WebMarkupContainer container) {
         super("moleculeEditPanel");
-        this.dataTable = dataTable;
+        this.repeater = repeater;
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
         TextArea<String> definitionTextarea = new TextArea<>("definition");
@@ -104,8 +103,8 @@ public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
             moleculeService.merge(molecule);
         }
 
-        if (dataTable != null) {
-            target.add(dataTable);
+        if (repeater != null) {
+            target.add(repeater);
         }
 
         if (container != null) {
