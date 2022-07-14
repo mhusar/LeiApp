@@ -10,6 +10,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 
+/**
+ * A column for the selected state of a molecule.
+ */
 public class SelectedStatePropertyColumn extends PropertyColumn<Molecule, String> {
     /**
      * Creates a column to edit the selected state.
