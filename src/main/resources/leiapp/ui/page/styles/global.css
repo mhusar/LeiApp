@@ -125,7 +125,7 @@ table td * {
     white-space: nowrap;
 }
 
-.table.selectable {
+.table.table-selectable {
     cursor: pointer;
     white-space: nowrap;
 }

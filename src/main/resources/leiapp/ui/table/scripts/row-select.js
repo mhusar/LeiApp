@@ -22,11 +22,11 @@ jQuery(document).keyup(function() {
     }
 });
 
-jQuery(document).on("click", "table.selectable tbody tr button", function(event) {
+jQuery(document).on("click", "table.table-selectable tbody tr button", function(event) {
     event.stopPropagation();
 });
 
-jQuery(document).on("click", "table.selectable tbody tr input", function(event) {
+jQuery(document).on("click", "table.table-selectable tbody tr input", function(event) {
     event.stopPropagation();
 });
 
@@ -57,7 +57,7 @@ function checkFromTo(checkedCheckbox, checkbox) {
     }
 }
 
-jQuery(document).on("click", "table.selectable tbody tr", function(event) {
+jQuery(document).on("click", "table.table-selectable tbody tr", function(event) {
     let checkbox = jQuery(this).find(":checkbox").first();
     let checkedCheckboxes = jQuery(this).closest('table').find(":checked");
 
