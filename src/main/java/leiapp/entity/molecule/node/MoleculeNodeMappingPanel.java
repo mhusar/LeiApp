@@ -145,7 +145,6 @@ public class MoleculeNodeMappingPanel extends Panel {
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "baseAtom.langGeo.code",
                 "baseAtom.langGeo.code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.dating"), "baseAtom.dating", "baseAtom.dating"));
-
         columns.add(new SelectedStatePropertyColumn());
 
         return columns;
