@@ -3,6 +3,7 @@ package leiapp.entity.atom;
 import leiapp.auth.WebSession;
 import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
+import leiapp.entity.diaphasia.DiaphasiaAutoCompleteTextField;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
@@ -17,6 +18,7 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.ResourceModel;
 import org.apache.wicket.validation.INullAcceptingValidator;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
@@ -59,38 +61,59 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> cardFolderTextField = new TextField<>("card.folder");
         NumberTextField<Integer> cardFolderIndexTextField = new NumberTextField<>("card.folderIndex", Integer.class);
         TextField<String> cardFormTextField = new RequiredTextField<>("card.form");
-        TextField<String> cardGrammCatTextField = new RequiredTextField<>("card.grammCat");
-        TextField<String> cardSiglumTextField = new RequiredTextField<>("card.siglum");
+        TextField<String> cardGrammCatTextField = new TextField<>("card.grammCat");
+        TextField<String> cardSiglumTextField = new TextField<>("card.siglum");
         TextField<String> cardTextPassageTextField = new TextField<>("card.textPassage");
         TextArea<String> cardDefinitionTextarea = new TextArea<>("card.definition");
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
         TextField<String> etymonTextField = new RequiredTextField<>("etymon");
+        DiaphasiaAutoCompleteTextField diaphasiaTextField = new DiaphasiaAutoCompleteTextField("diaphasia");
         TextField<String> formTextField = new RequiredTextField<>("form");
-        DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
+        TextField<String> grammCatTextField = new RequiredTextField<>("grammCatString");
+        //DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
         BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
         AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
+        TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
         LangGeoAutoCompleteTextField langGeoTextField = new LangGeoAutoCompleteTextField("langGeo");
-        TextField<String> datingTextField = new RequiredTextField<>("dating");
+        NumberTextField<Integer> datingTextField = new NumberTextField<>("dating", Integer.class);
+
+        TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
+        TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
+        TextArea<String> grammCatFootnoteTextarea = new TextArea<>("grammCatFootnote");
+        TextArea<String> siglumFootnoteTextarea = new TextArea<>("siglumFootnote");
+        TextArea<String> textPassageFootnoteTextarea = new TextArea<>("textPassageFootnote");
+        TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
 
         getForm().add(feedbackPanel);
         getForm().add(cardFolderTextField);
         getForm().add(cardFolderIndexTextField);
-        getForm().add(cardFormTextField);
+        getForm().add(cardFormTextField.setLabel(new ResourceModel("AtomEditPanel.formOfCard")));
         getForm().add(cardGrammCatTextField);
         getForm().add(cardSiglumTextField);
         getForm().add(cardTextPassageTextField);
-        getForm().add(cardDefinitionTextarea.setRequired(true));
+        getForm().add(cardDefinitionTextarea);
         getForm().add(cardContextTextarea);
-        getForm().add(etymonTextField);
-        getForm().add(formTextField);
-        getForm().add(grammCatDropChoice.setRequired(true));
+        getForm().add(etymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfAtom")));
+        getForm().add(diaphasiaTextField);
+        getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
+        getForm().add(grammCatTextField.setLabel(new ResourceModel("AtomEditPanel.grammCatOfAtom")));
+        //getForm().add(grammCatDropChoice.setRequired(true));
         getForm().add(bigDataTextField);
         getForm().add(bigDataSearchLink);
-        getForm().add(definitionTextarea.setRequired(true));
+        getForm().add(textPassageTextField);
+        getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
+                .setRequired(true));
         getForm().add(langGeoTextField.add(new LangGeoNotNullValidator()));
-        getForm().add(datingTextField);
+        getForm().add(datingTextField.setLabel(new ResourceModel("AtomEditPanel.datingOfAtom"))
+                .setRequired(true));
+        getForm().add(langGeoFootnoteTextarea);
+        getForm().add(formFootnoteTextarea);
+        getForm().add(grammCatFootnoteTextarea);
+        getForm().add(siglumFootnoteTextarea);
+        getForm().add(textPassageFootnoteTextarea);
+        getForm().add(atomFootnoteTextarea);
     }
 
     /**
