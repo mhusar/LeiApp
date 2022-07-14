@@ -37,7 +37,7 @@ import java.util.List;
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculeNodeMappingPanel extends Panel {
     /**
-     * Model of an article.
+     * Model of parent article.
      */
     private final IModel<Article> model;
 
