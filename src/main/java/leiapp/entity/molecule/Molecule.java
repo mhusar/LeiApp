@@ -12,9 +12,7 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents a molecule.
@@ -83,6 +81,13 @@ public class Molecule extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "article_id", nullable = false)
     private Article article;
+
+    /**
+     * Atoms attached to a molecule.
+     */
+    @JsonIgnore
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "molecule")
+    private final List<Atom> atoms = new ArrayList<>();
 
     /**
      * The base atom of a molecule.
@@ -251,6 +256,15 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     public void setArticle(Article article) {
         this.article = article;
+    }
+
+    /**
+     * Returns a list of atoms attached to a molecule.
+     *
+     * @return A list of atoms.
+     */
+    public List<Atom> getAtoms() {
+        return atoms;
     }
 
     /**
