@@ -147,6 +147,7 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
         }
 
         source.setNode(destination);
+        source.setSelected(false);
         new MoleculeService().merge(source);
         return true;
     }
