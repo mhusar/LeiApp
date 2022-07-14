@@ -42,6 +42,10 @@
 }
 
 .modal-xl {
+    max-width: 1380px;
+}
+
+.modal-xxl {
     max-width: 1620px;
 }
 
