@@ -5,6 +5,8 @@ import leiapp.entity.article.ArticleService;
 import leiapp.entity.atom.Atom;
 import leiapp.entity.atom.AtomDataProviderForMolecules;
 import leiapp.entity.atom.AtomDataTable;
+import leiapp.entity.atom.AtomDragColumn;
+import leiapp.entity.atom.SelectedStatePropertyColumn;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
@@ -85,12 +87,14 @@ public class MoleculeMappingPanel extends Panel {
     private List<IColumn<Atom, String>> getColumns() {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
+        columns.add(new AtomDragColumn());
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCatString", "grammCatString"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.langGeoCode"), "langGeo.code", "langGeo.code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.dating"), "dating", "dating"));
+        columns.add(new SelectedStatePropertyColumn());
 
         return columns;
     }
