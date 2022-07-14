@@ -100,6 +100,12 @@ public class Atom extends DatedEntity implements Serializable {
     private String langGeoFootnote;
 
     /**
+     * A field used to mark atoms as selected.
+     */
+    @Transient
+    private boolean selected;
+
+    /**
      * Footnote of siglum of an atom.
      */
     @Column(name = "siglum_fn", length = 1000)
@@ -394,6 +400,24 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the selected state.
+     *
+     * @return True or false.
+     */
+    public boolean getSelected() {
+        return selected;
+    }
+
+    /**
+     * Sets the selected state.
+     *
+     * @param selected selected state
+     */
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    /**
      * Returns the siglum footnote string of an atom.
      *
      * @return A footnote string.
@@ -620,6 +644,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("grammCatFootnote='" + grammCatFootnote + "'")
                 .add("grammCatString='" + grammCatString + "'")
                 .add("langGeoFootnote='" + langGeoFootnote + "'")
+                .add("selected=" + selected)
                 .add("siglumFootnote='" + siglumFootnote + "'")
                 .add("textPassage='" + textPassage + "'")
                 .add("textPassageFootnote='" + textPassageFootnote + "'")
