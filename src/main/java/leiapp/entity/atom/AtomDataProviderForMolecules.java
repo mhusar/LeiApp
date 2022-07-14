@@ -2,6 +2,7 @@ package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
 import leiapp.entity.molecule.Molecule;
+import leiapp.entity.molecule.node.MoleculeNode;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
 
@@ -19,7 +20,7 @@ public class AtomDataProviderForMolecules extends MultiSortableDataProvider<Atom
     /**
      * Model of parent molecule.
      */
-    private final IModel<Molecule> model;
+    private IModel<Molecule> model;
 
     /**
      * Creates a data provider for atoms.
@@ -29,6 +30,15 @@ public class AtomDataProviderForMolecules extends MultiSortableDataProvider<Atom
      */
     public AtomDataProviderForMolecules(IModel<Molecule> model, List<SortParam<String>> defaultSortParams) {
         super(Atom.class, defaultSortParams);
+        this.model = model;
+    }
+
+    /**
+     * Sets the model of the parent molecule.
+     *
+     * @param model a molecule model
+     */
+    public void setModel(IModel<Molecule> model) {
         this.model = model;
     }
 
