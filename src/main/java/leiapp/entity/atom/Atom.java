@@ -5,6 +5,7 @@ import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
 import leiapp.entity.big.BigData;
 import leiapp.entity.card.Card;
+import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
@@ -45,10 +46,16 @@ public class Atom extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * Footnote of an atom.
+     */
+    @Column(name = "atom_fn", length = 1000)
+    private String atomFootnote;
+
+    /**
      * The dating of the atom.
      */
     @Column(name = "dating", nullable = false)
-    private String dating;
+    private Integer dating;
 
     /**
      * Definition of word form.
@@ -67,6 +74,48 @@ public class Atom extends DatedEntity implements Serializable {
      */
     @Column(name = "form", nullable = false)
     private String form;
+
+    /**
+     * Footnote of word form of an atom.
+     */
+    @Column(name = "form_fn", length = 1000)
+    private String formFootnote;
+
+    /**
+     * Footnote of grammatical category of an atom.
+     */
+    @Column(name = "gramm_cat_fn", length = 1000)
+    private String grammCatFootnote;
+
+    /**
+     * Grammatical category of an atom as string.
+     */
+    @Column(name = "gramm_cat", nullable = false)
+    private String grammCatString;
+
+    /**
+     * Footnote of language geography of an atom.
+     */
+    @Column(name = "lang_geo_fn", length = 1000)
+    private String langGeoFootnote;
+
+    /**
+     * Footnote of siglum of an atom.
+     */
+    @Column(name = "siglum_fn", length = 1000)
+    private String siglumFootnote;
+
+    /**
+     * Text passage (e.g. page or column) in source text.
+     */
+    @Column(name = "text_passage")
+    private String textPassage;
+
+    /**
+     * Footnote of siglum of an atom.
+     */
+    @Column(name = "text_passage_fn", length = 1000)
+    private String textPassageFootnote;
 
     /**
      * The article an atom belongs to.
@@ -90,16 +139,23 @@ public class Atom extends DatedEntity implements Serializable {
     private Card card;
 
     /**
+     * Diaphasia of an atom.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "diaphasia_id")
+    private Diaphasia diaphasia;
+
+    /**
      * Grammatical category of an atom.
      */
-    @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "gramm_cat_id", nullable = false)
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "gramm_cat_id")
     private GrammCat grammCat;
 
     /**
      * Language geography entity of an atom.
      */
-    @OneToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "lang_geo_id", nullable = false)
     private LangGeo langGeo;
 
@@ -176,20 +232,38 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the dating string of an atom.
+     * Returns the atom footnote string of an atom.
      *
-     * @return A dating string.
+     * @return A footnote string.
      */
-    public String getDating() {
+    public String getAtomFootnote() {
+        return atomFootnote;
+    }
+
+    /**
+     * Sets the atom footnote string of an atom.
+     *
+     * @param atomFootnote a footnote string
+     */
+    public void setAtomFootnote(String atomFootnote) {
+        this.atomFootnote = atomFootnote;
+    }
+
+    /**
+     * Returns the dating number of an atom.
+     *
+     * @return A dating number.
+     */
+    public Integer getDating() {
         return dating;
     }
 
     /**
-     * Sets the dating string of an atom.
+     * Sets the dating number of an atom.
      *
-     * @param dating a dating string
+     * @param dating a dating number
      */
-    public void setDating(String dating) {
+    public void setDating(Integer dating) {
         this.dating = dating;
     }
 
@@ -248,6 +322,132 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the form footnote string of an atom.
+     *
+     * @return A footnote string.
+     */
+    public String getFormFootnote() {
+        return formFootnote;
+    }
+
+    /**
+     * Sets the form footnote string of an atom.
+     *
+     * @param formFootnote a footnote string
+     */
+    public void setFormFootnote(String formFootnote) {
+        this.formFootnote = formFootnote;
+    }
+
+    /**
+     * Returns the grammatical category footnote string of an atom.
+     *
+     * @return A footnote string.
+     */
+    public String getGrammCatFootnote() {
+        return grammCatFootnote;
+    }
+
+    /**
+     * Sets the grammatical category footnote string of an atom.
+     *
+     * @param grammCatFootnote a footnote string
+     */
+    public void setGrammCatFootnote(String grammCatFootnote) {
+        this.grammCatFootnote = grammCatFootnote;
+    }
+
+    /**
+     * Returns the grammatical category string.
+     *
+     * @return A grammatical category string.
+     */
+    public String getGrammCatString() {
+        return grammCatString;
+    }
+
+    /**
+     * Sets the grammatical category string.
+     *
+     * @param grammCatString a grammatical category string
+     */
+    public void setGrammCatString(String grammCatString) {
+        this.grammCatString = grammCatString;
+    }
+
+    /**
+     * Returns the language geography footnote string of an atom.
+     *
+     * @return A footnote string.
+     */
+    public String getLangGeoFootnote() {
+        return langGeoFootnote;
+    }
+
+    /**
+     * Sets the language geography footnote string of an atom.
+     *
+     * @param langGeoFootnote a footnote string
+     */
+    public void setLangGeoFootnote(String langGeoFootnote) {
+        this.langGeoFootnote = langGeoFootnote;
+    }
+
+    /**
+     * Returns the siglum footnote string of an atom.
+     *
+     * @return A footnote string.
+     */
+    public String getSiglumFootnote() {
+        return siglumFootnote;
+    }
+
+    /**
+     * Sets the siglum footnote string of an atom.
+     *
+     * @param siglumFootnote a footnote string
+     */
+    public void setSiglumFootnote(String siglumFootnote) {
+        this.siglumFootnote = siglumFootnote;
+    }
+
+    /**
+     * Returns the text passage in the source text.
+     *
+     * @return A text passage.
+     */
+    public String getTextPassage() {
+        return textPassage;
+    }
+
+    /**
+     * Sets the text passage in the source text.
+     *
+     * @param textPassage a text passage
+     */
+    public void setTextPassage(String textPassage) {
+        this.textPassage = textPassage;
+    }
+
+    /**
+     * Returns the text passage footnote string of an atom.
+     *
+     * @return A footnote string.
+     */
+    public String getTextPassageFootnote() {
+        return textPassageFootnote;
+    }
+
+    /**
+     * Sets the text passage footnote string of an atom.
+     *
+     * @param textPassageFootnote a footnote string
+     */
+    public void setTextPassageFootnote(String textPassageFootnote) {
+        this.textPassageFootnote = textPassageFootnote;
+    }
+
+    /**
      * Returns the article an atom belongs to.
      *
      * @return An article.
@@ -299,6 +499,24 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public void setCard(Card card) {
         this.card = card;
+    }
+
+    /**
+     * Returns the diaphasia of an atom.
+     *
+     * @return A diaphasia object.
+     */
+    public Diaphasia getDiaphasia() {
+        return diaphasia;
+    }
+
+    /**
+     * Sets the diaphasia of an atom.
+     *
+     * @param diaphasia a diaphasia object
+     */
+    public void setDiaphasia(Diaphasia diaphasia) {
+        this.diaphasia = diaphasia;
     }
 
     /**
@@ -393,12 +611,22 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("dating='" + dating + "'")
+                .add("atomFootnote='" + atomFootnote + "'")
+                .add("dating=" + dating)
                 .add("definition='" + definition + "'")
                 .add("etymon='" + etymon + "'")
                 .add("form='" + form + "'")
+                .add("formFootnote='" + formFootnote + "'")
+                .add("grammCatFootnote='" + grammCatFootnote + "'")
+                .add("grammCatString='" + grammCatString + "'")
+                .add("langGeoFootnote='" + langGeoFootnote + "'")
+                .add("siglumFootnote='" + siglumFootnote + "'")
+                .add("textPassage='" + textPassage + "'")
+                .add("textPassageFootnote='" + textPassageFootnote + "'")
+                .add("article=" + article)
                 .add("bigData=" + bigData)
                 .add("card=" + card)
+                .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)
