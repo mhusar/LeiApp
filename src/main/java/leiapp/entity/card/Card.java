@@ -47,7 +47,7 @@ public class Card extends DatedEntity implements Serializable {
     /**
      * Definition of word form.
      */
-    @Column(name = "definition", length = 1000, nullable = false)
+    @Column(name = "definition", length = 1000)
     private String definition;
 
     /**
@@ -71,13 +71,13 @@ public class Card extends DatedEntity implements Serializable {
     /**
      * Grammatical category of word form.
      */
-    @Column(name = "gramm_cat", nullable = false)
+    @Column(name = "gramm_cat")
     private String grammCat;
 
     /**
      * Siglum of source text.
      */
-    @Column(name = "siglum", nullable = false)
+    @Column(name = "siglum")
     private String siglum;
 
     /**
