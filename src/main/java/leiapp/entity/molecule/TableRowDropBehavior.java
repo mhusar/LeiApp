@@ -90,10 +90,17 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     protected void onSourceDestinationEvent(AjaxRequestTarget target, String data) {
         Integer sourceId = Integer.valueOf(data.split("#")[0]);
         String sourceClassName = data.split("#")[1];
-        Item<Molecule> item = (Item<Molecule>) getComponent();
-        Molecule destination = item.getModelObject();
+        Molecule destination = null;
 
-        if (sourceClassName.equals(Atom.class.getSimpleName())) {
+        if (getComponent() instanceof Item) {
+            Item<Molecule> item = (Item<Molecule>) getComponent();
+            destination = item.getModelObject();
+        } else if (getComponent() instanceof WebMarkupContainer) {
+            WebMarkupContainer container = (WebMarkupContainer) getComponent();
+            destination = (Molecule) container.getDefaultModelObject();
+        }
+
+        if (destination != null && sourceClassName.equals(Atom.class.getSimpleName())) {
             Atom source = new AtomService().find(sourceId);
 
             if (addAtomToMolecule(source, destination)) {

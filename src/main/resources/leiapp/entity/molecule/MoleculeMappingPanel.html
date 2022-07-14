@@ -13,6 +13,10 @@
         <form wicket:id="moleculeForm">
           <table class="table table-hover table-striped table-sm table-clickable">
             <tbody wicket:id="moleculeDataViewContainer">
+              <tr wicket:id="defaultMoleculeRow">
+                <td><span>?</span></td>
+                <td class="column-0"><input type="checkbox" wicket:id="selected"/></td>
+              </tr>
               <tr wicket:id="moleculeDataView">
                 <td><span wicket:id="definition"></span></td>
                 <td class="column-0"><input type="checkbox" wicket:id="selected"/></td>

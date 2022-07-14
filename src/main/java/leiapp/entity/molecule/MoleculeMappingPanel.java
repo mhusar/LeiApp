@@ -22,6 +22,7 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.markup.repeater.ReuseIfModelsEqualStrategy;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
@@ -37,11 +38,6 @@ import java.util.List;
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculeMappingPanel extends Panel {
-    /**
-     * Model of an article.
-     */
-    private final IModel<Article> model;
-
     /**
      * A data table for atoms of a molecule.
      */
@@ -60,10 +56,8 @@ public class MoleculeMappingPanel extends Panel {
      */
     public MoleculeMappingPanel(String id, IModel<Article> model) {
         super(id);
-        this.model = model;
 
         Molecule defaultMolecule = new ArticleService().getDefaultMolecule(model.getObject());
-
         List<SortParam<String>> moleculeSortParams = new ArrayList<>();
         moleculeSortParams.add(new SortParam<>("definition", true));
         MoleculeDataProviderForArticles moleculeDataProvider = new MoleculeDataProviderForArticles(model,
@@ -84,6 +78,7 @@ public class MoleculeMappingPanel extends Panel {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", atomDataTable, atomContainer);
         Form<Atom> atomForm = new Form<>("atomForm");
 
+        moleculeDataViewContainer.add(new DefaultMoleculeRow(Model.of(defaultMolecule)));
         moleculeDataViewContainer.add(moleculeDataView);
         moleculeForm.add(moleculeDataViewContainer.setOutputMarkupId(true));
         add(moleculeForm);
@@ -130,6 +125,49 @@ public class MoleculeMappingPanel extends Panel {
     }
 
     /**
+     * A single table row for the default molecule of an article.
+     */
+    public class DefaultMoleculeRow extends WebMarkupContainer {
+        /**
+         * Creates a table row.
+         *
+         * @param model default molecule model
+         */
+        public DefaultMoleculeRow(IModel<Molecule> model) {
+            super("defaultMoleculeRow", model);
+
+            model.getObject().setSelected(true);
+            add(new AjaxCheckBox("selected", new PropertyModel<>(model, "selected")) {
+                @Override
+                protected void onUpdate(AjaxRequestTarget target) {
+                    AtomDataProviderForMolecules dataProvider = (AtomDataProviderForMolecules) atomDataTable
+                            .getDataProvider();
+
+                    if (getModelObject()) {
+                        dataProvider.setModel(model);
+                        target.add(atomDataTable);
+                    }
+                }
+            });
+            add(new TableRowDropBehavior(atomDataTable, atomContainer));
+        }
+
+        /**
+         * Called on component tag.
+         *
+         * @param tag a component tag
+         */
+        @Override
+        protected void onComponentTag(ComponentTag tag) {
+            super.onComponentTag(tag);
+            tag.put("data-droppable", "true");
+            tag.put("ondragover", "event.preventDefault()");
+            tag.put("ondrop", "event.preventDefault();");
+            tag.put("class", "table-info");
+        }
+    }
+
+    /**
      * A data view listing molecules of an article.
      */
     public class MoleculeDataView extends DataView<Molecule> {
@@ -140,6 +178,7 @@ public class MoleculeMappingPanel extends Panel {
          */
         protected MoleculeDataView(IDataProvider<Molecule> dataProvider) {
             super("moleculeDataView", dataProvider);
+            setItemReuseStrategy(ReuseIfModelsEqualStrategy.getInstance());
         }
 
         /**
@@ -174,6 +213,13 @@ public class MoleculeMappingPanel extends Panel {
             item.add(new AjaxCheckBox("selected", new PropertyModel<>(item.getModel(), "selected")) {
                 @Override
                 protected void onUpdate(AjaxRequestTarget target) {
+                    AtomDataProviderForMolecules dataProvider = (AtomDataProviderForMolecules) atomDataTable
+                            .getDataProvider();
+
+                    if (getModelObject()) {
+                        dataProvider.setModel(item.getModel());
+                        target.add(atomDataTable);
+                    }
                 }
             });
 
