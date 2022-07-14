@@ -139,6 +139,17 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
 
         source.setMolecule(destination);
         new AtomService().merge(source);
+
+        if (destination.getType().equals(Molecule.Type.NORMAL)) {
+            MoleculeService moleculeService = new MoleculeService();
+            Atom newBaseAtom = moleculeService.computeBaseAtom(destination);
+
+            if (!newBaseAtom.equals(destination.getBaseAtom())) {
+                destination.setBaseAtom(newBaseAtom);
+                moleculeService.merge(destination);
+            }
+        }
+
         return true;
     }
 }

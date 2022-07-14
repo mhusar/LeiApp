@@ -9,6 +9,7 @@ import leiapp.entity.molecule.node.MoleculeNode;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
+import java.util.List;
 
 /**
  * A molecule service for data access.
@@ -19,6 +20,45 @@ public class MoleculeService extends GenericService<Molecule> {
      */
     public MoleculeService() {
         super(Molecule.class);
+    }
+
+    /**
+     * Computes the base atom of a molecule.
+     *
+     * @param molecule a molecule
+     * @return A base atom or null.
+     */
+    public Atom computeBaseAtom(Molecule molecule) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "FROM Atom WHERE molecule = :molecule ORDER BY form, langGeo.code, dating";
+            TypedQuery<Atom> query = getEntityManager().createQuery(queryString, Atom.class);
+            List<Atom> atoms = query.setParameter("molecule", molecule).getResultList();
+            transaction.commit();
+
+            if (atoms.size() > 0) {
+                return atoms.get(0);
+            } else {
+                return null;
+            }
+
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, molecule);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, molecule);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 
     /**
