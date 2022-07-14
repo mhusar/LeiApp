@@ -125,6 +125,7 @@ table td * {
     white-space: nowrap;
 }
 
+.table.table-clickable,
 .table.table-selectable {
     cursor: pointer;
     white-space: nowrap;
@@ -144,6 +145,7 @@ table td * {
 .table .column-0 {
     max-width: 0px;
     padding: 0;
+    overflow: hidden;
 }
 
 .wicket_orderNone {
