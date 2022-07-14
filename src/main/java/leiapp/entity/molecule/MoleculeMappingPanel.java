@@ -86,8 +86,7 @@ public class MoleculeMappingPanel extends Panel {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
-                "grammCat.abbreviation"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCatString", "grammCatString"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.langGeoCode"), "langGeo.code", "langGeo.code"));
