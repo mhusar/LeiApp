@@ -7,12 +7,14 @@
 </head>
 <body>
 <wicket:panel>
+  <div wicket:id="moleculeEditPanel"></div>
   <div class="row">
     <div class="col-4">
       <div class="overflow-y-auto fill-available">
         <form wicket:id="moleculeForm">
-          <table class="table table-hover table-striped table-sm table-clickable">
-            <tbody wicket:id="moleculeDataViewContainer">
+          <div class="mb-3">
+            <table class="table table-hover table-striped table-sm table-clickable">
+              <tbody wicket:id="moleculeDataViewContainer">
               <tr wicket:id="defaultMoleculeRow">
                 <td><span>?</span></td>
                 <td class="column-0"><input type="checkbox" wicket:id="selected"/></td>
@@ -21,9 +23,23 @@
                 <td><span wicket:id="definition"></span></td>
                 <td class="column-0"><input type="checkbox" wicket:id="selected"/></td>
               </tr>
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </div>
         </form>
+        <div class="mb-3">
+          <div class="btn-group">
+            <button wicket:id="createButton" class="btn btn-secondary">
+              <wicket:message key="MoleculeMappingPanel.create"/>
+            </button>
+            <button wicket:id="editButton" class="btn btn-secondary">
+              <wicket:message key="MoleculeMappingPanel.edit"/>
+            </button>
+          </div>
+          <button wicket:id="deleteButton" class="btn btn-danger">
+            <wicket:message key="Action.delete"/>
+          </button>
+        </div>
       </div>
     </div>
     <div class="col-8">

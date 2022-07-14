@@ -229,6 +229,8 @@
     <entry key="MoleculeNodeEditPanel.createTitle">Create molecule node</entry>
     <entry key="MoleculeNodeEditPanel.editTitle">Edit molecule node</entry>
     <entry key="MoleculeNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an identifier.</entry>
+    <entry key="MoleculeMappingPanel.create">Create molecule</entry>
+    <entry key="MoleculeMappingPanel.edit">Edit molecule</entry>
     <entry key="MoleculeNodeMappingPanel.collapseAll">Collapse all</entry>
     <entry key="MoleculeNodeMappingPanel.create">Create node</entry>
     <entry key="MoleculeNodeMappingPanel.createNodes">Create nodes from classifiers</entry>

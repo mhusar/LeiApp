@@ -9,6 +9,7 @@ import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxCheckBox;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
@@ -25,10 +26,7 @@ import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.ReuseIfModelsEqualStrategy;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
-import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.Model;
-import org.apache.wicket.model.PropertyModel;
-import org.apache.wicket.model.ResourceModel;
+import org.apache.wicket.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +36,21 @@ import java.util.List;
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculeMappingPanel extends Panel {
+    /**
+     * Model of parent article.
+     */
+    private final IModel<Article> model;
+
+    /**
+     * A data view for molecules.
+     */
+    private final MoleculeDataView moleculeDataView;
+
+    /**
+     * An edit panel for molecules.
+     */
+    private final MoleculeEditPanel moleculeEditPanel;
+
     /**
      * A data table for atoms of a molecule.
      */
@@ -56,15 +69,17 @@ public class MoleculeMappingPanel extends Panel {
      */
     public MoleculeMappingPanel(String id, IModel<Article> model) {
         super(id);
+        this.model = model;
 
         Molecule defaultMolecule = new ArticleService().getDefaultMolecule(model.getObject());
         List<SortParam<String>> moleculeSortParams = new ArrayList<>();
         moleculeSortParams.add(new SortParam<>("definition", true));
         MoleculeDataProviderForArticles moleculeDataProvider = new MoleculeDataProviderForArticles(model,
                 moleculeSortParams);
-        MoleculeDataView moleculeDataView = new MoleculeDataView(moleculeDataProvider);
+        moleculeDataView = new MoleculeDataView(moleculeDataProvider);
         WebMarkupContainer moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
         Form<Molecule> moleculeForm = new Form<>("moleculeForm");
+        moleculeEditPanel = new MoleculeEditPanel(moleculeDataViewContainer, null);
 
         List<SortParam<String>> atomSortParams = new ArrayList<>();
         atomSortParams.add(new SortParam<>("form", true));
@@ -78,10 +93,14 @@ public class MoleculeMappingPanel extends Panel {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", atomDataTable, atomContainer);
         Form<Atom> atomForm = new Form<>("atomForm");
 
+        add(moleculeEditPanel);
         moleculeDataViewContainer.add(new DefaultMoleculeRow(Model.of(defaultMolecule)));
         moleculeDataViewContainer.add(moleculeDataView);
         moleculeForm.add(moleculeDataViewContainer.setOutputMarkupId(true));
         add(moleculeForm);
+        add(new CreateButton());
+        add(new EditButton());
+        add(new DeleteButton());
 
         atomContainer.add(navigatorLabel);
         atomContainer.add(pagingNavigator);
@@ -172,6 +191,11 @@ public class MoleculeMappingPanel extends Panel {
      */
     public class MoleculeDataView extends DataView<Molecule> {
         /**
+         * The selected model of the data view.
+         */
+        IModel<Molecule> selectedModel;
+
+        /**
          * Creates a data view.
          *
          * @param dataProvider a data provider
@@ -179,6 +203,24 @@ public class MoleculeMappingPanel extends Panel {
         protected MoleculeDataView(IDataProvider<Molecule> dataProvider) {
             super("moleculeDataView", dataProvider);
             setItemReuseStrategy(ReuseIfModelsEqualStrategy.getInstance());
+        }
+
+        /**
+         * Returns the selected model of the data view.
+         *
+         * @return A model or null.
+         */
+        public IModel<Molecule> getSelectedModel() {
+            return selectedModel;
+        }
+
+        /**
+         * Sets the selected model of the data view.
+         *
+         * @param selectedModel the selected model
+         */
+        public void setSelectedModel(IModel<Molecule> selectedModel) {
+            this.selectedModel = selectedModel;
         }
 
         /**
@@ -216,14 +258,103 @@ public class MoleculeMappingPanel extends Panel {
                     AtomDataProviderForMolecules dataProvider = (AtomDataProviderForMolecules) atomDataTable
                             .getDataProvider();
 
-                    if (getModelObject()) {
+                    if (getModelObject().equals(Boolean.TRUE)) {
+                        selectedModel = item.getModel();
+
                         dataProvider.setModel(item.getModel());
                         target.add(atomDataTable);
+                    } else if (item.getModel().equals(selectedModel)) {
+                        selectedModel = null;
                     }
                 }
             });
 
             item.add(new TableRowDropBehavior(atomDataTable, atomContainer));
+        }
+    }
+
+    /**
+     * A button which runs a molecule edit form to create a new molecule.
+     */
+    private class CreateButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public CreateButton() {
+            super("createButton");
+        }
+
+        /**
+         * Called on button click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            Molecule molecule = new Molecule();
+
+            molecule.setArticle(model.getObject());
+            molecule.setType(Molecule.Type.NORMAL);
+            moleculeEditPanel.show(target, new CompoundPropertyModel<>(molecule));
+        }
+    }
+
+    /**
+     * A button which deletes a molecule.
+     */
+    private class DeleteButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public DeleteButton() {
+            super("deleteButton");
+        }
+
+        /**
+         * Called on button click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            MoleculeDataProviderForArticles moleculeDataProvider = (MoleculeDataProviderForArticles) moleculeDataView
+                    .getDataProvider();
+            AtomDataProviderForMolecules atomDataProvider = (AtomDataProviderForMolecules) atomDataTable
+                    .getDataProvider();
+            IModel<Molecule> selectedModel = moleculeDataView.getSelectedModel();
+            Molecule defaultMolecule = new ArticleService().getDefaultMolecule(model.getObject());
+
+            if (selectedModel != null) {
+                IModel<Molecule> newSelectedModel = moleculeDataProvider.model(defaultMolecule);
+
+                new MoleculeService().remove(selectedModel.getObject());
+                moleculeDataView.setSelectedModel(newSelectedModel);
+                atomDataProvider.setModel(newSelectedModel);
+                target.add(atomDataTable);
+                target.add(moleculeDataView.getParent());
+            }
+        }
+    }
+
+    /**
+     * A button which runs a molecule edit form to edit a molecule.
+     */
+    private class EditButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public EditButton() {
+            super("editButton");
+        }
+
+        /**
+         * Called on button click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            moleculeEditPanel.show(target, new CompoundPropertyModel<>(moleculeDataView.getSelectedModel()));
         }
     }
 }
