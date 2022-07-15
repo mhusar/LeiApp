@@ -138,8 +138,8 @@ public class MoleculeNodeMappingPanel extends Panel {
         columns.add(new NextClassifierPropertyColumn());
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.form"), "baseAtom.form", "baseAtom.form",
                 "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "baseAtom.grammCatString",
-                "baseAtom.grammCatString"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "baseAtom.grammCat.abbreviation",
+                "baseAtom.grammCat.abbreviation"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition", "definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "baseAtom.langGeo.code",

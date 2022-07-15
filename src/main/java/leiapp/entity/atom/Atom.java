@@ -88,12 +88,6 @@ public class Atom extends DatedEntity implements Serializable {
     private String grammCatFootnote;
 
     /**
-     * Grammatical category of an atom as string.
-     */
-    @Column(name = "gramm_cat", nullable = false)
-    private String grammCatString;
-
-    /**
      * Footnote of language geography of an atom.
      */
     @Column(name = "lang_geo_fn", length = 1000)
@@ -364,24 +358,6 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the grammatical category string.
-     *
-     * @return A grammatical category string.
-     */
-    public String getGrammCatString() {
-        return grammCatString;
-    }
-
-    /**
-     * Sets the grammatical category string.
-     *
-     * @param grammCatString a grammatical category string
-     */
-    public void setGrammCatString(String grammCatString) {
-        this.grammCatString = grammCatString;
-    }
-
-    /**
      * Returns the language geography footnote string of an atom.
      *
      * @return A footnote string.
@@ -642,7 +618,6 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("form='" + form + "'")
                 .add("formFootnote='" + formFootnote + "'")
                 .add("grammCatFootnote='" + grammCatFootnote + "'")
-                .add("grammCatString='" + grammCatString + "'")
                 .add("langGeoFootnote='" + langGeoFootnote + "'")
                 .add("selected=" + selected)
                 .add("siglumFootnote='" + siglumFootnote + "'")

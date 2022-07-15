@@ -70,8 +70,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> etymonTextField = new RequiredTextField<>("etymon");
         DiaphasiaAutoCompleteTextField diaphasiaTextField = new DiaphasiaAutoCompleteTextField("diaphasia");
         TextField<String> formTextField = new RequiredTextField<>("form");
-        TextField<String> grammCatTextField = new RequiredTextField<>("grammCatString");
-        //DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
+        DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
         BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
         AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
         TextField<String> textPassageTextField = new TextField<>("textPassage");
@@ -98,8 +97,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(etymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfAtom")));
         getForm().add(diaphasiaTextField);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
-        getForm().add(grammCatTextField.setLabel(new ResourceModel("AtomEditPanel.grammCatOfAtom")));
-        //getForm().add(grammCatDropChoice.setRequired(true));
+        getForm().add(grammCatDropChoice.setRequired(true));
         getForm().add(bigDataTextField);
         getForm().add(bigDataSearchLink);
         getForm().add(textPassageTextField);
