@@ -66,13 +66,13 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
         BigDataDataView dataView = new BigDataDataView(dataProvider);
         WebMarkupContainer container = new WebMarkupContainer("container");
 
-        container.add(siglumInSourceTextField.add(new FilterUpdatingBehavior(dataView)));
-        container.add(siglumInSourceStartTextField.add(new FilterUpdatingBehavior(dataView)));
-        container.add(siglumInSourceEndTextField.add(new FilterUpdatingBehavior(dataView)));
-        container.add(leiSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
-        container.add(datingTextField.add(new FilterUpdatingBehavior(dataView)));
-        container.add(langGeoAreaTextField.add(new FilterUpdatingBehavior(dataView)));
-        container.add(langGeoPointTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(siglumInSourceTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(siglumInSourceStartTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(siglumInSourceEndTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(leiSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(datingTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(langGeoAreaTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(langGeoPointTextField.add(new FilterUpdatingBehavior(dataView)));
         container.add(dataView);
         getForm().add(container.setOutputMarkupId(true));
     }
@@ -216,7 +216,7 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
          * @param dataView a data view
          */
         public FilterUpdatingBehavior(BigDataDataView dataView) {
-            super("change");
+            super("input");
             this.dataView = dataView;
         }
 
