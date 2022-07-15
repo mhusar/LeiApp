@@ -10,8 +10,9 @@ import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
 
 import java.util.Iterator;
-import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * A text field for BigData objects displaying the siglum.
@@ -48,7 +49,7 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
      */
     @Override
     protected Iterator<BigData> getChoices(String input) {
-        return new BigDataService().findBySiglumStart(input, 10).iterator();
+        return new BigDataService().findBySiglumOrSiglumInSourceStart(input, 10).iterator();
     }
 
     /**
@@ -76,7 +77,7 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
          */
         @Override
         protected String getTextValue(BigData bigData) {
-            return bigData.getLeiSiglum();
+            return String.format("%s [%d]", bigData.getLeiSiglum(), bigData.getId());
         }
     }
 
@@ -94,13 +95,15 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
          */
         @Override
         public BigData convertToObject(String value, Locale locale) throws ConversionException {
-            List<BigData> foundData = new BigDataService().findBySiglum(value);
+            Pattern pattern = Pattern.compile("^[^\\[\\]]+ \\[([0-9]+)]$");
+            Matcher matcher = pattern.matcher(value);
 
-            if (foundData.isEmpty()) {
-                return null;
-            } else {
-                return foundData.get(0);
+            if (matcher.matches()) {
+                Integer id = Integer.valueOf(matcher.group(1));
+                return new BigDataService().find(id);
             }
+
+            return null;
         }
 
         /**
@@ -112,7 +115,7 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
          */
         @Override
         public String convertToString(BigData bigData, Locale locale) {
-            return bigData.getLeiSiglum();
+            return String.format("%s [%d]", bigData.getLeiSiglum(), bigData.getId());
         }
     }
 }
