@@ -163,7 +163,7 @@ public class MoleculeNodeMappingPanel extends Panel {
             @Override
             public void onSelect(IModel<MoleculeNode> selectedNodeModel, AjaxRequestTarget target) {
                 super.onSelect(selectedNodeModel, target);
-                setButtonState(selectedNodeModel, target);
+                MoleculeNodeMappingPanel.this.onSelect(selectedNodeModel, target);
 
                 dataProvider.setModel(selectedNodeModel);
                 target.add(moleculeDataTable);
@@ -178,7 +178,7 @@ public class MoleculeNodeMappingPanel extends Panel {
      * @param selectedNodeModel model of the selected node
      * @param target            target that produces an Ajax response
      */
-    private void setButtonState(IModel<MoleculeNode> selectedNodeModel, AjaxRequestTarget target) {
+    private void onSelect(IModel<MoleculeNode> selectedNodeModel, AjaxRequestTarget target) {
         CreateButton createButton = (CreateButton) get("createButton");
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
         EditButton editButton = (EditButton) get("editButton");
