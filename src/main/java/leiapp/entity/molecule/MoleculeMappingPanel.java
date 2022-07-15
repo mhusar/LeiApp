@@ -7,6 +7,7 @@ import leiapp.entity.atom.*;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
+import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -99,8 +100,8 @@ public class MoleculeMappingPanel extends Panel {
         moleculeForm.add(moleculeDataViewContainer.setOutputMarkupId(true));
         add(moleculeForm);
         add(new CreateButton());
-        add(new EditButton());
-        add(new DeleteButton());
+        add(new EditButton().setEnabled(false));
+        add(new DeleteButton().setEnabled(false));
 
         atomContainer.add(navigatorLabel);
         atomContainer.add(pagingNavigator);
@@ -130,6 +131,29 @@ public class MoleculeMappingPanel extends Panel {
         columns.add(new SelectedStatePropertyColumn());
 
         return columns;
+    }
+
+    /**
+     * Called on select to change button states.
+     *
+     * @param componentClass a component class
+     * @param target target that produces an Ajax response
+     */
+    private void onSelect(Class<? extends Component> componentClass, AjaxRequestTarget target) {
+        CreateButton createButton = (CreateButton) get("createButton");
+        DeleteButton deleteButton = (DeleteButton) get("deleteButton");
+        EditButton editButton = (EditButton) get("editButton");
+
+        if (componentClass.equals(DefaultMoleculeRow.class)) {
+            deleteButton.setEnabled(false);
+            editButton.setEnabled(false);
+        } else if (componentClass.equals(MoleculeDataView.class)) {
+            deleteButton.setEnabled(true);
+            editButton.setEnabled(true);
+        }
+
+        target.add(deleteButton);
+        target.add(editButton);
     }
 
     /**
@@ -166,6 +190,7 @@ public class MoleculeMappingPanel extends Panel {
                     if (getModelObject()) {
                         dataProvider.setModel(model);
                         target.add(atomDataTable);
+                        MoleculeMappingPanel.this.onSelect(DefaultMoleculeRow.class, target);
                     }
                 }
             });
@@ -194,7 +219,7 @@ public class MoleculeMappingPanel extends Panel {
         /**
          * The selected model of the data view.
          */
-        IModel<Molecule> selectedModel;
+        private IModel<Molecule> selectedModel;
 
         /**
          * Creates a data view.
@@ -219,9 +244,12 @@ public class MoleculeMappingPanel extends Panel {
          * Sets the selected model of the data view.
          *
          * @param selectedModel the selected model
+         * @param target target that produces an Ajax response
          */
-        public void setSelectedModel(IModel<Molecule> selectedModel) {
+        public void setSelectedModel(IModel<Molecule> selectedModel, AjaxRequestTarget target) {
             this.selectedModel = selectedModel;
+
+            MoleculeMappingPanel.this.onSelect(MoleculeDataView.class, target);
         }
 
         /**
@@ -260,11 +288,11 @@ public class MoleculeMappingPanel extends Panel {
                             .getDataProvider();
 
                     if (getModelObject().equals(Boolean.TRUE)) {
-                        selectedModel = item.getModel();
+                        setSelectedModel(item.getModel(), target);
 
                         dataProvider.setModel(item.getModel());
                         target.add(atomDataTable);
-                    } else if (item.getModel().equals(selectedModel)) {
+                    } else if (item.getModel().equals(getSelectedModel())) {
                         selectedModel = null;
                     }
                 }
@@ -329,7 +357,7 @@ public class MoleculeMappingPanel extends Panel {
                 IModel<Molecule> newSelectedModel = moleculeDataProvider.model(defaultMolecule);
 
                 new MoleculeService().remove(selectedModel.getObject());
-                moleculeDataView.setSelectedModel(newSelectedModel);
+                moleculeDataView.setSelectedModel(newSelectedModel, target);
                 atomDataProvider.setModel(newSelectedModel);
                 target.add(atomDataTable);
                 target.add(moleculeDataView.getParent());
