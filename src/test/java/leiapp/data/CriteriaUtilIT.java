@@ -22,7 +22,7 @@ public class CriteriaUtilIT extends TestCase {
     /**
      * Tests method getAuthorFilterStringRestriction(CriteriaBuilder, Root, String, String).
      *
-     * @see CriteriaUtil#getDefaultFilterStringRestriction(CriteriaBuilder, Root, String, String)
+     * @see CriteriaUtil#getDefaultFilterStringRestriction(CriteriaBuilder, Path, String)
      */
     @Test
     public void testGetAuthorFilterStringRestriction() {
@@ -30,8 +30,8 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<Author> criteriaQuery = criteriaBuilder.createQuery(Author.class);
         Root<Author> root = criteriaQuery.from(Author.class);
-        Expression<Boolean> restriction = CriteriaUtil.getDefaultFilterStringRestriction(criteriaBuilder, root, "test",
-                "firstName");
+        Expression<Boolean> restriction = CriteriaUtil
+                .getDefaultFilterStringRestriction(criteriaBuilder, root.get("test"), "firstName");
 
         assertNotNull(restriction);
     }
@@ -39,7 +39,7 @@ public class CriteriaUtilIT extends TestCase {
     /**
      * Tests method getUserFilterStringRestriction(CriteriaBuilder, Root, String, String).
      *
-     * @see CriteriaUtil#getDefaultFilterStringRestriction(CriteriaBuilder, Root, String, String)
+     * @see CriteriaUtil#getDefaultFilterStringRestriction(CriteriaBuilder, Path, String)
      */
     @Test
     public void testGetUserFilterStringRestriction() {
@@ -47,8 +47,8 @@ public class CriteriaUtilIT extends TestCase {
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
         CriteriaQuery<User> criteriaQuery = criteriaBuilder.createQuery(User.class);
         Root<User> root = criteriaQuery.from(User.class);
-        Expression<Boolean> restriction = CriteriaUtil.getDefaultFilterStringRestriction(criteriaBuilder, root, "test",
-                "username");
+        Expression<Boolean> restriction = CriteriaUtil
+                .getDefaultFilterStringRestriction(criteriaBuilder, root.get( "test"), "username");
 
         assertNotNull(restriction);
     }

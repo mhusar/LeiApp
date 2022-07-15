@@ -19,17 +19,16 @@ final class CriteriaUtil {
      * Returns automatically created restrictions for an integer filter with property.
      *
      * @param criteriaBuilder constructor for criteria queries
-     * @param root            query root referencing entities
-     * @param property        filter property
+     * @param path            path of property related to root
      * @param value           filter value
      * @return An expression of type boolean, or null.
      */
-    static Expression<Boolean> getDefaultFilterIntegerRestriction(CriteriaBuilder criteriaBuilder,
-                                                                  Root<?> root, String property, String value) {
+    static Expression<Boolean> getDefaultFilterIntegerRestriction(CriteriaBuilder criteriaBuilder, Path<String> path,
+                                                                  String value) {
         if (value.matches("^\\d+$")) {
-            return criteriaBuilder.equal(root.get(property), Integer.valueOf(value));
+            return criteriaBuilder.equal(path, Integer.valueOf(value));
         } else {
-            return criteriaBuilder.equal(root.get(property), -1);
+            return criteriaBuilder.equal(path, -1);
         }
     }
 
@@ -37,14 +36,13 @@ final class CriteriaUtil {
      * Returns automatically created restrictions for a string filter with property.
      *
      * @param criteriaBuilder constructor for criteria queries
-     * @param root            query root referencing entities
-     * @param property        filter property
+     * @param path            path of property related to root
      * @param value           filter value
      * @return An expression of type boolean, or null.
      */
-    static Expression<Boolean> getDefaultFilterStringRestriction(CriteriaBuilder criteriaBuilder,
-                                                                 Root<?> root, String property, String value) {
-        return criteriaBuilder.like(criteriaBuilder.lower(root.get(property)), value.toLowerCase() + "%");
+    static Expression<Boolean> getDefaultFilterStringRestriction(CriteriaBuilder criteriaBuilder, Path<String> path,
+                                                                 String value) {
+        return criteriaBuilder.like(criteriaBuilder.lower(path), value.toLowerCase() + "%");
     }
 
     /**
@@ -65,14 +63,27 @@ final class CriteriaUtil {
 
         for (String property : filter.keySet()) {
             Object value = filter.get(property);
-            Class<?> propertyType = root.get(property).getJavaType();
+            String[] splitProperty = property.split("\\.");
+            Path<String> path;
+
+            if (Array.getLength(splitProperty) == 2) {
+                Join<?, ?> join = joins.get(splitProperty[0]);
+                path = join.get(splitProperty[1]);
+            } else if (Array.getLength(splitProperty) == 3) {
+                Join<?, ?> join = joins.get(splitProperty[0] + "." + splitProperty[1]);
+                path = join.get(splitProperty[2]);
+            } else {
+                path = root.get(property);
+            }
+
+            Class<?> propertyType = path.getJavaType();
 
             if (propertyType.equals(Integer.class)) {
-                restrictions.add(getDefaultFilterIntegerRestriction(criteriaBuilder, root, property, (String) value));
+                restrictions.add(getDefaultFilterIntegerRestriction(criteriaBuilder, path, (String) value));
             } else if (propertyType.equals(String.class)) {
-                restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, root, property, (String) value));
+                restrictions.add(getDefaultFilterStringRestriction(criteriaBuilder, path, (String) value));
             } else if (propertyType.isEnum()) {
-                restrictions.add(criteriaBuilder.equal(root.get(property), value));
+                restrictions.add(criteriaBuilder.equal(path, value));
             } else {
                 throw new IllegalArgumentException();
             }
@@ -105,6 +116,8 @@ final class CriteriaUtil {
         Map<String,Join<?,?>> joins = new HashMap<>();
 
         if (typeClass.equals(Atom.class)) {
+            joins.put("bigData", root.join("bigData", JoinType.LEFT));
+            joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
         } else if (typeClass.equals(Molecule.class)) {
             joins.put("baseAtom", root.join("baseAtom", JoinType.LEFT));
