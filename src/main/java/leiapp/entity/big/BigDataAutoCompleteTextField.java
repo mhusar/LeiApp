@@ -49,7 +49,7 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
      */
     @Override
     protected Iterator<BigData> getChoices(String input) {
-        return new BigDataService().findBySiglumOrSiglumInSourceStart(input, 10).iterator();
+        return new BigDataService().findBySiglumStart(input, 10).iterator();
     }
 
     /**
