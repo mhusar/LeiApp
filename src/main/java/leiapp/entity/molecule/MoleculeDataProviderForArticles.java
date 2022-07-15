@@ -24,7 +24,7 @@ public class MoleculeDataProviderForArticles extends MultiSortableDataProvider<M
     /**
      * Creates a data provider for molecules.
      *
-     * @param model            model of parent article
+     * @param model             model of parent article
      * @param defaultSortParams list of default sort params
      */
     public MoleculeDataProviderForArticles(IModel<Article> model, List<SortParam<String>> defaultSortParams) {
