@@ -3,7 +3,8 @@ package leiapp.entity.atom;
 import leiapp.auth.WebSession;
 import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
-import leiapp.entity.diaphasia.DiaphasiaAutoCompleteTextField;
+import leiapp.entity.diaphasia.Diaphasia;
+import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
@@ -68,7 +69,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
         TextField<String> etymonTextField = new RequiredTextField<>("etymon");
-        DiaphasiaAutoCompleteTextField diaphasiaTextField = new DiaphasiaAutoCompleteTextField("diaphasia");
+        DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
         TextField<String> formTextField = new RequiredTextField<>("form");
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
         BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
@@ -95,7 +96,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(cardDefinitionTextarea);
         getForm().add(cardContextTextarea);
         getForm().add(etymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfAtom")));
-        getForm().add(diaphasiaTextField);
+        getForm().add(diaphasiaDropChoice);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(grammCatDropChoice.setRequired(true));
         getForm().add(bigDataTextField);
@@ -211,6 +212,38 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
             AtomEditPanel.this.hide(target);
             bigDataSearchPanel.show(target, new CompoundPropertyModel<>(new BigData()));
+        }
+    }
+
+    /**
+     * A builder class for dropdown choices of diaphasia.
+     */
+    private static class DiaphasiaChoiceBuilder {
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        private static List<Diaphasia> getChoices() {
+            return new DiaphasiaService().getAll();
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        private static IChoiceRenderer<Diaphasia> getRenderer() {
+            return Diaphasia::getAbbreviation;
+        }
+
+        /**
+         * Builds a dropdown choice for diaphasia.
+         *
+         * @return A DropDownChoice component.
+         */
+        public static DropDownChoice<Diaphasia> build() {
+            return new DropDownChoice<>("diaphasia", getChoices(), getRenderer());
         }
     }
 
