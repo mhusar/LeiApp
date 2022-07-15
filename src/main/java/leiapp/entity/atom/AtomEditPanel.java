@@ -99,7 +99,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(diaphasiaDropChoice);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(grammCatDropChoice.setRequired(true));
-        getForm().add(bigDataTextField);
+        getForm().add(bigDataTextField.setEnabled(false));
         getForm().add(bigDataSearchLink);
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
