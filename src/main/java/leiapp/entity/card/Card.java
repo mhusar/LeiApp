@@ -45,6 +45,12 @@ public class Card extends DatedEntity implements Serializable {
     private String context;
 
     /**
+     * Etymon a word form is derived from.
+     */
+    @Column(name = "etymon", nullable = false)
+    private String etymon;
+
+    /**
      * Source folder of card.
      */
     @Column(name = "folder")
@@ -55,6 +61,12 @@ public class Card extends DatedEntity implements Serializable {
      */
     @Column(name = "folder_index")
     private Integer folderIndex;
+
+    /**
+     * Source of the information on the card.
+     */
+    @Column(name = "source")
+    private String source;
 
     /**
      * Creates an instance of a card.
@@ -140,6 +152,24 @@ public class Card extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the etymon the word form is derived from.
+     *
+     * @return An etymon string.
+     */
+    public String getEtymon() {
+        return etymon;
+    }
+
+    /**
+     * Sets the etymon the word form is derived from.
+     *
+     * @param etymon an etymon string
+     */
+    public void setEtymon(String etymon) {
+        this.etymon = etymon;
+    }
+
+    /**
      * Returns the source folder of the card.
      *
      * @return A folder path.
@@ -173,6 +203,24 @@ public class Card extends DatedEntity implements Serializable {
      */
     public void setFolderIndex(Integer folderIndex) {
         this.folderIndex = folderIndex;
+    }
+
+    /**
+     * Returns source of the information on the card.
+     *
+     * @return A source string.
+     */
+    public String getSource() {
+        return source;
+    }
+
+    /**
+     * Sets source of the information on the card.
+     *
+     * @param source a source string
+     */
+    public void setSource(String source) {
+        this.source = source;
     }
 
     /**
@@ -214,8 +262,10 @@ public class Card extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("context='" + context + "'")
+                .add("etymon='" + etymon + "'")
                 .add("folder='" + folder + "'")
                 .add("folderIndex=" + folderIndex)
+                .add("source='" + source + "'")
                 .toString();
     }
 }

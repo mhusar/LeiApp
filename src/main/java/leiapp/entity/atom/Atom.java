@@ -52,22 +52,10 @@ public class Atom extends DatedEntity implements Serializable {
     private String atomFootnote;
 
     /**
-     * The dating of the atom.
-     */
-    @Column(name = "dating", nullable = false)
-    private Integer dating;
-
-    /**
      * Definition of word form.
      */
     @Column(name = "definition", length = 1000, nullable = false)
     private String definition;
-
-    /**
-     * Etymon a word form is derived from.
-     */
-    @Column(name = "etymon", nullable = false)
-    private String etymon;
 
     /**
      * Word form of atom.
@@ -92,6 +80,18 @@ public class Atom extends DatedEntity implements Serializable {
      */
     @Column(name = "lang_geo_fn", length = 1000)
     private String langGeoFootnote;
+
+    /**
+     * Normalized word form of an atom used for ordering.
+     */
+    @Column(name = "order_form_1")
+    private String orderForm1;
+
+    /**
+     * Normalized word form of an atom used for ordering.
+     */
+    @Column(name = "order_form_2")
+    private String orderForm2;
 
     /**
      * A field used to mark atoms as selected.
@@ -243,24 +243,6 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the dating number of an atom.
-     *
-     * @return A dating number.
-     */
-    public Integer getDating() {
-        return dating;
-    }
-
-    /**
-     * Sets the dating number of an atom.
-     *
-     * @param dating a dating number
-     */
-    public void setDating(Integer dating) {
-        this.dating = dating;
-    }
-
-    /**
      * Returns the definition of the word form.
      *
      * @return A definition string.
@@ -276,24 +258,6 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public void setDefinition(String definition) {
         this.definition = definition;
-    }
-
-    /**
-     * Returns the etymon the word form is derived from.
-     *
-     * @return An etymon string.
-     */
-    public String getEtymon() {
-        return etymon;
-    }
-
-    /**
-     * Sets the etymon the word form is derived from.
-     *
-     * @param etymon an etymon string
-     */
-    public void setEtymon(String etymon) {
-        this.etymon = etymon;
     }
 
     /**
@@ -366,6 +330,42 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public void setLangGeoFootnote(String langGeoFootnote) {
         this.langGeoFootnote = langGeoFootnote;
+    }
+
+    /**
+     * Returns the first order form.
+     *
+     * @return A form or null.
+     */
+    public String getOrderForm1() {
+        return orderForm1;
+    }
+
+    /**
+     * Sets the first order form.
+     *
+     * @param orderForm1 order form 1
+     */
+    public void setOrderForm1(String orderForm1) {
+        this.orderForm1 = orderForm1;
+    }
+
+    /**
+     * Returns the second order form.
+     *
+     * @return A form or null.
+     */
+    public String getOrderForm2() {
+        return orderForm2;
+    }
+
+    /**
+     * Sets the second order form.
+     *
+     * @param orderForm2 order form 2
+     */
+    public void setOrderForm2(String orderForm2) {
+        this.orderForm2 = orderForm2;
     }
 
     /**
@@ -587,13 +587,13 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("atomFootnote='" + atomFootnote + "'")
-                .add("dating=" + dating)
                 .add("definition='" + definition + "'")
-                .add("etymon='" + etymon + "'")
                 .add("form='" + form + "'")
                 .add("formFootnote='" + formFootnote + "'")
                 .add("grammCatFootnote='" + grammCatFootnote + "'")
                 .add("langGeoFootnote='" + langGeoFootnote + "'")
+                .add("orderForm1='" + orderForm1 + "'")
+                .add("orderForm2='" + orderForm2 + "'")
                 .add("selected=" + selected)
                 .add("siglumFootnote='" + siglumFootnote + "'")
                 .add("textPassage='" + textPassage + "'")

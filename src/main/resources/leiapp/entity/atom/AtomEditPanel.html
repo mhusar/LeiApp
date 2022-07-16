@@ -41,18 +41,34 @@
                         <wicket:message key="AtomEditPanel.card"/>
                       </legend>
                       <div class="row mb-3">
-                        <div class="col-8">
+                        <div class="col-10">
                           <label for="card.folder" class="form-label">
                             <wicket:message key="Card.folder"/>
                           </label>
                           <input type="text" wicket:id="card.folder" id="card.folder" class="form-control"
                                  maxlength="100"/>
                         </div>
-                        <div class="col-4">
+                        <div class="col-2">
                           <label for="card.folderIndex" class="form-label">
                             <wicket:message key="Card.folderIndex"/>
                           </label>
                           <input type="number" wicket:id="card.folderIndex" id="card.folderIndex" class="form-control"/>
+                        </div>
+                      </div>
+                      <div class="row mb-3">
+                        <div class="col">
+                          <label for="card.source" class="form-label">
+                            <wicket:message key="Card.source"/>
+                          </label>
+                          <input type="text" wicket:id="card.source" id="card.source" class="form-control"
+                                 maxlength="100"/>
+                        </div>
+                        <div class="col">
+                          <label for="card.etymon" class="form-label">
+                            <wicket:message key="Card.etymon"/>
+                          </label>
+                          <input type="text" wicket:id="card.etymon" id="card.etymon" class="form-control"
+                                 maxlength="100"/>
                         </div>
                       </div>
                       <div class="row mb-3">
@@ -72,28 +88,37 @@
                         <wicket:message key="AtomEditPanel.atom"/>
                       </legend>
                       <div class="row mb-3">
-                        <div class="col-8">
-                          <label for="etymon" class="form-label">
-                            <wicket:message key="Atom.etymon"/>
-                          </label>
-                          <input type="text" wicket:id="etymon" id="etymon" class="form-control" maxlength="100"
-                                 autofocus="autofocus"/>
-                        </div>
-                        <div class="col-4">
-                          <label for="diaphasia" class="form-label">
-                            <wicket:message key="Atom.diaphasia"/>
-                          </label>
-                          <select wicket:id="diaphasia" id="diaphasia" class="form-select"></select>
-                        </div>
-                      </div>
-                      <div class="row mb-3">
-                        <div class="col-8">
+                        <div class="col">
                           <label for="form" class="form-label">
                             <wicket:message key="Atom.form"/>
                           </label>
                           <input type="text" wicket:id="form" id="form" class="form-control" maxlength="100"/>
                         </div>
-                        <div class="col-4">
+                      </div>
+                      <div class="row mb-3">
+                        <div class="col">
+                          <label for="orderForm1" class="form-label">
+                            <wicket:message key="Atom.orderForm1"/>
+                          </label>
+                          <input type="text" wicket:id="orderForm1" id="orderForm1" class="form-control"
+                                 maxlength="100"/>
+                        </div>
+                        <div class="col">
+                          <label for="orderForm2" class="form-label">
+                            <wicket:message key="Atom.orderForm2"/>
+                          </label>
+                          <input type="text" wicket:id="orderForm2" id="orderForm2" class="form-control"
+                                 maxlength="100"/>
+                        </div>
+                      </div>
+                      <div class="row mb-3">
+                        <div class="col">
+                          <label for="diaphasia" class="form-label">
+                            <wicket:message key="Atom.diaphasia"/>
+                          </label>
+                          <select wicket:id="diaphasia" id="diaphasia" class="form-select"></select>
+                        </div>
+                        <div class="col">
                           <label for="grammCat" class="form-label">
                             <wicket:message key="Atom.grammCat"/>
                           </label>
@@ -138,14 +163,14 @@
                 <div class="row">
                   <div class="col">
                     <div class="row mb-3">
-                      <div class="col-6">
+                      <div class="col">
                         <label for="langGeoFootnote" class="form-label">
                           <wicket:message key="Atom.langGeoFootnote"/>
                         </label>
                         <textarea wicket:id="langGeoFootnote" id="langGeoFootnote" class="form-control"
                                   maxlength="800"></textarea>
                       </div>
-                      <div class="col-6">
+                      <div class="col">
                         <label for="formFootnote" class="form-label">
                           <wicket:message key="Atom.formFootnote"/>
                         </label>
@@ -154,14 +179,14 @@
                       </div>
                     </div>
                     <div class="row mb-3">
-                      <div class="col-6">
+                      <div class="col">
                         <label for="grammCatFootnote" class="form-label">
                           <wicket:message key="Atom.grammCatFootnote"/>
                         </label>
                         <textarea wicket:id="grammCatFootnote" id="grammCatFootnote" class="form-control"
                                   maxlength="800"></textarea>
                       </div>
-                      <div class="col-6">
+                      <div class="col">
                         <label for="siglumFootnote" class="form-label">
                           <wicket:message key="Atom.siglumFootnote"/>
                         </label>
@@ -170,14 +195,14 @@
                       </div>
                     </div>
                     <div class="row mb-3">
-                      <div class="col-6">
+                      <div class="col">
                         <label for="textPassageFootnote" class="form-label">
                           <wicket:message key="Atom.textPassageFootnote"/>
                         </label>
                         <textarea wicket:id="textPassageFootnote" id="textPassageFootnote" class="form-control"
                                   maxlength="800"></textarea>
                       </div>
-                      <div class="col-6">
+                      <div class="col">
                         <label for="atomFootnote" class="form-label">
                           <wicket:message key="Atom.atomFootnote"/>
                         </label>

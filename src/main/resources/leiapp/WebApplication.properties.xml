@@ -24,12 +24,13 @@
     <entry key="Atom.atomFootnote">Atom footnote</entry>
     <entry key="Atom.definition">Definition</entry>
     <entry key="Atom.diaphasia">Diaphasia</entry>
-    <entry key="Atom.etymon">Etymon</entry>
     <entry key="Atom.form">Form</entry>
     <entry key="Atom.formFootnote">Form footnote</entry>
     <entry key="Atom.grammCat">Gramm.</entry>
     <entry key="Atom.grammCatFootnote">Grammatical category footnote</entry>
     <entry key="Atom.langGeoFootnote">Language geography footnote</entry>
+    <entry key="Atom.orderForm1">Order form 1</entry>
+    <entry key="Atom.orderForm2">Order form 2</entry>
     <entry key="Atom.siglum">Siglum</entry>
     <entry key="Atom.siglumFootnote">Siglum footnote</entry>
     <entry key="Atom.textPassage">Text passage</entry>
@@ -38,9 +39,8 @@
     <entry key="AtomDeleteConfirmPanel.title">Delete atom</entry>
     <entry key="AtomEditPanel.atom">Atom</entry>
     <entry key="AtomEditPanel.card">Card</entry>
-    <entry key="AtomEditPanel.datingOfAtom">dating of atom</entry>
     <entry key="AtomEditPanel.definitionOfAtom">definition of atom</entry>
-    <entry key="AtomEditPanel.etymonOfAtom">etymon of atom</entry>
+    <entry key="AtomEditPanel.etymonOfCard">etymon of card</entry>
     <entry key="AtomEditPanel.footnotes">Footnotes</entry>
     <entry key="AtomEditPanel.formOfAtom">form of atom</entry>
     <entry key="AtomEditPanel.lang-geo-is-not-allowed-to-be-null">For each atom a language has to be specified.</entry>
@@ -112,8 +112,10 @@
     <entry key="BigDataInformationMessagePanel.title">Information</entry>
     <entry key="BigDataSearchPanel.title">Search siglum</entry>
     <entry key="Card.context">Context</entry>
+    <entry key="Card.etymon">Etymon</entry>
     <entry key="Card.folder">Folder</entry>
     <entry key="Card.folderIndex">Folder index</entry>
+    <entry key="Card.source">Source</entry>
     <entry key="Class.ADMINISTRATIVE_DIVISION_OF_ITALY">Administrative division of Italy</entry>
     <entry key="Class.COMMUNE_OF_FRANCE">Commune of France</entry>
     <entry key="Class.COMMUNE_OF_ITALY">Commune of Italy</entry>

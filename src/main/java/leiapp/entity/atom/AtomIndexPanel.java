@@ -49,7 +49,7 @@ public class AtomIndexPanel extends Panel {
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("form", true));
         sortParams.add(new SortParam<>("bigData.langGeoCode", true));
-        sortParams.add(new SortParam<>("dating", true));
+        sortParams.add(new SortParam<>("bigData.dating", true));
 
         AtomDataProviderForArticles dataProvider = new AtomDataProviderForArticles(model, sortParams);
         MultiSortableDataTable<Atom> dataTable = new MultiSortableDataTable<>("atomDataTable", getColumns(),
@@ -93,7 +93,7 @@ public class AtomIndexPanel extends Panel {
     private List<IColumn<Atom, String>> getColumns() {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.etymon"), "etymon", "etymon"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Card.etymon"), "card.etymon", "card.etymon"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat.abbreviation"));

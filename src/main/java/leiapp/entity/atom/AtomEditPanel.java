@@ -55,11 +55,14 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
         TextField<String> cardFolderTextField = new TextField<>("card.folder");
         NumberTextField<Integer> cardFolderIndexTextField = new NumberTextField<>("card.folderIndex", Integer.class);
+        TextField<String> cardSourceTextField = new TextField<>("card.source");
+        TextField<String> cardEtymonTextField = new RequiredTextField<>("card.etymon");
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
-        TextField<String> etymonTextField = new RequiredTextField<>("etymon");
-        DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
         TextField<String> formTextField = new RequiredTextField<>("form");
+        TextField<String> orderForm1TextField = new TextField<>("orderForm1");
+        TextField<String> orderForm2TextField = new TextField<>("orderForm2");
+        DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
         BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
         AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
@@ -76,10 +79,13 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(feedbackPanel);
         getForm().add(cardFolderTextField);
         getForm().add(cardFolderIndexTextField);
+        getForm().add(cardSourceTextField);
+        getForm().add(cardEtymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
         getForm().add(cardContextTextarea);
-        getForm().add(etymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfAtom")));
-        getForm().add(diaphasiaDropChoice);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
+        getForm().add(orderForm1TextField);
+        getForm().add(orderForm2TextField);
+        getForm().add(diaphasiaDropChoice);
         getForm().add(grammCatDropChoice.setRequired(true));
         getForm().add(bigDataTextField.setEnabled(false));
         getForm().add(bigDataSearchLink);
