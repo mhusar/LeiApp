@@ -134,7 +134,7 @@ public class Atom extends DatedEntity implements Serializable {
     /**
      * A card belonging to an atom.
      */
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "card_id", nullable = false)
     private Card card;
 
@@ -151,13 +151,6 @@ public class Atom extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "gramm_cat_id")
     private GrammCat grammCat;
-
-    /**
-     * Language geography entity of an atom.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "lang_geo_id", nullable = false)
-    private LangGeo langGeo;
 
     /**
      * The molecule an atom is attached to.
@@ -538,24 +531,6 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the language geography entity of an atom.
-     *
-     * @return A language geography object.
-     */
-    public LangGeo getLangGeo() {
-        return langGeo;
-    }
-
-    /**
-     * Sets the language geography entity of an atom.
-     *
-     * @param langGeo a language geography object
-     */
-    public void setLangGeo(LangGeo langGeo) {
-        this.langGeo = langGeo;
-    }
-
-    /**
      * Returns the molecule an atom is attached to.
      *
      * @return A molecule.
@@ -628,7 +603,6 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("card=" + card)
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
-                .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)
                 .toString();
     }

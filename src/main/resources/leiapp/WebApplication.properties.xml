@@ -22,7 +22,6 @@
     <entry key="ArticleIndexPage.create">Create article</entry>
     <entry key="ArticleIndexPage.header">Articles</entry>
     <entry key="Atom.atomFootnote">Atom footnote</entry>
-    <entry key="Atom.dating">Dating</entry>
     <entry key="Atom.definition">Definition</entry>
     <entry key="Atom.diaphasia">Diaphasia</entry>
     <entry key="Atom.etymon">Etymon</entry>
@@ -30,9 +29,7 @@
     <entry key="Atom.formFootnote">Form footnote</entry>
     <entry key="Atom.grammCat">Gramm.</entry>
     <entry key="Atom.grammCatFootnote">Grammatical category footnote</entry>
-    <entry key="Atom.langGeo">Language geography</entry>
     <entry key="Atom.langGeoFootnote">Language geography footnote</entry>
-    <entry key="Atom.langGeoCode">Code</entry>
     <entry key="Atom.siglum">Siglum</entry>
     <entry key="Atom.siglumFootnote">Siglum footnote</entry>
     <entry key="Atom.textPassage">Text passage</entry>
@@ -46,7 +43,6 @@
     <entry key="AtomEditPanel.etymonOfAtom">etymon of atom</entry>
     <entry key="AtomEditPanel.footnotes">Footnotes</entry>
     <entry key="AtomEditPanel.formOfAtom">form of atom</entry>
-    <entry key="AtomEditPanel.formOfCard">form of card</entry>
     <entry key="AtomEditPanel.lang-geo-is-not-allowed-to-be-null">For each atom a language has to be specified.</entry>
     <entry key="AtomEditPanel.createTitle">Create atom</entry>
     <entry key="AtomEditPanel.editTitle">Edit atom</entry>
@@ -116,13 +112,8 @@
     <entry key="BigDataInformationMessagePanel.title">Information</entry>
     <entry key="BigDataSearchPanel.title">Search siglum</entry>
     <entry key="Card.context">Context</entry>
-    <entry key="Card.definition">Definition</entry>
     <entry key="Card.folder">Folder</entry>
     <entry key="Card.folderIndex">Folder index</entry>
-    <entry key="Card.form">Form</entry>
-    <entry key="Card.grammCat">Grammatical category</entry>
-    <entry key="Card.siglum">Siglum</entry>
-    <entry key="Card.textPassage">Text passage</entry>
     <entry key="Class.ADMINISTRATIVE_DIVISION_OF_ITALY">Administrative division of Italy</entry>
     <entry key="Class.COMMUNE_OF_FRANCE">Commune of France</entry>
     <entry key="Class.COMMUNE_OF_ITALY">Commune of Italy</entry>

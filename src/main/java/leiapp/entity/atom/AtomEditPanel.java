@@ -5,8 +5,6 @@ import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
-import leiapp.entity.geography.LangGeo;
-import leiapp.entity.geography.LangGeoAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.panel.FeedbackPanel;
@@ -20,10 +18,6 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.ResourceModel;
-import org.apache.wicket.validation.INullAcceptingValidator;
-import org.apache.wicket.validation.IValidatable;
-import org.apache.wicket.validation.IValidator;
-import org.apache.wicket.validation.ValidationError;
 
 import java.util.List;
 
@@ -61,11 +55,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
         TextField<String> cardFolderTextField = new TextField<>("card.folder");
         NumberTextField<Integer> cardFolderIndexTextField = new NumberTextField<>("card.folderIndex", Integer.class);
-        TextField<String> cardFormTextField = new RequiredTextField<>("card.form");
-        TextField<String> cardGrammCatTextField = new TextField<>("card.grammCat");
-        TextField<String> cardSiglumTextField = new TextField<>("card.siglum");
-        TextField<String> cardTextPassageTextField = new TextField<>("card.textPassage");
-        TextArea<String> cardDefinitionTextarea = new TextArea<>("card.definition");
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
         TextField<String> etymonTextField = new RequiredTextField<>("etymon");
@@ -76,8 +65,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
-        LangGeoAutoCompleteTextField langGeoTextField = new LangGeoAutoCompleteTextField("langGeo");
-        NumberTextField<Integer> datingTextField = new NumberTextField<>("dating", Integer.class);
 
         TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
         TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
@@ -89,11 +76,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(feedbackPanel);
         getForm().add(cardFolderTextField);
         getForm().add(cardFolderIndexTextField);
-        getForm().add(cardFormTextField.setLabel(new ResourceModel("AtomEditPanel.formOfCard")));
-        getForm().add(cardGrammCatTextField);
-        getForm().add(cardSiglumTextField);
-        getForm().add(cardTextPassageTextField);
-        getForm().add(cardDefinitionTextarea);
         getForm().add(cardContextTextarea);
         getForm().add(etymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfAtom")));
         getForm().add(diaphasiaDropChoice);
@@ -103,9 +85,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(bigDataSearchLink);
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
-                .setRequired(true));
-        getForm().add(langGeoTextField.add(new LangGeoNotNullValidator()));
-        getForm().add(datingTextField.setLabel(new ResourceModel("AtomEditPanel.datingOfAtom"))
                 .setRequired(true));
         getForm().add(langGeoFootnoteTextarea);
         getForm().add(formFootnoteTextarea);
@@ -276,26 +255,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          */
         public static DropDownChoice<GrammCat> build() {
             return new DropDownChoice<>("grammCat", getChoices(), getRenderer());
-        }
-    }
-
-    /**
-     * A validator which checks if a language geography entity is not null.
-     */
-    private static class LangGeoNotNullValidator implements IValidator<LangGeo>, INullAcceptingValidator<LangGeo> {
-        /**
-         * Validates the value of a validatable form component.
-         *
-         * @param validatable a validatable form component
-         */
-        @Override
-        public void validate(IValidatable<LangGeo> validatable) {
-            ValidationError error = new ValidationError();
-
-            if (validatable.getValue() == null) {
-                error.addKey("AtomEditPanel.lang-geo-is-not-allowed-to-be-null");
-                validatable.error(error);
-            }
         }
     }
 }

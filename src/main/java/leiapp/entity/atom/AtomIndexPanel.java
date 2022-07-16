@@ -48,7 +48,7 @@ public class AtomIndexPanel extends Panel {
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("form", true));
-        sortParams.add(new SortParam<>("langGeo.code", true));
+        sortParams.add(new SortParam<>("bigData.langGeoCode", true));
         sortParams.add(new SortParam<>("dating", true));
 
         AtomDataProviderForArticles dataProvider = new AtomDataProviderForArticles(model, sortParams);
@@ -100,8 +100,9 @@ public class AtomIndexPanel extends Panel {
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.siglum"), "bigData.leiSiglum", "bigData.leiSiglum"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.langGeoCode"), "langGeo.code", "langGeo.code"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.dating"), "dating", "dating"));
+        columns.add(new PropertyColumn<>(new ResourceModel("BigData.langGeoCode"), "bigData.langGeoCode",
+                "bigData.langGeoCode"));
+        columns.add(new PropertyColumn<>(new ResourceModel("BigData.dating"), "bigData.dating", "bigData.dating"));
         columns.add(new AtomActionPanelColumn(Model.of("")));
 
         return columns;
