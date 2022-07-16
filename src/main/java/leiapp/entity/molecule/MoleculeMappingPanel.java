@@ -24,7 +24,6 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
-import org.apache.wicket.markup.repeater.ReuseIfModelsEqualStrategy;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.*;
@@ -141,7 +140,6 @@ public class MoleculeMappingPanel extends Panel {
      * @param target target that produces an Ajax response
      */
     private void onSelect(Class<? extends Component> componentClass, AjaxRequestTarget target) {
-        CreateButton createButton = (CreateButton) get("createButton");
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
         EditButton editButton = (EditButton) get("editButton");
 
@@ -229,7 +227,6 @@ public class MoleculeMappingPanel extends Panel {
          */
         protected MoleculeDataView(IDataProvider<Molecule> dataProvider) {
             super("moleculeDataView", dataProvider);
-            setItemReuseStrategy(ReuseIfModelsEqualStrategy.getInstance());
         }
 
         /**
