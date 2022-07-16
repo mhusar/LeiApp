@@ -119,8 +119,10 @@ final class CriteriaUtil {
             joins.put("bigData", root.join("bigData", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
         } else if (typeClass.equals(Molecule.class)) {
-            joins.put("baseAtom", root.join("baseAtom", JoinType.LEFT));
-            joins.put("baseAtom.bigData", root.join("baseAtom", JoinType.LEFT).join("bigData", JoinType.LEFT));
+            Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);
+
+            joins.put("baseAtom", baseAtomJoin);
+            joins.put("baseAtom.bigData", baseAtomJoin.join("bigData", JoinType.INNER));
         }
 
         return (joins.isEmpty()) ? null : joins;
