@@ -67,13 +67,13 @@ public class BaseNumberBuilder {
 
         switch (modifier) {
             case CENTURY_DECADE:
-                return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 10;
+                return ((number - 1) * 100) + ((ordinalNumber - 1) * 10) + 1;
             case CENTURY_DOUBLE_DECADE:
-                return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 20;
+                return ((number - 1) * 100) + ((ordinalNumber - 1) * 20) + 1;
             case CENTURY_HALF:
-                return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 50;
+                return ((number - 1) * 100) + ((ordinalNumber - 1) * 50) + 1;
             case CENTURY_QUARTER:
-                return ((number - 1) * 100) + 1 + (ordinalNumber - 1) * 25;
+                return ((number - 1) * 100) + ((ordinalNumber - 1) * 25) + 1;
         }
 
         throw new IllegalArgumentException();
