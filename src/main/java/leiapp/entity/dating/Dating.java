@@ -40,16 +40,16 @@ public class Dating extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * An order column used for sorting datings.
-     */
-    @Column(name = "order", nullable = false)
-    private String order;
-
-    /**
      * A text representation of a dating.
      */
     @Column(name = "dating_text", nullable = false)
     private String dating_text;
+
+    /**
+     * An order column used for sorting datings.
+     */
+    @Column(name = "order", nullable = false)
+    private String order;
 
     /**
      * A list of (alternative) “from” single datings a datings consists of.
@@ -137,24 +137,6 @@ public class Dating extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns an order value to sort datings.
-     *
-     * @return An order value.
-     */
-    public String getOrder() {
-        return order;
-    }
-
-    /**
-     * Sets an order value to sort datings.
-     *
-     * @param order an order value
-     */
-    public void setOrder(String order) {
-        this.order = order;
-    }
-
-    /**
      * Returns the text representation of a dating.
      *
      * @return A dating text.
@@ -170,6 +152,24 @@ public class Dating extends DatedEntity implements Serializable {
      */
     public void setDating_text(String dating_text) {
         this.dating_text = dating_text;
+    }
+
+    /**
+     * Returns an order value to sort datings.
+     *
+     * @return An order value.
+     */
+    public String getOrder() {
+        return order;
+    }
+
+    /**
+     * Sets an order value to sort datings.
+     *
+     * @param order an order value
+     */
+    public void setOrder(String order) {
+        this.order = order;
     }
 
     /**
@@ -246,8 +246,8 @@ public class Dating extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("order='" + order + "'")
                 .add("dating_text='" + dating_text + "'")
+                .add("order='" + order + "'")
                 .toString();
     }
 }
