@@ -1,11 +1,12 @@
 package leiapp.entity.dating.util;
 
-import com.sun.istack.Nullable;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingModifier;
+import leiapp.entity.dating.SingleDating;
 import leiapp.util.RomanNumber;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
@@ -128,7 +129,7 @@ public class DatingStringBuilder {
      * @param number   a number for a year or century
      * @return A dating string.
      */
-    public static String createString(DatingModifier.Modifier modifier, Integer number)
+    private static String createString(DatingModifier.Modifier modifier, Integer number)
             throws IllegalArgumentException {
         if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
@@ -156,7 +157,7 @@ public class DatingStringBuilder {
      * @param number        a number for a century
      * @return A dating string.
      */
-    public static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
+    private static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         if (DatingValidator.isNumberInvalid(modifier, number)) {
             throw new IllegalArgumentException();
         }
@@ -181,49 +182,39 @@ public class DatingStringBuilder {
     }
 
     /**
-     * Creates a dating string.
+     * Creates a dating string from a single dating.
      *
-     * @param startModifier      a modifier
-     * @param startOrdinalNumber an ordinal number for countable parts of a century (nullable)
-     * @param startNumber        a number for a year or century
-     * @param endModifier        a modifier
-     * @param endOrdinalNumber   an ordinal number for countable parts of a century (nullable)
-     * @param endNumber          a number for a year or century
+     * @param singleDating a single dating
      * @return A dating string.
      */
-    public static String createString(DatingModifier.Modifier startModifier, @Nullable Integer startOrdinalNumber,
-                                      Integer startNumber, @Nullable DatingModifier.Modifier endModifier,
-                                      Integer endOrdinalNumber, Integer endNumber) {
-        String startDateString, endDateString;
-
-        if (DatingValidator.isOrdinalNumberInvalid(startModifier, startOrdinalNumber)
-                || DatingValidator.isNumberInvalid(startModifier, startNumber)
-                || DatingValidator.isOrdinalNumberInvalid(endModifier, endOrdinalNumber)
-                || DatingValidator.isNumberInvalid(endModifier, endNumber)) {
-            throw new IllegalArgumentException();
-        }
-
-        if (startModifier == CENTURY_EXACT && endModifier == CENTURY_EXACT) {
-            return String.format("secc. %s-%s", RomanNumber.toRoman(startNumber), RomanNumber.toRoman(endNumber));
-        }
-
-        if (startOrdinalNumber != null) {
-            startDateString = createString(startModifier, startOrdinalNumber, startNumber);
+    private static String fromSingleDating(SingleDating singleDating) {
+        if (singleDating.getOrdinalNumber() == null) {
+            return createString(singleDating.getModifier(), singleDating.getNumber());
         } else {
-            startDateString = createString(startModifier, startNumber);
+            return createString(singleDating.getModifier(), singleDating.getOrdinalNumber(), singleDating.getNumber());
+        }
+    }
+
+    /**
+     * Creates a dating string from a list of singleDatings.
+     *
+     * @param singleDatings a list of single datings
+     * @return A dating string.
+     */
+    private static String fromSingleDatings(List<SingleDating> singleDatings) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        for (SingleDating singleDating : singleDatings) {
+            String string = fromSingleDating(singleDating);
+
+            if (stringBuilder.toString().isEmpty()) {
+                stringBuilder.append(string);
+            } else {
+                stringBuilder.append("/").append(string);
+            }
         }
 
-        if (endOrdinalNumber != null) {
-            endDateString = createString(endModifier, endOrdinalNumber, endNumber);
-        } else {
-            endDateString = createString(endModifier, endNumber);
-        }
-
-        if (startDateString.contains(" ") || endDateString.contains(" ")) {
-            return String.format("%s - %s", startDateString, endDateString);
-        } else {
-            return String.format("%s-%s", startDateString, endDateString);
-        }
+        return stringBuilder.toString();
     }
 
     /**
@@ -233,13 +224,15 @@ public class DatingStringBuilder {
      * @return A dating string.
      */
     public static String fromDating(Dating dating) {
-        if (dating.getEndModifier() != null && dating.getEndNumber() != null) {
-            return createString(dating.getStartModifier(), dating.getStartOrdinalNumber(), dating.getStartNumber(),
-                    dating.getEndModifier(), dating.getEndOrdinalNumber(), dating.getEndNumber());
-        } else if (dating.getStartOrdinalNumber() != null) {
-            return createString(dating.getStartModifier(), dating.getStartOrdinalNumber(), dating.getStartNumber());
+        List<SingleDating> fromDatings = dating.getFromDatings();
+        List<SingleDating> toDatings = dating.getToDatings();
+        String fromDatingsString = fromSingleDatings(toDatings);
+        String toDatingsString = fromSingleDatings(fromDatings);
+
+        if (toDatingsString.isEmpty()) {
+            return fromDatingsString;
         } else {
-            return createString(dating.getStartModifier(), dating.getStartNumber());
+            return fromDatingsString + " – " + toDatingsString;
         }
     }
 }
