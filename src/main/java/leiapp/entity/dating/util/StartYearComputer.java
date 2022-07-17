@@ -1,6 +1,7 @@
 package leiapp.entity.dating.util;
 
 import leiapp.entity.dating.DatingModifier;
+import leiapp.entity.dating.SingleDating;
 
 /**
  * A builder which computes the start year of a date.
@@ -11,7 +12,7 @@ public class StartYearComputer {
      *
      * @param modifier a modifier
      * @param number   a number for a year or a century
-     * @return A year.
+     * @return A year number.
      */
     public static Integer computeYear(DatingModifier.Modifier modifier, Integer number) {
         switch (modifier) {
@@ -47,7 +48,7 @@ public class StartYearComputer {
      * @param modifier      a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
      * @param number        a number for a century
-     * @return A year.
+     * @return A year number.
      */
     public static Integer computeYear(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         switch (modifier) {
@@ -62,5 +63,19 @@ public class StartYearComputer {
         }
 
         throw new IllegalArgumentException();
+    }
+
+    /**
+     * Computes the start year for a single dating.
+     *
+     * @param singleDating a single dating
+     * @return A year number.
+     */
+    public static Integer fromSingleDating(SingleDating singleDating) {
+        if (singleDating.getOrdinalNumber() == null) {
+            return computeYear(singleDating.getModifier(), singleDating.getNumber());
+        } else {
+            return computeYear(singleDating.getModifier(), singleDating.getOrdinalNumber(), singleDating.getNumber());
+        }
     }
 }
