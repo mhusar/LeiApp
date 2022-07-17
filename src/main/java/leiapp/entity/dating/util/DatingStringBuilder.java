@@ -226,13 +226,17 @@ public class DatingStringBuilder {
     public static String fromDating(Dating dating) {
         List<SingleDating> fromDatings = dating.getFromDatings();
         List<SingleDating> toDatings = dating.getToDatings();
-        String fromDatingsString = fromSingleDatings(toDatings);
-        String toDatingsString = fromSingleDatings(fromDatings);
+        String fromDatingsString = fromSingleDatings(fromDatings);
+        String toDatingsString = fromSingleDatings(toDatings);
 
         if (toDatingsString.isEmpty()) {
             return fromDatingsString;
         } else {
-            return fromDatingsString + " – " + toDatingsString;
+            if (fromDatingsString.contains(" ") || toDatingsString.contains(" ")) {
+                return fromDatingsString + " – " + toDatingsString;
+            } else {
+                return fromDatingsString + "–" + toDatingsString;
+            }
         }
     }
 }
