@@ -2,35 +2,25 @@ package leiapp.entity.dating.util;
 
 import leiapp.entity.dating.DatingModifier;
 
-import static leiapp.entity.dating.DatingModifier.Modifier.*;
-
 /**
- * A builder class for a base number (“data ordinatrice”) used for grouping/ordering.
+ * A builder which computes the start year of a date.
  */
-public class BaseNumberBuilder {
+public class StartYearComputer {
     /**
-     * Creates a number with whom datings can be grouped/ordered.
+     * Computes the start year of a date.
      *
      * @param modifier a modifier
      * @param number   a number for a year or a century
-     * @return A number.
+     * @return A year.
      */
-    public static Integer createNumber(DatingModifier.Modifier modifier, Integer number) {
-        if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
-                || modifier == CENTURY_QUARTER) {
-            throw new IllegalArgumentException();
-        }
-
-        if (DatingValidator.isNumberInvalid(modifier, number)) {
-            throw new IllegalArgumentException();
-        }
-
+    public static Integer computeYear(DatingModifier.Modifier modifier, Integer number) {
         switch (modifier) {
             case CENTURY_AFTER:
                 return (number * 100) + 1;
             case CENTURY_BEFORE:
-                return ((number - 1) * 100);
+                return ((number - 1) * 100) - 49;
             case CENTURY_CIRCA:
+                return ((number - 1) * 100) - 24;
             case CENTURY_EXACT:
             case CENTURY_FIRST_DECADES:
             case CENTURY_START:
@@ -42,8 +32,8 @@ public class BaseNumberBuilder {
             case YEAR_AFTER:
                 return number + 1;
             case YEAR_BEFORE:
-                return number - 1;
             case YEAR_CIRCA:
+                return number - 5;
             case YEAR_EXACT:
                 return number;
         }
@@ -52,19 +42,14 @@ public class BaseNumberBuilder {
     }
 
     /**
-     * Creates a number with whom datings can be grouped/ordered.
+     * Computes the start year of a date.
      *
      * @param modifier      a modifier
      * @param ordinalNumber an ordinal number for countable parts of a century
      * @param number        a number for a century
-     * @return A number.
+     * @return A year.
      */
-    public static Integer createNumber(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
-        if (DatingValidator.isOrdinalNumberInvalid(modifier, ordinalNumber)
-                || DatingValidator.isNumberInvalid(modifier, number)) {
-            throw new IllegalArgumentException();
-        }
-
+    public static Integer computeYear(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         switch (modifier) {
             case CENTURY_DECADE:
                 return ((number - 1) * 100) + ((ordinalNumber - 1) * 10) + 1;
