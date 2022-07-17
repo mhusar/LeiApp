@@ -1,15 +1,14 @@
 package leiapp.entity.dating;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
-import java.time.Instant;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.io.Serializable;
+import java.util.*;
 
 /**
  * Represents a dating.
@@ -17,7 +16,7 @@ import java.util.UUID;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "dating")
-public class Dating {
+public class Dating extends DatedEntity implements Serializable {
     /**
      * ID associated with a dating.
      */
@@ -41,81 +40,39 @@ public class Dating {
     private Long version;
 
     /**
-     * End base order for datings.
+     * An order column used for sorting datings.
      */
-    @Column(name = "end_base_order")
-    private Integer endBaseOrder;
+    @Column(name = "order", nullable = false)
+    private String order;
 
     /**
-     * End date.
+     * A text representation of a dating.
      */
-    @Column(name = "end_date", nullable = false)
-    private Instant endDate;
+    @Column(name = "dating_text", nullable = false)
+    private String dating_text;
 
     /**
-     * End modifier.
+     * A list of (alternative) “from” single datings a datings consists of.
      */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "end_modifier")
-    private DatingModifier.Modifier endModifier;
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @JoinTable(name = "dating__from_single_dating",
+            joinColumns = {@JoinColumn(name = "dating_id")},
+            inverseJoinColumns = {@JoinColumn(name = "single_dating_id")})
+    @OrderColumn(name = "index")
+    private List<SingleDating> fromDatings = new ArrayList<>();
 
     /**
-     * End modifier order value.
+     * A list of (alternative) “to” single datings a datings consists of.
      */
-    @Column(name = "end_modifier_order")
-    private Integer endModifierOrder;
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @JoinTable(name = "dating__to_single_dating",
+            joinColumns = {@JoinColumn(name = "dating_id")},
+            inverseJoinColumns = {@JoinColumn(name = "single_dating_id")})
+    @OrderColumn(name = "index")
+    private List<SingleDating> toDatings = new ArrayList<>();
 
     /**
-     * End number.
-     */
-    @Column(name = "end_number")
-    private Integer endNumber;
-
-    /**
-     * End ordinal number.
-     */
-    @Column(name = "end_ordinal_number")
-    private Integer endOrdinalNumber;
-
-    /**
-     * Start base order for datings.
-     */
-    @Column(name = "start_base_order", nullable = false)
-    private Integer startBaseOrder;
-
-    /**
-     * Start date.
-     */
-    @Column(name = "start_date", nullable = false)
-    private Instant startDate;
-
-    /**
-     * Start modifier.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "start_modifier", nullable = false)
-    private DatingModifier.Modifier startModifier;
-
-    /**
-     * Start modifier order value.
-     */
-    @Column(name = "start_modifier_order", nullable = false)
-    private Integer startModifierOrder;
-
-    /**
-     * Start number.
-     */
-    @Column(name = "start_number", nullable = false)
-    private Integer startNumber;
-
-    /**
-     * Start ordinal number.
-     */
-    @Column(name = "start_ordinal_number")
-    private Integer startOrdinalNumber;
-
-    /**
-     * Creates an instance of a dating.
+     * Creates a dating.
      */
     public Dating() {
         uuid = UUID.randomUUID().toString();
@@ -180,219 +137,75 @@ public class Dating {
     }
 
     /**
-     * Returns the end base order value.
+     * Returns an order value to sort datings.
      *
-     * @return An integer or null.
+     * @return An order value.
      */
-    public Integer getEndBaseOrder() {
-        return endBaseOrder;
+    public String getOrder() {
+        return order;
     }
 
     /**
-     * Sets the end base order value.
+     * Sets an order value to sort datings.
      *
-     * @param endBaseOrder base order value
+     * @param order an order value
      */
-    public void setEndBaseOrder(Integer endBaseOrder) {
-        this.endBaseOrder = endBaseOrder;
+    public void setOrder(String order) {
+        this.order = order;
     }
 
     /**
-     * Returns the end date.
+     * Returns the text representation of a dating.
      *
-     * @return A date or null.
+     * @return A dating text.
      */
-    public Instant getEndDate() {
-        return endDate;
+    public String getDating_text() {
+        return dating_text;
     }
 
     /**
-     * Sets the end date.
+     * Sets the text representation of a dating.
      *
-     * @param endDate end date
+     * @param dating_text a dating text
      */
-    public void setEndDate(Instant endDate) {
-        this.endDate = endDate;
+    public void setDating_text(String dating_text) {
+        this.dating_text = dating_text;
     }
 
     /**
-     * Returns the end modifier.
+     * Returns “from” single datings of a dating.
      *
-     * @return A modifier or null.
+     * @return A list of single datings.
      */
-    public DatingModifier.Modifier getEndModifier() {
-        return endModifier;
+    public List<SingleDating> getFromDatings() {
+        return fromDatings;
     }
 
     /**
-     * Sets the end modifier.
+     * Sets “from” single datings of a dating.
      *
-     * @param endModifier a modifier
+     * @param fromDatings a list of single datings
      */
-    public void setEndModifier(DatingModifier.Modifier endModifier) {
-        this.endModifier = endModifier;
+    public void setFromDatings(List<SingleDating> fromDatings) {
+        this.fromDatings = fromDatings;
     }
 
     /**
-     * Returns the order value for the end modifier.
+     * Returns “to” single datings of a dating.
      *
-     * @return An integer or null.
+     * @return A list of single datings.
      */
-    public Integer getEndModifierOrder() {
-        return endModifierOrder;
+    public List<SingleDating> getToDatings() {
+        return toDatings;
     }
 
     /**
-     * Sets the order value for the end modifier.
+     * Sets “to” single datings of a dating.
      *
-     * @param endModifierOrder order value
+     * @param toDatings a list of single datings
      */
-    public void setEndModifierOrder(Integer endModifierOrder) {
-        this.endModifierOrder = endModifierOrder;
-    }
-
-    /**
-     * Returns the end number.
-     *
-     * @return An integer or null.
-     */
-    public Integer getEndNumber() {
-        return endNumber;
-    }
-
-    /**
-     * Sets the end number.
-     *
-     * @param endNumber end number
-     */
-    public void setEndNumber(Integer endNumber) {
-        this.endNumber = endNumber;
-    }
-
-    /**
-     * Returns the end ordinal number.
-     *
-     * @return An integer or null.
-     */
-    public Integer getEndOrdinalNumber() {
-        return endOrdinalNumber;
-    }
-
-    /**
-     * Sets the end ordinal number.
-     *
-     * @param endOrdinalNumber end ordinal number
-     */
-    public void setEndOrdinalNumber(Integer endOrdinalNumber) {
-        this.endOrdinalNumber = endOrdinalNumber;
-    }
-
-    /**
-     * Returns the start base order value.
-     *
-     * @return An integer or null.
-     */
-    public Integer getStartBaseOrder() {
-        return startBaseOrder;
-    }
-
-    /**
-     * Sets the start base order value.
-     *
-     * @param startBaseOrder order value
-     */
-    public void setStartBaseOrder(Integer startBaseOrder) {
-        this.startBaseOrder = startBaseOrder;
-    }
-
-    /**
-     * Returns the start date.
-     *
-     * @return A date.
-     */
-    public Instant getStartDate() {
-        return startDate;
-    }
-
-    /**
-     * Sets the start date.
-     *
-     * @param startDate start date
-     */
-    public void setStartDate(Instant startDate) {
-        this.startDate = startDate;
-    }
-
-    /**
-     * Returns the start modifier.
-     *
-     * @return A modifier.
-     */
-    public DatingModifier.Modifier getStartModifier() {
-        return startModifier;
-    }
-
-    /**
-     * Sets the start modifier.
-     *
-     * @param startModifier a modifier
-     */
-    public void setStartModifier(DatingModifier.Modifier startModifier) {
-        this.startModifier = startModifier;
-    }
-
-    /**
-     * Returns the order value for the start modifier.
-     *
-     * @return An integer.
-     */
-    public Integer getStartModifierOrder() {
-        return startModifierOrder;
-    }
-
-    /**
-     * Sets the order value for the start modifier.
-     *
-     * @param startModifierOrder order value
-     */
-    public void setStartModifierOrder(Integer startModifierOrder) {
-        this.startModifierOrder = startModifierOrder;
-    }
-
-    /**
-     * Returns the start number.
-     *
-     * @return An integer.
-     */
-    public Integer getStartNumber() {
-        return startNumber;
-    }
-
-    /**
-     * Sets the start number.
-     *
-     * @param startNumber start number
-     */
-    public void setStartNumber(Integer startNumber) {
-        this.startNumber = startNumber;
-    }
-
-    /**
-     * Returns the start ordinal number.
-     *
-     * @return An integer.
-     */
-    public Integer getStartOrdinalNumber() {
-        return startOrdinalNumber;
-    }
-
-    /**
-     * Sets the start ordinal number.
-     *
-     * @param startOrdinalNumber start ordinal number
-     */
-    public void setStartOrdinalNumber(Integer startOrdinalNumber) {
-        this.startOrdinalNumber = startOrdinalNumber;
+    public void setToDatings(List<SingleDating> toDatings) {
+        this.toDatings = toDatings;
     }
 
     /**
@@ -433,18 +246,8 @@ public class Dating {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("endBaseOrder=" + endBaseOrder)
-                .add("endDate=" + endDate.toString())
-                .add("endModifier=" + endModifier)
-                .add("endModifierOrder=" + endModifierOrder)
-                .add("endNumber=" + endNumber)
-                .add("endOrdinalNumber=" + endOrdinalNumber)
-                .add("startBaseOrder=" + startBaseOrder)
-                .add("startDate=" + startDate.toString())
-                .add("startModifier=" + startModifier)
-                .add("startModifierOrder=" + startModifierOrder)
-                .add("startNumber=" + startNumber)
-                .add("startOrdinalNumber=" + startOrdinalNumber)
+                .add("order='" + order + "'")
+                .add("dating_text='" + dating_text + "'")
                 .toString();
     }
 }
