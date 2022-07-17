@@ -42,14 +42,14 @@ public class Dating extends DatedEntity implements Serializable {
     /**
      * A text representation of a dating.
      */
-    @Column(name = "dating_text", nullable = false)
-    private String dating_text;
+    @Column(name = "dating_string", nullable = false)
+    private String datingString;
 
     /**
-     * An order column used for sorting datings.
+     * An order string used for sorting datings.
      */
-    @Column(name = "order", nullable = false)
-    private String order;
+    @Column(name = "order_string", nullable = false)
+    private String orderString;
 
     /**
      * A list of (alternative) “from” single datings a datings consists of.
@@ -141,35 +141,35 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A dating text.
      */
-    public String getDating_text() {
-        return dating_text;
+    public String getDatingString() {
+        return datingString;
     }
 
     /**
      * Sets the text representation of a dating.
      *
-     * @param dating_text a dating text
+     * @param datingString a dating text
      */
-    public void setDating_text(String dating_text) {
-        this.dating_text = dating_text;
+    public void setDatingString(String datingString) {
+        this.datingString = datingString;
     }
 
     /**
-     * Returns an order value to sort datings.
+     * Returns an order string to sort datings.
      *
-     * @return An order value.
+     * @return An order string.
      */
-    public String getOrder() {
-        return order;
+    public String getOrderString() {
+        return orderString;
     }
 
     /**
-     * Sets an order value to sort datings.
+     * Sets an order string to sort datings.
      *
-     * @param order an order value
+     * @param orderString an order string
      */
-    public void setOrder(String order) {
-        this.order = order;
+    public void setOrderString(String orderString) {
+        this.orderString = orderString;
     }
 
     /**
@@ -246,8 +246,8 @@ public class Dating extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("dating_text='" + dating_text + "'")
-                .add("order='" + order + "'")
+                .add("dating_text='" + datingString + "'")
+                .add("order='" + orderString + "'")
                 .toString();
     }
 }
