@@ -7,7 +7,7 @@ import static leiapp.entity.dating.DatingModifier.Modifier.*;
 /**
  * A builder class for a base number (“data ordinatrice”) used for grouping/ordering.
  */
-public class DatingBaseOrderBuilder {
+public class BaseNumberBuilder {
     /**
      * Creates a number with whom datings can be grouped/ordered.
      *

@@ -26,7 +26,7 @@ public class DatingBuilder {
 
         Dating dating = new Dating();
         DateRangeBuilder.DateRange dateRange = DateRangeBuilder.createDateRange(startModifier, startNumber);
-        Integer startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startNumber);
+        Integer startBaseOrder = BaseNumberBuilder.createNumber(startModifier, startNumber);
         Integer startModifierOrder = DatingModifier.getModifierIndex(startModifier);
 
         dating.setStartBaseOrder(startBaseOrder);
@@ -52,7 +52,7 @@ public class DatingBuilder {
         Dating dating = new Dating();
         DateRangeBuilder.DateRange dateRange = DateRangeBuilder.createDateRange(startModifier, startOrdinalNumber,
                 startNumber);
-        Integer startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startOrdinalNumber,
+        Integer startBaseOrder = BaseNumberBuilder.createNumber(startModifier, startOrdinalNumber,
                 startNumber);
         Integer startModifierOrder = DatingModifier.getModifierIndex(startModifier);
 
@@ -90,15 +90,15 @@ public class DatingBuilder {
         Integer startBaseOrder, endBaseOrder;
 
         if (startOrdinalNumber != null) {
-            startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startOrdinalNumber, startNumber);
+            startBaseOrder = BaseNumberBuilder.createNumber(startModifier, startOrdinalNumber, startNumber);
         } else {
-            startBaseOrder = DatingBaseOrderBuilder.createNumber(startModifier, startNumber);
+            startBaseOrder = BaseNumberBuilder.createNumber(startModifier, startNumber);
         }
 
         if (endOrdinalNumber != null) {
-            endBaseOrder = DatingBaseOrderBuilder.createNumber(endModifier, endOrdinalNumber, endNumber);
+            endBaseOrder = BaseNumberBuilder.createNumber(endModifier, endOrdinalNumber, endNumber);
         } else {
-            endBaseOrder = DatingBaseOrderBuilder.createNumber(endModifier, endNumber);
+            endBaseOrder = BaseNumberBuilder.createNumber(endModifier, endNumber);
         }
 
         dating.setStartBaseOrder(startBaseOrder);
