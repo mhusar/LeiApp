@@ -12,6 +12,7 @@
         <class>leiapp.entity.big.BigData</class>
         <class>leiapp.entity.card.Card</class>
         <class>leiapp.entity.dating.Dating</class>
+        <class>leiapp.entity.dating.SingleDating</class>
         <class>leiapp.entity.diaphasia.Diaphasia</class>
         <class>leiapp.entity.geography.LangGeo</class>
         <class>leiapp.entity.geography.wikidata.WikidataEntity</class>
