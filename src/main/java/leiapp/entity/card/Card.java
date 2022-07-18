@@ -2,6 +2,7 @@ package leiapp.entity.card;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.etymon.Etymon;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -45,12 +46,6 @@ public class Card extends DatedEntity implements Serializable {
     private String context;
 
     /**
-     * Etymon a word form is derived from.
-     */
-    @Column(name = "etymon", nullable = false)
-    private String etymon;
-
-    /**
      * Source folder of card.
      */
     @Column(name = "folder")
@@ -67,6 +62,13 @@ public class Card extends DatedEntity implements Serializable {
      */
     @Column(name = "source")
     private String source;
+
+    /**
+     * Etymon a card is assigned to.
+     */
+    @ManyToOne
+    @JoinColumn(name = "etymon_id", nullable = false)
+    private Etymon etymon;
 
     /**
      * Creates an instance of a card.
@@ -152,24 +154,6 @@ public class Card extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the etymon the word form is derived from.
-     *
-     * @return An etymon string.
-     */
-    public String getEtymon() {
-        return etymon;
-    }
-
-    /**
-     * Sets the etymon the word form is derived from.
-     *
-     * @param etymon an etymon string
-     */
-    public void setEtymon(String etymon) {
-        this.etymon = etymon;
-    }
-
-    /**
      * Returns the source folder of the card.
      *
      * @return A folder path.
@@ -224,6 +208,24 @@ public class Card extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the etymon of a card.
+     *
+     * @return An etymon object.
+     */
+    public Etymon getEtymon() {
+        return etymon;
+    }
+
+    /**
+     * Sets the etymon of a card.
+     *
+     * @param etymon an etymon object
+     */
+    public void setEtymon(Etymon etymon) {
+        this.etymon = etymon;
+    }
+
+    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -262,10 +264,10 @@ public class Card extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("context='" + context + "'")
-                .add("etymon='" + etymon + "'")
                 .add("folder='" + folder + "'")
                 .add("folderIndex=" + folderIndex)
                 .add("source='" + source + "'")
+                .add("etymon='" + etymon + "'")
                 .toString();
     }
 }

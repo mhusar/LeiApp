@@ -14,12 +14,14 @@
         <class>leiapp.entity.dating.Dating</class>
         <class>leiapp.entity.dating.SingleDating</class>
         <class>leiapp.entity.diaphasia.Diaphasia</class>
+        <class>leiapp.entity.etymon.Etymon</class>
         <class>leiapp.entity.geography.LangGeo</class>
         <class>leiapp.entity.geography.wikidata.WikidataEntity</class>
         <class>leiapp.entity.grammcat.GrammCat</class>
         <class>leiapp.entity.molecule.classifier.MoleculeClassifier</class>
         <class>leiapp.entity.molecule.Molecule</class>
         <class>leiapp.entity.molecule.node.MoleculeNode</class>
+        <class>leiapp.entity.sector.Sector</class>
         <class>leiapp.user.User</class>
         <class>leiapp.user.UserSettings</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
