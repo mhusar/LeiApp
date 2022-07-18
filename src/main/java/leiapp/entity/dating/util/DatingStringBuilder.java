@@ -214,7 +214,13 @@ public class DatingStringBuilder {
             }
         }
 
-        return stringBuilder.toString();
+        String string = stringBuilder.toString();
+
+        if (string.contains(" ")) {
+            return string.replace("/", "\u2006/\u2006");
+        } else {
+            return string;
+        }
     }
 
     /**
