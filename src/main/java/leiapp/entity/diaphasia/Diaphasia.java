@@ -18,7 +18,6 @@ import java.util.UUID;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "diaphasia")
-
 public class Diaphasia extends DatedEntity implements Serializable {
     /**
      * ID associated with diaphasia.
