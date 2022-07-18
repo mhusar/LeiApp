@@ -20,6 +20,7 @@ import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
 import leiapp.user.UserEditPage;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseAtInterceptPageException;
+import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSession;
@@ -68,12 +69,12 @@ public class WebApplication extends AuthenticatedWebApplication {
                     if (component instanceof ArticleEditPage || component instanceof AuthorEditPage
                             || component instanceof DiaphasiaEditPage
                             || component instanceof GrammCatEditPage) {
-                        component.setResponsePage(SignInPage.class);
+                        throw new RestartResponseException(SignInPage.class);
                     } else {
                         throw new RestartResponseAtInterceptPageException(SignInPage.class);
                     }
                 } else {
-                    component.setResponsePage(SignInPage.class);
+                    throw new RestartResponseException(SignInPage.class);
                 }
             }
         });
