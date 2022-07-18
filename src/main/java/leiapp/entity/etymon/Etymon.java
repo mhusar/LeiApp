@@ -2,6 +2,7 @@ package leiapp.entity.etymon;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.article.Article;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.sector.Sector;
 import org.hibernate.annotations.NaturalId;
@@ -60,6 +61,13 @@ public class Etymon extends DatedEntity implements Serializable {
      */
     @Column(name = "definition", length = 1000, nullable = false)
     private String definition;
+
+    /**
+     * The article an etymon belongs to.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "article_id")
+    private Article article;
 
     /**
      * Grammatical category of an etymon.
@@ -195,6 +203,24 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the article an etymon belongs to.
+     *
+     * @return An article.
+     */
+    public Article getArticle() {
+        return article;
+    }
+
+    /**
+     * Sets the article an etymon belongs to.
+     *
+     * @param article an article
+     */
+    public void setArticle(Article article) {
+        this.article = article;
+    }
+
+    /**
      * Returns the grammatical category of an etymon.
      *
      * @return Grammatical category of an etymon.
@@ -271,6 +297,7 @@ public class Etymon extends DatedEntity implements Serializable {
                 .add("isReconstructed=" + isReconstructed)
                 .add("name='" + name + "'")
                 .add("definition='" + definition + "'")
+                .add("article=" + article)
                 .add("grammCat=" + grammCat)
                 .add("sector=" + sector)
                 .toString();
