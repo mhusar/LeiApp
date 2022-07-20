@@ -93,7 +93,7 @@ public class AtomIndexPanel extends Panel {
     private List<IColumn<Atom, String>> getColumns() {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(new ResourceModel("Card.etymon"), "card.etymon", "card.etymon"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Card.etymon"), "card.etymon.name", "card.etymon.name"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat.abbreviation"));

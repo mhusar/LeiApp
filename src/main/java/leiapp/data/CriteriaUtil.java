@@ -116,6 +116,9 @@ final class CriteriaUtil {
         Map<String,Join<?,?>> joins = new HashMap<>();
 
         if (typeClass.equals(Atom.class)) {
+            Join<Object, Object> cardJoin = root.join("card", JoinType.INNER);
+            joins.put("card", cardJoin);
+            joins.put("card.etymon", cardJoin.join("etymon", JoinType.LEFT));
             joins.put("bigData", root.join("bigData", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
         } else if (typeClass.equals(Molecule.class)) {
