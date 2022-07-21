@@ -126,7 +126,36 @@ jQuery(document).ready(function () {
 });
 
 const SpecialCharacters = (function() {
-    let visible = false, locked = false, panel, element;
+    let element, locked = false, panel, visible = false;
+
+    let enter = function () {
+        let selectedItem = jQuery('.special-characters .selected');
+
+        if (selectedItem.length) {
+            const letter = selectedItem.text();
+
+            enterLetter(letter);
+        }
+    };
+
+    let enterLetter = function(letter) {
+        let selection = getSelection(element);
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (selection.start > 0 && selection.start === selection.end) {
+            let characters = jQuery(element).val().split('');
+            characters[selection.start - 1] = letter;
+
+            jQuery(element).val(characters.join(''));
+            jQuery(element).focus();
+            setSelection(element, selection.start - 1 + letter.length);
+        }
+
+        hide();
+        lock();
+    };
 
     let hide = function () {
         if (panel !== null) {
@@ -159,29 +188,51 @@ const SpecialCharacters = (function() {
         locked = true;
     }
 
-    let setSelection = function(element, position) {
-        element.setSelectionRange(position, position);
-    }
+    let next = function() {
+        let selectedItem = jQuery('.special-characters .selected');
+
+        if (selectedItem.length) {
+            let nextItem = selectedItem.next('li');
+
+            if (nextItem.length) {
+                selectedItem.removeClass('selected');
+                nextItem.addClass('selected');
+            } else {
+                selectedItem.removeClass('selected');
+                jQuery('.special-characters li').first().addClass('selected');
+            }
+        } else {
+            jQuery('.special-characters li').first().addClass('selected');
+        }
+    };
 
     let onClick = function(event) {
         const letter = jQuery(event.target).text();
-        let selection = getSelection(element);
 
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (selection.start > 0 && selection.start === selection.end) {
-            let characters = jQuery(element).val().split('');
-            characters[selection.start - 1] = letter;
-
-            jQuery(element).val(characters.join(''));
-            jQuery(element).focus();
-            setSelection(element, selection.start - 1 + letter.length);
-        }
-
-        hide();
-        lock();
+        enterLetter(letter);
     };
+
+    let previous = function() {
+        let selectedItem = jQuery('.special-characters .selected');
+
+        if (selectedItem.length) {
+            let previousItem = selectedItem.prev('li');
+
+            if (previousItem.length) {
+                selectedItem.removeClass('selected');
+                previousItem.addClass('selected');
+            } else {
+                selectedItem.removeClass('selected');
+                jQuery('.special-characters li').last().addClass('selected');
+            }
+        } else {
+            jQuery('.special-characters li').last().addClass('selected');
+        }
+    };
+
+    let setSelection = function(element, position) {
+        element.setSelectionRange(position, position);
+    }
 
     let unlock = function() {
         locked = false;
@@ -221,9 +272,12 @@ const SpecialCharacters = (function() {
     };
 
     return {
+        enter: enter,
         hide: hide,
-        lock: lock,
         isVisible: isVisible,
+        lock: lock,
+        next: next,
+        previous: previous,
         unlock: unlock,
         update: update,
         show: show
@@ -234,6 +288,7 @@ const specialCharacters = {
     'A': ['A̯', 'À', 'Á', 'Á̯', 'Â', 'Ã', 'Ä', 'Å', 'Ā', 'Ă', 'Ǻ', 'Ἀ', 'Ἄ'],
     'a': ['ä', 'á', 'à']
 };
+const controlKeys = ['ArrowLeft', 'ArrowRight', 'Enter'];
 
 jQuery(document).ready(function() {
     const duration = 500;
@@ -248,7 +303,22 @@ jQuery(document).ready(function() {
     };
 
     jQuery(document).on('keydown', function(event) {
-        if (lastKey != null && (event.key === lastKey || event.key === lastKey.toLowerCase())) {
+        if (controlKeys.indexOf(event.key) > -1) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (event.key === 'ArrowLeft') {
+                SpecialCharacters.previous();
+            } else if (event.key === 'ArrowRight') {
+                SpecialCharacters.next();
+            } else if (event.key === 'Enter') {
+                SpecialCharacters.enter();
+            }
+
+            return;
+        }
+
+        if (lastKey != null && event.key === lastKey) {
             event.preventDefault();
             return;
         }
@@ -267,7 +337,8 @@ jQuery(document).ready(function() {
     });
 
     jQuery(document).on('keyup', function(event) {
-        if (lastKey != null && (event.key === lastKey || event.key === lastKey.toLowerCase())) {
+        if (controlKeys.indexOf(event.key) > -1) return;
+        if (lastKey != null) {
             reset();
         }
     });
