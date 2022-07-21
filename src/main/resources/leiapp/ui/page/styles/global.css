@@ -99,9 +99,9 @@
 }
 
 .special-characters :hover {
-    border-color: rgb(173, 216, 230);
-    box-shadow: 0 0 1.125rem rgba(173, 216, 230, 0.75);
-    color: rgb(173, 216, 230);
+    border-color: #d2e4ff;
+    box-shadow: 0 0 1.125rem rgba(210, 228, 255, 0.75);
+    color: #d2e4ff;
 }
 
 .special-characters .selected {
