@@ -141,9 +141,6 @@ const SpecialCharacters = (function() {
     let enterLetter = function(letter) {
         let selection = getSelection(element);
 
-        event.preventDefault();
-        event.stopPropagation();
-
         if (selection.start > 0 && selection.start === selection.end) {
             let characters = jQuery(element).val().split('');
             characters[selection.start - 1] = letter;
@@ -210,6 +207,8 @@ const SpecialCharacters = (function() {
     let onClick = function(event) {
         const letter = jQuery(event.target).text();
 
+        event.preventDefault();
+        event.stopPropagation();
         enterLetter(letter);
     };
 
