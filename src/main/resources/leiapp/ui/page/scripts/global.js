@@ -162,6 +162,7 @@ const SpecialCharacters = (function() {
             visible = false;
 
             jQuery(panel).hide();
+            jQuery(panel).empty();
             jQuery("body").css('user-select', 'auto');
         }
     }
