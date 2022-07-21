@@ -66,6 +66,39 @@
     margin-top: 0;
 }
 
+.special-characters {
+	background: rgba(0, 0, 0, .8);
+	bottom: 0;
+	display: none;
+	left: 0;
+	list-style: none;
+	margin: 0;
+	padding-top: 0.8rem;
+	position: fixed;
+	right: 0;
+	text-align: center;
+	z-index: 2000;
+}
+
+.special-characters li {
+    background: black;
+    border: solid 0.25rem black;
+    border-radius: 0.75rem;
+    color: white;
+    cursor: pointer;
+	display: inline-block;
+	font-size: 2.5rem;
+	margin-right: 0.8rem;
+	margin-bottom: 0.8rem;
+	padding: 0.5rem 1.6rem;
+}
+
+.special-characters :hover,
+.special-characters .selected {
+	border-color: white;
+	box-shadow: 0 0 1.125rem rgba(255, 255, 255, 0.75);
+}
+
 .tab-panel {
     overflow: hidden;
 }
