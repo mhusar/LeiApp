@@ -115,6 +115,7 @@ public abstract class ModalFormPanel<T> extends Panel {
      * @param target target that produces an Ajax response
      */
     public void hide(AjaxRequestTarget target) {
+        target.appendJavaScript("jQuery('#" + modalWindowId + "').modal({backdrop: 'static'});");
         target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('hide');");
     }
 
@@ -127,6 +128,7 @@ public abstract class ModalFormPanel<T> extends Panel {
     public void show(AjaxRequestTarget target, CompoundPropertyModel<T> model) {
         getForm().setDefaultModel(model);
         target.add(this);
+        target.appendJavaScript("jQuery('#" + modalWindowId + "').modal({backdrop: 'static'});");
         target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('show');");
     }
 

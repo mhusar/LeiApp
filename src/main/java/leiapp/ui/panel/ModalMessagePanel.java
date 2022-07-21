@@ -153,6 +153,7 @@ public abstract class ModalMessagePanel extends Panel {
         label.setEscapeModelStrings(false);
         messageLabel = (Label) messageLabel.replaceWith(label);
         target.add(label);
+        target.appendJavaScript("jQuery('#" + modalWindowId + "').modal({backdrop: 'static'});");
         target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('show');");
     }
 
