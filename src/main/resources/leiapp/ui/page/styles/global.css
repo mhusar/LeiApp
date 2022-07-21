@@ -73,7 +73,9 @@
 	left: 0;
 	list-style: none;
 	margin: 0;
-	padding-left: 0;
+	padding-bottom: 0.8rem;
+	padding-left: 0.8rem;
+	padding-right: 0.8rem;
 	padding-top: 0.8rem;
 	position: fixed;
 	right: 0;
@@ -89,9 +91,11 @@
     cursor: pointer;
 	display: inline-block;
 	font-size: 2.5rem;
-	margin-right: 0.8rem;
-	margin-bottom: 0.8rem;
 	padding: 0.5rem 1.6rem;
+}
+
+.special-characters li + li {
+    margin-left: 0.8rem;
 }
 
 .special-characters :hover {
