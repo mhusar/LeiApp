@@ -126,10 +126,10 @@ jQuery(document).ready(function () {
 });
 
 const SpecialCharacters = (function() {
-    let element, locked = false, panel, visible = false;
+    let element, locked = false, panel;
 
-    let enter = function () {
-        let selectedItem = jQuery('.special-characters .selected');
+    const enter = function () {
+        const selectedItem = jQuery('.special-characters .selected');
 
         if (selectedItem.length) {
             const letter = selectedItem.text();
@@ -138,11 +138,11 @@ const SpecialCharacters = (function() {
         }
     };
 
-    let insertLetter = function(letter) {
-        let selection = getSelection(element);
+    const insertLetter = function(letter) {
+        const selection = getSelection(element);
 
         if (selection.start > 0 && selection.start === selection.end) {
-            let characters = jQuery(element).val().split('');
+            const characters = jQuery(element).val().split('');
             characters[selection.start - 1] = letter;
 
             jQuery(element).val(characters.join(''));
@@ -155,21 +155,19 @@ const SpecialCharacters = (function() {
         lock();
     };
 
-    let hide = function () {
+    const hide = function () {
         if (panel !== null) {
-            visible = false;
-
             jQuery(panel).hide();
             jQuery(panel).empty();
             jQuery("body").css('user-select', 'auto');
         }
-    }
+    };
 
-    let isVisible = function () {
-        return visible;
-    }
+    const isVisible = function () {
+        return jQuery(panel).is(':visible');
+    };
 
-    let getSelection = function(element) {
+    const getSelection = function(element) {
         if (element.selectionStart || element.selectionStart == '0') {
             return {
                 'start': element.selectionStart,
@@ -181,17 +179,17 @@ const SpecialCharacters = (function() {
                 'end': 0
             };
         }
-    }
+    };
 
-    let lock = function() {
+    const lock = function() {
         locked = true;
-    }
+    };
 
-    let next = function() {
-        let selectedItem = jQuery('.special-characters .selected');
+    const next = function() {
+        const selectedItem = jQuery('.special-characters .selected');
 
         if (selectedItem.length) {
-            let nextItem = selectedItem.next('li');
+            const nextItem = selectedItem.next('li');
 
             if (nextItem.length) {
                 selectedItem.removeClass('selected');
@@ -205,7 +203,7 @@ const SpecialCharacters = (function() {
         }
     };
 
-    let onClick = function(event) {
+    const onClick = function(event) {
         const letter = jQuery(event.target).text();
 
         event.preventDefault();
@@ -213,11 +211,11 @@ const SpecialCharacters = (function() {
         insertLetter(letter);
     };
 
-    let previous = function() {
-        let selectedItem = jQuery('.special-characters .selected');
+    const previous = function() {
+        const selectedItem = jQuery('.special-characters .selected');
 
         if (selectedItem.length) {
-            let previousItem = selectedItem.prev('li');
+            const previousItem = selectedItem.prev('li');
 
             if (previousItem.length) {
                 selectedItem.removeClass('selected');
@@ -231,15 +229,15 @@ const SpecialCharacters = (function() {
         }
     };
 
-    let setSelection = function(element, position) {
+    const setSelection = function(element, position) {
         element.setSelectionRange(position, position);
-    }
+    };
 
-    let unlock = function() {
+    const unlock = function() {
         locked = false;
-    }
+    };
 
-    let update = function(event, letters) {
+    const update = function(event, letters) {
         element = event.target;
 
         if (jQuery('.special-characters').length) {
@@ -259,12 +257,10 @@ const SpecialCharacters = (function() {
         });
     };
 
-    let show = function () {
+    const show = function () {
         if (locked) return;
 
         if (panel !== null) {
-            visible = true;
-
             jQuery(panel).show();
             jQuery("body").css('user-select', 'none');
         }
@@ -314,9 +310,9 @@ jQuery(document).ready(function() {
                 } else if (event.key === 'Enter') {
                     SpecialCharacters.enter();
                 }
-
-                return;
             }
+
+            return;
         }
 
         if (lastKey != null && event.key === lastKey) {
