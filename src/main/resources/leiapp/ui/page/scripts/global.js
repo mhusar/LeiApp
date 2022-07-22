@@ -134,11 +134,11 @@ const SpecialCharacters = (function() {
         if (selectedItem.length) {
             const letter = selectedItem.text();
 
-            enterLetter(letter);
+            insertLetter(letter);
         }
     };
 
-    let enterLetter = function(letter) {
+    let insertLetter = function(letter) {
         let selection = getSelection(element);
 
         if (selection.start > 0 && selection.start === selection.end) {
@@ -210,7 +210,7 @@ const SpecialCharacters = (function() {
 
         event.preventDefault();
         event.stopPropagation();
-        enterLetter(letter);
+        insertLetter(letter);
     };
 
     let previous = function() {
