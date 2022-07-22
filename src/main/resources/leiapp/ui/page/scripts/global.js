@@ -148,6 +148,7 @@ const SpecialCharacters = (function() {
             jQuery(element).val(characters.join(''));
             jQuery(element).focus();
             setSelection(element, selection.start - 1 + letter.length);
+            jQuery(element).trigger('input');
         }
 
         hide();
@@ -239,8 +240,6 @@ const SpecialCharacters = (function() {
     }
 
     let update = function(event, letters) {
-        let letterItem;
-
         element = event.target;
 
         if (jQuery('.special-characters').length) {
@@ -253,7 +252,7 @@ const SpecialCharacters = (function() {
 
         panel.empty();
         letters.forEach(function(item) {
-            letterItem = jQuery('<li></li>').text(item);
+            const letterItem = jQuery('<li></li>').text(item);
 
             letterItem.on('click', onClick);
             panel.append(letterItem);
@@ -304,18 +303,20 @@ jQuery(document).ready(function() {
 
     jQuery(document).on('keydown', function(event) {
         if (controlKeys.indexOf(event.key) > -1) {
-            event.preventDefault();
-            event.stopPropagation();
+            if (SpecialCharacters.isVisible()) {
+                event.preventDefault();
+                event.stopPropagation();
 
-            if (event.key === 'ArrowLeft') {
-                SpecialCharacters.previous();
-            } else if (event.key === 'ArrowRight') {
-                SpecialCharacters.next();
-            } else if (event.key === 'Enter') {
-                SpecialCharacters.enter();
+                if (event.key === 'ArrowLeft') {
+                    SpecialCharacters.previous();
+                } else if (event.key === 'ArrowRight') {
+                    SpecialCharacters.next();
+                } else if (event.key === 'Enter') {
+                    SpecialCharacters.enter();
+                }
+
+                return;
             }
-
-            return;
         }
 
         if (lastKey != null && event.key === lastKey) {
@@ -352,7 +353,7 @@ jQuery(document).on('longKeydown', 'input[type=text], textarea', function (event
     }
 
     if (specialCharacters.hasOwnProperty(event.key)) {
-      SpecialCharacters.update(event, specialCharacters[event.key]);
-      SpecialCharacters.show();
+        SpecialCharacters.update(event, specialCharacters[event.key]);
+        SpecialCharacters.show();
     }
 });
