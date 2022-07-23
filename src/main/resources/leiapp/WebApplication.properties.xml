@@ -113,9 +113,8 @@
     <entry key="BigDataSearchPanel.title">Search siglum</entry>
     <entry key="Card.context">Context</entry>
     <entry key="Card.etymon">Etymon</entry>
-    <entry key="Card.folder">Folder</entry>
-    <entry key="Card.folderIndex">Folder index</entry>
     <entry key="Card.source">Source</entry>
+    <entry key="Card.url">Url</entry>
     <entry key="Class.ADMINISTRATIVE_DIVISION_OF_ITALY">Administrative division of Italy</entry>
     <entry key="Class.COMMUNE_OF_FRANCE">Commune of France</entry>
     <entry key="Class.COMMUNE_OF_ITALY">Commune of Italy</entry>
