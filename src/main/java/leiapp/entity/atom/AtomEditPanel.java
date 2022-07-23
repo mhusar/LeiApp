@@ -17,6 +17,7 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
 import java.util.List;
@@ -53,8 +54,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
 
-        TextField<String> cardFolderTextField = new TextField<>("card.folder");
-        NumberTextField<Integer> cardFolderIndexTextField = new NumberTextField<>("card.folderIndex", Integer.class);
+        UrlTextField cardUrlTextField = new UrlTextField("card.url",
+                new PropertyModel<>(getDefaultModel(), "url"));
         TextField<String> cardSourceTextField = new TextField<>("card.source");
         TextField<String> cardEtymonTextField = new RequiredTextField<>("card.etymon");
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
@@ -77,8 +78,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
 
         getForm().add(feedbackPanel);
-        getForm().add(cardFolderTextField);
-        getForm().add(cardFolderIndexTextField);
+        getForm().add(cardUrlTextField);
         getForm().add(cardSourceTextField);
         getForm().add(cardEtymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
         getForm().add(cardContextTextarea);

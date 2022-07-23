@@ -41,18 +41,11 @@
                         <wicket:message key="AtomEditPanel.card"/>
                       </legend>
                       <div class="row mb-3">
-                        <div class="col-10">
-                          <label for="card.folder" class="form-label">
-                            <wicket:message key="Card.folder"/>
+                        <div class="col">
+                          <label for="card.url" class="form-label">
+                            <wicket:message key="Card.url"/>
                           </label>
-                          <input type="text" wicket:id="card.folder" id="card.folder" class="form-control"
-                                 maxlength="100"/>
-                        </div>
-                        <div class="col-2">
-                          <label for="card.folderIndex" class="form-label">
-                            <wicket:message key="Card.folderIndex"/>
-                          </label>
-                          <input type="number" wicket:id="card.folderIndex" id="card.folderIndex" class="form-control"/>
+                          <input type="url" wicket:id="card.url" id="card.url" class="form-control" maxlength="100"/>
                         </div>
                       </div>
                       <div class="row mb-3">

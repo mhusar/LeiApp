@@ -9,6 +9,8 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -46,22 +48,16 @@ public class Card extends DatedEntity implements Serializable {
     private String context;
 
     /**
-     * Source folder of card.
-     */
-    @Column(name = "folder")
-    private String folder;
-
-    /**
-     * Index of card in its folder.
-     */
-    @Column(name = "folder_index")
-    private Integer folderIndex;
-
-    /**
      * Source of the information on the card.
      */
     @Column(name = "source")
     private String source;
+
+    /**
+     * Source url of image.
+     */
+    @Column(name = "url")
+    private URL url;
 
     /**
      * Etymon a card is assigned to.
@@ -154,42 +150,6 @@ public class Card extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the source folder of the card.
-     *
-     * @return A folder path.
-     */
-    public String getFolder() {
-        return folder;
-    }
-
-    /**
-     * Sets the source folder of the card.
-     *
-     * @param folder a folder path
-     */
-    public void setFolder(String folder) {
-        this.folder = folder;
-    }
-
-    /**
-     * Returns the index of the card in its folder.
-     *
-     * @return A number.
-     */
-    public Integer getFolderIndex() {
-        return folderIndex;
-    }
-
-    /**
-     * Sets the index of the card in its folder.
-     *
-     * @param folderIndex a number
-     */
-    public void setFolderIndex(Integer folderIndex) {
-        this.folderIndex = folderIndex;
-    }
-
-    /**
      * Returns source of the information on the card.
      *
      * @return A source string.
@@ -205,6 +165,24 @@ public class Card extends DatedEntity implements Serializable {
      */
     public void setSource(String source) {
         this.source = source;
+    }
+
+    /**
+     * Returns the source url of the card.
+     *
+     * @return An url string.
+     */
+    public String getUrl() {
+        return url.toString();
+    }
+
+    /**
+     * Sets the source url of the card.
+     *
+     * @param url an url string
+     */
+    public void setUrl(String url) throws MalformedURLException {
+        this.url = new URL(url);
     }
 
     /**
@@ -264,8 +242,7 @@ public class Card extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("context='" + context + "'")
-                .add("folder='" + folder + "'")
-                .add("folderIndex=" + folderIndex)
+                .add("url='" + url + "'")
                 .add("source='" + source + "'")
                 .add("etymon='" + etymon + "'")
                 .toString();
