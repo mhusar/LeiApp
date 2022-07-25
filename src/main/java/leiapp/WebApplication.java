@@ -80,7 +80,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         });
 
         getCspSettings().blocking().unsafeInline().add(CSPDirective.IMG_SRC, "'self'", "data:")
-                .add(CSPDirective.STYLE_SRC, "'self'");
+                .add(CSPDirective.STYLE_SRC, "'self'").add(CSPDirective.FONT_SRC, "'self'");
 
         mountPage("/SignInPage", SignInPage.class);
         mountPage("/article/ArticleEditPage", ArticleEditPage.class);
