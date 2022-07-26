@@ -5,6 +5,7 @@ import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataAutoCompleteTextField;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
+import leiapp.entity.etymon.EtymonAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.panel.FeedbackPanel;
@@ -57,7 +58,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         UrlTextField cardUrlTextField = new UrlTextField("card.url",
                 new PropertyModel<>(getDefaultModel(), "url"));
         TextField<String> cardSourceTextField = new TextField<>("card.source");
-        TextField<String> cardEtymonTextField = new RequiredTextField<>("card.etymon");
+        EtymonAutoCompleteTextField cardEtymonTextField = new EtymonAutoCompleteTextField("card.etymon");
         TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
         TextField<String> formTextField = new RequiredTextField<>("form");
@@ -80,7 +81,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(feedbackPanel);
         getForm().add(cardUrlTextField);
         getForm().add(cardSourceTextField);
-        getForm().add(cardEtymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
+        getForm().add(cardEtymonTextField.setRequired(true)
+                .setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
         getForm().add(cardContextTextarea);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(orderForm1TextField);
