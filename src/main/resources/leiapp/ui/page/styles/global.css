@@ -69,6 +69,22 @@ body {
     font-size: 1.25rem;
 }
 
+.cm-height-75 .CodeMirror {
+    max-height: 75px;
+}
+
+.cm-height-150 .CodeMirror {
+    max-height: 150px;
+}
+
+.cm-height-225 .CodeMirror {
+    max-height: 225px;
+}
+
+.cm-height-300 .CodeMirror {
+    max-height: 300px;
+}
+
 .checkbox-column {
     white-space: nowrap;
 }
