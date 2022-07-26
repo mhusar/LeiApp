@@ -1,13 +1,3 @@
-jQuery(document).keyup(function() {
-    if (event.key == 16) {
-        shiftPressed = false;
-    }
-
-    if (event.key == 17) {
-        controlPressed = false;
-    }
-});
-
 function changeIcon(element, iconClass) {
     jQuery(element).removeClass('bi-clipboard-fill').addClass(iconClass)
         .delay(1000).queue(function (next) {
@@ -126,7 +116,7 @@ jQuery(document).ready(function () {
 });
 
 const SpecialCharacters = (function() {
-    let element, locked = false, panel;
+    let element, elementIsCodeMirror, locked = false, panel;
 
     const enter = function () {
         const selectedItem = jQuery('.special-characters .selected');
@@ -134,8 +124,29 @@ const SpecialCharacters = (function() {
         if (selectedItem.length) {
             const letter = selectedItem.text();
 
-            insertLetter(letter);
+            if (elementIsCodeMirror) {
+                insertLetterCM(letter);
+            } else {
+                insertLetter(letter);
+            }
         }
+    };
+
+    const insertLetterCM = function(letter) {
+        const editor = jQuery(element).closest('.CodeMirror')[0].CodeMirror;
+        const cursor = editor.getCursor();
+
+        if (cursor.ch > 0) {
+            const from = {
+                line: cursor.line,
+                ch: cursor.ch - 1
+            };
+
+            editor.getDoc().replaceRange(letter, from, cursor);
+        }
+
+        hide();
+        lock();
     };
 
     const insertLetter = function(letter) {
@@ -208,7 +219,12 @@ const SpecialCharacters = (function() {
 
         event.preventDefault();
         event.stopPropagation();
-        insertLetter(letter);
+
+        if (elementIsCodeMirror) {
+            insertLetterCM(letter);
+        } else {
+            insertLetter(letter);
+        }
     };
 
     const previous = function() {
@@ -239,6 +255,7 @@ const SpecialCharacters = (function() {
 
     const update = function(event, letters) {
         element = event.target;
+        elementIsCodeMirror = jQuery(element).closest('.CodeMirror').length ? true : false;
 
         if (jQuery('.special-characters').length) {
            panel = jQuery('.special-characters');
@@ -284,66 +301,57 @@ const specialCharacters = {
     'a': ['ä', 'á', 'à']
 };
 const controlKeys = ['ArrowLeft', 'ArrowRight', 'Enter'];
+const specialCharactersState = {
+  duration: 500,
+  lastKey: null,
+  timer: null
+};
 
-jQuery(document).ready(function() {
-    const duration = 500;
-    let lastKey, timer, reset;
+const reset = function() {
+    SpecialCharacters.hide();
+    SpecialCharacters.unlock();
+    window.clearTimeout(specialCharactersState.timer);
+    specialCharactersState.timer = null;
+    specialCharactersState.lastKey = null;
+};
 
-    reset = function() {
-        SpecialCharacters.hide();
-        SpecialCharacters.unlock();
-        window.clearTimeout(timer);
-        timer = null;
-        lastKey = null;
-    };
-
-    jQuery(document).on('keydown', function(event) {
-        if (controlKeys.indexOf(event.key) > -1) {
-            if (SpecialCharacters.isVisible()) {
-                event.preventDefault();
-                event.stopPropagation();
-
-                if (event.key === 'ArrowLeft') {
-                    SpecialCharacters.previous();
-                } else if (event.key === 'ArrowRight') {
-                    SpecialCharacters.next();
-                } else if (event.key === 'Enter') {
-                    SpecialCharacters.enter();
-                }
-            }
-
-            return;
-        }
-
-        if (lastKey != null && event.key === lastKey) {
+const onKeyDown = function(event) {
+    if (controlKeys.indexOf(event.key) > -1) {
+        if (SpecialCharacters.isVisible()) {
             event.preventDefault();
-            return;
+            event.stopPropagation();
+
+            if (event.key === 'ArrowLeft') {
+                SpecialCharacters.previous();
+            } else if (event.key === 'ArrowRight') {
+                SpecialCharacters.next();
+            } else if (event.key === 'Enter') {
+                SpecialCharacters.enter();
+            }
         }
 
-        reset();
+        return;
+    }
 
-        lastKey = event.key;
-        timer = window.setInterval(function() {
-            jQuery(event.target).trigger({
-                type: 'longKeydown',
-                key: event.key,
-                keyCode: event.keyCode,
-                which: event.which
-            });
-        }, duration);
-    });
+    if (specialCharactersState.lastKey != null && event.key === specialCharactersState.lastKey) {
+        event.preventDefault();
+        return;
+    }
 
-    jQuery(document).on('keyup', function(event) {
-        if (controlKeys.indexOf(event.key) > -1) return;
-        if (lastKey != null) {
-            reset();
-        }
-    });
-});
+    reset();
 
-const event = new Event('longKeydown');
+    specialCharactersState.lastKey = event.key;
+    specialCharactersState.timer = window.setInterval(function() {
+        jQuery(event.target).trigger({
+            type: 'longKeydown',
+            key: event.key,
+            keyCode: event.keyCode,
+            which: event.which
+        });
+    }, specialCharactersState.duration);
+};
 
-jQuery(document).on('longKeydown', 'input[type=text], textarea', function (event) {
+const onLongKeyDown = function(event) {
     if (SpecialCharacters.isVisible()) {
         return;
     }
@@ -352,4 +360,56 @@ jQuery(document).on('longKeydown', 'input[type=text], textarea', function (event
         SpecialCharacters.update(event, specialCharacters[event.key]);
         SpecialCharacters.show();
     }
+};
+
+const onKeyUp = function(event) {
+    if (controlKeys.indexOf(event.key) > -1) return;
+    if (specialCharactersState.lastKey != null) {
+        reset();
+    }
+};
+
+jQuery(document).ready(function() {
+    jQuery(document).on('keydown', 'input[type=text], textarea', function(event) {
+        if (jQuery(event.target).closest('.CodeMirror').length) {
+            return;
+        }
+
+        onKeyDown(event);
+    });
+
+    jQuery(document).on('keyup', function(event) {
+        if (jQuery(event.target).closest('.CodeMirror').length) {
+            return;
+        }
+
+        onKeyUp(event);
+    });
 });
+
+const event = new Event('longKeydown');
+
+jQuery(document).on('longKeydown', onLongKeyDown);
+
+const initXmlEditor = function(id) {
+    const textarea = document.getElementById(id);
+    const editor = CodeMirror.fromTextArea(textarea, {
+        lineNumbers: true,
+        lineWrapping: true,
+        mode: 'xml'
+    });
+
+    editor.refresh();
+    editor.on('change', function() {
+        textarea.value = editor.getDoc().getValue();
+    });
+    editor.on('keydown', function(cm, event) {
+        onKeyDown(event);
+    });
+    editor.on('keyup', function(cm, event) {
+        onKeyUp(event);
+    });
+    editor.on('resize', function() {
+        editor.refresh();
+    });
+};

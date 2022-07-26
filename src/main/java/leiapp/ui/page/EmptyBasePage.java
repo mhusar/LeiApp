@@ -91,9 +91,18 @@ public class EmptyBasePage extends WebPage {
         HeaderItem bootstrapScriptItem = JavaScriptUrlReferenceHeaderItem
                 .forUrl("/webjars/bootstrap/5.1.3/js/bootstrap.bundle.js");
         JavaScriptHeaderItem globalScriptItem = JavaScriptHeaderItem.forReference(globalScript);
+        HeaderItem codeMirrorStyleItem = CssUrlReferenceHeaderItem
+                .forUrl("/webjars/codemirror/5.65.6/lib/codemirror.css");
+        JavaScriptHeaderItem codeMirrorScriptItem = JavaScriptHeaderItem
+                .forUrl("/webjars/codemirror/5.65.6/lib/codemirror.js");
+        JavaScriptHeaderItem codeMirrorXmlModelScriptItem = JavaScriptHeaderItem
+                .forUrl("/webjars/codemirror/5.65.6/mode/xml/xml.js");
 
         response.render(bootstrapStyleItem);
         response.render(bootStrapIconItem);
+        response.render(codeMirrorStyleItem);
+        response.render(codeMirrorScriptItem);
+        response.render(codeMirrorXmlModelScriptItem);
         response.render(globalStyleItem);
         response.render(bootstrapScriptItem);
         response.render(globalScriptItem);
