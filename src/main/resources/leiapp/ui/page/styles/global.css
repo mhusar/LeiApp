@@ -69,20 +69,24 @@ body {
     font-size: 1.25rem;
 }
 
-.cm-height-75 .CodeMirror {
+.cm-height-2 .CodeMirror {
     max-height: 75px;
 }
 
-.cm-height-150 .CodeMirror {
+.cm-height-4 .CodeMirror {
     max-height: 150px;
 }
 
-.cm-height-225 .CodeMirror {
+.cm-height-6 .CodeMirror {
     max-height: 225px;
 }
 
-.cm-height-300 .CodeMirror {
+.cm-height-8 .CodeMirror {
     max-height: 300px;
+}
+
+.cm-height-10 .CodeMirror {
+    max-height: 375px;
 }
 
 .checkbox-column {

@@ -15,7 +15,7 @@ public class XmlEditor extends FormComponentPanel<String> {
      * Possible default heights.
      */
     public enum Height {
-        HEIGHT_75, HEIGHT_150, HEIGHT_225, HEIGHT_300
+        HEIGHT_2, HEIGHT_4, HEIGHT_6, HEIGHT_8, HEIGHT_10
     }
 
     /**
@@ -37,7 +37,7 @@ public class XmlEditor extends FormComponentPanel<String> {
     public XmlEditor(String id, IModel<String> model) {
         super(id, model);
 
-        height = Height.HEIGHT_75;
+        height = Height.HEIGHT_2;
         textArea = new TextArea<>("textarea", model);
 
         textArea.setOutputMarkupId(true);
@@ -70,17 +70,20 @@ public class XmlEditor extends FormComponentPanel<String> {
         super.onComponentTag(tag);
 
         switch (height) {
-            case HEIGHT_75:
-                tag.put("class", "cm-height-75");
+            case HEIGHT_2:
+                tag.put("class", "cm-height-2");
                 break;
-            case HEIGHT_150:
-                tag.put("class", "cm-height-150");
+            case HEIGHT_4:
+                tag.put("class", "cm-height-4");
                 break;
-            case HEIGHT_225:
-                tag.put("class", "cm-height-225");
+            case HEIGHT_6:
+                tag.put("class", "cm-height-6");
                 break;
-            case HEIGHT_300:
-                tag.put("class", "cm-height-300");
+            case HEIGHT_8:
+                tag.put("class", "cm-height-8");
+                break;
+            case HEIGHT_10:
+                tag.put("class", "cm-height-10");
                 break;
         }
     }
