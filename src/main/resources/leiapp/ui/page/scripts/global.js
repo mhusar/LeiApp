@@ -115,7 +115,7 @@ jQuery(document).ready(function () {
     observer.observe(jQuery('body')[0], { childList: true, subtree: true });
 });
 
-const SpecialCharacters = (function() {
+const SpecialCharactersPanel = (function() {
     let element, elementIsCodeMirror, locked = false, panel;
 
     const enter = function () {
@@ -297,77 +297,118 @@ const SpecialCharacters = (function() {
 })();
 
 const specialCharacters = {
-    'A': ['A̯', 'À', 'Á', 'Á̯', 'Â', 'Ã', 'Ä', 'Å', 'Ā', 'Ă', 'Ǻ', 'Ἀ', 'Ἄ'],
-    'a': ['ä', 'á', 'à']
-};
-const controlKeys = ['ArrowLeft', 'ArrowRight', 'Enter'];
-const specialCharactersState = {
-  duration: 500,
-  lastKey: null,
-  timer: null
+    'A': ['À', 'Á', 'Ā', 'Ă'],
+    'C': ['Ç'],
+    'E': ['È', 'É', 'Ē', 'Ĕ'],
+    'I': ['Ì', 'Ī', 'Ĭ'],
+    'O': ['Ò', 'Ö', 'Ō'],
+    'S': ['Š'],
+    'U': ['Ù', 'Ū', 'Ŭ'],
+    'a': ['ǟ́', 'à', 'á', 'â', 'ã', 'ã́', 'ä', 'ä̀', 'ä́', 'ä̃́', 'å', 'å̄', 'å̄́', 'æ', 'ā', 'ā́', 'ā̃', 'ă', 'ǟ́', 'ǻ'],
+    'c': ['c̓', 'c̓́', 'ç', 'ć', 'č'],
+    'd': ['ḍ'],
+    'e': ['ę', 'è', 'é', 'ę́', 'ê', 'ë', 'ë́', 'ē', 'ē̃́', 'ę̄', 'ę̄́', 'ĕ', 'ę', 'ę́', 'ę̃́', 'ę̄', 'ę̄́', 'ḗ', 'ę̄́', 'ẹ', 'ẹ́', 'ẹ̄́',
+        'ẽ', 'ẽ́', 'ə', 'ə́'],
+    'g': ['g̓', 'g̓́', 'ǧ', 'ǵ'],
+    'h': ['ḥ'],
+    'i': ['ī́', 'i̯', 'ì', 'í', 'î', 'ï', 'ĩ', 'ĩ́', 'ī', 'ī́', 'ī̃́', 'ĭ', 'į́'],
+    'k': ['k̗', 'k̩', 'k͕'],
+    'l': ['ĺ', 'ł', 'ɫ'],
+    'n': ['n̄', 'ñ', 'ń', 'ŋ', 'ŋ̃'],
+    'o': ['ò', 'ó', 'ô', 'õ', 'ö', 'ö́', 'ō', 'ṓ', 'ō̃', 'ō̃́', 'Ŏ', 'ŏ', 'ǫ', 'ǫ́', 'ǫ̃́', 'ǭ', 'ǭ́', 'ṍ', 'ṓ', 'ọ', 'ọ́',
+        'ọ̃́', 'ọ̄', 'ọ̄́', 'ọ̈́'],
+    'p': ['p̗', 'p̩'],
+    'r': ['ŕ', 'r͕', 'ř', 'ṛ'],
+    's': ['s̗', 's̩', 'ś', 's͕', 'ś', 'ŝ', 'ş', 'š', 'ṣ'],
+    't': ['t̗', 't̩', 'ţ', 'ṭ'],
+    'u': ['ù', 'ú', 'û', 'ü', 'ũ', 'ū', 'ū́', 'ū̃́', 'ŭ', 'ų', 'ǖ', 'ǖ́', 'ǘ', 'ǜ', 'ṹ'],
+    'y': ['ý', 'ỳ'],
+    'z': ['ź', 'ž', 'ẓ'],
+    '1': ['«', '»', '‘', '’', '“', '”', '⸢', '⸣'],
+    '2': ['·', '–', '—', '…', '→', '−́'],
+    '3': ['§', 'þ'],
+    '0': ['α', 'α̊', 'β', 'γ', 'δ', 'ε', 'ζ', 'η', 'θ', 'ι', 'κ', 'λ', 'μ', 'ν', 'ξ', 'ο', 'π', 'ρ', 'ς', 'σ', 'τ', 'υ',
+        'φ', 'χ', 'ψ', 'ω', 'ϑ', 'ἀ', 'ἄ', 'Ἀ', 'ἐ', 'ἰ', 'ὀ', 'ά', 'έ', 'ή', 'ί', 'ό', 'ύ', 'ώ', 'ᾶ', 'ῆ', 'ῖ', 'ῦ',
+        'ῶ']
 };
 
-const reset = function() {
-    SpecialCharacters.hide();
-    SpecialCharacters.unlock();
-    window.clearTimeout(specialCharactersState.timer);
-    specialCharactersState.timer = null;
-    specialCharactersState.lastKey = null;
-};
+specialCharacters['o'] = specialCharacters['o'].concat(['œ', 'œ́', 'œ̄', 'œ̄́', 'œ̣', 'œ̣́', 'œ̣̄́', 'œ̨́', 'œ̨́', 'œ̨̄́', 'œ̨̄́']);
+specialCharacters['s'] = specialCharacters['s'].concat(['ß']);
+const event = new Event('longKeydown');
 
-const onKeyDown = function(event) {
-    if (controlKeys.indexOf(event.key) > -1) {
-        if (SpecialCharacters.isVisible()) {
-            event.preventDefault();
-            event.stopPropagation();
+const SpecialCharactersState = (function() {
+    const controlKeys = ['ArrowLeft', 'ArrowRight', 'Enter'];
+    const duration = 500;
+    let lastKey = null, timer = null;
 
-            if (event.key === 'ArrowLeft') {
-                SpecialCharacters.previous();
-            } else if (event.key === 'ArrowRight') {
-                SpecialCharacters.next();
-            } else if (event.key === 'Enter') {
-                SpecialCharacters.enter();
+    const onKeyDown = function(event) {
+        if (controlKeys.indexOf(event.key) > -1) {
+            if (SpecialCharactersPanel.isVisible()) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (event.key === 'ArrowLeft') {
+                    SpecialCharactersPanel.previous();
+                } else if (event.key === 'ArrowRight') {
+                    SpecialCharactersPanel.next();
+                } else if (event.key === 'Enter') {
+                    SpecialCharactersPanel.enter();
+                }
             }
+
+            return;
         }
 
-        return;
-    }
+        if (lastKey != null && event.key === lastKey) {
+            event.preventDefault();
+            return;
+        }
 
-    if (specialCharactersState.lastKey != null && event.key === specialCharactersState.lastKey) {
-        event.preventDefault();
-        return;
-    }
-
-    reset();
-
-    specialCharactersState.lastKey = event.key;
-    specialCharactersState.timer = window.setInterval(function() {
-        jQuery(event.target).trigger({
-            type: 'longKeydown',
-            key: event.key,
-            keyCode: event.keyCode,
-            which: event.which
-        });
-    }, specialCharactersState.duration);
-};
-
-const onLongKeyDown = function(event) {
-    if (SpecialCharacters.isVisible()) {
-        return;
-    }
-
-    if (specialCharacters.hasOwnProperty(event.key)) {
-        SpecialCharacters.update(event, specialCharacters[event.key]);
-        SpecialCharacters.show();
-    }
-};
-
-const onKeyUp = function(event) {
-    if (controlKeys.indexOf(event.key) > -1) return;
-    if (specialCharactersState.lastKey != null) {
         reset();
-    }
-};
+
+        lastKey = event.key;
+        timer = window.setInterval(function() {
+            jQuery(event.target).trigger({
+                type: 'longKeydown',
+                key: event.key,
+                keyCode: event.keyCode,
+                which: event.which
+            });
+        }, duration);
+    };
+
+    const onKeyUp = function(event) {
+        if (controlKeys.indexOf(event.key) > -1) return;
+        if (lastKey != null) {
+            reset();
+        }
+    };
+
+    const onLongKeyDown = function(event) {
+        if (SpecialCharactersPanel.isVisible()) {
+            return;
+        }
+
+        if (specialCharacters.hasOwnProperty(event.key)) {
+            SpecialCharactersPanel.update(event, specialCharacters[event.key]);
+            SpecialCharactersPanel.show();
+        }
+    };
+
+    const reset = function() {
+        SpecialCharactersPanel.hide();
+        SpecialCharactersPanel.unlock();
+        window.clearTimeout(timer);
+        timer = null;
+        lastKey = null;
+    };
+
+    return {
+        onKeyDown: onKeyDown,
+        onKeyUp: onKeyUp,
+        onLongKeyDown: onLongKeyDown
+    };
+})();
 
 jQuery(document).ready(function() {
     jQuery(document).on('keydown', 'input[type=text], textarea', function(event) {
@@ -375,7 +416,7 @@ jQuery(document).ready(function() {
             return;
         }
 
-        onKeyDown(event);
+        SpecialCharactersState.onKeyDown(event);
     });
 
     jQuery(document).on('keyup', function(event) {
@@ -383,13 +424,11 @@ jQuery(document).ready(function() {
             return;
         }
 
-        onKeyUp(event);
+        SpecialCharactersState.onKeyUp(event);
     });
+
+    jQuery(document).on('longKeydown', SpecialCharactersState.onLongKeyDown);
 });
-
-const event = new Event('longKeydown');
-
-jQuery(document).on('longKeydown', onLongKeyDown);
 
 const initXmlEditor = function(id) {
     const textarea = document.getElementById(id);
@@ -404,10 +443,10 @@ const initXmlEditor = function(id) {
         textarea.value = editor.getDoc().getValue();
     });
     editor.on('keydown', function(cm, event) {
-        onKeyDown(event);
+        SpecialCharactersState.onKeyDown(event);
     });
     editor.on('keyup', function(cm, event) {
-        onKeyUp(event);
+        SpecialCharactersState.onKeyUp(event);
     });
     editor.on('resize', function() {
         editor.refresh();
