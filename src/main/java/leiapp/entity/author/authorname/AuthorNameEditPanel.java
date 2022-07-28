@@ -1,6 +1,7 @@
-package leiapp.entity.author;
+package leiapp.entity.author.authorname;
 
 import leiapp.auth.WebSession;
+import leiapp.entity.author.AuthorService;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
 import leiapp.ui.table.GenericDataTable;

@@ -1,5 +1,6 @@
 package leiapp.entity.author;
 
+import leiapp.entity.author.authorname.AuthorName;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 

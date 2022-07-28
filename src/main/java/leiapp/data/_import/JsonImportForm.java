@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
-import leiapp.entity.author.AuthorName;
+import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.author.AuthorService;
 import leiapp.entity.big.BigData;
 import leiapp.entity.big.BigDataService;

@@ -1,6 +1,6 @@
 package leiapp.entity.author.constraint;
 
-import leiapp.entity.author.AuthorName;
+import leiapp.entity.author.authorname.AuthorName;
 
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;

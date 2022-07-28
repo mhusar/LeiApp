@@ -8,7 +8,7 @@
         <class>leiapp.entity.article.Article</class>
         <class>leiapp.entity.atom.Atom</class>
         <class>leiapp.entity.author.Author</class>
-        <class>leiapp.entity.author.AuthorName</class>
+        <class>leiapp.entity.author.authorname.AuthorName</class>
         <class>leiapp.entity.big.BigData</class>
         <class>leiapp.entity.card.Card</class>
         <class>leiapp.entity.dating.Dating</class>

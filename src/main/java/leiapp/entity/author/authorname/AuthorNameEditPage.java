@@ -1,5 +1,7 @@
-package leiapp.entity.author;
+package leiapp.entity.author.authorname;
 
+import leiapp.entity.author.Author;
+import leiapp.entity.author.AuthorService;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.table.*;
@@ -106,6 +108,7 @@ public class AuthorNameEditPage extends BasePage {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
+            assert AuthorNameEditPage.this.model != null;
             Author author = AuthorNameEditPage.this.model.getObject();
             AuthorName authorName = new AuthorName();
 

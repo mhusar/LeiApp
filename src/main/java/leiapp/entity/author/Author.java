@@ -3,6 +3,7 @@ package leiapp.entity.author;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.author.constraint.AuthorConstraint;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;

@@ -1,6 +1,7 @@
-package leiapp.entity.author;
+package leiapp.entity.author.authorname;
 
 import leiapp.data.SortableDataProvider;
+import leiapp.entity.author.Author;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.model.IModel;
 

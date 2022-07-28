@@ -7,7 +7,7 @@ import leiapp.entity.article.ArticleEditPage;
 import leiapp.entity.article.ArticleIndexPage;
 import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
-import leiapp.entity.author.AuthorNameEditPage;
+import leiapp.entity.author.authorname.AuthorNameEditPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.entity.big.BigDataIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaEditPage;

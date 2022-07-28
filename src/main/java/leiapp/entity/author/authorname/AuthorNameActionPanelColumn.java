@@ -1,4 +1,4 @@
-package leiapp.entity.author;
+package leiapp.entity.author.authorname;
 
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;

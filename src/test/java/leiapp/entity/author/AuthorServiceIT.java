@@ -1,5 +1,6 @@
 package leiapp.entity.author;
 
+import leiapp.entity.author.authorname.AuthorName;
 import leiapp.test.TestCase;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;

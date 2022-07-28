@@ -1,5 +1,6 @@
 package leiapp.entity.author;
 
+import leiapp.entity.author.authorname.AuthorNameEditPage;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
