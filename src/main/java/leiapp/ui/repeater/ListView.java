@@ -57,7 +57,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
         AjaxLink<T> link;
         String linkClass;
 
-        if (item.getModelObject().equals(getDefaultModelObject())) {
+        if (getDefaultModel() != null && item.getModelObject().equals(getDefaultModelObject())) {
             linkClass = "list-group-item active";
         } else if (!isEnabled(item.getModel())) {
             linkClass = "list-group-item text-muted";
