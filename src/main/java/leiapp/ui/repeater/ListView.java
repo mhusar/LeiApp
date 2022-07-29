@@ -54,6 +54,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
      */
     @Override
     protected void populateItem(Item<T> item) {
+        AjaxLink<T> link;
         String linkClass;
 
         if (item.getModelObject().equals(getDefaultModelObject())) {
@@ -64,7 +65,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
             linkClass = "list-group-item";
         }
 
-        AjaxLink<T> link = new Link(item.getModel(), linkClass);
+        link = new Link(item.getModel(), linkClass);
 
         link.add(new Label("label", newLabelString(item.getModel())));
         item.add(link);
