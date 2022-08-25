@@ -2,6 +2,7 @@ package leiapp.entity.article;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.author.Author;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
 
@@ -19,6 +20,44 @@ public class ArticleService extends GenericService<Article> {
      */
     public ArticleService() {
         super(Article.class);
+    }
+
+    /**
+     * Adds an author to an article.
+     *
+     * @param article an article
+     * @param author an author
+     * @return The merged author.
+     */
+    public Article addAuthor(Article article, Author author) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.authors au WHERE a.id = :id";
+            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            Article fetchedArticle = query.setParameter("id", article.getId()).getSingleResult();
+            List<Author> articleAuthors = fetchedArticle.getAuthors();
+
+            articleAuthors.add(author);
+            fetchedArticle.setAuthors(articleAuthors);
+            Article mergedArticle = entityManager.merge(fetchedArticle);
+            transaction.commit();
+            return mergedArticle;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 
     /**
