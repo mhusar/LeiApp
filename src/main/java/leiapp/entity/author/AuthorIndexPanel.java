@@ -1,10 +1,23 @@
 package leiapp.entity.author;
 
 import leiapp.entity.article.Article;
+import leiapp.entity.article.ArticleService;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Panel;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.markup.repeater.data.DataView;
+import org.apache.wicket.markup.repeater.data.IDataProvider;
+import org.apache.wicket.markup.repeater.data.ListDataProvider;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
+
+import java.util.List;
 
 /**
  * An index panel that lists authors of an article in a data table.
@@ -12,9 +25,19 @@ import org.apache.wicket.model.IModel;
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class AuthorIndexPanel extends Panel {
     /**
-     * Model of an article.
+     * Model of the parent article.
      */
-    private final IModel<Article> model;
+    IModel<Article> model;
+
+    /**
+     * An author auto-complete textfield used to select users.
+     */
+    private final LeiAuthorAutoCompleteTextField authorTextField;
+
+    /**
+     * The container of the data view for authors.
+     */
+    private final WebMarkupContainer authorDataViewContainer;
 
     /**
      * Creates an author index panel.
@@ -24,6 +47,102 @@ public class AuthorIndexPanel extends Panel {
      */
     public AuthorIndexPanel(String id, IModel<Article> model) {
         super(id);
+
         this.model = model;
+        IDataProvider<Author> dataProvider = new ArticleAuthorDataProvider(model);
+        AuthorDataView authorDataView = new AuthorDataView(dataProvider);
+        authorDataViewContainer = new WebMarkupContainer("authorDataViewContainer");
+        authorTextField = new LeiAuthorAutoCompleteTextField("author", new Model<>(null));
+        Form<Author> form = new Form<>("form");
+
+        authorDataViewContainer.add(authorDataView);
+        add(authorDataViewContainer.setOutputMarkupId(true));
+        form.add(authorTextField);
+        form.add(new AddAuthorButton());
+        add(form);
+    }
+
+    /**
+     * A button which adds an author to authors of an article.
+     */
+    private final class AddAuthorButton extends AjaxButton {
+        /**
+         * Creates an add author button.
+         */
+        public AddAuthorButton() {
+            super("addAuthorButton");
+        }
+
+        /**
+         * Called on submit.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        protected void onSubmit(AjaxRequestTarget target) {
+            Author author = authorTextField.getModelObject();
+
+            if (author != null) {
+                modelChanging();
+                model = Model.of(new ArticleService().addAuthor(model.getObject(), author));
+                modelChanged();
+            }
+
+            target.add(authorDataViewContainer);
+        }
+    }
+
+    /**
+     * A data provider for article authors.
+     */
+    private static class ArticleAuthorDataProvider extends ListDataProvider<Author> {
+        /**
+         * Model of the parent article.
+         */
+        IModel<Article> model;
+
+        /**
+         * Creates a data provider.
+         *
+         * @param model model of parent article
+         */
+        public ArticleAuthorDataProvider(IModel<Article> model) {
+            this.model = model;
+        }
+
+        /**
+         * Lazy loads data for data provider.
+         *
+         * @return A list of authors.
+         */
+        @Override
+        protected List<Author> getData() {
+            return new AuthorService().getAuthorsOfArticle(model.getObject());
+        }
+    }
+
+    /**
+     * A data view for authors.
+     */
+    private static class AuthorDataView extends DataView<Author> {
+        /**
+         * Creates a data view for authors.
+         *
+         * @param dataProvider a data provider
+         */
+        protected AuthorDataView(IDataProvider<Author> dataProvider) {
+            super("authorDataView", dataProvider);
+        }
+
+        /**
+         * Populates data view items.
+         *
+         * @param item a data view item
+         */
+        @Override
+        protected void populateItem(Item<Author> item) {
+            item.add(new Label("label", item.getModelObject().getLabel()));
+            item.add(new Label("dateOfBirth", item.getModelObject().getDateOfBirth()));
+        }
     }
 }

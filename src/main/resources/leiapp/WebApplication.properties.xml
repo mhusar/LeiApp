@@ -66,6 +66,7 @@
     <entry key="Author.isLeiAuthor">is LEI author</entry>
     <entry key="Author.label">Label</entry>
     <entry key="Author.link">Link</entry>
+    <entry key="Author.name">Name</entry>
     <entry key="Author.placeOfBirth">Place of birth</entry>
     <entry key="Author.placeOfDeath">Place of death</entry>
     <entry key="Author.sources">Sources</entry>
@@ -78,6 +79,7 @@
     <entry key="AuthorEditPage.createHeader">Create author</entry>
     <entry key="AuthorIndexPage.header">Authors</entry>
     <entry key="AuthorIndexPage.create">Create author</entry>
+    <entry key="AuthorIndexPanel.addAuthor">Add author</entry>
     <entry key="AuthorName.firstName">First name</entry>
     <entry key="AuthorName.lastName">Last name</entry>
     <entry key="AuthorNameDeleteConfirmPanel.message">Are you sure you want to delete the author name “{0}”?</entry>
