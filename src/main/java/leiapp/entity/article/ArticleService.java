@@ -27,7 +27,7 @@ public class ArticleService extends GenericService<Article> {
      * @param article an article
      * @return A molecule.
      */
-    public Molecule getDefaultMolecule(Article article) {
+    public Molecule getDefaultMolecule(Article article) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
