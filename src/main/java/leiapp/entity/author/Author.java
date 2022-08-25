@@ -44,14 +44,6 @@ public class Author extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Alternative names of an author.
-     */
-    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "author", orphanRemoval = true)
-    @OrderBy("first_name, last_name")
-    private final List<AuthorName> authorNames = new ArrayList<>();
-
-    /**
      * First byname.
      */
     @Column(name = "byname_1")
@@ -160,6 +152,14 @@ public class Author extends DatedEntity implements Serializable {
     private String sources;
 
     /**
+     * Alternative names of an author.
+     */
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "author", orphanRemoval = true)
+    @OrderBy("first_name, last_name")
+    private final List<AuthorName> authorNames = new ArrayList<>();
+
+    /**
      * Creates an instance of an author.
      */
     public Author() {
@@ -222,13 +222,6 @@ public class Author extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
-    }
-
-    /**
-     * Returns alternative names of an author.
-     */
-    public List<AuthorName> getAuthorNames() {
-        return authorNames;
     }
 
     /**
@@ -589,6 +582,13 @@ public class Author extends DatedEntity implements Serializable {
     @SuppressWarnings("unused")
     public void setSources(String sources) {
         this.sources = sources;
+    }
+
+    /**
+     * Returns alternative names of an author.
+     */
+    public List<AuthorName> getAuthorNames() {
+        return authorNames;
     }
 
     /**
