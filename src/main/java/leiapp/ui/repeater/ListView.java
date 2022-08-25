@@ -60,7 +60,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
         if (getDefaultModel() != null && item.getModelObject().equals(getDefaultModelObject())) {
             linkClass = "list-group-item active";
         } else if (!isEnabled(item.getModel())) {
-            linkClass = "list-group-item text-muted";
+            linkClass = "list-group-item bg-light text-muted pe-none";
         } else {
             linkClass = "list-group-item";
         }
