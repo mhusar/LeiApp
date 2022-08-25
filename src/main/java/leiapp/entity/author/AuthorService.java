@@ -2,9 +2,11 @@ package leiapp.entity.author;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.article.Article;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
+import javax.persistence.TypedQuery;
 import java.util.List;
 
 /**
@@ -16,6 +18,112 @@ public class AuthorService extends GenericService<Author> {
      */
     public AuthorService() {
         super(Author.class);
+    }
+
+    /**
+     * Finds an author by its label string.
+     *
+     * @param label a label string
+     * @return An author object or null.
+     */
+    public Author findByLabel(String label) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM Author WHERE label = :label";
+            TypedQuery<Author> query = getEntityManager().createQuery(queryString, Author.class);
+            List<Author> resultList = query.setParameter("label", label).getResultList();
+            transaction.commit();
+
+            if (resultList.isEmpty()) {
+                return null;
+            } else {
+                return resultList.get(0);
+            }
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a LEI author by a string its label starts with.
+     *
+     * @param labelStart a label string
+     * @param maxResults maximum number of results
+     * @return A list of author objects.
+     */
+    public List<Author> findLeiAuthorsByLabelStart(String labelStart, int maxResults) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM Author WHERE isLeiAuthor IS TRUE AND label LIKE :label ORDER BY label";
+            TypedQuery<Author> query = getEntityManager().createQuery(queryString, Author.class);
+            List<Author> resultList = query.setParameter("label", labelStart + "%")
+                    .setMaxResults(maxResults).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds authors of an article.
+     *
+     * @param article an article object
+     * @return A list of authors.
+     */
+    public List<Author> getAuthorsOfArticle(Article article) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "SELECT ar FROM Article ar LEFT JOIN FETCH ar.authors au WHERE ar.id = :id "
+                    + "ORDER BY au.label";
+            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            Article result = query.setParameter("id", article.getId()).getSingleResult();
+            transaction.commit();
+
+            return result.getAuthors();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 
     /**
