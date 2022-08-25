@@ -2,13 +2,15 @@ package leiapp.entity.article;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.author.Author;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
-import org.hibernate.annotations.NaturalId;
-import org.hibernate.annotations.OptimisticLockType;
-import org.hibernate.annotations.OptimisticLocking;
+import org.hibernate.annotations.*;
 
 import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 import java.io.Serializable;
 import java.util.*;
 
@@ -46,6 +48,16 @@ public class Article extends DatedEntity implements Serializable {
      */
     @Column(name = "identifier", nullable = false)
     private String identifier;
+
+    /**
+     * Authors of an article.
+     */
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
+    @JoinTable(name = "article__author",
+            joinColumns = {@JoinColumn(name = "article_id")},
+            inverseJoinColumns = {@JoinColumn(name = "author_id")})
+    @OrderColumn(name = "index")
+    private List<Author> authors = new ArrayList<>();
 
     /**
      * Molecules attached to an article.
@@ -142,6 +154,24 @@ public class Article extends DatedEntity implements Serializable {
      */
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
+    }
+
+    /**
+     * Returns the authors of an article.
+     *
+     * @return A list of authors.
+     */
+    public List<Author> getAuthors() {
+        return authors;
+    }
+
+    /**
+     * Sets the list of authors of an article.
+     *
+     * @param authors a list of authors
+     */
+    public void setAuthors(List<Author> authors) {
+        this.authors = authors;
     }
 
     /**
