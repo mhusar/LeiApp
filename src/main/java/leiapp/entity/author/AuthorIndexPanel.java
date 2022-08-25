@@ -2,8 +2,10 @@ package leiapp.entity.author;
 
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
+import leiapp.ui.table.RowSelectBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
+import org.apache.wicket.ajax.markup.html.form.AjaxCheckBox;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -16,6 +18,7 @@ import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.markup.repeater.data.ListDataProvider;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.PropertyModel;
 
 import java.util.List;
 
@@ -132,6 +135,7 @@ public class AuthorIndexPanel extends Panel {
          */
         protected AuthorDataView(IDataProvider<Author> dataProvider) {
             super("authorDataView", dataProvider);
+            add(new RowSelectBehavior());
         }
 
         /**
@@ -143,6 +147,11 @@ public class AuthorIndexPanel extends Panel {
         protected void populateItem(Item<Author> item) {
             item.add(new Label("label", item.getModelObject().getLabel()));
             item.add(new Label("dateOfBirth", item.getModelObject().getDateOfBirth()));
+            item.add(new AjaxCheckBox("selected", new PropertyModel<>(item.getModelObject(), "selected")) {
+                @Override
+                protected void onUpdate(AjaxRequestTarget target) {
+                }
+            });
         }
     }
 }

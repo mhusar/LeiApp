@@ -146,6 +146,12 @@ public class Author extends DatedEntity implements Serializable {
     private String placeOfDeath;
 
     /**
+     * A field used to mark authors as selected.
+     */
+    @Transient
+    private boolean selected;
+
+    /**
      * Sources where information about an author were found.
      */
     @Column(name = "sources")
@@ -562,6 +568,24 @@ public class Author extends DatedEntity implements Serializable {
     @SuppressWarnings("unused")
     public void setPlaceOfDeath(String placeOfDeath) {
         this.placeOfDeath = placeOfDeath;
+    }
+
+    /**
+     * Returns the selected state.
+     *
+     * @return True or false.
+     */
+    public boolean getSelected() {
+        return selected;
+    }
+
+    /**
+     * Sets the selected state.
+     *
+     * @param selected selected state
+     */
+    public void setSelected(boolean selected) {
+        this.selected = selected;
     }
 
     /**
