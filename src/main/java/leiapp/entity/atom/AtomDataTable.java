@@ -1,17 +1,11 @@
 package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
-import leiapp.ui.table.GenericDataTable;
+import leiapp.ui.table.RowSelectBehavior;
 import leiapp.ui.table.multisort.MultiSortableDataTable;
-import org.apache.wicket.Component;
-import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
-import org.apache.wicket.markup.head.IHeaderResponse;
-import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.request.resource.JavaScriptResourceReference;
-import org.apache.wicket.request.resource.PackageResourceReference;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,23 +62,5 @@ public class AtomDataTable extends MultiSortableDataTable<Atom> {
 
         rowItems.add(item);
         return item;
-    }
-
-    /**
-     * A behavior enabling ctrl/shift row selection.
-     */
-    private static class RowSelectBehavior extends Behavior {
-        /**
-         * Renders to the web response what the component wants to contribute.
-         *
-         * @param component component object
-         * @param response  response object
-         */
-        @Override
-        public void renderHead(Component component, IHeaderResponse response) {
-            PackageResourceReference javaScriptReference = new JavaScriptResourceReference(GenericDataTable.class,
-                    "scripts/row-select.js");
-            response.render(JavaScriptHeaderItem.forReference(javaScriptReference));
-        }
     }
 }
