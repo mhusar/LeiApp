@@ -6,7 +6,6 @@ import leiapp.entity.article.Article;
 import leiapp.entity.big.BigData;
 import leiapp.entity.card.Card;
 import leiapp.entity.diaphasia.Diaphasia;
-import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
 import org.hibernate.annotations.NaturalId;
