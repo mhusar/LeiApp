@@ -127,6 +127,45 @@ public class AuthorService extends GenericService<Author> {
     }
 
     /**
+     * Finds authors of an article.
+     *
+     * @param articleId ID of an article
+     * @param authors authors of article
+     */
+    public void setAuthorsOfArticle(Integer articleId, List<Author> authors) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "SELECT ar FROM Article ar LEFT JOIN FETCH ar.authors au WHERE ar.id = :id";
+            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            Article article = query.setParameter("id", articleId).getSingleResult();
+
+            article.getAuthors().clear();
+            Article mergedArticle = entityManager.merge(article);
+            entityManager.flush();
+            mergedArticle.getAuthors().addAll(authors);
+            entityManager.merge(mergedArticle);
+
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Finds an author by its primary key and initializes its collections.
      *
      * @param id author ID
