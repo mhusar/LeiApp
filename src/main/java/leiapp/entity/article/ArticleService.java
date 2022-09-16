@@ -27,7 +27,7 @@ public class ArticleService extends GenericService<Article> {
      *
      * @param article an article
      * @param author an author
-     * @return The merged author.
+     * @return The merged article.
      */
     public Article addAuthor(Article article, Author author) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
@@ -185,6 +185,44 @@ public class ArticleService extends GenericService<Article> {
             }
 
             ExceptionHandler.handleException(e, article);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Removes authors from an article.
+     *
+     * @param article an article
+     * @param authors a list of authors to remove
+     * @return The merged article.
+     */
+    public Article removeAuthors(Article article, List<Author> authors) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.authors au WHERE a.id = :id";
+            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            Article fetchedArticle = query.setParameter("id", article.getId()).getSingleResult();
+            List<Author> articleAuthors = fetchedArticle.getAuthors();
+
+            articleAuthors.removeAll(authors);
+            fetchedArticle.setAuthors(articleAuthors);
+            Article mergedArticle = entityManager.merge(fetchedArticle);
+            transaction.commit();
+            return mergedArticle;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
             throw e;
         } finally {
             entityManager.close();
