@@ -37,11 +37,16 @@
   <form wicket:id="form">
     <div class="row gx-3">
       <div class="col">
-        <input type="text" wicket:id="author" class="form-control"/>
+        <div class="input-group mb-3">
+          <input type="text" wicket:id="author" class="form-control"/>
+          <button type="button" wicket:id="addAuthorButton" class="btn btn-primary">
+            <wicket:message key="AuthorIndexPanel.addAuthor"/>
+          </button>
+        </div>
       </div>
       <div class="col-auto">
-        <button type="button" wicket:id="addAuthorButton" class="btn btn-primary float-end">
-          <wicket:message key="AuthorIndexPanel.addAuthor"/>
+        <button type="button" wicket:id="removeAuthorsButton" class="btn btn-danger float-end">
+          <wicket:message key="Action.remove"/>
         </button>
       </div>
     </div>

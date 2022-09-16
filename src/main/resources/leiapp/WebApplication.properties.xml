@@ -10,6 +10,7 @@
     <entry key="Action.filter">Filter</entry>
     <entry key="Action.go">Go</entry>
     <entry key="Action.ok">OK</entry>
+    <entry key="Action.remove">Remove</entry>
     <entry key="Action.save">Save</entry>
     <entry key="Article.identifier">Identifier</entry>
     <entry key="ArticleCreatePanel.createTitle">Create article</entry>

@@ -22,6 +22,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -45,6 +47,11 @@ public class AuthorIndexPanel extends Panel {
     private final LeiAuthorAutoCompleteTextField authorTextField;
 
     /**
+     * A data view of authors of an article.
+     */
+    private final DataView<Author> authorDataView;
+
+    /**
      * The container of the data view for authors.
      */
     private final WebMarkupContainer authorDataViewContainer;
@@ -60,15 +67,16 @@ public class AuthorIndexPanel extends Panel {
 
         this.model = model;
         dataProvider = new ArticleAuthorDataProvider(model);
-        AuthorDataView authorDataView = new AuthorDataView(dataProvider);
-        authorDataViewContainer = new WebMarkupContainer("authorDataViewContainer");
         authorTextField = new LeiAuthorAutoCompleteTextField("author", new Model<>(null));
+        authorDataView = new AuthorDataView(dataProvider);
+        authorDataViewContainer = new WebMarkupContainer("authorDataViewContainer");
         Form<Author> form = new Form<>("form");
 
-        authorDataViewContainer.add(authorDataView);
-        add(authorDataViewContainer.setOutputMarkupId(true));
         form.add(authorTextField);
         form.add(new AddAuthorButton());
+        form.add(new RemoveAuthorsButton());
+        authorDataViewContainer.add(authorDataView);
+        add(authorDataViewContainer.setOutputMarkupId(true));
         add(form);
     }
 
@@ -95,6 +103,45 @@ public class AuthorIndexPanel extends Panel {
             if (author != null) {
                 modelChanging();
                 model = Model.of(new ArticleService().addAuthor(model.getObject(), author));
+                modelChanged();
+            }
+
+            target.add(authorDataViewContainer);
+        }
+    }
+
+    /**
+     * A button which removes an authors from an article.
+     */
+    private final class RemoveAuthorsButton extends AjaxButton {
+        /**
+         * Creates a remove authors button.
+         */
+        public RemoveAuthorsButton() {
+            super("removeAuthorsButton");
+        }
+
+        /**
+         * Called on submit.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        protected void onSubmit(AjaxRequestTarget target) {
+            Iterator<Item<Author>> items = authorDataView.getItems();
+            List<Author> authorsToRemove = new ArrayList<>();
+
+            while (items.hasNext()) {
+                Item<Author> item = items.next();
+
+                if (item.getModelObject().getSelected()) {
+                    authorsToRemove.add(item.getModelObject());
+                }
+            }
+
+            if (authorsToRemove.size() > 0) {
+                modelChanging();
+                model = Model.of(new ArticleService().removeAuthors(model.getObject(), authorsToRemove));
                 modelChanged();
             }
 
