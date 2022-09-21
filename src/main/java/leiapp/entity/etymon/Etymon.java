@@ -45,12 +45,6 @@ public class Etymon extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Determines if an etymon is reconstructed.
-     */
-    @Column(name = "is_reconstructed", nullable = false)
-    private Boolean isReconstructed;
-
-    /**
      * Name of an etymon.
      */
     @Column(name = "name", nullable = false)
@@ -146,24 +140,6 @@ public class Etymon extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
-    }
-
-    /**
-     * Returns the reconstructed state of an etymon.
-     *
-     * @return The reconstructed state of an etymon.
-     */
-    public Boolean getIsReconstructed() {
-        return isReconstructed;
-    }
-
-    /**
-     * Sets the reconstructed state of an etymon.
-     *
-     * @param isReconstructed a reconstructed state
-     */
-    public void setIsReconstructed(Boolean isReconstructed) {
-        this.isReconstructed = isReconstructed;
     }
 
     /**
@@ -294,7 +270,6 @@ public class Etymon extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("isReconstructed=" + isReconstructed)
                 .add("name='" + name + "'")
                 .add("definition='" + definition + "'")
                 .add("article=" + article)
