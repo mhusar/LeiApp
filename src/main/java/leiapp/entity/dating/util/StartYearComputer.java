@@ -1,7 +1,9 @@
 package leiapp.entity.dating.util;
 
+import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingModifier;
-import leiapp.entity.dating.SingleDating;
+
+import static leiapp.entity.dating.DatingModifier.Modifier.*;
 
 /**
  * A builder which computes the start year of a date.
@@ -66,16 +68,25 @@ public class StartYearComputer {
     }
 
     /**
-     * Computes the start year for a single dating.
+     * Computes the start year of a dating from a Dating object.
      *
-     * @param singleDating a single dating
+     * @param dating a dating
      * @return A year number.
      */
-    public static Integer fromSingleDating(SingleDating singleDating) {
-        if (singleDating.getOrdinalNumber() == null) {
-            return computeYear(singleDating.getModifier(), singleDating.getNumber());
-        } else {
-            return computeYear(singleDating.getModifier(), singleDating.getOrdinalNumber(), singleDating.getNumber());
+    public static Integer fromDating(Dating dating) {
+        DatingModifier.Modifier startModifier = dating.getStartModifier();
+
+        if (startModifier == CENTURY_AFTER || startModifier == CENTURY_BEFORE || startModifier == CENTURY_CIRCA
+                || startModifier == CENTURY_EXACT || startModifier == CENTURY_FIRST_DECADES
+                || startModifier == CENTURY_START || startModifier == CENTURY_END || startModifier == CENTURY_LAST_DECADES
+                || startModifier == YEAR_AFTER || startModifier == YEAR_BEFORE || startModifier == YEAR_CIRCA
+                || startModifier == YEAR_EXACT) {
+            return computeYear(startModifier, dating.getStartParameter1());
+        } else if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE
+                || startModifier == CENTURY_HALF || startModifier == CENTURY_QUARTER) {
+            return computeYear(startModifier, dating.getStartParameter1(), dating.getStartParameter2());
         }
+
+        throw new IllegalArgumentException();
     }
 }

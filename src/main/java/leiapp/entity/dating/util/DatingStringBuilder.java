@@ -2,11 +2,9 @@ package leiapp.entity.dating.util;
 
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingModifier;
-import leiapp.entity.dating.SingleDating;
 import leiapp.util.RomanNumber;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
@@ -182,67 +180,45 @@ public class DatingStringBuilder {
     }
 
     /**
-     * Creates a dating string from a single dating.
-     *
-     * @param singleDating a single dating
-     * @return A dating string.
-     */
-    private static String fromSingleDating(SingleDating singleDating) {
-        if (singleDating.getOrdinalNumber() == null) {
-            return createString(singleDating.getModifier(), singleDating.getNumber());
-        } else {
-            return createString(singleDating.getModifier(), singleDating.getOrdinalNumber(), singleDating.getNumber());
-        }
-    }
-
-    /**
-     * Creates a dating string from a list of singleDatings.
-     *
-     * @param singleDatings a list of single datings
-     * @return A dating string.
-     */
-    private static String fromSingleDatings(List<SingleDating> singleDatings) {
-        StringBuilder stringBuilder = new StringBuilder();
-
-        for (SingleDating singleDating : singleDatings) {
-            String string = fromSingleDating(singleDating);
-
-            if (stringBuilder.toString().isEmpty()) {
-                stringBuilder.append(string);
-            } else {
-                stringBuilder.append("/").append(string);
-            }
-        }
-
-        String string = stringBuilder.toString();
-
-        if (string.contains(" ")) {
-            return string.replace("/", "\u2006/\u2006");
-        } else {
-            return string;
-        }
-    }
-
-    /**
      * Creates a dating string from a dating.
      *
      * @param dating a dating
      * @return A dating string.
      */
     public static String fromDating(Dating dating) {
-        List<SingleDating> fromDatings = dating.getFromDatings();
-        List<SingleDating> toDatings = dating.getToDatings();
-        String fromDatingsString = fromSingleDatings(fromDatings);
-        String toDatingsString = fromSingleDatings(toDatings);
+        DatingModifier.Modifier startModifier = dating.getStartModifier();
+        DatingModifier.Modifier endModifier = dating.getEndModifier();
+        String startDatingString = null;
+        String endDatingString = null;
 
-        if (toDatingsString.isEmpty()) {
-            return fromDatingsString;
+        if (startModifier == CENTURY_AFTER || startModifier == CENTURY_BEFORE || startModifier == CENTURY_CIRCA
+                || startModifier == CENTURY_EXACT || startModifier == CENTURY_FIRST_DECADES
+                || startModifier == CENTURY_START || startModifier == CENTURY_END || startModifier == CENTURY_LAST_DECADES
+                || startModifier == YEAR_AFTER || startModifier == YEAR_BEFORE || startModifier == YEAR_CIRCA
+                || startModifier == YEAR_EXACT) {
+            startDatingString = createString(startModifier, dating.getStartParameter1());
+        } else if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE
+                || startModifier == CENTURY_HALF || startModifier == CENTURY_QUARTER) {
+            startDatingString = createString(startModifier, dating.getStartParameter1(), dating.getStartParameter2());
+        }
+
+        if (endModifier == CENTURY_AFTER || endModifier == CENTURY_BEFORE || endModifier == CENTURY_CIRCA
+                || endModifier == CENTURY_EXACT || endModifier == CENTURY_FIRST_DECADES
+                || endModifier == CENTURY_START || endModifier == CENTURY_END || endModifier == CENTURY_LAST_DECADES
+                || endModifier == YEAR_AFTER || endModifier == YEAR_BEFORE || endModifier == YEAR_CIRCA
+                || endModifier == YEAR_EXACT) {
+            endDatingString = createString(endModifier, dating.getStartParameter1());
+        } else if (endModifier == CENTURY_DECADE || endModifier == CENTURY_DOUBLE_DECADE
+                || endModifier == CENTURY_HALF || endModifier == CENTURY_QUARTER) {
+            endDatingString = createString(endModifier, dating.getStartParameter1(), dating.getStartParameter2());
+        }
+
+        if (startDatingString == null) {
+            throw new IllegalStateException();
+        } else if (endDatingString == null) {
+            return startDatingString;
         } else {
-            if (fromDatingsString.contains(" ") || toDatingsString.contains(" ")) {
-                return fromDatingsString + " – " + toDatingsString;
-            } else {
-                return fromDatingsString + "–" + toDatingsString;
-            }
+            return startDatingString + "–" + endDatingString;
         }
     }
 }
