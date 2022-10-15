@@ -7,8 +7,8 @@ import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
 import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.author.AuthorService;
-import leiapp.entity.big.BigData;
-import leiapp.entity.big.BigDataService;
+import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.BibliographyService;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
@@ -51,7 +51,7 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Array of allowed entities.
      */
-    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, BigData.class, Diaphasia.class,
+    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Diaphasia.class,
             GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class};
 
     /**
@@ -160,8 +160,8 @@ public class JsonImportForm extends Form<Void> {
     private void persistValues(List<?> values, Class<?> entityType) throws RuntimeException {
         if (entityType.equals(Author.class)) {
             persistAuthors((List<Author>) values);
-        } else if (entityType.equals(BigData.class)) {
-            new BigDataService().batchPersist((List<BigData>) values);
+        } else if (entityType.equals(Bibliography.class)) {
+            new BibliographyService().batchPersist((List<Bibliography>) values);
         } else if (entityType.equals(Diaphasia.class)) {
             new DiaphasiaService().batchPersist((List<Diaphasia>) values);
         } else if (entityType.equals(GrammCat.class)) {

@@ -48,8 +48,8 @@ public class AtomIndexPanel extends Panel {
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("form", true));
-        sortParams.add(new SortParam<>("bigData.langGeoCode", true));
-        sortParams.add(new SortParam<>("bigData.dating", true));
+        sortParams.add(new SortParam<>("bibliography.langGeoCode", true));
+        sortParams.add(new SortParam<>("bibliography.dating", true));
 
         AtomDataProviderForArticles dataProvider = new AtomDataProviderForArticles(model, sortParams);
         MultiSortableDataTable<Atom> dataTable = new MultiSortableDataTable<>("atomDataTable", getColumns(),
@@ -60,11 +60,11 @@ public class AtomIndexPanel extends Panel {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Atom> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
         AtomEditPanel atomEditPanel = new AtomEditPanel(dataTable, container);
-        BigDataSearchPanel bigDataSearchPanel = new BigDataSearchPanel(atomEditPanel);
+        BibliographySearchPanel bibliographySearchPanel = new BibliographySearchPanel(atomEditPanel);
 
         add(new AtomDeleteConfirmPanel(dataTable, container));
         add(atomEditPanel);
-        add(bigDataSearchPanel);
+        add(bibliographySearchPanel);
         add(new FilterPropertyChoicePanel<>(dataTable, container));
         add(new NewButton());
         container.add(navigatorFormPanel);
@@ -99,10 +99,10 @@ public class AtomIndexPanel extends Panel {
                 "grammCat.abbreviation"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
                 "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Atom.siglum"), "bigData.leiSiglum", "bigData.leiSiglum"));
-        columns.add(new PropertyColumn<>(new ResourceModel("BigData.langGeoCode"), "bigData.langGeoCode",
-                "bigData.langGeoCode"));
-        columns.add(new PropertyColumn<>(new ResourceModel("BigData.dating"), "bigData.dating", "bigData.dating"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Atom.siglum"), "bibliography.leiSiglum", "bibliography.leiSiglum"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "bibliography.langGeoCode",
+                "bibliography.langGeoCode"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "bibliography.dating", "bibliography.dating"));
         columns.add(new AtomActionPanelColumn(Model.of("")));
 
         return columns;

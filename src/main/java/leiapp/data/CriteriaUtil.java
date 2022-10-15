@@ -1,7 +1,7 @@
 package leiapp.data;
 
 import leiapp.entity.atom.Atom;
-import leiapp.entity.big.BigData;
+import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.molecule.Molecule;
 
 import javax.persistence.criteria.*;
@@ -89,12 +89,6 @@ final class CriteriaUtil {
             }
         }
 
-        // hide rows from BiG
-        // TODO: Remove when class BigData is gone
-        if (typeClass.equals(BigData.class)) {
-            restrictions.add(criteriaBuilder.equal(root.get("isBig"), false));
-        }
-
         Predicate[] predicates = new Predicate[restrictions.size()];
 
         for (int i = 0; i < restrictions.size(); i++) {
@@ -117,15 +111,18 @@ final class CriteriaUtil {
 
         if (typeClass.equals(Atom.class)) {
             Join<Object, Object> cardJoin = root.join("card", JoinType.INNER);
+
             joins.put("card", cardJoin);
             joins.put("card.etymon", cardJoin.join("etymon", JoinType.LEFT));
-            joins.put("bigData", root.join("bigData", JoinType.LEFT));
+            joins.put("bibliography", root.join("bibliography", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
+            joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
         } else if (typeClass.equals(Molecule.class)) {
             Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);
 
             joins.put("baseAtom", baseAtomJoin);
-            joins.put("baseAtom.bigData", baseAtomJoin.join("bigData", JoinType.INNER));
+            joins.put("baseAtom.bibliography", baseAtomJoin.join("bibliography", JoinType.INNER));
+            joins.put("baseAtom.langGeo", baseAtomJoin.join("langGeo", JoinType.INNER));
         }
 
         return (joins.isEmpty()) ? null : joins;

@@ -1,8 +1,8 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
-import leiapp.entity.big.BigData;
-import leiapp.entity.big.BigDataAutoCompleteTextField;
+import leiapp.entity.bibliography.BibliographyAutoCompleteTextField;
+import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.etymon.EtymonAutoCompleteTextField;
@@ -66,8 +66,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> orderForm2TextField = new TextField<>("orderForm2");
         DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
-        BigDataAutoCompleteTextField bigDataTextField = new BigDataAutoCompleteTextField("bigData");
-        AjaxLink<Void> bigDataSearchLink = new BigDataSearchLink();
+        BibliographyAutoCompleteTextField bibliographyTextField = new BibliographyAutoCompleteTextField("bibliography");
+        AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
 
@@ -89,8 +89,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(orderForm2TextField);
         getForm().add(diaphasiaDropChoice);
         getForm().add(grammCatDropChoice.setRequired(true));
-        getForm().add(bigDataTextField.setEnabled(false));
-        getForm().add(bigDataSearchLink);
+        getForm().add(bibliographyTextField.setEnabled(false));
+        getForm().add(bibliographySearchLink);
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
@@ -177,14 +177,14 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     }
 
     /**
-     * Creates a link which opens a BigDataSearchPanel.
+     * Creates a link which opens a BibliographySearchPanel.
      */
-    private class BigDataSearchLink extends AjaxLink<Void> {
+    private class BibliographySearchLink extends AjaxLink<Void> {
         /**
          * Creates a link.
          */
-        public BigDataSearchLink() {
-            super("bigDataSearchLink");
+        public BibliographySearchLink() {
+            super("bibliographySearchLink");
         }
 
         /**
@@ -194,11 +194,11 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            BigDataSearchPanel bigDataSearchPanel = (BigDataSearchPanel) AtomEditPanel.this.getParent()
-                    .get("bigDataSearchPanel");
+            BibliographySearchPanel bibliographySearchPanel = (BibliographySearchPanel) AtomEditPanel.this.getParent()
+                    .get("bibliographySearchPanel");
 
             AtomEditPanel.this.hide(target);
-            bigDataSearchPanel.show(target, new CompoundPropertyModel<>(new BigData()));
+            bibliographySearchPanel.show(target, new CompoundPropertyModel<>(new CompositeBibliography()));
         }
     }
 

@@ -3,9 +3,10 @@ package leiapp.entity.atom;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
-import leiapp.entity.big.BigData;
+import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.card.Card;
 import leiapp.entity.diaphasia.Diaphasia;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
 import org.hibernate.annotations.NaturalId;
@@ -124,18 +125,18 @@ public class Atom extends DatedEntity implements Serializable {
     private Article article;
 
     /**
-     * Data representing an entry in the BiG.
-     */
-    @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "big_data_id")
-    private BigData bigData;
-
-    /**
      * A card belonging to an atom.
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "card_id", nullable = false)
     private Card card;
+
+    /**
+     * Bibliography of an atom.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "bibliography_id")
+    private Bibliography bibliography;
 
     /**
      * Diaphasia of an atom.
@@ -150,6 +151,13 @@ public class Atom extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "gramm_cat_id")
     private GrammCat grammCat;
+
+    /**
+     * Language geography of an atom.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "lang_geo_id")
+    private LangGeo langGeo;
 
     /**
      * The molecule an atom is attached to.
@@ -458,21 +466,21 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns a big data entry.
+     * Returns the bibliography object of an object.
      *
-     * @return A big data entry.
+     * @return A bibliography object.
      */
-    public BigData getBigData() {
-        return bigData;
+    public Bibliography getBibliography() {
+        return bibliography;
     }
 
     /**
-     * Sets a big data entry.
+     * Sets the bibliography object of an object.
      *
-     * @param bigData a big data entry
+     * @param bibliography a bibliography object
      */
-    public void setBigData(BigData bigData) {
-        this.bigData = bigData;
+    public void setBibliography(Bibliography bibliography) {
+        this.bibliography = bibliography;
     }
 
     /**
@@ -527,6 +535,24 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public void setGrammCat(GrammCat grammCat) {
         this.grammCat = grammCat;
+    }
+
+    /**
+     * Returns the language geography object of an atom.
+     *
+     * @return A language geography object.
+     */
+    public LangGeo getLangGeo() {
+        return langGeo;
+    }
+
+    /**
+     * Sets the language geography object of an atom.
+     *
+     * @param langGeo a language geography object
+     */
+    public void setLangGeo(LangGeo langGeo) {
+        this.langGeo = langGeo;
     }
 
     /**
@@ -598,10 +624,11 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("textPassage='" + textPassage + "'")
                 .add("textPassageFootnote='" + textPassageFootnote + "'")
                 .add("article=" + article)
-                .add("bigData=" + bigData)
                 .add("card=" + card)
+                .add("bibliography=" + bibliography)
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
+                .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)
                 .toString();
     }
