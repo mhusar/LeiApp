@@ -9,7 +9,8 @@
         <class>leiapp.entity.atom.Atom</class>
         <class>leiapp.entity.author.Author</class>
         <class>leiapp.entity.author.authorname.AuthorName</class>
-        <class>leiapp.entity.big.BigData</class>
+        <class>leiapp.entity.bibliography.Bibliography</class>
+        <class>leiapp.entity.bibliography.CompositeBibliography</class>
         <class>leiapp.entity.card.Card</class>
         <class>leiapp.entity.dating.Dating</class>
         <class>leiapp.entity.dating.SingleDating</class>

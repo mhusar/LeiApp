@@ -1,7 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
-import leiapp.entity.big.BigData;
+import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -24,10 +24,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A panel containing a modal window dialog to search big data entries. This is called from another modal form panel.
+ * A panel containing a modal window dialog to search bibliography data entries. This is called from another modal form panel.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class BigDataSearchPanel extends ModalFormPanel<BigData> {
+public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliography> {
     /**
      * Another modal form panel.
      */
@@ -36,34 +36,34 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
     /**
      * A data provider.
      */
-    private final BigDataDataProvider dataProvider;
+    private final CompositeBibliographyDataProvider dataProvider;
 
     /**
      * Creates a modal window with a form.
      */
-    public BigDataSearchPanel(AtomEditPanel atomEditPanel) {
-        super("bigDataSearchPanel", DialogType.CANCEL);
+    public BibliographySearchPanel(AtomEditPanel atomEditPanel) {
+        super("bibliographySearchPanel", DialogType.CANCEL);
 
         this.atomEditPanel = atomEditPanel;
-        TextField<String> siglumInSourceTextField = new TextField<>("siglumInSource");
-        TextField<String> siglumInSourceStartTextField = new TextField<>("siglumInSourceStart");
-        TextField<String> siglumInSourceEndTextField = new TextField<>("siglumInSourceEnd");
-        TextField<String> leiSiglumTextField = new TextField<>("leiSiglum");
-        TextField<String> datingTextField = new TextField<>("dating");
-        TextField<String> langGeoAreaTextField = new TextField<>("langGeoArea");
-        TextField<String> langGeoPointTextField = new TextField<>("langGeoPoint");
+        TextField<String> siglumInSourceTextField = new TextField<>("bibliography.siglumInSource");
+        TextField<String> siglumInSourceStartTextField = new TextField<>("bibliography.siglumInSourceStart");
+        TextField<String> siglumInSourceEndTextField = new TextField<>("bibliography.siglumInSourceEnd");
+        TextField<String> leiSiglumTextField = new TextField<>("bibliography.leiSiglum");
+        TextField<String> datingTextField = new TextField<>("bibliography.dating");
+        TextField<String> langGeoAreaTextField = new TextField<>("langGeo.area");
+        TextField<String> langGeoPointTextField = new TextField<>("langGeo.point");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
-        sortParams.add(new SortParam<>("siglumInSource", true));
-        sortParams.add(new SortParam<>("siglumInSourceStart", true));
-        sortParams.add(new SortParam<>("siglumInSourceEnd", true));
-        sortParams.add(new SortParam<>("leiSiglum", true));
-        sortParams.add(new SortParam<>("dating", true));
-        sortParams.add(new SortParam<>("langGeoArea", true));
-        sortParams.add(new SortParam<>("langGeoPoint", true));
+        sortParams.add(new SortParam<>("bibliography.siglumInSource", true));
+        sortParams.add(new SortParam<>("bibliography.siglumInSourceStart", true));
+        sortParams.add(new SortParam<>("bibliography.siglumInSourceEnd", true));
+        sortParams.add(new SortParam<>("bibliography.leiSiglum", true));
+        sortParams.add(new SortParam<>("bibliography.dating", true));
+        sortParams.add(new SortParam<>("langGeo.area", true));
+        sortParams.add(new SortParam<>("langGeo.point", true));
 
-        dataProvider = new BigDataDataProvider(sortParams);
-        BigDataDataView dataView = new BigDataDataView(dataProvider);
+        dataProvider = new CompositeBibliographyDataProvider(sortParams);
+        BibliographyDataView dataView = new BibliographyDataView(dataProvider);
         WebMarkupContainer container = new WebMarkupContainer("container");
 
         getForm().add(siglumInSourceTextField.add(new FilterUpdatingBehavior(dataView)));
@@ -94,7 +94,7 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
      */
     @Override
     protected String getTitleString() {
-        return getString("BigDataSearchPanel.title");
+        return getString("BibliographySearchPanel.title");
     }
 
     /**
@@ -128,13 +128,14 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
      * @param model the selected model
      */
     @SuppressWarnings("unchecked")
-    protected void onSelect(AjaxRequestTarget target, IModel<BigData> model) {
+    protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
         IModel<Atom> atomModel = (IModel<Atom>) atomEditPanel.getForm().getDefaultModel();
-        Component bigDataTextField = atomEditPanel.getForm().get("bigData");
+        Component bibliographyTextField = atomEditPanel.getForm().get("bibliography");
 
-        atomModel.getObject().setBigData(model.getObject());
+        atomModel.getObject().setBibliography(model.getObject().getBibliography());
+        atomModel.getObject().setLangGeo(model.getObject().getLangGeo());
         hide(target);
-        target.add(bigDataTextField);
+        target.add(bibliographyTextField);
         atomEditPanel.show(target);
     }
 
@@ -148,14 +149,14 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
     /**
      * A data provider which delivers a maximum size of results.
      */
-    private static class BigDataDataProvider extends MultiSortableDataProvider<BigData> {
+    private static class CompositeBibliographyDataProvider extends MultiSortableDataProvider<CompositeBibliography> {
         /**
          * Creates a data provider.
          *
          * @param defaultSortParams default sort params.
          */
-        public BigDataDataProvider(List<SortParam<String>> defaultSortParams) {
-            super(BigData.class, defaultSortParams);
+        public CompositeBibliographyDataProvider(List<SortParam<String>> defaultSortParams) {
+            super(CompositeBibliography.class, defaultSortParams);
         }
 
         /**
@@ -171,16 +172,16 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
     }
 
     /**
-     * A data view listing found big data entries.
+     * A data view listing found bibliography data entries.
      */
-    private class BigDataDataView extends DataView<BigData> {
+    private class BibliographyDataView extends DataView<CompositeBibliography> {
         /**
          * Creates a data view.
          *
          * @param dataProvider a data provider
          */
-        protected BigDataDataView(IDataProvider<BigData> dataProvider) {
-            super("bigDataDataView", dataProvider);
+        protected BibliographyDataView(IDataProvider<CompositeBibliography> dataProvider) {
+            super("bibliographyDataView", dataProvider);
         }
 
         /**
@@ -189,15 +190,16 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
          * @param item row item of the data view
          */
         @Override
-        protected void populateItem(Item<BigData> item) {
+        protected void populateItem(Item<CompositeBibliography> item) {
             item.add(new SelectButton(item.getModel()));
-            item.add(new Label("siglumInSource", item.getModelObject().getSiglumInSource()));
-            item.add(new Label("siglumInSourceStart", item.getModelObject().getSiglumInSourceStart()));
-            item.add(new Label("siglumInSourceEnd", item.getModelObject().getSiglumInSourceEnd()));
-            item.add(new Label("leiSiglum", item.getModelObject().getLeiSiglum()));
-            item.add(new Label("dating", item.getModelObject().getDating()));
-            item.add(new Label("langGeoArea", item.getModelObject().getLangGeoArea()));
-            item.add(new Label("langGeoPoint", item.getModelObject().getLangGeoPoint()));
+            item.add(new Label("siglumInSource", item.getModelObject().getBibliography().getSiglumInSource()));
+            item.add(new Label("siglumInSourceStart", item.getModelObject().getBibliography()
+                    .getSiglumInSourceStart()));
+            item.add(new Label("siglumInSourceEnd", item.getModelObject().getBibliography().getSiglumInSourceEnd()));
+            item.add(new Label("leiSiglum", item.getModelObject().getBibliography().getLeiSiglum()));
+            item.add(new Label("dating", item.getModelObject().getBibliography().getDating()));
+            item.add(new Label("langGeoArea", item.getModelObject().getLangGeo().getArea()));
+            item.add(new Label("langGeoPoint", item.getModelObject().getLangGeo().getPoint()));
         }
     }
 
@@ -208,14 +210,14 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
         /**
          * The data view which is updated.
          */
-        private final BigDataDataView dataView;
+        private final BibliographyDataView dataView;
 
         /**
          * Creates a behavior.
          *
          * @param dataView a data view
          */
-        public FilterUpdatingBehavior(BigDataDataView dataView) {
+        public FilterUpdatingBehavior(BibliographyDataView dataView) {
             super("input");
             this.dataView = dataView;
         }
@@ -227,8 +229,8 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
          */
         @Override
         protected void onUpdate(AjaxRequestTarget target) {
-            MultiSortableDataProvider<BigData> dataProvider = (MultiSortableDataProvider<BigData>) dataView
-                    .getDataProvider();
+            MultiSortableDataProvider<CompositeBibliography> dataProvider =
+                    (MultiSortableDataProvider<CompositeBibliography>) dataView.getDataProvider();
             Map<String, Object> filter = dataProvider.getFilter();
             String property = getFormComponent().getId();
             String input = getFormComponent().getInput();
@@ -245,15 +247,15 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
     }
 
     /**
-     * A select button for big data entries.
+     * A select button for bibliography data entries.
      */
-    private class SelectButton extends AjaxLink<BigData> {
+    private class SelectButton extends AjaxLink<CompositeBibliography> {
         /**
          * Creates a button.
          *
          * @param model model of selected row
          */
-        public SelectButton(IModel<BigData> model) {
+        public SelectButton(IModel<CompositeBibliography> model) {
             super("selectButton", model);
         }
 
@@ -264,7 +266,7 @@ public class BigDataSearchPanel extends ModalFormPanel<BigData> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            BigDataSearchPanel.this.onSelect(target, getModel());
+            BibliographySearchPanel.this.onSelect(target, getModel());
         }
     }
 }
