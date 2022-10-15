@@ -82,6 +82,7 @@ public class User extends DatedEntity implements Principal, Serializable {
      * Settings of a user.
      */
     @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "settings_id")
     private UserSettings settings;
 
     /**
