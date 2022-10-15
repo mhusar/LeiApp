@@ -1,4 +1,4 @@
-package leiapp.entity.big;
+package leiapp.entity.bibliography;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
@@ -9,14 +9,14 @@ import javax.persistence.TypedQuery;
 import java.util.List;
 
 /**
- * A Big data service for data access.
+ * A bibliography service for data access.
  */
-public class BigDataService extends GenericService<BigData> {
+public class BibliographyService extends GenericService<Bibliography> {
     /**
-     * Creates a BiG data service.
+     * Creates a bibliography service.
      */
-    public BigDataService() {
-        super(BigData.class);
+    public BibliographyService() {
+        super(Bibliography.class);
     }
 
     /**
@@ -24,18 +24,18 @@ public class BigDataService extends GenericService<BigData> {
      *
      * @param siglumStart a siglum string
      * @param maxResults maximum number of results
-     * @return A list of BigData objects.
+     * @return A list of bibliography entries.
      */
-    public List<BigData> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
+    public List<Bibliography> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM BigData WHERE leiSiglum LIKE :leiSiglum ORDER BY leiSiglum";
-            TypedQuery<BigData> query = getEntityManager().createQuery(queryString, BigData.class);
-            List<BigData> resultList = query.setParameter("leiSiglum", siglumStart + "%")
+            String queryString = "FROM Bibliography WHERE leiSiglum LIKE :leiSiglum ORDER BY leiSiglum";
+            TypedQuery<Bibliography> query = getEntityManager().createQuery(queryString, Bibliography.class);
+            List<Bibliography> resultList = query.setParameter("leiSiglum", siglumStart + "%")
                     .setMaxResults(maxResults).getResultList();
             transaction.commit();
 
@@ -58,15 +58,15 @@ public class BigDataService extends GenericService<BigData> {
      * {@inheritDoc}
      */
     @Override
-    public Boolean isRemoved(EntityManager entityManager, BigData entity) {
-        return entity.getId() != null && entityManager.find(BigData.class, entity.getId()) == null;
+    public Boolean isRemoved(EntityManager entityManager, Bibliography entity) {
+        return entity.getId() != null && entityManager.find(Bibliography.class, entity.getId()) == null;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public Boolean isTransient(BigData entity) {
+    public Boolean isTransient(Bibliography entity) {
         return entity.getId() == null;
     }
 }

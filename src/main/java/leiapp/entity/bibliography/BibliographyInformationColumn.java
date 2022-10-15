@@ -1,4 +1,4 @@
-package leiapp.entity.big;
+package leiapp.entity.bibliography;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -9,15 +9,15 @@ import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
 
 /**
- * A column with able to show information in a popup.
+ * A column with able to show bibliographic information in a popup.
  */
-public class BigDataInformationColumn extends AbstractColumn<BigData, String> {
+public class BibliographyInformationColumn extends AbstractColumn<Bibliography, String> {
     /**
      * Creates a column.
      *
      * @param displayModel title of the column
      */
-    public BigDataInformationColumn(IModel<String> displayModel) {
+    public BibliographyInformationColumn(IModel<String> displayModel) {
         super(displayModel);
     }
 
@@ -39,16 +39,16 @@ public class BigDataInformationColumn extends AbstractColumn<BigData, String> {
      * @param rowModel    model of the row
      */
     @Override
-    public void populateItem(Item<ICellPopulator<BigData>> cellItem, String componentId, IModel<BigData> rowModel) {
+    public void populateItem(Item<ICellPopulator<Bibliography>> cellItem, String componentId, IModel<Bibliography> rowModel) {
         cellItem.add(new InformationPanel(componentId, rowModel));
     }
 
     /**
-     * A panel with a button able to show information in a popup.
+     * A panel with a button able to show bibliographic information in a popup.
      */
     private static class InformationPanel extends Panel {
 
-        public InformationPanel(String id, IModel<BigData> model) {
+        public InformationPanel(String id, IModel<Bibliography> model) {
             super(id, model);
             add(new AjaxLink<Void>("informationButton") {
 
@@ -65,8 +65,8 @@ public class BigDataInformationColumn extends AbstractColumn<BigData, String> {
 
                 @Override
                 public void onClick(AjaxRequestTarget target) {
-                    BigDataInformationMessagePanel panel = (BigDataInformationMessagePanel) getPage()
-                            .get("bigDataInformationMessagePanel");
+                    BibliographyInformationMessagePanel panel = (BibliographyInformationMessagePanel) getPage()
+                            .get("bibliographyInformationMessagePanel");
 
                     panel.show(target, model);
                 }

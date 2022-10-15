@@ -1,4 +1,4 @@
-package leiapp.entity.big;
+package leiapp.entity.bibliography;
 
 import leiapp.ui.table.FilterPanel;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
@@ -16,13 +16,14 @@ import java.net.URL;
 /**
  * A custom column with a hyperlink button.
  */
-public class BigDataHyperlinkColumn extends AbstractColumn<BigData, String> implements FilterPanel.ClearButtonColumn{
+public class BibliographyHyperlinkColumn extends AbstractColumn<Bibliography, String>
+        implements FilterPanel.ClearButtonColumn{
     /**
      * Creates a column.
      *
      * @param displayModel title of the column
      */
-    public BigDataHyperlinkColumn(IModel<String> displayModel) {
+    public BibliographyHyperlinkColumn(IModel<String> displayModel) {
         super(displayModel);
     }
 
@@ -44,7 +45,8 @@ public class BigDataHyperlinkColumn extends AbstractColumn<BigData, String> impl
      * @param rowModel    model of the row
      */
     @Override
-    public void populateItem(Item<ICellPopulator<BigData>> cellItem, String componentId, IModel<BigData> rowModel) {
+    public void populateItem(Item<ICellPopulator<Bibliography>> cellItem, String componentId,
+                             IModel<Bibliography> rowModel) {
         cellItem.add(new HyperlinkPanel(componentId, rowModel));
     }
 
@@ -58,7 +60,7 @@ public class BigDataHyperlinkColumn extends AbstractColumn<BigData, String> impl
          * @param id    ID of the panel
          * @param model Big data model of a cell item
          */
-        public HyperlinkPanel(String id, final IModel<BigData> model) {
+        public HyperlinkPanel(String id, final IModel<Bibliography> model) {
             super(id, model);
             String link = model.getObject().getHyperlink();
             URI uri = createUrl(link);

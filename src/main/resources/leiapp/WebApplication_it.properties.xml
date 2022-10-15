@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 <properties>
-    <entry key="BigData.bibliography">Biblio</entry>
-    <entry key="BigData.dating">Cronosigla</entry>
-    <entry key="BigData.information">Meta</entry>
-    <entry key="BigData.langGeoArea">Area</entry>
-    <entry key="BigData.langGeoCode">Codice geoling</entry>
-    <entry key="BigData.siglumInSource">Sigla in fonte</entry>
-    <entry key="BigData.langGeoPoint">Punto</entry>
-    <entry key="BigData.leiSiglum">Sigla LEI</entry>
-    <entry key="BigData.hyperlink">Link</entry>
-    <entry key="BigData.rowId">ID-BiG</entry>
-    <entry key="BigData.siglumInSource">Sigla in fonte</entry>
-    <entry key="BigData.siglumInSourceEnd">End</entry>
-    <entry key="BigData.siglumInSourceStart">Start</entry>
-    <entry key="BigData.siglumOnPaper">Sigla cartacea</entry>
-    <entry key="BigData.type">Provenienza</entry>
-    <entry key="BigDataIndexPage.header">BiG data</entry>
-    <entry key="BigDataInformationMessagePanel.title">Meta</entry>
+    <entry key="Bibliography.bibliography">Biblio</entry>
+    <entry key="Bibliography.dating">Cronosigla</entry>
+    <entry key="Bibliography.information">Meta</entry>
+    <entry key="Bibliography.langGeoArea">Area</entry>
+    <entry key="Bibliography.langGeoCode">Codice geoling</entry>
+    <entry key="Bibliography.siglumInSource">Sigla in fonte</entry>
+    <entry key="Bibliography.langGeoPoint">Punto</entry>
+    <entry key="Bibliography.leiSiglum">Sigla LEI</entry>
+    <entry key="Bibliography.hyperlink">Link</entry>
+    <entry key="Bibliography.rowId">ID-BiG</entry>
+    <entry key="Bibliography.siglumInSource">Sigla in fonte</entry>
+    <entry key="Bibliography.siglumInSourceEnd">End</entry>
+    <entry key="Bibliography.siglumInSourceStart">Start</entry>
+    <entry key="Bibliography.siglumOnPaper">Sigla cartacea</entry>
+    <entry key="Bibliography.type">Provenienza</entry>
+    <entry key="BibliographyIndexPage.header">BiG data</entry>
+    <entry key="BibliographyInformationMessagePanel.title">Meta</entry>
     <entry key="HomePage.authors">Autori</entry>
-    <entry key="Homepage.bigData">BiG</entry>
+    <entry key="Homepage.bibliography">BiG</entry>
     <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.diaphasia">Marche d’uso</entry>
     <entry key="HomePage.grammCats">Morpfosigle</entry>

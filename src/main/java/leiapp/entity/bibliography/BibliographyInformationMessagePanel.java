@@ -1,4 +1,4 @@
-package leiapp.entity.big;
+package leiapp.entity.bibliography;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -14,15 +14,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * A panel containing a modal window dialog displaying information.
+ * A panel containing a modal window dialog displaying bibliographic information.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class BigDataInformationMessagePanel extends ModalMessagePanel {
+public class BibliographyInformationMessagePanel extends ModalMessagePanel {
     /**
      * Creates a panel.
      */
-    public BigDataInformationMessagePanel() {
-        super("bigDataInformationMessagePanel", DialogType.OKAY);
+    public BibliographyInformationMessagePanel() {
+        super("bibliographyInformationMessagePanel", DialogType.OKAY);
     }
 
     /**
@@ -30,7 +30,7 @@ public class BigDataInformationMessagePanel extends ModalMessagePanel {
      */
     @Override
     public String getTitleString() {
-        return getString("BigDataInformationMessagePanel.title");
+        return getString("BibliographyInformationMessagePanel.title");
     }
 
     /**
@@ -38,8 +38,8 @@ public class BigDataInformationMessagePanel extends ModalMessagePanel {
      */
     @Override
     public StringResourceModel getMessageModel() {
-        BigData bigData = (BigData) getDefaultModelObject();
-        String information = bigData.getInformation();
+        Bibliography bibliography = (Bibliography) getDefaultModelObject();
+        String information = bibliography.getInformation();
         ObjectMapper mapper = new ObjectMapper();
         String informationParameter = "";
 
@@ -52,7 +52,7 @@ public class BigDataInformationMessagePanel extends ModalMessagePanel {
             e.printStackTrace();
         }
 
-        return new StringResourceModel("BigDataInformationMessagePanel.message", this, getDefaultModel())
+        return new StringResourceModel("BibliographyInformationMessagePanel.message", this, getDefaultModel())
                 .setParameters(String.format("%s", informationParameter));
     }
 
@@ -83,7 +83,7 @@ public class BigDataInformationMessagePanel extends ModalMessagePanel {
         }
 
         if (definitionListString.toString().isEmpty()) {
-            definitionListString.append(getString("BigDataInformationMessagePanel.noInformation"));
+            definitionListString.append(getString("BibliographyInformationMessagePanel.noInformation"));
         }
 
         return definitionListString.toString();

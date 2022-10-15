@@ -1,9 +1,9 @@
-package leiapp.entity.big;
+package leiapp.entity.bibliography;
 
 /**
  * Class defining allowed types for BiG data.
  */
-public class DataType {
+public class BibliographyType {
     /**
      * A type for Artesia.
      */

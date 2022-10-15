@@ -1,9 +1,10 @@
-package leiapp.entity.big;
+package leiapp.entity.bibliography;
 
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AbstractAutoCompleteTextRenderer;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTextField;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.DefaultCssAutoCompleteTextField;
 import org.apache.wicket.markup.head.CssHeaderItem;
+import org.apache.wicket.markup.head.CssReferenceHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.util.convert.ConversionException;
@@ -15,16 +16,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * A text field for BigData objects displaying the siglum.
+ * A text field for displaying the siglum of bibliography objects.
  */
-public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData> {
+public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bibliography> {
     /**
-     * Creates a text field for BigData objects.
+     * Creates a text field for bibliography objects.
      *
      * @param id ID of the text field
      */
-    public BigDataAutoCompleteTextField(String id) {
-        super(id, BigData.class, new BigDataChoiceRenderer());
+    public BibliographyAutoCompleteTextField(String id) {
+        super(id, Bibliography.class, new BibliographyChoiceRenderer());
     }
 
     /**
@@ -36,24 +37,26 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
     public void renderHead(final IHeaderResponse response) {
         super.renderHead(response);
 
-        response.render(CssHeaderItem.forReference(
-                new CssResourceReference(DefaultCssAutoCompleteTextField.class,
-                        "DefaultCssAutoCompleteTextField.css")));
+        CssResourceReference resourceReference = new CssResourceReference(DefaultCssAutoCompleteTextField.class,
+                "DefaultCssAutoCompleteTextField.css");
+        CssReferenceHeaderItem headerItem = CssHeaderItem.forReference(resourceReference);
+
+        response.render(headerItem);
     }
 
     /**
      * Returns choices for an input string.
      *
      * @param input input string
-     * @return An iterator over matching BigData objects.
+     * @return An iterator over matching bibliography objects.
      */
     @Override
-    protected Iterator<BigData> getChoices(String input) {
-        return new BigDataService().findBySiglumStart(input, 10).iterator();
+    protected Iterator<Bibliography> getChoices(String input) {
+        return new BibliographyService().findBySiglumStart(input, 10).iterator();
     }
 
     /**
-     * Returns a converter for BigData objects.
+     * Returns a converter for bibliography objects.
      *
      * @param type class type
      * @param <C>  entity type
@@ -62,45 +65,45 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
     @Override
     @SuppressWarnings("unchecked")
     public <C> IConverter<C> getConverter(Class<C> type) {
-        return (IConverter<C>) new BigDataConverter();
+        return (IConverter<C>) new BibliographyConverter();
     }
 
     /**
-     * A choice renderer for BigData objects.
+     * A choice renderer for bibliography objects.
      */
-    private static class BigDataChoiceRenderer extends AbstractAutoCompleteTextRenderer<BigData> {
+    private static class BibliographyChoiceRenderer extends AbstractAutoCompleteTextRenderer<Bibliography> {
         /**
-         * Returns a text representation on a BigData object.
+         * Returns a text representation on a bibliography object.
          *
-         * @param bigData a BigData object
+         * @param bibliography a bibliography object
          * @return A string.
          */
         @Override
-        protected String getTextValue(BigData bigData) {
-            return String.format("%s [%d]", bigData.getLeiSiglum(), bigData.getId());
+        protected String getTextValue(Bibliography bibliography) {
+            return String.format("%s [%d]", bibliography.getLeiSiglum(), bibliography.getId());
         }
     }
 
     /**
-     * A converter renderer for BigData objects.
+     * A converter renderer for Bibliography objects.
      */
-    public static class BigDataConverter implements IConverter<BigData> {
+    public static class BibliographyConverter implements IConverter<Bibliography> {
         /**
          * Converts a string to an object.
          *
          * @param value  a string value
          * @param locale a locale
-         * @return A BigData object or null.
+         * @return A bibliography object or null.
          * @throws ConversionException thrown when conversion fails
          */
         @Override
-        public BigData convertToObject(String value, Locale locale) throws ConversionException {
+        public Bibliography convertToObject(String value, Locale locale) throws ConversionException {
             Pattern pattern = Pattern.compile("^[^\\[\\]]+ \\[([0-9]+)]$");
             Matcher matcher = pattern.matcher(value);
 
             if (matcher.matches()) {
                 Integer id = Integer.valueOf(matcher.group(1));
-                return new BigDataService().find(id);
+                return new BibliographyService().find(id);
             }
 
             return null;
@@ -109,13 +112,13 @@ public class BigDataAutoCompleteTextField extends AutoCompleteTextField<BigData>
         /**
          * Converts an object to a string.
          *
-         * @param bigData a BigData object
+         * @param bibliography a bibliography object
          * @param locale  a locale
          * @return A string.
          */
         @Override
-        public String convertToString(BigData bigData, Locale locale) {
-            return String.format("%s [%d]", bigData.getLeiSiglum(), bigData.getId());
+        public String convertToString(Bibliography bibliography, Locale locale) {
+            return String.format("%s [%d]", bibliography.getLeiSiglum(), bibliography.getId());
         }
     }
 }
