@@ -72,7 +72,7 @@ public class Bibliography extends DatedEntity implements Serializable {
      * ID of the row in the source table.
      */
     @Column(name = "row_id", nullable = false, unique = true)
-    private Integer rowId;
+    private String rowId;
 
     /**
      * Siglum string in source.
@@ -258,7 +258,7 @@ public class Bibliography extends DatedEntity implements Serializable {
      *
      * @return A row ID.
      */
-    public Integer getRowId() {
+    public String getRowId() {
         return rowId;
     }
 
@@ -267,7 +267,7 @@ public class Bibliography extends DatedEntity implements Serializable {
      *
      * @param rowId a row ID
      */
-    public void setRowId(Integer rowId) {
+    public void setRowId(String rowId) {
         this.rowId = rowId;
     }
 
