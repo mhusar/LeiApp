@@ -109,7 +109,7 @@ public class Bibliography extends DatedEntity implements Serializable {
     /**
      * A list of allowed language geography objects.
      */
-    @ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
+    @ManyToMany(cascade = { CascadeType.MERGE }, fetch = FetchType.LAZY)
     @JoinTable(name = "bibliography__lang_geo",
             joinColumns = {@JoinColumn(name = "bibliography_id")},
             inverseJoinColumns = {@JoinColumn(name = "lang_geo_id")})
