@@ -1,7 +1,7 @@
 package leiapp.data;
 
 import leiapp.entity.atom.Atom;
-import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.entity.molecule.Molecule;
 
 import javax.persistence.criteria.*;
@@ -116,6 +116,12 @@ final class CriteriaUtil {
             joins.put("card.etymon", cardJoin.join("etymon", JoinType.LEFT));
             joins.put("bibliography", root.join("bibliography", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
+            joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+        } else if (typeClass.equals(CompositeBibliography.class)) {
+            Join<Object, Object> bibliographyJoin = root.join("bibliography", JoinType.INNER);
+
+            joins.put("bibliography", bibliographyJoin);
+            joins.put("bibliography.dating", bibliographyJoin.join("dating", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
         } else if (typeClass.equals(Molecule.class)) {
             Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);

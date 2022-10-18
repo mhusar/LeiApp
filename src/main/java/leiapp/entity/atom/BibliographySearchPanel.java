@@ -1,7 +1,10 @@
 package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
+import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.bibliography.CompositeBibliography;
+import leiapp.entity.dating.Dating;
+import leiapp.entity.geography.LangGeo;
 import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -19,6 +22,7 @@ import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +31,7 @@ import java.util.Map;
  * A panel containing a modal window dialog to search bibliography data entries. This is called from another modal form panel.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliography> {
+public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPanel.BibliographyFilter> {
     /**
      * Another modal form panel.
      */
@@ -45,20 +49,20 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         super("bibliographySearchPanel", DialogType.CANCEL);
 
         this.atomEditPanel = atomEditPanel;
-        TextField<String> siglumInSourceTextField = new TextField<>("bibliography.siglumInSource");
-        TextField<String> siglumInSourceStartTextField = new TextField<>("bibliography.siglumInSourceStart");
-        TextField<String> siglumInSourceEndTextField = new TextField<>("bibliography.siglumInSourceEnd");
-        TextField<String> leiSiglumTextField = new TextField<>("bibliography.leiSiglum");
-        TextField<String> datingTextField = new TextField<>("bibliography.dating");
-        TextField<String> langGeoAreaTextField = new TextField<>("langGeo.area");
-        TextField<String> langGeoPointTextField = new TextField<>("langGeo.point");
+        TextField<String> siglumInSourceTextField = new TextField<>("siglumInSource");
+        TextField<String> siglumInSourceStartTextField = new TextField<>("siglumInSourceStart");
+        TextField<String> siglumInSourceEndTextField = new TextField<>("siglumInSourceEnd");
+        TextField<String> leiSiglumTextField = new TextField<>("leiSiglum");
+        TextField<String> datingTextField = new TextField<>("datingString");
+        TextField<String> langGeoAreaTextField = new TextField<>("langGeoArea");
+        TextField<String> langGeoPointTextField = new TextField<>("langGeoPoint");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         sortParams.add(new SortParam<>("bibliography.siglumInSource", true));
         sortParams.add(new SortParam<>("bibliography.siglumInSourceStart", true));
         sortParams.add(new SortParam<>("bibliography.siglumInSourceEnd", true));
         sortParams.add(new SortParam<>("bibliography.leiSiglum", true));
-        sortParams.add(new SortParam<>("bibliography.dating", true));
+        sortParams.add(new SortParam<>("bibliography.dating.string", true));
         sortParams.add(new SortParam<>("langGeo.area", true));
         sortParams.add(new SortParam<>("langGeo.point", true));
 
@@ -147,6 +151,41 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
     }
 
     /**
+     * A filter class for bibliography object.
+     */
+    @SuppressWarnings("unused")
+    static class BibliographyFilter implements Serializable {
+        String siglumInSource;
+        String siglumInSourceStart;
+        String siglumInSourceEnd;
+        String leiSiglum;
+        String datingString;
+        String langGeoArea;
+        String langGeoPoint;
+
+        static String toCompositeBibliographyProperty(String property) {
+            switch (property) {
+                case "siglumInSource":
+                    return "bibliography.siglumInSource";
+                case "siglumInSourceStart":
+                    return "bibliography.siglumInSourceStart";
+                case "siglumInSourceEnd":
+                    return "bibliography.siglumInSourceEnd";
+                case "leiSiglum":
+                    return "bibliography.leiSiglum";
+                case "datingString":
+                    return "bibliography.dating.string";
+                case "langGeoArea":
+                    return "langGeo.area";
+                case "langGeoPoint":
+                    return "langGeo.point";
+            }
+
+            throw new IllegalArgumentException();
+        }
+    }
+
+    /**
      * A data provider which delivers a maximum size of results.
      */
     private static class CompositeBibliographyDataProvider extends MultiSortableDataProvider<CompositeBibliography> {
@@ -191,15 +230,21 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
          */
         @Override
         protected void populateItem(Item<CompositeBibliography> item) {
+            Bibliography bibliography = item.getModelObject().getBibliography();
+            Dating dating = item.getModelObject().getBibliography().getDating();
+            LangGeo langGeo = item.getModelObject().getLangGeo();
+            String datingString  = (dating != null) ? dating.getString() : null;
+            String areaString = (langGeo != null) ? langGeo.getArea() : null;
+            String pointString = (langGeo != null) ? langGeo.getPoint() : null;
+
             item.add(new SelectButton(item.getModel()));
-            item.add(new Label("siglumInSource", item.getModelObject().getBibliography().getSiglumInSource()));
-            item.add(new Label("siglumInSourceStart", item.getModelObject().getBibliography()
-                    .getSiglumInSourceStart()));
-            item.add(new Label("siglumInSourceEnd", item.getModelObject().getBibliography().getSiglumInSourceEnd()));
-            item.add(new Label("leiSiglum", item.getModelObject().getBibliography().getLeiSiglum()));
-            item.add(new Label("dating", item.getModelObject().getBibliography().getDating()));
-            item.add(new Label("langGeoArea", item.getModelObject().getLangGeo().getArea()));
-            item.add(new Label("langGeoPoint", item.getModelObject().getLangGeo().getPoint()));
+            item.add(new Label("siglumInSource", bibliography.getSiglumInSource()));
+            item.add(new Label("siglumInSourceStart", bibliography.getSiglumInSourceStart()));
+            item.add(new Label("siglumInSourceEnd", bibliography.getSiglumInSourceEnd()));
+            item.add(new Label("leiSiglum", bibliography.getLeiSiglum()));
+            item.add(new Label("dating", datingString));
+            item.add(new Label("langGeoArea", areaString));
+            item.add(new Label("langGeoPoint", pointString));
         }
     }
 
@@ -232,12 +277,13 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
             MultiSortableDataProvider<CompositeBibliography> dataProvider =
                     (MultiSortableDataProvider<CompositeBibliography>) dataView.getDataProvider();
             Map<String, Object> filter = dataProvider.getFilter();
-            String property = getFormComponent().getId();
+            String id = getFormComponent().getId();
+            String property = BibliographyFilter.toCompositeBibliographyProperty(id);
             String input = getFormComponent().getInput();
 
             filter.remove(property);
 
-            if (input != null) {
+            if (input != null && input.length() > 0) {
                 filter.put(property, input);
             }
 
