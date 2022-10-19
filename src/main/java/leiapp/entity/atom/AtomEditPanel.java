@@ -2,7 +2,6 @@ package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyAutoCompleteTextField;
-import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.etymon.EtymonAutoCompleteTextField;
@@ -196,9 +195,11 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         public void onClick(AjaxRequestTarget target) {
             BibliographySearchPanel bibliographySearchPanel = (BibliographySearchPanel) AtomEditPanel.this.getParent()
                     .get("bibliographySearchPanel");
+            BibliographySearchPanel.BibliographyFilter bibliographyFilter = new BibliographySearchPanel
+                    .BibliographyFilter();
 
             AtomEditPanel.this.hide(target);
-            bibliographySearchPanel.show(target, new CompoundPropertyModel<>(new CompositeBibliography()));
+            bibliographySearchPanel.show(target, new CompoundPropertyModel<>(bibliographyFilter));
         }
     }
 
