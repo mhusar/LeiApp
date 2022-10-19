@@ -42,6 +42,12 @@ public class Dating extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * String representation of a dating.
+     */
+    @Column(name = "dating_string", nullable = false)
+    private String datingString;
+
+    /**
      * Modifier of dating.
      */
     @Enumerated(EnumType.STRING)
@@ -67,10 +73,10 @@ public class Dating extends DatedEntity implements Serializable {
     private Integer end3;
 
     /**
-     * The end year of a dating.
+     * Order string of a dating.
      */
-    @Column(name = "end_year", nullable = false)
-    private Integer endYear;
+    @Column(name = "order_string", nullable = false)
+    private String orderString;
 
     /**
      * Modifier of dating.
@@ -96,18 +102,6 @@ public class Dating extends DatedEntity implements Serializable {
      */
     @Column(name = "start_3")
     private Integer start3;
-
-    /**
-     * The start year of a dating.
-     */
-    @Column(name = "start_year", nullable = false)
-    private Integer startYear;
-
-    /**
-     * String representation of a dating.
-     */
-    @Column(name = "string", nullable = false)
-    private String string;
 
     /**
      * Creates a dating.
@@ -172,6 +166,24 @@ public class Dating extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Returns the string representation of a dating.
+     *
+     * @return String representation of a dating.
+     */
+    public String getDatingString() {
+        return datingString;
+    }
+
+    /**
+     * Sets the string representation of a dating.
+     *
+     * @param datingString string representation of a dating
+     */
+    public void setDatingString(String datingString) {
+        this.datingString = datingString;
     }
 
     /**
@@ -247,21 +259,21 @@ public class Dating extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the end year of a dating.
+     * Returns the order string of a dating.
      *
-     * @return A year number.
+     * @return Order string of a dating.
      */
-    public Integer getEndYear() {
-        return endYear;
+    public String getOrderString() {
+        return orderString;
     }
 
     /**
-     * Sets the start year of a dating.
+     * Sets the order string of a dating.
      *
-     * @param endYear a year number
+     * @param orderString order string of a dating
      */
-    public void setEndYear(Integer endYear) {
-        this.endYear = endYear;
+    public void setOrderString(String orderString) {
+        this.orderString = orderString;
     }
 
     /**
@@ -337,42 +349,6 @@ public class Dating extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the start year of a dating.
-     *
-     * @return A year number.
-     */
-    public Integer getStartYear() {
-        return startYear;
-    }
-
-    /**
-     * Sets the start year of a dating.
-     *
-     * @param startYear a year number
-     */
-    public void setStartYear(Integer startYear) {
-        this.startYear = startYear;
-    }
-
-    /**
-     * Returns the string representation of a dating.
-     *
-     * @return String representation of a dating.
-     */
-    public String getString() {
-        return string;
-    }
-
-    /**
-     * Sets the string representation of a dating.
-     *
-     * @param string string representation of a dating
-     */
-    public void setString(String string) {
-        this.string = string;
-    }
-
-    /**
      * Returns a string representation of a dating object.
      *
      * @return A string value for a dating.
@@ -383,17 +359,16 @@ public class Dating extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("datingString='" + datingString + "'")
                 .add("endModifier=" + endModifier)
                 .add("end1=" + end1)
                 .add("end2=" + end2)
                 .add("end3=" + end3)
-                .add("endYear=" + endYear)
+                .add("orderString='" + orderString + "'")
                 .add("startModifier=" + startModifier)
                 .add("start1=" + start1)
                 .add("start2=" + start2)
                 .add("start3=" + start3)
-                .add("startYear=" + startYear)
-                .add("string='" + string + "'")
                 .toString();
     }
 

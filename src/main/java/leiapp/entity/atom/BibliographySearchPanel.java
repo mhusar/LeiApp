@@ -53,7 +53,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         TextField<String> siglumInSourceStartTextField = new TextField<>("siglumInSourceStart");
         TextField<String> siglumInSourceEndTextField = new TextField<>("siglumInSourceEnd");
         TextField<String> leiSiglumTextField = new TextField<>("leiSiglum");
-        TextField<String> datingTextField = new TextField<>("datingString");
+        TextField<String> datingTextField = new TextField<>("dating");
         TextField<String> langGeoAreaTextField = new TextField<>("langGeoArea");
         TextField<String> langGeoPointTextField = new TextField<>("langGeoPoint");
         List<SortParam<String>> sortParams = new ArrayList<>();
@@ -62,7 +62,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         sortParams.add(new SortParam<>("bibliography.siglumInSourceStart", true));
         sortParams.add(new SortParam<>("bibliography.siglumInSourceEnd", true));
         sortParams.add(new SortParam<>("bibliography.leiSiglum", true));
-        sortParams.add(new SortParam<>("bibliography.dating.string", true));
+        sortParams.add(new SortParam<>("bibliography.dating.datingString", true));
         sortParams.add(new SortParam<>("langGeo.area", true));
         sortParams.add(new SortParam<>("langGeo.point", true));
 
@@ -159,7 +159,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         String siglumInSourceStart;
         String siglumInSourceEnd;
         String leiSiglum;
-        String datingString;
+        String dating;
         String langGeoArea;
         String langGeoPoint;
 
@@ -173,8 +173,8 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
                     return "bibliography.siglumInSourceEnd";
                 case "leiSiglum":
                     return "bibliography.leiSiglum";
-                case "datingString":
-                    return "bibliography.dating.string";
+                case "dating":
+                    return "bibliography.dating.datingString";
                 case "langGeoArea":
                     return "langGeo.area";
                 case "langGeoPoint":
@@ -233,7 +233,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
             Bibliography bibliography = item.getModelObject().getBibliography();
             Dating dating = item.getModelObject().getBibliography().getDating();
             LangGeo langGeo = item.getModelObject().getLangGeo();
-            String datingString  = (dating != null) ? dating.getString() : null;
+            String datingString  = (dating != null) ? dating.getDatingString() : null;
             String areaString = (langGeo != null) ? langGeo.getArea() : null;
             String pointString = (langGeo != null) ? langGeo.getPoint() : null;
 
