@@ -1,6 +1,5 @@
 package leiapp.ui.table;
 
-import leiapp.entity.big.BigDataTextCopyColumn;
 import leiapp.ui.table.column.CheckBoxPropertyColumn;
 import leiapp.util.Pair;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
@@ -65,7 +64,7 @@ public class FilterPropertyChoiceBuilder {
         List<IColumn<T, String>> filteredColumns = new ArrayList<>();
 
         for (IColumn<T, String> column : columns) {
-            if (!(column instanceof CheckBoxPropertyColumn) && !(column instanceof BigDataTextCopyColumn)) {
+            if (!(column instanceof CheckBoxPropertyColumn)) {
                 filteredColumns.add(column);
             }
         }
