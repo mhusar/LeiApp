@@ -52,10 +52,10 @@ public class EndYearComputer {
                     || startModifier == CENTURY_START || startModifier == CENTURY_END || startModifier == CENTURY_LAST_DECADES
                     || startModifier == YEAR_AFTER || startModifier == YEAR_BEFORE || startModifier == YEAR_CIRCA
                     || startModifier == YEAR_EXACT) {
-                return computeYear(startModifier, dating.getStartParameter1());
+                return computeYear(startModifier, dating.getStart1());
             } else if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE
                     || startModifier == CENTURY_HALF || startModifier == CENTURY_QUARTER) {
-                return computeYear(startModifier, dating.getStartParameter1(), dating.getStartParameter2());
+                return computeYear(startModifier, dating.getStart1(), dating.getStart2());
             }
         } else {
             if (endModifier == CENTURY_AFTER || endModifier == CENTURY_BEFORE || endModifier == CENTURY_CIRCA
@@ -63,10 +63,10 @@ public class EndYearComputer {
                     || endModifier == CENTURY_START || endModifier == CENTURY_END || endModifier == CENTURY_LAST_DECADES
                     || endModifier == YEAR_AFTER || endModifier == YEAR_BEFORE || endModifier == YEAR_CIRCA
                     || endModifier == YEAR_EXACT) {
-                return computeYear(endModifier, dating.getStartParameter1());
+                return computeYear(endModifier, dating.getStart1());
             } else if (endModifier == CENTURY_DECADE || endModifier == CENTURY_DOUBLE_DECADE
                     || endModifier == CENTURY_HALF || endModifier == CENTURY_QUARTER) {
-                return computeYear(endModifier, dating.getStartParameter1(), dating.getStartParameter2());
+                return computeYear(endModifier, dating.getStart1(), dating.getStart2());
             }
         }
 

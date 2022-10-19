@@ -81,10 +81,10 @@ public class StartYearComputer {
                 || startModifier == CENTURY_START || startModifier == CENTURY_END || startModifier == CENTURY_LAST_DECADES
                 || startModifier == YEAR_AFTER || startModifier == YEAR_BEFORE || startModifier == YEAR_CIRCA
                 || startModifier == YEAR_EXACT) {
-            return computeYear(startModifier, dating.getStartParameter1());
+            return computeYear(startModifier, dating.getStart1());
         } else if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE
                 || startModifier == CENTURY_HALF || startModifier == CENTURY_QUARTER) {
-            return computeYear(startModifier, dating.getStartParameter1(), dating.getStartParameter2());
+            return computeYear(startModifier, dating.getStart1(), dating.getStart2());
         }
 
         throw new IllegalArgumentException();

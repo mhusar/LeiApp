@@ -52,19 +52,19 @@ public class Dating extends DatedEntity implements Serializable {
      * End parameter 1.
      */
     @Column(name = "end_1")
-    private Integer endParameter1;
+    private Integer end1;
 
     /**
      * End parameter 2.
      */
     @Column(name = "end_2")
-    private Integer endParameter2;
+    private Integer end2;
 
     /**
      * End parameter 3.
      */
     @Column(name = "end_3")
-    private Integer endParameter3;
+    private Integer end3;
 
     /**
      * The end year of a dating.
@@ -83,19 +83,19 @@ public class Dating extends DatedEntity implements Serializable {
      * Start parameter 1.
      */
     @Column(name = "start_1", nullable = false)
-    private Integer startParameter1;
+    private Integer start1;
 
     /**
      * Start parameter 2.
      */
     @Column(name = "start_2")
-    private Integer startParameter2;
+    private Integer start2;
 
     /**
      * Start parameter 3.
      */
     @Column(name = "start_3")
-    private Integer startParameter3;
+    private Integer start3;
 
     /**
      * The start year of a dating.
@@ -197,17 +197,17 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A parameter.
      */
-    public Integer getEndParameter1() {
-        return endParameter1;
+    public Integer getEnd1() {
+        return end1;
     }
 
     /**
      * Sets the first end-parameter.
      *
-     * @param endParameter1 a parameter
+     * @param end1 a parameter
      */
-    public void setEndParameter1(Integer endParameter1) {
-        this.endParameter1 = endParameter1;
+    public void setEnd1(Integer end1) {
+        this.end1 = end1;
     }
 
     /**
@@ -215,17 +215,17 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A parameter.
      */
-    public Integer getEndParameter2() {
-        return endParameter2;
+    public Integer getEnd2() {
+        return end2;
     }
 
     /**
      * Sets the second end-parameter.
      *
-     * @param endParameter2 a parameter
+     * @param end2 a parameter
      */
-    public void setEndParameter2(Integer endParameter2) {
-        this.endParameter2 = endParameter2;
+    public void setEnd2(Integer end2) {
+        this.end2 = end2;
     }
 
     /**
@@ -233,17 +233,17 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A parameter.
      */
-    public Integer getEndParameter3() {
-        return endParameter3;
+    public Integer getEnd3() {
+        return end3;
     }
 
     /**
      * Sets the third end-parameter.
      *
-     * @param endParameter3 a parameter
+     * @param end3 a parameter
      */
-    public void setEndParameter3(Integer endParameter3) {
-        this.endParameter3 = endParameter3;
+    public void setEnd3(Integer end3) {
+        this.end3 = end3;
     }
 
     /**
@@ -287,17 +287,17 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A parameter.
      */
-    public Integer getStartParameter1() {
-        return startParameter1;
+    public Integer getStart1() {
+        return start1;
     }
 
     /**
      * Sets the first start-parameter.
      *
-     * @param startParameter1 a parameter
+     * @param start1 a parameter
      */
-    public void setStartParameter1(Integer startParameter1) {
-        this.startParameter1 = startParameter1;
+    public void setStart1(Integer start1) {
+        this.start1 = start1;
     }
 
     /**
@@ -305,17 +305,17 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A parameter.
      */
-    public Integer getStartParameter2() {
-        return startParameter2;
+    public Integer getStart2() {
+        return start2;
     }
 
     /**
      * Sets the second start-parameter.
      *
-     * @param startParameter2 a parameter
+     * @param start2 a parameter
      */
-    public void setStartParameter2(Integer startParameter2) {
-        this.startParameter2 = startParameter2;
+    public void setStart2(Integer start2) {
+        this.start2 = start2;
     }
 
     /**
@@ -323,17 +323,17 @@ public class Dating extends DatedEntity implements Serializable {
      *
      * @return A parameter.
      */
-    public Integer getStartParameter3() {
-        return startParameter3;
+    public Integer getStart3() {
+        return start3;
     }
 
     /**
      * Sets the third start-parameter.
      *
-     * @param startParameter3 a parameter
+     * @param start3 a parameter
      */
-    public void setStartParameter3(Integer startParameter3) {
-        this.startParameter3 = startParameter3;
+    public void setStart3(Integer start3) {
+        this.start3 = start3;
     }
 
     /**
@@ -384,14 +384,14 @@ public class Dating extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("endModifier=" + endModifier)
-                .add("endParameter1=" + endParameter1)
-                .add("endParameter2=" + endParameter2)
-                .add("endParameter3=" + endParameter3)
+                .add("end1=" + end1)
+                .add("end2=" + end2)
+                .add("end3=" + end3)
                 .add("endYear=" + endYear)
                 .add("startModifier=" + startModifier)
-                .add("startParameter1=" + startParameter1)
-                .add("startParameter2=" + startParameter2)
-                .add("startParameter3=" + startParameter3)
+                .add("start1=" + start1)
+                .add("start2=" + start2)
+                .add("start3=" + start3)
                 .add("startYear=" + startYear)
                 .add("string='" + string + "'")
                 .toString();
