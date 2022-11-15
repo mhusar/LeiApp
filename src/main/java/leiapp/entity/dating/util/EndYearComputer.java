@@ -1,7 +1,7 @@
 package leiapp.entity.dating.util;
 
-import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingModifier;
+import leiapp.entity.dating.SingleDating;
 
 import static leiapp.entity.dating.DatingModifier.Modifier.*;
 
@@ -37,39 +37,26 @@ public class EndYearComputer {
     }
 
     /**
-     * Computes the end year of a dating start a Dating object.
+     * Computes the end year of a single dating.
      *
-     * @param dating a dating
+     * @param singleDating a single dating
      * @return A year number.
      */
-    public static Integer fromDating(Dating dating) {
-        DatingModifier.Modifier startModifier = dating.getStartModifier();
-        DatingModifier.Modifier endModifier = dating.getEndModifier();
+    public static Integer fromSingleDating(SingleDating singleDating) {
+        DatingModifier.Modifier modifier = singleDating.getModifier();
+        int year = 0;
 
-        if (endModifier == null) {
-            if (startModifier == CENTURY_AFTER || startModifier == CENTURY_BEFORE || startModifier == CENTURY_CIRCA
-                    || startModifier == CENTURY_EXACT || startModifier == CENTURY_FIRST_DECADES
-                    || startModifier == CENTURY_START || startModifier == CENTURY_END || startModifier == CENTURY_LAST_DECADES
-                    || startModifier == YEAR_AFTER || startModifier == YEAR_BEFORE || startModifier == YEAR_CIRCA
-                    || startModifier == YEAR_EXACT) {
-                return computeYear(startModifier, dating.getStart1());
-            } else if (startModifier == CENTURY_DECADE || startModifier == CENTURY_DOUBLE_DECADE
-                    || startModifier == CENTURY_HALF || startModifier == CENTURY_QUARTER) {
-                return computeYear(startModifier, dating.getStart1(), dating.getStart2());
-            }
-        } else {
-            if (endModifier == CENTURY_AFTER || endModifier == CENTURY_BEFORE || endModifier == CENTURY_CIRCA
-                    || endModifier == CENTURY_EXACT || endModifier == CENTURY_FIRST_DECADES
-                    || endModifier == CENTURY_START || endModifier == CENTURY_END || endModifier == CENTURY_LAST_DECADES
-                    || endModifier == YEAR_AFTER || endModifier == YEAR_BEFORE || endModifier == YEAR_CIRCA
-                    || endModifier == YEAR_EXACT) {
-                return computeYear(endModifier, dating.getStart1());
-            } else if (endModifier == CENTURY_DECADE || endModifier == CENTURY_DOUBLE_DECADE
-                    || endModifier == CENTURY_HALF || endModifier == CENTURY_QUARTER) {
-                return computeYear(endModifier, dating.getStart1(), dating.getStart2());
-            }
+        if (modifier == CENTURY_AFTER || modifier == CENTURY_BEFORE || modifier == CENTURY_CIRCA
+                || modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES
+                || modifier == CENTURY_START || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES
+                || modifier == YEAR_AFTER || modifier == YEAR_BEFORE || modifier == YEAR_CIRCA
+                || modifier == YEAR_EXACT) {
+            year = computeYear(modifier, singleDating.getParam1());
+        } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE
+                || modifier == CENTURY_HALF || modifier == CENTURY_QUARTER) {
+            year = computeYear(modifier, singleDating.getParam1(), singleDating.getParam2());
         }
 
-        throw new IllegalArgumentException();
+        return year;
     }
 }

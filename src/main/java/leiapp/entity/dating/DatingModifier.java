@@ -15,9 +15,24 @@ public class DatingModifier {
     private final static List<String> modifiers = new ArrayList<>();
 
     /**
-     * A map with a number of years for each modifier (start year + length = end year).
+     * A map with a number of years for each modifier (start year + number = end year).
      */
     private final static Map<String, Integer> modifierYears = new HashMap<>();
+
+    /**
+     * A map with a number of years for each modifier (end year = start year - 1; start year = start year - number).
+     */
+    private final static Map<String, Integer> preModifierYears = new HashMap<>();
+
+    /**
+     * Dopo. Modifier used to modify normal modifiers.
+     */
+    public static final String AFTER = "AFTER";
+
+    /**
+     * Ante. Modifier used to modify normal modifiers.
+     */
+    public static final String BEFORE = "BEFORE";
 
     /**
      * Dopo sec. XX.
@@ -65,6 +80,11 @@ public class DatingModifier {
     public static final String CENTURY_HALF = "CENTURY_HALF";
 
     /**
+     * Metà sec. XX.
+     */
+    public static final String CENTURY_MIDDLE = "CENTURY_MIDDLE";
+
+    /**
      * Ultimi decenni sec. XX.
      */
     public static final String CENTURY_LAST_DECADES = "CENTURY_LAST_DECADES";
@@ -109,6 +129,7 @@ public class DatingModifier {
         modifiers.add(CENTURY_END);
         modifiers.add(CENTURY_DECADE);
         modifiers.add(CENTURY_DOUBLE_DECADE);
+        modifiers.add(CENTURY_MIDDLE);
         modifiers.add(CENTURY_QUARTER);
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
@@ -127,6 +148,7 @@ public class DatingModifier {
         modifierYears.put(CENTURY_FIRST_DECADES, 30);
         modifierYears.put(CENTURY_HALF, 50);
         modifierYears.put(CENTURY_LAST_DECADES, 30);
+        modifierYears.put(CENTURY_MIDDLE, 20);
         modifierYears.put(CENTURY_QUARTER, 25);
         modifierYears.put(CENTURY_START, 5);
         modifierYears.put(YEAR_AFTER, 5);
@@ -140,8 +162,15 @@ public class DatingModifier {
      */
     public enum Modifier {
         CENTURY_AFTER, CENTURY_BEFORE, CENTURY_CIRCA, CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT,
-        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_QUARTER, CENTURY_START,
+        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START,
         YEAR_AFTER, YEAR_BEFORE, YEAR_CIRCA, YEAR_EXACT
+    }
+
+    /**
+     * Modifiers applied to normal modifiers.
+     */
+    public enum PreModifier {
+        AFTER, BEFORE
     }
 
     /**
