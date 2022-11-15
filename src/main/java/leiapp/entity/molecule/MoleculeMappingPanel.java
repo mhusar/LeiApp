@@ -83,8 +83,8 @@ public class MoleculeMappingPanel extends Panel {
 
         List<SortParam<String>> atomSortParams = new ArrayList<>();
         atomSortParams.add(new SortParam<>("form", true));
-        atomSortParams.add(new SortParam<>("bigData.langGeoCode", true));
-        atomSortParams.add(new SortParam<>("dating", true));
+        atomSortParams.add(new SortParam<>("langGeo.code", true));
+        atomSortParams.add(new SortParam<>("bibliography.dating.orderString", true));
         AtomDataProviderForMolecules atomDataProvider = new AtomDataProviderForMolecules(Model.of(defaultMolecule),
                 atomSortParams);
         atomDataTable = new AtomDataTable(getColumns(), atomDataProvider);
@@ -125,9 +125,9 @@ public class MoleculeMappingPanel extends Panel {
                 "grammCat.abbreviation"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
                 "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("BigData.langGeoCode"), "bigData.langGeoCode",
-                "bigData.langGeoCode"));
-        columns.add(new PropertyColumn<>(new ResourceModel("BigData.dating"), "bigData.dating", "bigData.dating"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code", "langGeo.code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "bibliography.dating.orderString",
+                "bibliography.dating.datingString"));
         columns.add(new SelectedStatePropertyColumn());
 
         return columns;
