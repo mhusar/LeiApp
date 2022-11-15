@@ -48,29 +48,18 @@ public class Dating extends DatedEntity implements Serializable {
     private String datingString;
 
     /**
-     * Modifier of dating.
+     * First end dating.
      */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "end_modifier")
-    private DatingModifier.Modifier endModifier;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "end_1")
+    private SingleDating end1;
 
     /**
-     * End parameter 1.
+     * Second end dating.
      */
-    @Column(name = "end_1")
-    private Integer end1;
-
-    /**
-     * End parameter 2.
-     */
-    @Column(name = "end_2")
-    private Integer end2;
-
-    /**
-     * End parameter 3.
-     */
-    @Column(name = "end_3")
-    private Integer end3;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "end_2")
+    private SingleDating end2;
 
     /**
      * Order string of a dating.
@@ -79,29 +68,24 @@ public class Dating extends DatedEntity implements Serializable {
     private String orderString;
 
     /**
-     * Modifier of dating.
+     * First start dating.
      */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "start_modifier", nullable = false)
-    private DatingModifier.Modifier startModifier;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "start_1")
+    private SingleDating start1;
 
     /**
-     * Start parameter 1.
+     * Second start dating.
      */
-    @Column(name = "start_1", nullable = false)
-    private Integer start1;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "start_2")
+    private SingleDating start2;
 
     /**
-     * Start parameter 2.
+     * Start year of a dating.
      */
-    @Column(name = "start_2")
-    private Integer start2;
-
-    /**
-     * Start parameter 3.
-     */
-    @Column(name = "start_3")
-    private Integer start3;
+    @Column(name = "start_year", nullable = false)
+    private Integer startYear;
 
     /**
      * Creates a dating.
@@ -187,75 +171,39 @@ public class Dating extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the end-modifier of dating.
+     * Returns the first end dating.
      *
-     * @return A modifier.
+     * @return The first end dating.
      */
-    public DatingModifier.Modifier getEndModifier() {
-        return endModifier;
-    }
-
-    /**
-     * Sets the end-modifier of dating.
-     *
-     * @param endModifier a modifier
-     */
-    public void setEndModifier(DatingModifier.Modifier endModifier) {
-        this.endModifier = endModifier;
-    }
-
-    /**
-     * Returns the first end-parameter.
-     *
-     * @return A parameter.
-     */
-    public Integer getEnd1() {
+    public SingleDating getEnd1() {
         return end1;
     }
 
     /**
-     * Sets the first end-parameter.
+     * Sets the first end dating.
      *
-     * @param end1 a parameter
+     * @param end1 first end dating
      */
-    public void setEnd1(Integer end1) {
+    public void setEnd1(SingleDating end1) {
         this.end1 = end1;
     }
 
     /**
-     * Returns the second end-parameter.
+     * Returns the second end dating.
      *
-     * @return A parameter.
+     * @return The second end dating.
      */
-    public Integer getEnd2() {
+    public SingleDating getEnd2() {
         return end2;
     }
 
     /**
-     * Sets the second end-parameter.
+     * Sets the second end dating.
      *
-     * @param end2 a parameter
+     * @param end2 second end dating
      */
-    public void setEnd2(Integer end2) {
+    public void setEnd2(SingleDating end2) {
         this.end2 = end2;
-    }
-
-    /**
-     * Returns the third end-parameter.
-     *
-     * @return A parameter.
-     */
-    public Integer getEnd3() {
-        return end3;
-    }
-
-    /**
-     * Sets the third end-parameter.
-     *
-     * @param end3 a parameter
-     */
-    public void setEnd3(Integer end3) {
-        this.end3 = end3;
     }
 
     /**
@@ -277,75 +225,57 @@ public class Dating extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the start-modifier of dating.
+     * Returns the first start dating.
      *
-     * @return A modifier.
+     * @return The first start dating.
      */
-    public DatingModifier.Modifier getStartModifier() {
-        return startModifier;
-    }
-
-    /**
-     * Sets the start-modifier of dating.
-     *
-     * @param startModifier a modifier
-     */
-    public void setStartModifier(DatingModifier.Modifier startModifier) {
-        this.startModifier = startModifier;
-    }
-
-    /**
-     * Returns the first start-parameter.
-     *
-     * @return A parameter.
-     */
-    public Integer getStart1() {
+    public SingleDating getStart1() {
         return start1;
     }
 
     /**
-     * Sets the first start-parameter.
+     * Sets the first start dating.
      *
-     * @param start1 a parameter
+     * @param start1 first start dating
      */
-    public void setStart1(Integer start1) {
+    public void setStart1(SingleDating start1) {
         this.start1 = start1;
     }
 
     /**
-     * Returns the second start-parameter.
+     * Returns the second start dating.
      *
-     * @return A parameter.
+     * @return The second start dating.
      */
-    public Integer getStart2() {
+    public SingleDating getStart2() {
         return start2;
     }
 
     /**
-     * Sets the second start-parameter.
+     * Sets the second start dating.
      *
-     * @param start2 a parameter
+     * @param start2 second start dating
      */
-    public void setStart2(Integer start2) {
+    public void setStart2(SingleDating start2) {
         this.start2 = start2;
     }
 
     /**
-     * Returns the third start-parameter.
+     * Returns the start year of a dating.
      *
-     * @return A parameter.
+     * @return The start year.
      */
-    public Integer getStart3() {
-        return start3;
+    public Integer getStartYear() {
+        return startYear;
     }
 
     /**
-     * Sets the third start-parameter.
+     * Sets the start year of a dating.
      *
-     * @param start3 a parameter
+     * @param startYear start year
      */
-    public void setStart3(Integer start3) {
-        this.start3 = start3;
+    public void setStartYear(Integer startYear) {
+        this.startYear = startYear;
     }
 
     /**
@@ -360,15 +290,8 @@ public class Dating extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("datingString='" + datingString + "'")
-                .add("endModifier=" + endModifier)
-                .add("end1=" + end1)
-                .add("end2=" + end2)
-                .add("end3=" + end3)
                 .add("orderString='" + orderString + "'")
-                .add("startModifier=" + startModifier)
-                .add("start1=" + start1)
-                .add("start2=" + start2)
-                .add("start3=" + start3)
+                .add("startYear=" + startYear)
                 .toString();
     }
 
@@ -398,5 +321,4 @@ public class Dating extends DatedEntity implements Serializable {
     public final int hashCode() {
         return uuid.hashCode();
     }
-
 }

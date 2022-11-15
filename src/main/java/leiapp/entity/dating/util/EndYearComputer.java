@@ -47,13 +47,12 @@ public class EndYearComputer {
         int year = 0;
 
         if (modifier == CENTURY_AFTER || modifier == CENTURY_BEFORE || modifier == CENTURY_CIRCA
-                || modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES
-                || modifier == CENTURY_START || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES
-                || modifier == YEAR_AFTER || modifier == YEAR_BEFORE || modifier == YEAR_CIRCA
-                || modifier == YEAR_EXACT) {
+                || modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
+                || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == YEAR_AFTER
+                || modifier == YEAR_BEFORE || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
             year = computeYear(modifier, singleDating.getParam1());
-        } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE
-                || modifier == CENTURY_HALF || modifier == CENTURY_QUARTER) {
+        } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
+                || modifier == CENTURY_QUARTER) {
             year = computeYear(modifier, singleDating.getParam1(), singleDating.getParam2());
         }
 
