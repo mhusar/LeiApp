@@ -32,6 +32,8 @@ public class StartYearComputer {
                 return (number * 100) - 4;
             case CENTURY_LAST_DECADES:
                 return (number * 100) - 29;
+            case CENTURY_MIDDLE:
+                return (number * 100) -59;
             case YEAR_AFTER:
                 return number + 1;
             case YEAR_BEFORE:
@@ -79,8 +81,9 @@ public class StartYearComputer {
 
         if (modifier == CENTURY_AFTER || modifier == CENTURY_BEFORE || modifier == CENTURY_CIRCA
                 || modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
-                || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == YEAR_AFTER
-                || modifier == YEAR_BEFORE || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
+                || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
+                || modifier == YEAR_AFTER || modifier == YEAR_BEFORE || modifier == YEAR_CIRCA
+                || modifier == YEAR_EXACT) {
             year = computeYear(modifier, singleDating.getParam1());
         } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
