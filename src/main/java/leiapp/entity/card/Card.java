@@ -9,12 +9,11 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
+/**
+ * A card with information belonging to an etymon.
+ */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "card")
@@ -42,29 +41,26 @@ public class Card extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Context of word form.
+     * A collection of a IIIF service.
      */
-    @Column(name = "context", length = 1000)
-    private String context;
+    private String collection;
 
     /**
-     * Source of the information on the card.
+     * Image or item number in IIIF manifest.
      */
-    @Column(name = "source")
-    private String source;
+    private Integer number;
 
     /**
-     * Source url of image.
+     * Item path inside a IIIF collection.
      */
-    @Column(name = "url")
-    private URL url;
+    private String path;
 
     /**
-     * Etymon a card is assigned to.
+     * Etymon objects a card belongs to.
      */
-    @ManyToOne
-    @JoinColumn(name = "etymon_id", nullable = false)
-    private Etymon etymon;
+    @ManyToMany(mappedBy = "cards", fetch = FetchType.LAZY)
+    @OrderBy("name")
+    private final List<Etymon> etymons = new ArrayList<>();
 
     /**
      * Creates an instance of a card.
@@ -132,75 +128,66 @@ public class Card extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the context of the word form.
+     * Returns a collection of a IIIF service.
      *
-     * @return A context string.
+     * @return A collection.
      */
-    public String getContext() {
-        return context;
+    public String getCollection() {
+        return collection;
     }
 
     /**
-     * Sets the context of the word form.
+     * Sets a collection of a IIIF service.
      *
-     * @param context a context string
+     * @param collection a collection.
      */
-    public void setContext(String context) {
-        this.context = context;
+    public void setCollection(String collection) {
+        this.collection = collection;
     }
 
     /**
-     * Returns source of the information on the card.
+     * Returns the image or item number in IIIF manifest.
      *
-     * @return A source string.
+     * @return Number of image.
      */
-    public String getSource() {
-        return source;
+    public Integer getNumber() {
+        return number;
     }
 
     /**
-     * Sets source of the information on the card.
+     * Sets the image or item number in IIIF manifest.
      *
-     * @param source a source string
+     * @param number number of image.
      */
-    public void setSource(String source) {
-        this.source = source;
+    public void setNumber(Integer number) {
+        this.number = number;
     }
 
     /**
-     * Returns the source url of the card.
+     * Returns the item path inside a IIIF collection.
      *
-     * @return An url string.
+     * @return An item path.
      */
-    public String getUrl() {
-        return url.toString();
+    public String getPath() {
+        return path;
     }
 
     /**
-     * Sets the source url of the card.
+     * Sets the item path inside a IIIF collection.
      *
-     * @param url an url string
+     * @param path item path
      */
-    public void setUrl(String url) throws MalformedURLException {
-        this.url = new URL(url);
+    public void setPath(String path) {
+        this.path = path;
     }
 
     /**
-     * Returns the etymon of a card.
+     * Returns the etymons a card belongs to.
      *
-     * @return An etymon object.
+     * @return A list of etymon objects.
      */
-    public Etymon getEtymon() {
-        return etymon;
-    }
-
-    /**
-     * Sets the etymon of a card.
-     *
-     * @param etymon an etymon object
-     */
-    public void setEtymon(Etymon etymon) {
-        this.etymon = etymon;
+    public List<Etymon> getEtymons() {
+        return etymons;
     }
 
     /**
@@ -241,10 +228,9 @@ public class Card extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("context='" + context + "'")
-                .add("url='" + url + "'")
-                .add("source='" + source + "'")
-                .add("etymon='" + etymon + "'")
+                .add("collection='" + collection + "'")
+                .add("number=" + number)
+                .add("path='" + path + "'")
                 .toString();
     }
 }
