@@ -80,8 +80,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(feedbackPanel);
         getForm().add(cardUrlTextField);
         getForm().add(cardSourceTextField);
-        getForm().add(cardEtymonTextField.setRequired(true)
-                .setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
+        getForm().add(cardEtymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
         getForm().add(cardContextTextarea);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(orderForm1TextField);
