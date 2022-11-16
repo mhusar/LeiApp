@@ -3,6 +3,7 @@ package leiapp.entity.etymon;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
+import leiapp.entity.card.Card;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.sector.Sector;
 import org.hibernate.annotations.NaturalId;
@@ -11,9 +12,7 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents an etymon.
@@ -76,6 +75,16 @@ public class Etymon extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "sector_id", nullable = false)
     private Sector sector;
+
+    /**
+     * A list of cards belonging to an etymon.
+     */
+    @ManyToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
+    @JoinTable(name = "etymon__card",
+            joinColumns = {@JoinColumn(name = "etymon_id")},
+            inverseJoinColumns = {@JoinColumn(name = "card_id")})
+    @OrderBy("collection, path, number")
+    List<Card> cards = new ArrayList<>();
 
     /**
      * Creates an etymon.
