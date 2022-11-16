@@ -105,6 +105,11 @@ public class DatingModifier {
     public static final String YEAR_AFTER = "YEAR_AFTER";
 
     /**
+     * 1991 e segg.
+     */
+    public static final String YEAR_AND_FOLLOWING = "YEAR_AND_FOLLOWING";
+
+    /**
      * Ante 1984.
      */
     public static final String YEAR_BEFORE = "YEAR_BEFORE";
@@ -121,6 +126,7 @@ public class DatingModifier {
 
     static {
         modifiers.add(YEAR_EXACT);
+        modifiers.add(YEAR_AND_FOLLOWING);
         modifiers.add(YEAR_BEFORE);
         modifiers.add(YEAR_CIRCA);
         modifiers.add(YEAR_AFTER);
@@ -152,6 +158,7 @@ public class DatingModifier {
         modifierYears.put(CENTURY_QUARTER, 25);
         modifierYears.put(CENTURY_START, 5);
         modifierYears.put(YEAR_AFTER, 5);
+        modifierYears.put(YEAR_AND_FOLLOWING, 5);
         modifierYears.put(YEAR_BEFORE, 5);
         modifierYears.put(YEAR_CIRCA, 10);
         modifierYears.put(YEAR_EXACT, 1);
@@ -163,7 +170,7 @@ public class DatingModifier {
     public enum Modifier {
         CENTURY_AFTER, CENTURY_BEFORE, CENTURY_CIRCA, CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT,
         CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START,
-        YEAR_AFTER, YEAR_BEFORE, YEAR_CIRCA, YEAR_EXACT
+        YEAR_AFTER, YEAR_AND_FOLLOWING, YEAR_BEFORE, YEAR_CIRCA, YEAR_EXACT
     }
 
     /**
