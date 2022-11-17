@@ -35,21 +35,6 @@ public class DatingModifier {
     public static final String BEFORE = "BEFORE";
 
     /**
-     * Dopo sec. XX.
-     */
-    public static final String CENTURY_AFTER = "CENTURY_AFTER";
-
-    /**
-     * Ante sec. XX.
-     */
-    public static final String CENTURY_BEFORE = "CENTURY_BEFORE";
-
-    /**
-     * Sec. XX ca.
-     */
-    public static final String CENTURY_CIRCA = "CENTURY_CIRCA";
-
-    /**
      * Primo decennio sec. XX.
      */
     public static final String CENTURY_DECADE = "CENTURY_DECADE";
@@ -100,19 +85,9 @@ public class DatingModifier {
     public static final String CENTURY_START = "CENTURY_START";
 
     /**
-     * Dopo 1984.
-     */
-    public static final String YEAR_AFTER = "YEAR_AFTER";
-
-    /**
      * 1991 e segg.
      */
     public static final String YEAR_AND_FOLLOWING = "YEAR_AND_FOLLOWING";
-
-    /**
-     * Ante 1984.
-     */
-    public static final String YEAR_BEFORE = "YEAR_BEFORE";
 
     /**
      * 1984 ca.
@@ -127,9 +102,7 @@ public class DatingModifier {
     static {
         modifiers.add(YEAR_EXACT);
         modifiers.add(YEAR_AND_FOLLOWING);
-        modifiers.add(YEAR_BEFORE);
         modifiers.add(YEAR_CIRCA);
-        modifiers.add(YEAR_AFTER);
         modifiers.add(CENTURY_EXACT);
         modifiers.add(CENTURY_START);
         modifiers.add(CENTURY_END);
@@ -140,13 +113,7 @@ public class DatingModifier {
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
         modifiers.add(CENTURY_HALF);
-        modifiers.add(CENTURY_BEFORE);
-        modifiers.add(CENTURY_CIRCA);
-        modifiers.add(CENTURY_AFTER);
 
-        modifierYears.put(CENTURY_AFTER, 50);
-        modifierYears.put(CENTURY_BEFORE, 50);
-        modifierYears.put(CENTURY_CIRCA, 150);
         modifierYears.put(CENTURY_DECADE, 10);
         modifierYears.put(CENTURY_DOUBLE_DECADE, 20);
         modifierYears.put(CENTURY_END, 5);
@@ -157,9 +124,7 @@ public class DatingModifier {
         modifierYears.put(CENTURY_MIDDLE, 20);
         modifierYears.put(CENTURY_QUARTER, 25);
         modifierYears.put(CENTURY_START, 5);
-        modifierYears.put(YEAR_AFTER, 5);
         modifierYears.put(YEAR_AND_FOLLOWING, 5);
-        modifierYears.put(YEAR_BEFORE, 5);
         modifierYears.put(YEAR_CIRCA, 10);
         modifierYears.put(YEAR_EXACT, 1);
     }
@@ -168,9 +133,8 @@ public class DatingModifier {
      * Available modifiers for datings.
      */
     public enum Modifier {
-        CENTURY_AFTER, CENTURY_BEFORE, CENTURY_CIRCA, CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT,
-        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START,
-        YEAR_AFTER, YEAR_AND_FOLLOWING, YEAR_BEFORE, YEAR_CIRCA, YEAR_EXACT
+        CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT, CENTURY_FIRST_DECADES, CENTURY_HALF,
+        CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START, YEAR_AND_FOLLOWING, YEAR_CIRCA, YEAR_EXACT
     }
 
     /**

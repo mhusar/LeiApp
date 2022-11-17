@@ -20,9 +20,6 @@ public class DatingStringBuilder {
     private static final Map<DatingModifier.Modifier, String> modifierStringMap = new HashMap<>();
 
     static {
-        modifierStringMap.put(CENTURY_AFTER, "dopo sec. %s");
-        modifierStringMap.put(CENTURY_BEFORE, "ante sec. %s");
-        modifierStringMap.put(CENTURY_CIRCA, "sec. %s ca.");
         modifierStringMap.put(CENTURY_DECADE, "%s decennio sec. %s");
         modifierStringMap.put(CENTURY_DOUBLE_DECADE, "%s ventennio sec. %s");
         modifierStringMap.put(CENTURY_END, "fine sec. %s");
@@ -33,9 +30,7 @@ public class DatingStringBuilder {
         modifierStringMap.put(CENTURY_LAST_DECADES, "ultimi decenni sec. %s");
         modifierStringMap.put(CENTURY_QUARTER, "%s quarto sec. %s");
         modifierStringMap.put(CENTURY_START, "inizio sec. %s");
-        modifierStringMap.put(YEAR_AFTER, "dopo %d");
         modifierStringMap.put(YEAR_AND_FOLLOWING, "%d e segg.");
-        modifierStringMap.put(YEAR_BEFORE, "ante %d");
         modifierStringMap.put(YEAR_CIRCA, "%d ca.");
         modifierStringMap.put(YEAR_EXACT, "%d");
     }
@@ -251,11 +246,9 @@ public class DatingStringBuilder {
         DatingModifier.Modifier modifier = singleDating.getModifier();
         String datingString = null;
 
-        if (modifier == CENTURY_AFTER || modifier == CENTURY_BEFORE || modifier == CENTURY_CIRCA
-                || modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
+        if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
                 || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
-                || modifier == YEAR_AFTER || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_BEFORE
-                || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
+                || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
             datingString = createString(preModifier, modifier, singleDating.getParam1());
         } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
