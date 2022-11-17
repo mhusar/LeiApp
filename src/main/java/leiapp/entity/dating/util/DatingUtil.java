@@ -24,21 +24,26 @@ public class DatingUtil {
     public static void applyOrderString(Dating dating) {
         StringBuilder orderStringBuilder = new StringBuilder();
         DatingModifier.Modifier startModifier = dating.getStart1().getModifier(), endModifier;
+        DatingModifier.PreModifier startPreModifier = dating.getStart1().getPreModifier(), endPreModifier;
         int startYear = StartYearComputer.fromSingleDating(dating.getStart1()), endYear;
 
         if (dating.getEnd2() != null) {
             endModifier = dating.getEnd2().getModifier();
+            endPreModifier = dating.getEnd2().getPreModifier();
             endYear = EndYearComputer.fromSingleDating(dating.getEnd2());
         } else {
             if (dating.getEnd1() != null) {
                 endModifier = dating.getEnd1().getModifier();
+                endPreModifier = dating.getEnd1().getPreModifier();
                 endYear = EndYearComputer.fromSingleDating(dating.getEnd1());
             } else {
                 if (dating.getStart2() != null) {
                     endModifier = dating.getStart2().getModifier();
+                    endPreModifier = dating.getStart2().getPreModifier();
                     endYear = EndYearComputer.fromSingleDating(dating.getStart2());
                 } else {
                     endModifier = dating.getStart1().getModifier();
+                    endPreModifier = dating.getStart1().getPreModifier();
                     endYear = EndYearComputer.fromSingleDating(dating.getStart1());
                 }
             }
@@ -46,6 +51,8 @@ public class DatingUtil {
 
         orderStringBuilder.append(String.format("%04d", startYear));
         orderStringBuilder.append(String.format("%04d", endYear));
+        orderStringBuilder.append(String.format("%01d", DatingModifier.getPreModifierIndex(startPreModifier)));
+        orderStringBuilder.append(String.format("%01d", DatingModifier.getPreModifierIndex(endPreModifier)));
         orderStringBuilder.append(String.format("%02d", DatingModifier.getModifierIndex(startModifier)));
         orderStringBuilder.append(String.format("%02d", DatingModifier.getModifierIndex(endModifier)));
 

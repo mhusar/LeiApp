@@ -140,6 +140,23 @@ public class DatingModifier {
     }
 
     /**
+     * Returns the order index of a pre-modifier.
+     *
+     * @param preModifier a pre-modifier
+     * @return An integer.
+     */
+    public static int getPreModifierIndex(PreModifier preModifier) {
+        switch (preModifier) {
+            case AFTER:
+                return 2;
+            case BEFORE:
+                return 0;
+            default:
+                return 1;
+        }
+    }
+
+    /**
      * Returns the number of years a dating with a modifier has.
      *
      * @param modifier a modifier
