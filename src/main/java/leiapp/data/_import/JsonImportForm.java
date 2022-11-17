@@ -9,6 +9,9 @@ import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.author.AuthorService;
 import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.bibliography.BibliographyService;
+import leiapp.entity.dating.Dating;
+import leiapp.entity.dating.DatingService;
+import leiapp.entity.dating.util.DatingUtil;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
@@ -51,8 +54,8 @@ public class JsonImportForm extends Form<Void> {
     /**
      * Array of allowed entities.
      */
-    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Diaphasia.class,
-            GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class};
+    private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
+            Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class};
 
     /**
      * A dropdown choice for entity types.
@@ -121,6 +124,20 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Persists a list of datings.
+     *
+     * @param datings list of datings
+     */
+    private void persistDatings(List<Dating> datings) throws RuntimeException {
+        for (Dating dating : datings) {
+            DatingUtil.applyDatingString(dating);
+            DatingUtil.applyOrderString(dating);
+        }
+
+        new DatingService().batchPersist(datings);
+    }
+
+    /**
      * Persists a list of language geography entities.
      *
      * @param langGeoEntities list of language geography entities
@@ -162,6 +179,8 @@ public class JsonImportForm extends Form<Void> {
             persistAuthors((List<Author>) values);
         } else if (entityType.equals(Bibliography.class)) {
             new BibliographyService().batchPersist((List<Bibliography>) values);
+        } else if (entityType.equals(Dating.class)) {
+            persistDatings((List<Dating>) values);
         } else if (entityType.equals(Diaphasia.class)) {
             new DiaphasiaService().batchPersist((List<Diaphasia>) values);
         } else if (entityType.equals(GrammCat.class)) {
