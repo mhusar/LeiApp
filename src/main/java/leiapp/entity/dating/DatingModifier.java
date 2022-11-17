@@ -70,6 +70,11 @@ public class DatingModifier {
     public static final String CENTURY_START = "CENTURY_START";
 
     /**
+     * S.d.
+     */
+    public static final String NO_DATING = "NO_DATING";
+
+    /**
      * 1991 e segg.
      */
     public static final String YEAR_AND_FOLLOWING = "YEAR_AND_FOLLOWING";
@@ -98,6 +103,7 @@ public class DatingModifier {
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
         modifiers.add(CENTURY_HALF);
+        modifiers.add(NO_DATING);
 
         modifierYears.put(CENTURY_DECADE, 10);
         modifierYears.put(CENTURY_DOUBLE_DECADE, 20);
@@ -112,6 +118,7 @@ public class DatingModifier {
         modifierYears.put(YEAR_AND_FOLLOWING, 5);
         modifierYears.put(YEAR_CIRCA, 10);
         modifierYears.put(YEAR_EXACT, 1);
+        modifierYears.put(NO_DATING, -1);
     }
 
     /**
@@ -119,7 +126,8 @@ public class DatingModifier {
      */
     public enum Modifier {
         CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT, CENTURY_FIRST_DECADES, CENTURY_HALF,
-        CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START, YEAR_AND_FOLLOWING, YEAR_CIRCA, YEAR_EXACT
+        CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START, NO_DATING, YEAR_AND_FOLLOWING, YEAR_CIRCA,
+        YEAR_EXACT
     }
 
     /**
@@ -146,6 +154,8 @@ public class DatingModifier {
      * @return An integer.
      */
     public static int getPreModifierIndex(PreModifier preModifier) {
+        if (preModifier == null) return 1;
+
         switch (preModifier) {
             case AFTER:
                 return 2;
