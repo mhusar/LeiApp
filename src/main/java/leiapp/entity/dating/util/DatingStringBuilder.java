@@ -1,7 +1,7 @@
 package leiapp.entity.dating.util;
 
-import leiapp.entity.dating.DatingModifier;
 import leiapp.entity.dating.Dating;
+import leiapp.entity.dating.DatingModifier;
 import leiapp.entity.dating.SingleDating;
 import leiapp.util.RomanNumber;
 
@@ -125,8 +125,7 @@ public class DatingStringBuilder {
      * @param number   a number for a year or century
      * @return A dating string.
      */
-    private static String createString(DatingModifier.PreModifier preModifier, DatingModifier.Modifier modifier,
-                                       Integer number)
+    private static String createString(DatingModifier.Modifier modifier, Integer number)
             throws IllegalArgumentException {
         String datingString = null;
 
@@ -145,16 +144,7 @@ public class DatingStringBuilder {
             datingString = createYearString(modifier, number);
         }
 
-        if (preModifier == null) return datingString;
-
-        switch (preModifier) {
-            case AFTER:
-                return "dopo " + datingString;
-            case BEFORE:
-                return "ante " + datingString;
-            default:
-                return datingString;
-        }
+        return datingString;
     }
 
     /**
@@ -165,8 +155,7 @@ public class DatingStringBuilder {
      * @param number        a number for a century
      * @return A dating string.
      */
-    private static String createString(DatingModifier.PreModifier preModifier, DatingModifier.Modifier modifier,
-                                       Integer ordinalNumber, Integer number) {
+    private static String createString(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         String datingString = null;
 
         if (DatingValidator.isNumberInvalid(modifier, number)) {
@@ -193,9 +182,122 @@ public class DatingStringBuilder {
                 break;
         }
 
+        return datingString;
+    }
+
+    /**
+     * Creates a dating string.
+     *
+     * @param singleDating a single dating
+     * @return A dating string.
+     */
+    private static String createString(SingleDating singleDating) {
+        DatingModifier.Modifier modifier = singleDating.getModifier();
+
+        if (modifier == NO_DATING) {
+            return "s.d.";
+        } else if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
+                || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
+                || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
+            return createString(modifier, singleDating.getParam1());
+        } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
+                || modifier == CENTURY_QUARTER) {
+            return createString(modifier, singleDating.getParam1(), singleDating.getParam2());
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    /**
+     * Creates a dating string from a single dating.
+     *
+     * @param singleDating a single dating
+     * @return A dating string.
+     */
+    public static String fromSingleDating(SingleDating singleDating) {
+        DatingModifier.PreModifier preModifier = singleDating.getPreModifier();
+        String datingString = createString(singleDating);
+
         if (preModifier == null) return datingString;
 
         switch (preModifier) {
+            case AFTER:
+                return "dopo " + datingString;
+            case BEFORE:
+                return "ante " + datingString;
+            default:
+                return datingString;
+        }
+    }
+
+    /**
+     * Creates a dating string from two single datings. Pre-modifiers and modifiers have to be identical.
+     *
+     * @param singleDating1 a single dating
+     * @param singleDating2 another single dating
+     * @return A dating string.
+     */
+    public static String fromSingleDatings1(SingleDating singleDating1, SingleDating singleDating2) {
+        DatingModifier.Modifier modifier1 = singleDating1.getModifier();
+        DatingModifier.Modifier modifier2 = singleDating1.getModifier();
+        DatingModifier.PreModifier preModifier1 = singleDating1.getPreModifier();
+        DatingModifier.PreModifier preModifier2 = singleDating1.getPreModifier();
+        String datingString;
+
+        if (preModifier1 != preModifier2 || modifier1 != modifier2) {
+            throw new IllegalArgumentException();
+        }
+
+        if (modifier1 == CENTURY_EXACT) {
+            String centuryString1 = RomanNumber.toRoman(singleDating1.getParam1());
+            String centuryString2 = RomanNumber.toRoman(singleDating2.getParam1());
+            datingString = "secc. " + centuryString1 + "/" + centuryString2;
+        } else if (modifier1 == CENTURY_DECADE || modifier1 == CENTURY_DOUBLE_DECADE || modifier1 == CENTURY_HALF
+                || modifier1 == CENTURY_QUARTER) {
+            String datingString1 = createString(modifier1, singleDating1.getParam1(), singleDating1.getParam2());
+            String datingString2 = createString(modifier2, singleDating2.getParam1(), singleDating2.getParam2());
+            String ordinalString1 = datingString1.split(" ")[0];
+            String ordinalString2 = datingString2.split(" ")[0];
+            datingString = ordinalString1 + "/" + ordinalString2 + " "
+                    + datingString1.split(" ", 2)[1];
+        } else {
+            throw new IllegalArgumentException();
+        }
+
+        if (preModifier1 == null) return datingString;
+
+        switch (preModifier1) {
+            case AFTER:
+                return "dopo " + datingString;
+            case BEFORE:
+                return "ante " + datingString;
+            default:
+                return datingString;
+        }
+    }
+
+    /**
+     * Creates a dating string from two single datings. Pre-modifiers have to be identical.
+     *
+     * @param singleDating1 a single dating
+     * @param singleDating2 another single dating
+     * @return A dating string.
+     */
+    public static String fromSingleDatings2(SingleDating singleDating1, SingleDating singleDating2) {
+        DatingModifier.PreModifier preModifier1 = singleDating1.getPreModifier();
+        DatingModifier.PreModifier preModifier2 = singleDating1.getPreModifier();
+        String datingString;
+
+        if (preModifier1 != preModifier2) {
+            throw new IllegalArgumentException();
+        }
+
+        datingString = createString(singleDating1) + "/";
+        datingString = datingString + createString(singleDating2);
+
+        if (preModifier1 == null) return datingString;
+
+        switch (preModifier1) {
             case AFTER:
                 return "dopo " + datingString;
             case BEFORE:
@@ -212,47 +314,60 @@ public class DatingStringBuilder {
      * @return A dating string.
      */
     public static String fromDating(Dating dating) {
-        String datingString;
-
         if (dating.getStart1() == null) {
             throw new IllegalArgumentException();
         }
 
-        datingString = fromSingleDating(dating.getStart1());
+        String datingString, start1String = fromSingleDating(dating.getStart1()), end1String;
 
         if (dating.getStart2() != null) {
-            datingString = datingString + '/' + fromSingleDating(dating.getStart2());
+            DatingModifier.Modifier modifier1 = dating.getStart1().getModifier();
+            DatingModifier.Modifier modifier2 = dating.getStart2().getModifier();
+            DatingModifier.PreModifier preModifier1 = dating.getStart1().getPreModifier();
+            DatingModifier.PreModifier preModifier2 = dating.getStart2().getPreModifier();
+
+            if ((preModifier1 == preModifier2 && modifier1 == modifier2)
+                    && (modifier1 == CENTURY_DECADE || modifier1 == CENTURY_DOUBLE_DECADE || modifier1 == CENTURY_HALF
+                        || modifier1 == CENTURY_QUARTER)) {
+                datingString = fromSingleDatings1(dating.getStart1(), dating.getStart2());
+            } else {
+                String start2String = fromSingleDating(dating.getStart2());
+
+                if (preModifier1 == preModifier2) {
+                    datingString = fromSingleDatings2(dating.getStart1(), dating.getStart2());
+                } else {
+                    datingString = start1String + "/" + start2String;
+                }
+            }
+        } else {
+            datingString = start1String;
         }
 
         if (dating.getEnd1() != null) {
+            end1String = fromSingleDating(dating.getEnd1());
+
             if (dating.getEnd2() != null) {
-                datingString = '-' + fromSingleDating(dating.getEnd1()) + '/' + fromSingleDating(dating.getEnd2());
+                DatingModifier.Modifier modifier1 = dating.getEnd1().getModifier();
+                DatingModifier.Modifier modifier2 = dating.getEnd2().getModifier();
+                DatingModifier.PreModifier preModifier1 = dating.getEnd1().getPreModifier();
+                DatingModifier.PreModifier preModifier2 = dating.getEnd2().getPreModifier();
+
+                if ((preModifier1 == preModifier2 && modifier1 == modifier2)
+                        && (modifier1 == CENTURY_DECADE || modifier1 == CENTURY_DOUBLE_DECADE
+                            || modifier1 == CENTURY_HALF || modifier1 == CENTURY_QUARTER)) {
+                    datingString = datingString + "-" + fromSingleDatings1(dating.getEnd1(), dating.getEnd2());
+                } else {
+                    String end2String = fromSingleDating(dating.getEnd2());
+
+                    if (preModifier1 == preModifier2) {
+                        datingString = datingString + "-" + fromSingleDatings2(dating.getEnd1(), dating.getEnd2());
+                    } else {
+                        datingString = datingString + "-" + end1String + "/" + end2String;
+                    }
+                }
             } else {
-                datingString = '-' + fromSingleDating(dating.getEnd1());
+                datingString = datingString + "-" + end1String;
             }
-        }
-
-        return datingString;
-    }
-
-    /**
-     * Creates a dating string from a single dating.
-     *
-     * @param singleDating a single dating
-     * @return A dating string.
-     */
-    public static String fromSingleDating(SingleDating singleDating) {
-        DatingModifier.PreModifier preModifier = singleDating.getPreModifier();
-        DatingModifier.Modifier modifier = singleDating.getModifier();
-        String datingString = null;
-
-        if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
-                || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
-                || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
-            datingString = createString(preModifier, modifier, singleDating.getParam1());
-        } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
-                || modifier == CENTURY_QUARTER) {
-            datingString = createString(preModifier, modifier, singleDating.getParam1(), singleDating.getParam2());
         }
 
         return datingString;
