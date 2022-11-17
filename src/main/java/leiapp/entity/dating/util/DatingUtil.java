@@ -50,8 +50,8 @@ public class DatingUtil {
         }
 
         orderStringBuilder.append(String.format("%04d", startYear));
-        orderStringBuilder.append(String.format("%04d", endYear));
         orderStringBuilder.append(String.format("%01d", DatingModifier.getPreModifierIndex(startPreModifier)));
+        orderStringBuilder.append(String.format("%04d", endYear));
         orderStringBuilder.append(String.format("%01d", DatingModifier.getPreModifierIndex(endPreModifier)));
         orderStringBuilder.append(String.format("%02d", DatingModifier.getModifierIndex(startModifier)));
         orderStringBuilder.append(String.format("%02d", DatingModifier.getModifierIndex(endModifier)));
