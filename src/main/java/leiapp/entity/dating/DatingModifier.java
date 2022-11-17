@@ -20,21 +20,6 @@ public class DatingModifier {
     private final static Map<String, Integer> modifierYears = new HashMap<>();
 
     /**
-     * A map with a number of years for each modifier (end year = start year - 1; start year = start year - number).
-     */
-    private final static Map<String, Integer> preModifierYears = new HashMap<>();
-
-    /**
-     * Dopo. Modifier used to modify normal modifiers.
-     */
-    public static final String AFTER = "AFTER";
-
-    /**
-     * Ante. Modifier used to modify normal modifiers.
-     */
-    public static final String BEFORE = "BEFORE";
-
-    /**
      * Primo decennio sec. XX.
      */
     public static final String CENTURY_DECADE = "CENTURY_DECADE";
