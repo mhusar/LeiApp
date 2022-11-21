@@ -20,9 +20,19 @@ public class DatingModifier {
     private final static Map<String, Integer> modifierYears = new HashMap<>();
 
     /**
+     * [secondo fonte].
+     */
+    public static final String ACCORDING_TO_SOURCE = "ACCORDING_TO_SOURCE";
+
+    /**
      * Primo decennio sec. XX.
      */
     public static final String CENTURY_DECADE = "CENTURY_DECADE";
+
+    /**
+     * Secc. XIII e XV.
+     */
+    public static final String CENTURY_DOUBLE = "CENTURY_DOUBLE";
 
     /**
      * Primo ventennio sec. XX.
@@ -94,6 +104,7 @@ public class DatingModifier {
         modifiers.add(YEAR_AND_FOLLOWING);
         modifiers.add(YEAR_CIRCA);
         modifiers.add(CENTURY_EXACT);
+        modifiers.add(CENTURY_DOUBLE);
         modifiers.add(CENTURY_START);
         modifiers.add(CENTURY_END);
         modifiers.add(CENTURY_DECADE);
@@ -103,9 +114,11 @@ public class DatingModifier {
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
         modifiers.add(CENTURY_HALF);
+        modifiers.add(ACCORDING_TO_SOURCE);
         modifiers.add(NO_DATING);
 
         modifierYears.put(CENTURY_DECADE, 10);
+        modifierYears.put(CENTURY_DOUBLE, -1);
         modifierYears.put(CENTURY_DOUBLE_DECADE, 20);
         modifierYears.put(CENTURY_END, 5);
         modifierYears.put(CENTURY_EXACT, 100);
@@ -118,6 +131,7 @@ public class DatingModifier {
         modifierYears.put(YEAR_AND_FOLLOWING, 5);
         modifierYears.put(YEAR_CIRCA, 10);
         modifierYears.put(YEAR_EXACT, 1);
+        modifierYears.put(ACCORDING_TO_SOURCE, -1);
         modifierYears.put(NO_DATING, -1);
     }
 
@@ -125,16 +139,16 @@ public class DatingModifier {
      * Available modifiers for datings.
      */
     public enum Modifier {
-        CENTURY_DECADE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT, CENTURY_FIRST_DECADES, CENTURY_HALF,
-        CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START, NO_DATING, YEAR_AND_FOLLOWING, YEAR_CIRCA,
-        YEAR_EXACT
+        ACCORDING_TO_SOURCE, CENTURY_DECADE, CENTURY_DOUBLE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT,
+        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START,
+        NO_DATING, YEAR_AND_FOLLOWING, YEAR_CIRCA, YEAR_EXACT
     }
 
     /**
      * Modifiers applied to normal modifiers.
      */
     public enum PreModifier {
-        AFTER, BEFORE
+        AFTER, BEFORE, SINCE
     }
 
     /**

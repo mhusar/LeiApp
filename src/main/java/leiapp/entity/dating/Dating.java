@@ -62,6 +62,12 @@ public class Dating extends DatedEntity implements Serializable {
     private SingleDating end2;
 
     /**
+     * Indicates if a dating is uncertain.
+     */
+    @Column(name = "is_uncertain", nullable = false)
+    private Boolean isUncertain;
+
+    /**
      * Order string of a dating.
      */
     @Column(name = "order_string", nullable = false)
@@ -204,6 +210,24 @@ public class Dating extends DatedEntity implements Serializable {
      */
     public void setEnd2(SingleDating end2) {
         this.end2 = end2;
+    }
+
+    /**
+     * Determines if a dating is uncertain.
+     *
+     * @return True or false.
+     */
+    public Boolean getIsUncertain() {
+        return isUncertain;
+    }
+
+    /**
+     * Sets if a dating is uncertain.
+     *
+     * @param isUncertain true or false
+     */
+    public void setIsUncertain(Boolean isUncertain) {
+        this.isUncertain = isUncertain;
     }
 
     /**

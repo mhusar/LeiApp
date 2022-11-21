@@ -22,6 +22,7 @@ public class DatingStringBuilder {
 
     static {
         modifierStringMap.put(CENTURY_DECADE, "%s decennio sec. %s");
+        modifierStringMap.put(CENTURY_DOUBLE, "secc. %s e %s");
         modifierStringMap.put(CENTURY_DOUBLE_DECADE, "%s ventennio sec. %s");
         modifierStringMap.put(CENTURY_END, "fine sec. %s");
         modifierStringMap.put(CENTURY_EXACT, "sec. %s");
@@ -91,6 +92,20 @@ public class DatingStringBuilder {
         String ordinalString = ordinalString1 + "/" + ordinalString2;
 
         return String.format(modifierStringMap.get(CENTURY_DECADE), ordinalString, RomanNumber.toRoman(century));
+    }
+
+    /**
+     * Creates a dating string for two centuries.
+     *
+     * @param century1       a number for a century
+     * @param century2       a number for another century
+     * @return A dating string.
+     */
+    private static String createDoubleCenturyString(Integer century1, Integer century2)
+            throws IllegalArgumentException {
+
+        return String.format(modifierStringMap.get(CENTURY_DOUBLE), RomanNumber.toRoman(century1),
+                RomanNumber.toRoman(century2));
     }
 
     /**
@@ -288,13 +303,17 @@ public class DatingStringBuilder {
     private static String createString(SingleDating singleDating) {
         DatingModifier.Modifier modifier = singleDating.getModifier();
 
-        if (modifier == NO_DATING) {
+        if (modifier == ACCORDING_TO_SOURCE) {
+            return "[secondo fonte]";
+        } else if (modifier == NO_DATING) {
             return "s.d.";
+        } else if (modifier == CENTURY_DOUBLE) {
+            return createDoubleCenturyString(singleDating.getParam1(), singleDating.getParam2());
         } else if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
                 || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
                 || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
             return createString(modifier, singleDating.getParam1());
-        } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
+        } else if (modifier == CENTURY_DECADE  || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
             return createString(modifier, singleDating.getParam1(), singleDating.getParam2());
         } else {
@@ -450,6 +469,8 @@ public class DatingStringBuilder {
                 return "dopo " + datingString;
             case BEFORE:
                 return "ante " + datingString;
+            case SINCE:
+                return "dal " + datingString;
             default:
                 return datingString;
         }
@@ -554,6 +575,10 @@ public class DatingStringBuilder {
             if (fromToDatingString != null) {
                 datingString = fromToDatingString;
             }
+        }
+
+        if (dating.getIsUncertain()) {
+            datingString = datingString + " (?)";
         }
 
         return datingString;

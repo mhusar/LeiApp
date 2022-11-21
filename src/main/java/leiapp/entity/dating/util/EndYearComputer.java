@@ -46,8 +46,10 @@ public class EndYearComputer {
         DatingModifier.Modifier modifier = singleDating.getModifier();
         int year = 0;
 
-        if (modifier == NO_DATING) {
+        if (modifier == ACCORDING_TO_SOURCE || modifier == NO_DATING) {
             return Integer.MAX_VALUE;
+        } else if (modifier == CENTURY_DOUBLE) { // CENTURY_EXACT is used to compute the end year
+            return computeYear(CENTURY_EXACT, singleDating.getParam2());
         }  else if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
                 || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
                 || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
