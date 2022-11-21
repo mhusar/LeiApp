@@ -383,7 +383,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Sets whether an author is an author.
      *
-     * @param isAuthor of an author.
+     * @param isAuthor true or false
      */
     @SuppressWarnings("unused")
     public void setIsAuthor(Boolean isAuthor) {
@@ -403,7 +403,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Sets whether an author is a dictionary author.
      *
-     * @param isDictionaryAuthor of an author.
+     * @param isDictionaryAuthor true or false
      */
     @SuppressWarnings("unused")
     public void setIsDictionaryAuthor(Boolean isDictionaryAuthor) {
@@ -423,7 +423,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Sets whether an author is an editor.
      *
-     * @param isEditor indicates if an author is an editor
+     * @param isEditor true or false
      */
     @SuppressWarnings("unused")
     public void setIsEditor(Boolean isEditor) {
@@ -443,7 +443,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Sets whether an author is an editor of records.
      *
-     * @param isEditorOfRecords indicates if an author is an editor of records
+     * @param isEditorOfRecords true or false
      */
     @SuppressWarnings("unused")
     public void setIsEditorOfRecords(Boolean isEditorOfRecords) {
@@ -463,7 +463,7 @@ public class Author extends DatedEntity implements Serializable {
     /**
      * Sets whether an author is a LEI author.
      *
-     * @param isLeiAuthor indicates if an author is a LEI author
+     * @param isLeiAuthor true or false
      */
     @SuppressWarnings("unused")
     public void setIsLeiAuthor(Boolean isLeiAuthor) {
