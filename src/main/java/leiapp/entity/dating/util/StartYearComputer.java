@@ -20,6 +20,7 @@ public class StartYearComputer {
         switch (modifier) {
             case CENTURY_EXACT:
             case CENTURY_FIRST_DECADES:
+            case CENTURY_NOT_BEFORE:
             case CENTURY_START:
                 return ((number - 1) * 100) + 1;
             case CENTURY_END:
@@ -29,9 +30,9 @@ public class StartYearComputer {
             case CENTURY_MIDDLE:
                 return (number * 100) -59;
             case YEAR_CIRCA:
-                return number - 5;
             case YEAR_EXACT:
             case YEAR_AND_FOLLOWING:
+            case YEAR_SINCE:
                 return number;
         }
 
@@ -71,13 +72,14 @@ public class StartYearComputer {
         DatingModifier.Modifier modifier = singleDating.getModifier();
         int year = 0;
 
-        if (modifier == ACCORDING_TO_SOURCE || modifier == NO_DATING) {
-            return Integer.MAX_VALUE;
+        if (modifier == ACCORDING_TO_SOURCE || modifier == NO_DATING || modifier == NOT_CLEAR) {
+            return 9999;
         } else if (modifier == CENTURY_DOUBLE) { // CENTURY_EXACT is used to compute the start year
             return computeYear(CENTURY_EXACT, singleDating.getParam1());
         } else if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
                 || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
-                || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
+                || modifier == CENTURY_NOT_BEFORE || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA
+                || modifier == YEAR_EXACT || modifier == YEAR_SINCE) {
             year = computeYear(modifier, singleDating.getParam1());
         } else if (modifier == CENTURY_DECADE || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {

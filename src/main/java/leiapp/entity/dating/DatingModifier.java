@@ -70,6 +70,11 @@ public class DatingModifier {
     public static final String CENTURY_LAST_DECADES = "CENTURY_LAST_DECADES";
 
     /**
+     * Non prima del sec. XX.
+     */
+    public static final String CENTURY_NOT_BEFORE = "CENTURY_NOT_BEFORE";
+
+    /**
      * Primo quarto sec. XX.
      */
     public static final String CENTURY_QUARTER = "CENTURY_QUARTER";
@@ -78,6 +83,11 @@ public class DatingModifier {
      * Inizio sec. XX.
      */
     public static final String CENTURY_START = "CENTURY_START";
+
+    /**
+     * [non univoca].
+     */
+    public static final String NOT_CLEAR = "NOT_CLEAR";
 
     /**
      * S.d.
@@ -99,10 +109,16 @@ public class DatingModifier {
      */
     public static final String YEAR_EXACT = "YEAR_EXACT";
 
+    /**
+     * Dal 1992.
+     */
+    public static final String YEAR_SINCE = "YEAR_SINCE";
+
     static {
         modifiers.add(YEAR_EXACT);
-        modifiers.add(YEAR_AND_FOLLOWING);
         modifiers.add(YEAR_CIRCA);
+        modifiers.add(YEAR_AND_FOLLOWING);
+        modifiers.add(YEAR_SINCE);
         modifiers.add(CENTURY_EXACT);
         modifiers.add(CENTURY_DOUBLE);
         modifiers.add(CENTURY_START);
@@ -114,8 +130,10 @@ public class DatingModifier {
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
         modifiers.add(CENTURY_HALF);
+        modifiers.add(CENTURY_NOT_BEFORE);
         modifiers.add(ACCORDING_TO_SOURCE);
         modifiers.add(NO_DATING);
+        modifiers.add(NOT_CLEAR);
 
         modifierYears.put(CENTURY_DECADE, 10);
         modifierYears.put(CENTURY_DOUBLE, -1);
@@ -126,13 +144,16 @@ public class DatingModifier {
         modifierYears.put(CENTURY_HALF, 50);
         modifierYears.put(CENTURY_LAST_DECADES, 30);
         modifierYears.put(CENTURY_MIDDLE, 20);
+        modifierYears.put(CENTURY_NOT_BEFORE, -1);
         modifierYears.put(CENTURY_QUARTER, 25);
         modifierYears.put(CENTURY_START, 5);
         modifierYears.put(YEAR_AND_FOLLOWING, 5);
-        modifierYears.put(YEAR_CIRCA, 10);
+        modifierYears.put(YEAR_CIRCA, 1);
         modifierYears.put(YEAR_EXACT, 1);
+        modifierYears.put(YEAR_SINCE, -1);
         modifierYears.put(ACCORDING_TO_SOURCE, -1);
         modifierYears.put(NO_DATING, -1);
+        modifierYears.put(NOT_CLEAR, -1);
     }
 
     /**
@@ -140,15 +161,15 @@ public class DatingModifier {
      */
     public enum Modifier {
         ACCORDING_TO_SOURCE, CENTURY_DECADE, CENTURY_DOUBLE, CENTURY_DOUBLE_DECADE, CENTURY_END, CENTURY_EXACT,
-        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_QUARTER, CENTURY_START,
-        NO_DATING, YEAR_AND_FOLLOWING, YEAR_CIRCA, YEAR_EXACT
+        CENTURY_FIRST_DECADES, CENTURY_HALF, CENTURY_LAST_DECADES, CENTURY_MIDDLE, CENTURY_NOT_BEFORE, CENTURY_QUARTER,
+        CENTURY_START, NO_DATING, NOT_CLEAR, YEAR_AND_FOLLOWING, YEAR_CIRCA, YEAR_EXACT, YEAR_SINCE
     }
 
     /**
      * Modifiers applied to normal modifiers.
      */
     public enum PreModifier {
-        AFTER, BEFORE, SINCE
+        AFTER, BEFORE
     }
 
     /**
@@ -158,7 +179,13 @@ public class DatingModifier {
      * @return An integer.
      */
     public static int getModifierIndex(Modifier modifier) {
-        return modifiers.indexOf(modifier.name());
+        int index = modifiers.indexOf(modifier.name());
+
+        if (index == -1) {
+            throw new IllegalArgumentException();
+        }
+
+        return index;
     }
 
     /**
@@ -176,7 +203,7 @@ public class DatingModifier {
             case BEFORE:
                 return 0;
             default:
-                return 1;
+                throw new IllegalArgumentException();
         }
     }
 

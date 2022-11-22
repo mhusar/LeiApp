@@ -30,11 +30,13 @@ public class DatingStringBuilder {
         modifierStringMap.put(CENTURY_HALF, "%s metà sec. %s");
         modifierStringMap.put(CENTURY_MIDDLE, "metà sec. %s");
         modifierStringMap.put(CENTURY_LAST_DECADES, "ultimi decenni sec. %s");
+        modifierStringMap.put(CENTURY_NOT_BEFORE, "non prima del sec. %s");
         modifierStringMap.put(CENTURY_QUARTER, "%s quarto sec. %s");
         modifierStringMap.put(CENTURY_START, "inizio sec. %s");
         modifierStringMap.put(YEAR_AND_FOLLOWING, "%d e segg.");
         modifierStringMap.put(YEAR_CIRCA, "%d ca.");
         modifierStringMap.put(YEAR_EXACT, "%d");
+        modifierStringMap.put(YEAR_SINCE, "dal %d");
     }
 
     /**
@@ -307,11 +309,14 @@ public class DatingStringBuilder {
             return "[secondo fonte]";
         } else if (modifier == NO_DATING) {
             return "s.d.";
+        } else if (modifier == NOT_CLEAR) {
+            return "[non univoca]";
         } else if (modifier == CENTURY_DOUBLE) {
             return createDoubleCenturyString(singleDating.getParam1(), singleDating.getParam2());
         } else if (modifier == CENTURY_EXACT || modifier == CENTURY_FIRST_DECADES || modifier == CENTURY_START
                 || modifier == CENTURY_END || modifier == CENTURY_LAST_DECADES || modifier == CENTURY_MIDDLE
-                || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA || modifier == YEAR_EXACT) {
+                || modifier == CENTURY_NOT_BEFORE || modifier == YEAR_AND_FOLLOWING || modifier == YEAR_CIRCA
+                || modifier == YEAR_EXACT || modifier == YEAR_SINCE) {
             return createString(modifier, singleDating.getParam1());
         } else if (modifier == CENTURY_DECADE  || modifier == CENTURY_DOUBLE_DECADE || modifier == CENTURY_HALF
                 || modifier == CENTURY_QUARTER) {
@@ -469,8 +474,6 @@ public class DatingStringBuilder {
                 return "dopo " + datingString;
             case BEFORE:
                 return "ante " + datingString;
-            case SINCE:
-                return "dal " + datingString;
             default:
                 return datingString;
         }
