@@ -19,7 +19,7 @@ public class EndYearComputer {
     public static Integer computeYear(DatingModifier.Modifier modifier, Integer number) {
         Integer startYear = StartYearComputer.computeYear(modifier, number);
 
-        return startYear + DatingModifier.getModifierYears(modifier);
+        return startYear + DatingModifier.getModifierYears(modifier) - 1;
     }
 
     /**
@@ -33,7 +33,7 @@ public class EndYearComputer {
     public static Integer computeYear(DatingModifier.Modifier modifier, Integer ordinalNumber, Integer number) {
         Integer startYear = StartYearComputer.computeYear(modifier, ordinalNumber, number);
 
-        return startYear + DatingModifier.getModifierYears(modifier);
+        return startYear + DatingModifier.getModifierYears(modifier) - 1;
     }
 
     /**

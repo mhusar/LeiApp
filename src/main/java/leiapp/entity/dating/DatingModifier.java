@@ -119,22 +119,23 @@ public class DatingModifier {
         modifiers.add(YEAR_CIRCA);
         modifiers.add(YEAR_AND_FOLLOWING);
         modifiers.add(YEAR_SINCE);
-        modifiers.add(CENTURY_EXACT);
-        modifiers.add(CENTURY_DOUBLE);
+        modifiers.add(CENTURY_MIDDLE);
         modifiers.add(CENTURY_START);
         modifiers.add(CENTURY_END);
         modifiers.add(CENTURY_DECADE);
-        modifiers.add(CENTURY_MIDDLE);
         modifiers.add(CENTURY_DOUBLE_DECADE);
         modifiers.add(CENTURY_QUARTER);
         modifiers.add(CENTURY_FIRST_DECADES);
         modifiers.add(CENTURY_LAST_DECADES);
         modifiers.add(CENTURY_HALF);
+        modifiers.add(CENTURY_EXACT);
+        modifiers.add(CENTURY_DOUBLE);
         modifiers.add(CENTURY_NOT_BEFORE);
         modifiers.add(NO_DATING);
         modifiers.add(ACCORDING_TO_SOURCE);
         modifiers.add(NOT_CLEAR);
 
+        modifierYears.put(ACCORDING_TO_SOURCE, -1);
         modifierYears.put(CENTURY_DECADE, 10);
         modifierYears.put(CENTURY_DOUBLE, -1);
         modifierYears.put(CENTURY_DOUBLE_DECADE, 20);
@@ -143,17 +144,16 @@ public class DatingModifier {
         modifierYears.put(CENTURY_FIRST_DECADES, 30);
         modifierYears.put(CENTURY_HALF, 50);
         modifierYears.put(CENTURY_LAST_DECADES, 30);
-        modifierYears.put(CENTURY_MIDDLE, 10);
+        modifierYears.put(CENTURY_MIDDLE, 1);
         modifierYears.put(CENTURY_NOT_BEFORE, -1);
         modifierYears.put(CENTURY_QUARTER, 25);
         modifierYears.put(CENTURY_START, 5);
+        modifierYears.put(NO_DATING, -1);
+        modifierYears.put(NOT_CLEAR, -1);
         modifierYears.put(YEAR_AND_FOLLOWING, 5);
         modifierYears.put(YEAR_CIRCA, 1);
         modifierYears.put(YEAR_EXACT, 1);
         modifierYears.put(YEAR_SINCE, -1);
-        modifierYears.put(ACCORDING_TO_SOURCE, -1);
-        modifierYears.put(NO_DATING, -1);
-        modifierYears.put(NOT_CLEAR, -1);
     }
 
     /**

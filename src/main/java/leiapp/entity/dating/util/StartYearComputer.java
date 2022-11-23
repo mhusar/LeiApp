@@ -28,7 +28,7 @@ public class StartYearComputer {
             case CENTURY_LAST_DECADES:
                 return (number * 100) - 29;
             case CENTURY_MIDDLE:
-                return (number * 100) -59;
+                return (number * 100) -49;
             case YEAR_CIRCA:
             case YEAR_EXACT:
             case YEAR_AND_FOLLOWING:

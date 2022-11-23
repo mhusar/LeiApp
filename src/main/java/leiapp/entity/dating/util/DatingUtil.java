@@ -2,9 +2,7 @@ package leiapp.entity.dating.util;
 
 import leiapp.entity.dating.DatingModifier;
 import leiapp.entity.dating.Dating;
-
-import static leiapp.entity.dating.DatingModifier.Modifier.ACCORDING_TO_SOURCE;
-import static leiapp.entity.dating.DatingModifier.Modifier.NOT_CLEAR;
+import leiapp.entity.dating.SingleDating;
 
 /**
  * A helper class for datings.
@@ -26,45 +24,78 @@ public class DatingUtil {
      */
     public static void applyOrderString(Dating dating) {
         StringBuilder orderStringBuilder = new StringBuilder();
-        DatingModifier.Modifier startModifier = dating.getStart1().getModifier(), endModifier;
-        DatingModifier.PreModifier startPreModifier = dating.getStart1().getPreModifier(), endPreModifier;
-        int startYear = StartYearComputer.fromSingleDating(dating.getStart1()), endYear;
-        int startYearFromSlash = (dating.getStart2() != null) ? 1 : 0;
-        int endYearFromSlash = (dating.getEnd2() != null) ? 1 : 0;
-        int uncertain = (dating.getIsUncertain()) ? 1 : 0;
+        int startYear = StartYearComputer.fromSingleDating(dating.getStart1());
+        SingleDating start1 = dating.getStart1();
+        SingleDating start2 = dating.getStart2();
+        SingleDating end1 = dating.getEnd1();
+        SingleDating end2 = dating.getEnd2();
+        int start1StartYear = StartYearComputer.fromSingleDating(start1);
+        int start1PreModifierIndex = DatingModifier.getPreModifierIndex(start1.getPreModifier());
+        int start1ModifierIndex = DatingModifier.getModifierIndex(start1.getModifier());
 
-        if (dating.getEnd2() != null) {
-            endModifier = dating.getEnd2().getModifier();
-            endPreModifier = dating.getEnd2().getPreModifier();
-            endYear = EndYearComputer.fromSingleDating(dating.getEnd2());
+        orderStringBuilder.append(String.format("%04d", start1StartYear));
+        orderStringBuilder.append(String.format("%01d", start1PreModifierIndex));
+        orderStringBuilder.append(String.format("%02d", start1ModifierIndex));
+
+        if (dating.getStart2() != null) {
+            int start2StartYear = StartYearComputer.fromSingleDating(start2);
+            int start2PreModifierIndex = DatingModifier.getPreModifierIndex(start2.getPreModifier());
+            int start2ModifierIndex = DatingModifier.getModifierIndex(start2.getModifier());
+
+            orderStringBuilder.append(String.format("%04d", start2StartYear));
+            orderStringBuilder.append(String.format("%01d", start2PreModifierIndex));
+            orderStringBuilder.append(String.format("%02d", start2ModifierIndex));
         } else {
-            if (dating.getEnd1() != null) {
-                endModifier = dating.getEnd1().getModifier();
-                endPreModifier = dating.getEnd1().getPreModifier();
-                endYear = EndYearComputer.fromSingleDating(dating.getEnd1());
+            orderStringBuilder.append(String.format("%04d", 0));
+            orderStringBuilder.append(String.format("%01d", 0));
+            orderStringBuilder.append(String.format("%02d", 0));
+        }
+
+        if (dating.getEnd1() != null) {
+            int end1EndYear = EndYearComputer.fromSingleDating(end1);
+            int end1PreModifierIndex = DatingModifier.getPreModifierIndex(end1.getPreModifier());
+            int end1ModifierIndex = DatingModifier.getModifierIndex(end1.getModifier());
+
+            orderStringBuilder.append(String.format("%04d", end1EndYear));
+            orderStringBuilder.append(String.format("%01d", end1PreModifierIndex));
+            orderStringBuilder.append(String.format("%02d", end1ModifierIndex));
+
+            if (dating.getEnd2() != null) {
+                int end2EndYear = EndYearComputer.fromSingleDating(end2);
+                int end2PreModifierIndex = DatingModifier.getPreModifierIndex(end2.getPreModifier());
+                int end2ModifierIndex = DatingModifier.getModifierIndex(end2.getModifier());
+
+                orderStringBuilder.append(String.format("%04d", end2EndYear));
+                orderStringBuilder.append(String.format("%01d", end2PreModifierIndex));
+                orderStringBuilder.append(String.format("%02d", end2ModifierIndex));
             } else {
-                if (dating.getStart2() != null) {
-                    endModifier = dating.getStart2().getModifier();
-                    endPreModifier = dating.getStart2().getPreModifier();
-                    endYear = EndYearComputer.fromSingleDating(dating.getStart2());
-                } else {
-                    endModifier = dating.getStart1().getModifier();
-                    endPreModifier = dating.getStart1().getPreModifier();
-                    endYear = EndYearComputer.fromSingleDating(dating.getStart1());
-                }
+                orderStringBuilder.append(String.format("%04d", 0));
+                orderStringBuilder.append(String.format("%01d", 0));
+                orderStringBuilder.append(String.format("%02d", 0));
+            }
+        } else {
+            int start1EndYear = EndYearComputer.fromSingleDating(start1);
+
+            orderStringBuilder.append(String.format("%04d", start1EndYear));
+            orderStringBuilder.append(String.format("%01d", start1PreModifierIndex));
+            orderStringBuilder.append(String.format("%02d", start1ModifierIndex));
+
+            if (dating.getStart2() != null) {
+                int start2EndYear = EndYearComputer.fromSingleDating(start2);
+                int start2PreModifierIndex = DatingModifier.getPreModifierIndex(start2.getPreModifier());
+                int start2ModifierIndex = DatingModifier.getModifierIndex(start2.getModifier());
+
+                orderStringBuilder.append(String.format("%04d", start2EndYear));
+                orderStringBuilder.append(String.format("%01d", start2PreModifierIndex));
+                orderStringBuilder.append(String.format("%02d", start2ModifierIndex));
+            } else {
+                orderStringBuilder.append(String.format("%04d", 0));
+                orderStringBuilder.append(String.format("%01d", 0));
+                orderStringBuilder.append(String.format("%02d", 0));
             }
         }
 
-        orderStringBuilder.append(String.format("%04d", startYear));
-        orderStringBuilder.append(String.format("%01d", DatingModifier.getPreModifierIndex(startPreModifier)));
-        orderStringBuilder.append(String.format("%04d", endYear));
-        orderStringBuilder.append(String.format("%01d", DatingModifier.getPreModifierIndex(endPreModifier)));
-        orderStringBuilder.append(String.format("%02d", DatingModifier.getModifierIndex(startModifier)));
-        orderStringBuilder.append(String.format("%02d", DatingModifier.getModifierIndex(endModifier)));
-        orderStringBuilder.append(String.format("%01d", startYearFromSlash));
-        orderStringBuilder.append(String.format("%01d", endYearFromSlash));
-        orderStringBuilder.append(String.format("%01d", uncertain));
-
+        orderStringBuilder.append(String.format("%01d", (dating.getIsUncertain()) ? 1 : 0));
         dating.setStartYear(startYear);
         dating.setOrderString(orderStringBuilder.toString());
     }
