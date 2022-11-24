@@ -26,7 +26,7 @@ public class DatingUtil {
      * @param dating a dating
      * @return End values as a map.
      */
-    private static Map<String, Integer> computeEnd(Dating dating) {
+    private static Map<String, Integer> computeEndValues(Dating dating) {
         Map<String, Integer> values = new HashMap<>();
         DatingModifier.PreModifier endPreModifier;
         DatingModifier.Modifier endModifier;
@@ -76,7 +76,7 @@ public class DatingUtil {
         int start1StartYear = StartYearComputer.fromSingleDating(start1);
         int start1PreModifierIndex = DatingModifier.getPreModifierIndex(start1.getPreModifier());
         int start1ModifierIndex = DatingModifier.getModifierIndex(start1.getModifier());
-        Map<String, Integer> endValues = DatingUtil.computeEnd(dating);
+        Map<String, Integer> endValues = DatingUtil.computeEndValues(dating);
 
         orderStringBuilder.append(String.format("%04d", start1StartYear));
         orderStringBuilder.append(String.format("%01d", start1PreModifierIndex));
