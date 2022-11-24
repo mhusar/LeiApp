@@ -115,11 +115,11 @@ public class DatingModifier {
     public static final String YEAR_SINCE = "YEAR_SINCE";
 
     static {
+        modifiers.add(CENTURY_MIDDLE); // the middle of a century is on the edge between 50 and 51
         modifiers.add(YEAR_EXACT);
         modifiers.add(YEAR_CIRCA);
         modifiers.add(YEAR_AND_FOLLOWING);
         modifiers.add(YEAR_SINCE);
-        modifiers.add(CENTURY_MIDDLE);
         modifiers.add(CENTURY_START);
         modifiers.add(CENTURY_END);
         modifiers.add(CENTURY_DECADE);
