@@ -363,9 +363,9 @@ public class DatingStringBuilder {
      */
     public static String fromSingleDatingOrSingleDating1(SingleDating singleDating1, SingleDating singleDating2) {
         DatingModifier.Modifier modifier1 = singleDating1.getModifier();
-        DatingModifier.Modifier modifier2 = singleDating1.getModifier();
+        DatingModifier.Modifier modifier2 = singleDating2.getModifier();
         DatingModifier.PreModifier preModifier1 = singleDating1.getPreModifier();
-        DatingModifier.PreModifier preModifier2 = singleDating1.getPreModifier();
+        DatingModifier.PreModifier preModifier2 = singleDating2.getPreModifier();
         Integer ordinalNumber1 = singleDating1.getParam1();
         Integer ordinalNumber2 = singleDating2.getParam1();
         Integer number1 = singleDating1.getParam2();
@@ -413,9 +413,9 @@ public class DatingStringBuilder {
      */
     public static String fromSingleDatingOrSingleDating2(SingleDating singleDating1, SingleDating singleDating2) {
         DatingModifier.Modifier modifier1 = singleDating1.getModifier();
-        DatingModifier.Modifier modifier2 = singleDating1.getModifier();
+        DatingModifier.Modifier modifier2 = singleDating2.getModifier();
         DatingModifier.PreModifier preModifier1 = singleDating1.getPreModifier();
-        DatingModifier.PreModifier preModifier2 = singleDating1.getPreModifier();
+        DatingModifier.PreModifier preModifier2 = singleDating2.getPreModifier();
         String datingString;
 
         if (preModifier1 != preModifier2 || modifier1 != modifier2) {
@@ -455,9 +455,9 @@ public class DatingStringBuilder {
      */
     public static String fromSingleDatingOrSingleDating3(SingleDating singleDating1, SingleDating singleDating2) {
         DatingModifier.Modifier modifier1 = singleDating1.getModifier();
-        DatingModifier.Modifier modifier2 = singleDating1.getModifier();
+        DatingModifier.Modifier modifier2 = singleDating2.getModifier();
         DatingModifier.PreModifier preModifier1 = singleDating1.getPreModifier();
-        DatingModifier.PreModifier preModifier2 = singleDating1.getPreModifier();
+        DatingModifier.PreModifier preModifier2 = singleDating2.getPreModifier();
         String datingString;
 
         if (preModifier1 != preModifier2 || modifier1 == modifier2) {
@@ -514,9 +514,9 @@ public class DatingStringBuilder {
      */
     public static String fromSingleDatingToSingleDating(SingleDating singleDating1, SingleDating singleDating2) {
         DatingModifier.Modifier modifier1 = singleDating1.getModifier();
-        DatingModifier.Modifier modifier2 = singleDating1.getModifier();
+        DatingModifier.Modifier modifier2 = singleDating2.getModifier();
         DatingModifier.PreModifier preModifier1 = singleDating1.getPreModifier();
-        DatingModifier.PreModifier preModifier2 = singleDating1.getPreModifier();
+        DatingModifier.PreModifier preModifier2 = singleDating2.getPreModifier();
         String datingString;
 
         if (preModifier1 != null || preModifier2 != null || modifier1 != CENTURY_EXACT || modifier2 != CENTURY_EXACT) {
@@ -539,8 +539,8 @@ public class DatingStringBuilder {
     public static String fromDating(Dating dating) {
         String startString, endString = null, datingString;
 
-        SingleDating start1 = dating.getStart1(), start2 = dating.getStart2(),
-                end1 = dating.getEnd1(), end2 = dating.getEnd2();
+        SingleDating start1 = dating.getStart1(), start2 = dating.getStart2(), end1 = dating.getEnd1(),
+                end2 = dating.getEnd2();
 
         if (start1 == null) {
             throw new IllegalArgumentException();
@@ -572,6 +572,7 @@ public class DatingStringBuilder {
             datingString = startString;
         }
 
+        // try to optimize the dating string and overwrite it
         if (start2 == null && end1 != null && end2 == null) { // start1 + end1
             String fromToDatingString = fromSingleDatingToSingleDating(start1, end1);
 
