@@ -78,12 +78,11 @@ public class DatingUtil {
         int start1ModifierIndex = DatingModifier.getModifierIndex(start1.getModifier());
         Map<String, Integer> endValues = DatingUtil.computeEnd(dating);
 
-        // first start/end years and preModifiers; then start/end modifiers for correct ordering
         orderStringBuilder.append(String.format("%04d", start1StartYear));
         orderStringBuilder.append(String.format("%01d", start1PreModifierIndex));
+        orderStringBuilder.append(String.format("%02d", start1ModifierIndex));
         orderStringBuilder.append(String.format("%04d", endValues.get("year")));
         orderStringBuilder.append(String.format("%01d", endValues.get("preModifier")));
-        orderStringBuilder.append(String.format("%02d", start1ModifierIndex));
         orderStringBuilder.append(String.format("%02d", endValues.get("modifier")));
 
         if (dating.getStart2() != null) {
