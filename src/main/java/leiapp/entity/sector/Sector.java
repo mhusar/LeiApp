@@ -8,9 +8,7 @@ import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents a sector of an etymon.
@@ -48,10 +46,53 @@ public class Sector extends DatedEntity implements Serializable {
     private String abbreviation;
 
     /**
+     * Description of a sector.
+     */
+    @Column(name = "description", nullable = false)
+    private String description;
+
+    /**
+     * Determines if the language of a sector is exotic.
+     */
+    @Column(name = "is_exotic_language", nullable = false)
+    private Boolean isExoticLanguage;
+
+    /**
+     * Determines if the language of a sector is “another” language.
+     */
+    @Column(name = "is_other_language", nullable = false)
+    private Boolean isOtherLanguage;
+
+    /**
+     * Determines if a sector is available in a dropdown menu.
+     */
+    @Column(name = "is_selectable", nullable = false)
+    private Boolean isSelectable;
+
+    /**
      * Name of a sector.
      */
     @Column(name = "name", nullable = false)
     private String name;
+
+    /**
+     * Path of a sector in the hierarchy of sectors.
+     *
+     * Example: 0001-0006-0002-0002-0011-0001
+     */
+    @Column(name = "path", nullable = false)
+    private String path;
+
+    /**
+     * Child sectors of a sector.
+     */
+    @JsonIgnore
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "sector__sector",
+            joinColumns = {@JoinColumn(name = "parent_id")},
+            inverseJoinColumns = {@JoinColumn(name = "child_id")})
+    @OrderColumn(name = "index")
+    private final List<Sector> children = new ArrayList<>();
 
     /**
      * Creates a sector.
@@ -137,6 +178,78 @@ public class Sector extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the description of a sector.
+     *
+     * @return a description string
+     */
+    public String getDescription() {
+        return description;
+    }
+
+    /**
+     * Sets the description of a sector.
+     *
+     * @param description a description string
+     */
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    /**
+     * Returns the exotic language status of a sector.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getExoticLanguage() {
+        return isExoticLanguage;
+    }
+
+    /**
+     * Determines if a sector is an exotic language.
+     *
+     * @param isExoticLanguage a boolean value
+     */
+    public void setExoticLanguage(Boolean isExoticLanguage) {
+        this.isExoticLanguage = isExoticLanguage;
+    }
+
+    /**
+     * Returns the other language status of a sector.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getOtherLanguage() {
+        return isOtherLanguage;
+    }
+
+    /**
+     * Determines if a sector is another language.
+     *
+     * @param isOtherLanguage a boolean value
+     */
+    public void setOtherLanguage(Boolean isOtherLanguage) {
+        this.isOtherLanguage = isOtherLanguage;
+    }
+
+    /**
+     * Returns the selectable status of a sector.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getSelectable() {
+        return isSelectable;
+    }
+
+    /**
+     * Determines if a sector is selectable.
+     *
+     * @param isSelectable a boolean value
+     */
+    public void setSelectable(Boolean isSelectable) {
+        this.isSelectable = isSelectable;
+    }
+
+    /**
      * Returns the name of a sector.
      *
      * @return A sector name.
@@ -152,6 +265,33 @@ public class Sector extends DatedEntity implements Serializable {
      */
     public void setName(String name) {
         this.name = name;
+    }
+
+    /**
+     * Returns the path of a sector.
+     *
+     * @return A path string.
+     */
+    public String getPath() {
+        return path;
+    }
+
+    /**
+     * Sets the path of a string.
+     *
+     * @param path a path string
+     */
+    public void setPath(String path) {
+        this.path = path;
+    }
+
+    /**
+     * Returns the children of a sector.
+     *
+     * @return A list of child sectors.
+     */
+    public List<Sector> getChildren() {
+        return children;
     }
 
     /**
@@ -193,7 +333,12 @@ public class Sector extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("abbreviation='" + abbreviation + "'")
+                .add("description='" + description + "'")
+                .add("isExoticLanguage=" + isExoticLanguage)
+                .add("isOtherLanguage=" + isOtherLanguage)
+                .add("isSelectable=" + isSelectable)
                 .add("name='" + name + "'")
+                .add("path='" + path + "'")
                 .toString();
     }
 }
