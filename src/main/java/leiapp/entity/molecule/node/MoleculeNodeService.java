@@ -194,8 +194,7 @@ public class MoleculeNodeService extends GenericService<MoleculeNode> {
                     break;
                 }
 
-                parentNodes = entityManager
-                        .createQuery(queryString, MoleculeNode.class)
+                parentNodes = entityManager.createQuery(queryString, MoleculeNode.class)
                         .setParameter("id", parentNode.getId()).getResultList();
             }
 
