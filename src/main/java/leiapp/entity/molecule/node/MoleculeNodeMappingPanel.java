@@ -6,6 +6,7 @@ import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
+import leiapp.ui.table.column.SelectedStatePropertyColumn;
 import leiapp.ui.tree.ISelectableTreeProvider;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.MarkupContainer;
@@ -146,7 +147,7 @@ public class MoleculeNodeMappingPanel extends Panel {
                 "baseAtom.bibliography.langGeoCode"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "baseAtom.bibliography.dating",
                 "baseAtom.bibliography.dating"));
-        columns.add(new SelectedStatePropertyColumn());
+        columns.add(new SelectedStatePropertyColumn<>());
 
         return columns;
     }

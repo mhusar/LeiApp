@@ -1,4 +1,4 @@
-package leiapp.entity.molecule;
+package leiapp.ui.table.column;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxCheckBox;
@@ -11,9 +11,9 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 
 /**
- * A column for the selected state of a molecule.
+ * A column for the selected state of an object.
  */
-public class SelectedStatePropertyColumn extends PropertyColumn<Molecule, String> {
+public class SelectedStatePropertyColumn<T> extends PropertyColumn<T, String> {
     /**
      * Creates a column to edit the selected state.
      */
@@ -39,21 +39,21 @@ public class SelectedStatePropertyColumn extends PropertyColumn<Molecule, String
      * @param rowModel    model of the row item
      */
     @Override
-    public void populateItem(Item<ICellPopulator<Molecule>> item, String componentId, IModel<Molecule> rowModel) {
+    public void populateItem(Item<ICellPopulator<T>> item, String componentId, IModel<T> rowModel) {
         item.add(new SelectedStateEditPanel(componentId, rowModel));
     }
 
     /**
-     * A panel to edit the selected state of a molecule.
+     * A panel to edit the selected state of an object.
      */
-    private static class SelectedStateEditPanel extends Panel {
+    private class SelectedStateEditPanel extends Panel {
         /**
          * Creates a panel.
          *
          * @param id       component ID of the cell
          * @param rowModel row model
          */
-        public SelectedStateEditPanel(String id, IModel<Molecule> rowModel) {
+        public SelectedStateEditPanel(String id, IModel<T> rowModel) {
             super(id, rowModel);
             add(new AjaxCheckBox("selected", new PropertyModel<>(rowModel, "selected")) {
                 @Override
