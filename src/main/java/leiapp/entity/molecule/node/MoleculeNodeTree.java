@@ -3,7 +3,6 @@ package leiapp.entity.molecule.node;
 import leiapp.ui.tree.ISelectableTreeProvider;
 import leiapp.ui.tree.SelectableTreeContent;
 import org.apache.wicket.Component;
-import org.apache.wicket.extensions.markup.html.repeater.tree.ITreeProvider;
 import org.apache.wicket.extensions.markup.html.repeater.tree.NestedTree;
 import org.apache.wicket.model.IModel;
 
