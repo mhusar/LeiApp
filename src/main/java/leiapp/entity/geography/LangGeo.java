@@ -4,9 +4,11 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.geography.wikidata.WikidataEntity;
+import leiapp.entity.sector.Sector;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
+import org.hibernate.annotations.SortNatural;
 
 import javax.persistence.*;
 import java.io.Serializable;
@@ -17,7 +19,7 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"area", "point"})})
+@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"area", "subarea", "point"})})
 public class LangGeo extends DatedEntity implements Serializable {
     /**
      * ID associated with an entity.
@@ -48,12 +50,6 @@ public class LangGeo extends DatedEntity implements Serializable {
     private String area;
 
     /**
-     * Bibliographical data.
-     */
-    @Column(name = "bibliography", length = 10000)
-    private String bibliography;
-
-    /**
      * Current code of an entity.
      */
     @Column(name = "code", nullable = false)
@@ -64,6 +60,12 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     @Column(name = "comment", length = 1000)
     private String comment;
+
+    /**
+     * Index of language geography entity inside a sector.
+     */
+    @Column(name = "index", nullable = false)
+    private Integer index;
 
     /**
      * Language name of an entity.
@@ -114,10 +116,37 @@ public class LangGeo extends DatedEntity implements Serializable {
     private String point;
 
     /**
+     * A field used to mark a language geography instance as selected.
+     */
+    @Transient
+    private boolean selected;
+
+    /**
      * Sources of an entity.
      */
     @Column(name = "sources")
     private String sources;
+
+    /**
+     * Subarea of an entity.
+     */
+    @Column(name = "subarea")
+    private String subarea;
+
+    /**
+     * The sector a language geography entity is attached to.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "sector_id")
+    private Sector sector;
+
+    /**
+     * Bibliographical siglums.
+     */
+    @ElementCollection(fetch = FetchType.LAZY)
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    @SortNatural
+    private final List<String> siglums = new ArrayList<>();
 
     /**
      * Wikidata entities of language geography instance.
@@ -211,24 +240,6 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns bibliographical data.
-     *
-     * @return Bibliographical data or null.
-     */
-    public String getBibliography() {
-        return bibliography;
-    }
-
-    /**
-     * Sets bibliographical data.
-     *
-     * @param bibliography bibliographical data
-     */
-    public void setBibliography(String bibliography) {
-        this.bibliography = bibliography;
-    }
-
-    /**
      * Returns the code of an entity.
      *
      * @return Code of an entity.
@@ -262,6 +273,24 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     public void setComment(String comment) {
         this.comment = comment;
+    }
+
+    /**
+     * Returns the index of an entity.
+     *
+     * @return An index.
+     */
+    public Integer getIndex() {
+        return index;
+    }
+
+    /**
+     * Sets the index of an entity.
+     *
+     * @param index an index
+     */
+    public void setIndex(Integer index) {
+        this.index = index;
     }
 
     /**
@@ -409,6 +438,24 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the selected state.
+     *
+     * @return True or false.
+     */
+    public boolean getSelected() {
+        return selected;
+    }
+
+    /**
+     * Sets the selected state.
+     *
+     * @param selected selected state
+     */
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    /**
      * Returns the sources of an entity.
      *
      * @return Sources of an entity.
@@ -427,12 +474,57 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the subarea of an entity.
+     *
+     * @return Subarea of an entity.
+     */
+    public String getSubarea() {
+        return subarea;
+    }
+
+    /**
+     * Sets the subarea of an entity.
+     *
+     * @param subarea subarea of an entity
+     */
+    public void setSubArea(String subarea) {
+        this.subarea = subarea;
+    }
+
+    /**
+     * Returns bibliographical siglums.
+     *
+     * @return A list of bibliographical siglums.
+     */
+    public List<String> getSiglums() {
+        return siglums;
+    }
+
+    /**
      * Returns Wikidata entities of language geography instance
      *
      * @return A list of Wikidata entities.
      */
     public List<WikidataEntity> getWikidataEntities() {
         return wikidataEntities;
+    }
+
+    /**
+     * Returns the sector a language geography entity is attached to.
+     *
+     * @return A sector.
+     */
+    public Sector getSector() {
+        return sector;
+    }
+
+    /**
+     * Sets the sectort a language geography entity is attached to.
+     *
+     * @param sector a sector
+     */
+    public void setSector(Sector sector) {
+        this.sector = sector;
     }
 
     /**
@@ -474,9 +566,9 @@ public class LangGeo extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("area='" + area + "'")
-                .add("bibliography='" + bibliography + "'")
                 .add("code='" + code + "'")
                 .add("comment='" + comment + "'")
+                .add("index=" + index)
                 .add("languageName='" + languageName + "'")
                 .add("languageName2009='" + languageName2009 + "'")
                 .add("oldArea='" + oldArea + "'")
@@ -485,7 +577,10 @@ public class LangGeo extends DatedEntity implements Serializable {
                 .add("oldPoint='" + oldPoint + "'")
                 .add("originalCode='" + originalCode + "'")
                 .add("point='" + point + "'")
+                .add("selected=" + selected)
                 .add("sources='" + sources + "'")
+                .add("subarea='" + subarea + "'")
+                .add("sector=" + sector)
                 .toString();
     }
 }
