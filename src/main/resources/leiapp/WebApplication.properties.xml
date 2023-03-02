@@ -4,9 +4,11 @@
     <entry key="Action.batchProcessing">Batch processing</entry>
     <entry key="Action.cancel">Cancel</entry>
     <entry key="Action.clear">Clear</entry>
+    <entry key="Action.collapseAll">Collapse all</entry>
     <entry key="Action.copy">Copy to clipboard</entry>
     <entry key="Action.delete">Delete</entry>
     <entry key="Action.edit">Edit</entry>
+    <entry key="Action.expandAll">Expand all</entry>
     <entry key="Action.filter">Filter</entry>
     <entry key="Action.go">Go</entry>
     <entry key="Action.ok">OK</entry>
@@ -227,11 +229,9 @@
     <entry key="MoleculeNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an identifier.</entry>
     <entry key="MoleculeMappingPanel.create">Create molecule</entry>
     <entry key="MoleculeMappingPanel.edit">Edit molecule</entry>
-    <entry key="MoleculeNodeMappingPanel.collapseAll">Collapse all</entry>
     <entry key="MoleculeNodeMappingPanel.create">Create node</entry>
     <entry key="MoleculeNodeMappingPanel.createNodes">Create nodes from classifiers</entry>
     <entry key="MoleculeNodeMappingPanel.edit">Edit node</entry>
-    <entry key="MoleculeNodeMappingPanel.expandAll">Expand all</entry>
     <entry key="MoleculeNodeMappingTab.title">Molecule structure</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
