@@ -23,6 +23,8 @@ import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.MoleculeService;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.classifier.MoleculeClassifierService;
+import leiapp.entity.sector.Sector;
+import leiapp.entity.sector.SectorService;
 import org.apache.commons.fileupload.FileItem;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
@@ -55,7 +57,7 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
-            Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class};
+            Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class, Sector.class};
 
     /**
      * A dropdown choice for entity types.
@@ -168,6 +170,49 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Sets the parent sector for child language geography entities recursively.
+     *
+     * @param sector a sector
+     */
+    private void setSectorForLangGeos(Sector sector) {
+        List<LangGeo> langGeos = sector.getLangGeos();
+
+        for (LangGeo langGeo : langGeos) {
+            langGeo.setSector(sector);
+        }
+
+        for (Sector child : sector.getChildren()) {
+            setSectorForLangGeos(child);
+        }
+    }
+
+    /**
+     * Persists a list of sectors.
+     *
+     * @param sectors list of sectors
+     */
+    private void persistSectors(List<Sector> sectors) {
+        SectorService sectorService = new SectorService();
+
+        // create default and root sector if needed
+        sectorService.init();
+
+        List<Sector> roots = sectorService.getRoots();
+
+        if (roots.size() > 0) {
+            Sector root = roots.get(0);
+
+            for (Sector sector : sectors) {
+                setSectorForLangGeos(sector);
+                root.getChildren().add(sector);
+                sectorService.persist(sector);
+            }
+
+            sectorService.merge(root);
+        }
+    }
+
+    /**
      * Persists a list of values.
      *
      * @param values     list of values
@@ -189,6 +234,8 @@ public class JsonImportForm extends Form<Void> {
             persistLangGeoEntities((List<LangGeo>) values);
         } else if (entityType.equals(MoleculeClassifier.class)) {
             new MoleculeClassifierService().batchPersist((List<MoleculeClassifier>) values);
+        } else if (entityType.equals(Sector.class)) {
+            persistSectors((List<Sector>) values);
         }
     }
 
