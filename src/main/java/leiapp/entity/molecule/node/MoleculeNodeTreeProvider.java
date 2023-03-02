@@ -36,21 +36,38 @@ public class MoleculeNodeTreeProvider implements ISelectableTreeProvider<Molecul
      * {@inheritDoc}
      */
     @Override
-    public IModel<MoleculeNode> getDefaultSelected() {
-        MoleculeNode rootNode = getRoots().next();
-        MoleculeNode firstChildOfRootNode = getChildren(rootNode).next();
+    public IModel<MoleculeNode> getDefaultSelected() throws IllegalStateException {
+        Iterator<? extends MoleculeNode> iterator = getRoots();
 
-        return model(firstChildOfRootNode);
+        if (iterator.hasNext()) {
+            MoleculeNode rootNode = getRoots().next();
+            Iterator<? extends MoleculeNode> childIterator = getChildren(rootNode);
+
+            if (childIterator.hasNext()) {
+                MoleculeNode firstChildOfRootNode = childIterator.next();
+
+                return model(firstChildOfRootNode);
+            }
+        }
+
+        throw new IllegalStateException();
     }
 
     /**
      * Returns the root nodes of the tree.
      *
      * @return An iterator over molecule nodes.
+     * @throws IllegalStateException throws an exception if there is no article
      */
     @Override
-    public Iterator<? extends MoleculeNode> getRoots() {
-        return new MoleculeNodeService().getRoots(model.getObject()).iterator();
+    public Iterator<? extends MoleculeNode> getRoots() throws IllegalStateException {
+        if (model != null && model.getObject() != null) {
+            new MoleculeNodeService().getRoots(model.getObject());
+
+            return new MoleculeNodeService().getRoots(model.getObject()).iterator();
+        }
+
+        throw new IllegalStateException();
     }
 
     /**

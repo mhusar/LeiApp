@@ -12,7 +12,8 @@ public interface ISelectableTreeProvider<T> extends ITreeProvider<T> {
     /**
      * Returns the model of the default selected node.
      *
-     * @return A node that should always exist.
+     * @return A default node model.
+     * @throws IllegalStateException throws an exception if there is no root node or default node
      */
-    IModel<T> getDefaultSelected();
+    IModel<T> getDefaultSelected() throws IllegalStateException;
 }

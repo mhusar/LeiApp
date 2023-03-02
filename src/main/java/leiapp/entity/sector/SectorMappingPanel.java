@@ -45,7 +45,7 @@ public class SectorMappingPanel extends Panel {
     /**
      * Manages the selected sector of a tree.
      */
-    private final SelectableTreeContent<Sector> content;
+    private final SelectableTreeContent<Sector> contentContent;
 
     /**
      * A data table for language geography entities of a sector.
@@ -66,15 +66,15 @@ public class SectorMappingPanel extends Panel {
         sortParams.add(new SortParam<>("code", true));
 
         ISelectableTreeProvider<Sector> treeProvider = new SectorTreeProvider();
-        LangGeoDataProviderForSectors dataProvider = new LangGeoDataProviderForSectors(treeProvider.getDefaultSelected(),
-                sortParams);
+        IModel<Sector> defaultSectorModel = treeProvider.getDefaultSelected();
+        LangGeoDataProviderForSectors dataProvider = new LangGeoDataProviderForSectors(defaultSectorModel, sortParams);
         langGeoDataTable = new LangGeoDataTable(getColumns(), dataProvider);
         container = new ControlsContainer(langGeoDataTable);
-        content = getContent(treeProvider, dataProvider);
+        contentContent = getContent(treeProvider, dataProvider);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", langGeoDataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", langGeoDataTable, container);
-        tree = new SectorTree("tree", content, treeProvider);
-        editPanel = new SectorEditPanel(tree, content);
+        tree = new SectorTree("tree", contentContent, treeProvider);
+        editPanel = new SectorEditPanel(tree, contentContent);
         AjaxLink<Void> createButton = new CreateButton();
         AjaxLink<Void> deleteButton = new DeleteButton();
         AjaxLink<Void> editButton = new EditButton();
@@ -98,15 +98,24 @@ public class SectorMappingPanel extends Panel {
 
     /**
      * Called when the panel is initialized.
+     *
+     * @throws IllegalStateException throws an exception if root sector or default sector don’t exist
      */
     @Override
-    protected void onInitialize() {
+    protected void onInitialize() throws IllegalStateException {
         super.onInitialize();
-        ISelectableTreeProvider<Sector> treeProvider = (ISelectableTreeProvider<Sector>) tree.getProvider();
-        Sector rootNode = treeProvider.getRoots().next();
 
-        setButtonState(treeProvider.getDefaultSelected());
-        tree.expand(rootNode);
+        ISelectableTreeProvider<Sector> treeProvider = (ISelectableTreeProvider<Sector>) tree.getProvider();
+        Iterator<? extends Sector> rootSectorIterator = treeProvider.getRoots();
+
+        if (rootSectorIterator.hasNext()) {
+            Sector rootNode = treeProvider.getRoots().next();
+
+            setButtonState(treeProvider.getDefaultSelected());
+            tree.expand(rootNode);
+        } else {
+            throw new IllegalStateException();
+        }
     }
 
     /**
@@ -239,13 +248,13 @@ public class SectorMappingPanel extends Panel {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            IModel<Sector> selectedSectorModel = content.getSelected();
+            IModel<Sector> selectedSectorModel = contentContent.getSelected();
             Sector selectedSector = selectedSectorModel.getObject();
 
             boolean hasChildren = tree.getProvider().hasChildren(selectedSector);
 
             if (!hasChildren) {
-                content.resetSelected(target);
+                contentContent.resetSelected(target);
                 new SectorService().remove(selectedSector);
                 target.add(tree);
             }
@@ -270,7 +279,7 @@ public class SectorMappingPanel extends Panel {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            editPanel.show(target, new CompoundPropertyModel<>(content.getSelected()));
+            editPanel.show(target, new CompoundPropertyModel<>(contentContent.getSelected()));
         }
     }
 

@@ -26,12 +26,21 @@ public class SectorTreeProvider implements ISelectableTreeProvider<Sector> {
      * {@inheritDoc}
      */
     @Override
-    public IModel<Sector> getDefaultSelected() {
-        // TODO: react to no data
-        Sector rootNode = getRoots().next();
-        Sector firstChildOfRootNode = getChildren(rootNode).next();
+    public IModel<Sector> getDefaultSelected() throws IllegalStateException {
+        Iterator<? extends Sector> iterator = getRoots();
 
-        return model(firstChildOfRootNode);
+        if (iterator.hasNext()) {
+            Sector rootNode = iterator.next();
+            Iterator<? extends Sector> childIterator = getChildren(rootNode);
+
+            if (childIterator.hasNext()) {
+                Sector firstChildOfRootNode = childIterator.next();
+
+                return model(firstChildOfRootNode);
+            }
+        }
+
+        throw new IllegalStateException();
     }
 
     /**

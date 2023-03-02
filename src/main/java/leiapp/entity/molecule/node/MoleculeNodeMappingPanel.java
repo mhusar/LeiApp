@@ -55,7 +55,7 @@ public class MoleculeNodeMappingPanel extends Panel {
     /**
      * Manages the selected node of a tree.
      */
-    private final SelectableTreeContent<MoleculeNode> content;
+    private final SelectableTreeContent<MoleculeNode> treeContent;
 
     /**
      * A data table for molecules of a node.
@@ -82,15 +82,15 @@ public class MoleculeNodeMappingPanel extends Panel {
         sortParams.add(new SortParam<>("baseAtom.bibliography.dating", true));
 
         ISelectableTreeProvider<MoleculeNode> treeProvider = new MoleculeNodeTreeProvider(model);
-        MoleculeDataProviderForNodes dataProvider = new MoleculeDataProviderForNodes(treeProvider.getDefaultSelected(),
-                sortParams);
+        IModel<MoleculeNode> defaultNodeModel = treeProvider.getDefaultSelected();
+        MoleculeDataProviderForNodes dataProvider = new MoleculeDataProviderForNodes(defaultNodeModel, sortParams);
         moleculeDataTable = new MoleculeDataTable(getColumns(), dataProvider);
         container = new ControlsContainer(moleculeDataTable);
-        content = getContent(treeProvider, dataProvider);
+        treeContent = getContent(treeProvider, dataProvider);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", moleculeDataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", moleculeDataTable, container);
-        nodeTree = new MoleculeNodeTree("tree", content, treeProvider);
-        editPanel = new MoleculeNodeEditPanel(nodeTree, content);
+        nodeTree = new MoleculeNodeTree("tree", treeContent, treeProvider);
+        editPanel = new MoleculeNodeEditPanel(nodeTree, treeContent);
         AjaxLink<Void> createButton = new CreateButton();
         AjaxLink<Void> deleteButton = new DeleteButton();
         AjaxLink<Void> editButton = new EditButton();
@@ -115,16 +115,25 @@ public class MoleculeNodeMappingPanel extends Panel {
 
     /**
      * Called when the panel is initialized.
+     *
+     * @throws IllegalStateException throws an exception if article, root node or default node don’t exist
      */
     @Override
-    protected void onInitialize() {
+    protected void onInitialize() throws IllegalStateException {
         super.onInitialize();
+
         ISelectableTreeProvider<MoleculeNode> treeProvider = (ISelectableTreeProvider<MoleculeNode>) nodeTree
                 .getProvider();
-        MoleculeNode rootNode = treeProvider.getRoots().next();
+        Iterator<? extends MoleculeNode> rootNodeIterator = treeProvider.getRoots();
 
-        setButtonState(treeProvider.getDefaultSelected());
-        nodeTree.expand(rootNode);
+        if (rootNodeIterator.hasNext()) {
+            MoleculeNode rootNode = treeProvider.getRoots().next();
+
+            setButtonState(treeProvider.getDefaultSelected());
+            nodeTree.expand(rootNode);
+        } else {
+            throw new IllegalStateException();
+        }
     }
 
     /**
@@ -271,13 +280,13 @@ public class MoleculeNodeMappingPanel extends Panel {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            IModel<MoleculeNode> selectedNodeModel = content.getSelected();
+            IModel<MoleculeNode> selectedNodeModel = treeContent.getSelected();
             MoleculeNode selectedNode = selectedNodeModel.getObject();
 
             boolean hasChildren = nodeTree.getProvider().hasChildren(selectedNode);
 
             if (!hasChildren) {
-                content.resetSelected(target);
+                treeContent.resetSelected(target);
                 new MoleculeNodeService().remove(selectedNode);
                 target.add(nodeTree);
             }
@@ -302,7 +311,7 @@ public class MoleculeNodeMappingPanel extends Panel {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            editPanel.show(target, new CompoundPropertyModel<>(content.getSelected()));
+            editPanel.show(target, new CompoundPropertyModel<>(treeContent.getSelected()));
         }
     }
 
