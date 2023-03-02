@@ -2,6 +2,7 @@ package leiapp.entity.sector;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.geography.LangGeo;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -17,6 +18,13 @@ import java.util.*;
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "sector")
 public class Sector extends DatedEntity implements Serializable {
+    /**
+     * Types of sectors.
+     */
+    public enum Type {
+        DEFAULT, NORMAL, ROOT
+    }
+
     /**
      * ID associated with a sector.
      */
@@ -52,22 +60,10 @@ public class Sector extends DatedEntity implements Serializable {
     private String description;
 
     /**
-     * Determines if the language of a sector is exotic.
-     */
-    @Column(name = "is_exotic_language", nullable = false)
-    private Boolean isExoticLanguage;
-
-    /**
-     * Determines if the language of a sector is “another” language.
-     */
-    @Column(name = "is_other_language", nullable = false)
-    private Boolean isOtherLanguage;
-
-    /**
      * Determines if a sector is available in a dropdown menu.
      */
-    @Column(name = "is_selectable", nullable = false)
-    private Boolean isSelectable;
+    @Column(name = "available", nullable = false)
+    private Boolean available;
 
     /**
      * Name of a sector.
@@ -84,15 +80,34 @@ public class Sector extends DatedEntity implements Serializable {
     private String path;
 
     /**
+     * A field used to mark a sector as selected.
+     */
+    @Transient
+    private boolean selected;
+
+    /**
+     * Type of sector.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private Type type;
+
+    /**
      * Child sectors of a sector.
      */
-    @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY)
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
     @JoinTable(name = "sector__sector",
             joinColumns = {@JoinColumn(name = "parent_id")},
             inverseJoinColumns = {@JoinColumn(name = "child_id")})
     @OrderColumn(name = "index")
     private final List<Sector> children = new ArrayList<>();
+
+    /**
+     * Language geography entities attached to a sector.
+     */
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "sector")
+    @OrderBy("index")
+    private final List<LangGeo> langGeos = new ArrayList<>();
 
     /**
      * Creates a sector.
@@ -196,57 +211,21 @@ public class Sector extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the exotic language status of a sector.
+     * Returns the available status of a sector.
      *
      * @return A boolean value.
      */
-    public Boolean getExoticLanguage() {
-        return isExoticLanguage;
+    public Boolean getAvailable() {
+        return available;
     }
 
     /**
-     * Determines if a sector is an exotic language.
+     * Determines if a sector is available.
      *
-     * @param isExoticLanguage a boolean value
+     * @param available a boolean value
      */
-    public void setExoticLanguage(Boolean isExoticLanguage) {
-        this.isExoticLanguage = isExoticLanguage;
-    }
-
-    /**
-     * Returns the other language status of a sector.
-     *
-     * @return A boolean value.
-     */
-    public Boolean getOtherLanguage() {
-        return isOtherLanguage;
-    }
-
-    /**
-     * Determines if a sector is another language.
-     *
-     * @param isOtherLanguage a boolean value
-     */
-    public void setOtherLanguage(Boolean isOtherLanguage) {
-        this.isOtherLanguage = isOtherLanguage;
-    }
-
-    /**
-     * Returns the selectable status of a sector.
-     *
-     * @return A boolean value.
-     */
-    public Boolean getSelectable() {
-        return isSelectable;
-    }
-
-    /**
-     * Determines if a sector is selectable.
-     *
-     * @param isSelectable a boolean value
-     */
-    public void setSelectable(Boolean isSelectable) {
-        this.isSelectable = isSelectable;
+    public void setAvailable(Boolean available) {
+        this.available = available;
     }
 
     /**
@@ -286,12 +265,57 @@ public class Sector extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the selected state.
+     *
+     * @return True or false.
+     */
+    public boolean getSelected() {
+        return selected;
+    }
+
+    /**
+     * Sets the selected state.
+     *
+     * @param selected selected state
+     */
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    /**
+     * Returns the sector type.
+     *
+     * @return A sector type.
+     */
+    public Type getType() {
+        return type;
+    }
+
+    /**
+     * Sets a sector type.
+     *
+     * @param type a sector type
+     */
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    /**
      * Returns the children of a sector.
      *
      * @return A list of child sectors.
      */
     public List<Sector> getChildren() {
         return children;
+    }
+
+    /**
+     * Returns a list of language geography entities attached to a sector.
+     *
+     * @return A list of language geography entities.
+     */
+    public List<LangGeo> getLangGeos() {
+        return langGeos;
     }
 
     /**
@@ -334,11 +358,11 @@ public class Sector extends DatedEntity implements Serializable {
                 .add("version=" + version)
                 .add("abbreviation='" + abbreviation + "'")
                 .add("description='" + description + "'")
-                .add("isExoticLanguage=" + isExoticLanguage)
-                .add("isOtherLanguage=" + isOtherLanguage)
-                .add("isSelectable=" + isSelectable)
+                .add("isAvailable=" + available)
                 .add("name='" + name + "'")
                 .add("path='" + path + "'")
+                .add("selected=" + selected)
+                .add("type=" + type)
                 .toString();
     }
 }
