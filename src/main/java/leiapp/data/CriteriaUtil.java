@@ -113,7 +113,6 @@ final class CriteriaUtil {
             Join<Object, Object> cardJoin = root.join("card", JoinType.INNER);
 
             joins.put("card", cardJoin);
-            joins.put("card.etymon", cardJoin.join("etymon", JoinType.LEFT));
             joins.put("bibliography", root.join("bibliography", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
