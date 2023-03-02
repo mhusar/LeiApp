@@ -50,18 +50,18 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
 
         this.atomEditPanel = atomEditPanel;
         TextField<String> siglumInSourceTextField = new TextField<>("siglumInSource");
-        TextField<String> siglumInSourceStartTextField = new TextField<>("siglumInSourceStart");
-        TextField<String> siglumInSourceEndTextField = new TextField<>("siglumInSourceEnd");
-        TextField<String> leiSiglumTextField = new TextField<>("leiSiglum");
+        TextField<String> startPageTextField = new TextField<>("startPage");
+        TextField<String> endPageTextField = new TextField<>("endPage");
+        TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> datingTextField = new TextField<>("dating");
         TextField<String> langGeoAreaTextField = new TextField<>("langGeoArea");
         TextField<String> langGeoPointTextField = new TextField<>("langGeoPoint");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         sortParams.add(new SortParam<>("bibliography.siglumInSource", true));
-        sortParams.add(new SortParam<>("bibliography.siglumInSourceStart", true));
-        sortParams.add(new SortParam<>("bibliography.siglumInSourceEnd", true));
-        sortParams.add(new SortParam<>("bibliography.leiSiglum", true));
+        sortParams.add(new SortParam<>("bibliography.startPage", true));
+        sortParams.add(new SortParam<>("bibliography.endPage", true));
+        sortParams.add(new SortParam<>("bibliography.siglum", true));
         sortParams.add(new SortParam<>("bibliography.dating.datingString", true));
         sortParams.add(new SortParam<>("langGeo.area", true));
         sortParams.add(new SortParam<>("langGeo.point", true));
@@ -71,9 +71,9 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         WebMarkupContainer container = new WebMarkupContainer("container");
 
         getForm().add(siglumInSourceTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(siglumInSourceStartTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(siglumInSourceEndTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(leiSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(startPageTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(endPageTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(siglumTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(datingTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(langGeoAreaTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(langGeoPointTextField.add(new FilterUpdatingBehavior(dataView)));
@@ -156,9 +156,9 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
     @SuppressWarnings("unused")
     static class BibliographyFilter implements Serializable {
         String siglumInSource;
-        String siglumInSourceStart;
-        String siglumInSourceEnd;
-        String leiSiglum;
+        String startPage;
+        String endPage;
+        String siglum;
         String dating;
         String langGeoArea;
         String langGeoPoint;
@@ -167,12 +167,12 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
             switch (property) {
                 case "siglumInSource":
                     return "bibliography.siglumInSource";
-                case "siglumInSourceStart":
-                    return "bibliography.siglumInSourceStart";
-                case "siglumInSourceEnd":
-                    return "bibliography.siglumInSourceEnd";
+                case "startPage":
+                    return "bibliography.startPage";
+                case "endPage":
+                    return "bibliography.endPage";
                 case "leiSiglum":
-                    return "bibliography.leiSiglum";
+                    return "bibliography.siglum";
                 case "dating":
                     return "bibliography.dating.datingString";
                 case "langGeoArea":
@@ -239,9 +239,9 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
 
             item.add(new SelectButton(item.getModel()));
             item.add(new Label("siglumInSource", bibliography.getSiglumInSource()));
-            item.add(new Label("siglumInSourceStart", bibliography.getSiglumInSourceStart()));
-            item.add(new Label("siglumInSourceEnd", bibliography.getSiglumInSourceEnd()));
-            item.add(new Label("leiSiglum", bibliography.getLeiSiglum()));
+            item.add(new Label("startPage", bibliography.getStartPage()));
+            item.add(new Label("endPage", bibliography.getEndPage()));
+            item.add(new Label("siglum", bibliography.getSiglum()));
             item.add(new Label("dating", datingString));
             item.add(new Label("langGeoArea", areaString));
             item.add(new Label("langGeoPoint", pointString));

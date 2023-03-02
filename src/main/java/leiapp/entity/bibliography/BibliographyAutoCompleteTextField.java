@@ -80,7 +80,7 @@ public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bib
          */
         @Override
         protected String getTextValue(Bibliography bibliography) {
-            return String.format("%s [%d]", bibliography.getLeiSiglum(), bibliography.getId());
+            return String.format("%s [%d]", bibliography.getSiglum(), bibliography.getId());
         }
     }
 
@@ -118,7 +118,7 @@ public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bib
          */
         @Override
         public String convertToString(Bibliography bibliography, Locale locale) {
-            return String.format("%s [%d]", bibliography.getLeiSiglum(), bibliography.getId());
+            return String.format("%s [%d]", bibliography.getSiglum(), bibliography.getId());
         }
     }
 }

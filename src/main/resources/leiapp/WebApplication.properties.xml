@@ -100,12 +100,12 @@
     <entry key="Bibliography.langGeoCode">Geo Code</entry>
     <entry key="Bibliography.hyperlink">Link</entry>
     <entry key="Bibliography.langGeoPoint">Point</entry>
-    <entry key="Bibliography.leiSiglum">Siglum</entry>
+    <entry key="Bibliography.siglum">Siglum</entry>
     <entry key="Bibliography.rowId">Row ID</entry>
     <entry key="Bibliography.siglumInSource">Siglum in source</entry>
-    <entry key="Bibliography.siglumInSourceEnd">End</entry>
-    <entry key="Bibliography.siglumInSourceStart">Start</entry>
-    <entry key="Bibliography.siglumOnPaper">Siglum on paper</entry>
+    <entry key="Bibliography.endPage">Pagina finale</entry>
+    <entry key="Bibliography.startPage">Pagina iniziale</entry>
+    <entry key="Bibliography.siglumOnPaper">Timbro</entry>
     <entry key="Bibliography.type">Type</entry>
     <entry key="BibliographyBibliographyMessagePanel.message">{0}</entry>
     <entry key="BibliographyBibliographyMessagePanel.noInformation">No information available.</entry>

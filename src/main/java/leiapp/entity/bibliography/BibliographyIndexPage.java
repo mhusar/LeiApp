@@ -74,11 +74,11 @@ public class BibliographyIndexPage extends BasePage {
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.rowId"), "rowId", "rowId", "w-5"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglumInSource"), "siglumInSource",
                 "siglumInSource", "w-7-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglumInSourceStart"),
-                "siglumInSourceStart", "siglumInSourceStart", "w-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglumInSourceEnd"), "siglumInSourceEnd",
-                "siglumInSourceEnd", "w-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.leiSiglum"), "leiSiglum", "leiSiglum",
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.startPage"), "startPage", "startPage",
+                "w-5"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.endPage"), "endPage",
+                "endPage", "w-5"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglum"), "siglum", "siglum",
                 "w-10"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating", "dating", "w-7-5"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.langGeoArea"), "langGeoArea",

@@ -65,13 +65,13 @@ public class Bibliography extends DatedEntity implements Serializable {
     /**
      * A LEI siglum.
      */
-    @Column(name = "lei_siglum")
-    private String leiSiglum;
+    @Column(name = "siglum")
+    private String siglum;
 
     /**
      * ID of the row in the source table.
      */
-    @Column(name = "row_id", nullable = false, unique = true)
+    @Column(name = "row_id", nullable = false)
     private String rowId;
 
     /**
@@ -83,14 +83,14 @@ public class Bibliography extends DatedEntity implements Serializable {
     /**
      * Siglum in source end page.
      */
-    @Column(name = "siglum_in_source_end")
-    private String siglumInSourceEnd;
+    @Column(name = "end_page")
+    private String endPage;
 
     /**
      * Siglum in source start page.
      */
-    @Column(name = "siglum_in_source_start")
-    private String siglumInSourceStart;
+    @Column(name = "start_page")
+    private String startPage;
 
     /**
      * Type of bibliography entry.
@@ -107,14 +107,11 @@ public class Bibliography extends DatedEntity implements Serializable {
     private Dating dating;
 
     /**
-     * A list of allowed language geography objects.
+     * Language geography object of a bibliography entry.
      */
-    @ManyToMany(cascade = { CascadeType.MERGE }, fetch = FetchType.LAZY)
-    @JoinTable(name = "bibliography__lang_geo",
-            joinColumns = {@JoinColumn(name = "bibliography_id")},
-            inverseJoinColumns = {@JoinColumn(name = "lang_geo_id")})
-    @OrderBy("code")
-    private List<LangGeo> langGeos;
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "lang_geo_id")
+    private LangGeo langGeo;
 
     /**
      * Creates an instance of a bibliography entry.
@@ -240,17 +237,17 @@ public class Bibliography extends DatedEntity implements Serializable {
      *
      * @return An siglum string.
      */
-    public String getLeiSiglum() {
-        return leiSiglum;
+    public String getSiglum() {
+        return siglum;
     }
 
     /**
      * Sets the LEI siglum.
      *
-     * @param leiSiglum a siglum string
+     * @param siglum a siglum string
      */
-    public void setLeiSiglum(String leiSiglum) {
-        this.leiSiglum = leiSiglum;
+    public void setLeiSiglum(String siglum) {
+        this.siglum = siglum;
     }
 
     /**
@@ -290,39 +287,39 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the siglum in source end page.
+     * Returns the end page of a text.
      *
      * @return A page string.
      */
-    public String getSiglumInSourceEnd() {
-        return siglumInSourceEnd;
+    public String getEndPage() {
+        return endPage;
     }
 
     /**
-     * Sets the siglum in source end page.
+     * Sets the end page of a text.
      *
-     * @param siglumInSourceEnd a page string
+     * @param endPage a page string
      */
-    public void setSiglumInSourceEnd(String siglumInSourceEnd) {
-        this.siglumInSourceEnd = siglumInSourceEnd;
+    public void setEndPage(String endPage) {
+        this.endPage = endPage;
     }
 
     /**
-     * Returns the siglum in source start page.
+     * Returns the start page of a text.
      *
      * @return A page string.
      */
-    public String getSiglumInSourceStart() {
-        return siglumInSourceStart;
+    public String getStartPage() {
+        return startPage;
     }
 
     /**
-     * Sets the siglum in source start page.
+     * Sets the start page of a text.
      *
-     * @param siglumInSourceStart a page string
+     * @param startPage a page string
      */
-    public void setSiglumInSourceStart(String siglumInSourceStart) {
-        this.siglumInSourceStart = siglumInSourceStart;
+    public void setStartPage(String startPage) {
+        this.startPage = startPage;
     }
 
     /**
@@ -362,21 +359,21 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns language geography objects.
+     * Returns the language geography object of a bibliography entry.
      *
-     * @return A list of language geography objects.
+     * @return A language geography object.
      */
-    public List<LangGeo> getLangGeos() {
-        return langGeos;
+    public LangGeo getLangGeo() {
+        return langGeo;
     }
 
     /**
-     * Sets language geography objects.
+     * Sets the language geography object of a bibliography entry.
      *
-     * @param langGeos a list of language geography objects
+     * @param langGeo a language geography object
      */
-    public void setLangGeos(List<LangGeo> langGeos) {
-        this.langGeos = langGeos;
+    public void setLangGeos(LangGeo langGeo) {
+        this.langGeo = langGeo;
     }
 
     /**
@@ -420,14 +417,14 @@ public class Bibliography extends DatedEntity implements Serializable {
                 .add("description='" + description + "'")
                 .add("hyperlink='" + hyperlink + "'")
                 .add("information='" + information + "'")
-                .add("leiSiglum='" + leiSiglum + "'")
+                .add("siglum='" + siglum + "'")
                 .add("rowId=" + rowId)
                 .add("siglumInSource='" + siglumInSource + "'")
-                .add("siglumInSourceEnd='" + siglumInSourceEnd + "'")
-                .add("siglumInSourceStart='" + siglumInSourceStart + "'")
+                .add("endPage='" + endPage + "'")
+                .add("startPage='" + startPage + "'")
                 .add("type=" + type)
                 .add("dating=" + dating)
-                .add("langGeos=" + langGeos)
+                .add("langGeo=" + langGeo)
                 .toString();
     }
 }
