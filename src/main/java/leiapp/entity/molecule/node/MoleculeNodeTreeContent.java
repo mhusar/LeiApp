@@ -18,7 +18,7 @@ import org.apache.wicket.model.Model;
 import java.util.Optional;
 
 /**
- * A helper class to manager for tree content and select state for molecule nodes.
+ * A helper class to manage tree content and select state for molecule nodes.
  */
 public class MoleculeNodeTreeContent extends SelectableTreeContent<MoleculeNode> {
     /**
@@ -91,7 +91,7 @@ public class MoleculeNodeTreeContent extends SelectableTreeContent<MoleculeNode>
                     @Override
                     protected void onInitialize() {
                         super.onInitialize();
-                        add(new TreeLinkDropBehavior(tree, dataTable, container));
+                        add(new MoleculeNodeTreeLinkDropBehavior(tree, dataTable, container));
                     }
 
                     @Override

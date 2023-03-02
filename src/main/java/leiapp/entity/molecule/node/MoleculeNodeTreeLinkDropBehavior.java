@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * Adds a behavior to tree links to be able to react to drop events.
  */
-public class TreeLinkDropBehavior extends AjaxEventBehavior {
+public class MoleculeNodeTreeLinkDropBehavior extends AjaxEventBehavior {
     /**
      * A tree for molecule nodes.
      */
@@ -38,9 +38,10 @@ public class TreeLinkDropBehavior extends AjaxEventBehavior {
      *
      * @param nodeTree a tree for nodes
      * @param dataTable a data table for molecules
+     * @param container a parent container
      */
-    public TreeLinkDropBehavior(AbstractTree<MoleculeNode> nodeTree, MoleculeDataTable dataTable,
-                                WebMarkupContainer container) {
+    public MoleculeNodeTreeLinkDropBehavior(AbstractTree<MoleculeNode> nodeTree, MoleculeDataTable dataTable,
+                                            WebMarkupContainer container) {
         super("drop");
         this.nodeTree = nodeTree;
         this.dataTable = dataTable;
