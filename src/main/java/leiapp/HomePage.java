@@ -9,6 +9,7 @@ import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
+import leiapp.entity.sector.SectorMappingPage;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.link.AdminBookmarkablePageLink;
 import leiapp.ui.page.BasePage;
@@ -39,6 +40,8 @@ public class HomePage extends BasePage {
                 DiaphasiaIndexPage.class);
         BookmarkablePageLink<Void> grammCatIndexPageLink = new AdminBookmarkablePageLink("grammCatIndexPageLink",
                 GrammCatIndexPage.class);
+        BookmarkablePageLink<Void> sectorMappingPageLink = new AdminBookmarkablePageLink("sectorMappingPageLink",
+                SectorMappingPage.class);
         BookmarkablePageLink<Void> langGeoIndexPageLink = new AdminBookmarkablePageLink("langGeoIndexPageLink",
                 LangGeoIndexPage.class);
         BookmarkablePageLink<Void> userEditPageLink = new BookmarkablePageLink<>("userEditPageLink",
@@ -53,6 +56,7 @@ public class HomePage extends BasePage {
         add(editableAuthorIndexPageLink);
         add(diaphasiaIndexPageLink);
         add(grammCatIndexPageLink);
+        add(sectorMappingPageLink);
         add(langGeoIndexPageLink);
         add(userEditPageLink);
         add(importPageLink);
