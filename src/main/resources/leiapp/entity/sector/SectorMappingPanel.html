@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <title wicket:id="title"></title>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div wicket:id="sectorEditPanel"></div>
+  <div class="row">
+    <div class="col-4">
+      <div class="overflow-y-auto fill-available">
+        <div class="sticky-top bg-white">
+          <div class="pb-2">
+            <a wicket:id="expandAllLink" class="me-2">
+              <small>
+                <wicket:message key="Action.expandAll"/>
+              </small>
+            </a>
+            <a wicket:id="collapseAllLink">
+              <small>
+                <wicket:message key="Action.collapseAll"/>
+              </small>
+            </a>
+          </div>
+          <div class="mb-3">
+            <div wicket:id="tree"></div>
+          </div>
+          <div class="mb-3">
+            <div class="btn-group">
+              <button wicket:id="createButton" class="btn btn-secondary">
+                <wicket:message key="SectorMappingPanel.create"/>
+              </button>
+              <button wicket:id="editButton" class="btn btn-secondary">
+                <wicket:message key="SectorMappingPanel.edit"/>
+              </button>
+            </div>
+            <button wicket:id="deleteButton" class="btn btn-danger">
+              <wicket:message key="Action.delete"/>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-8">
+      <div class="overflow-x-clip overflow-y-auto fill-available">
+        <form wicket:id="form">
+          <div class="sticky-top bg-white">
+            <div class="row pb-3">
+              <div class="col align-self-end">
+                <div wicket:id="langGeoMoveDragHandle" id="langGeoMoveDragHandle" class="btn btn-info"
+                     draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'langGeos')"
+                     onfocus="this.blur()">
+                  <i class="bi-grip-vertical"></i>
+                </div>
+              </div>
+              <div wicket:id="container" class="col-md-auto align-self-end">
+                <div wicket:id="navigatorLabel"></div>
+                <div wicket:id="pagingNavigator"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <table wicket:id="langGeoDataTable" id="langGeoDataTable"
+                     class="table table-hover table-striped table-sm table-selectable table-shrinkable">
+              </table>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>

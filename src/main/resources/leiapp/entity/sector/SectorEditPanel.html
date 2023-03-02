@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+  <div wicket:id="feedbackPanel"></div>
+  <div class="row">
+    <div class="col">
+      <div class="row mb-3">
+        <div class="col">
+          <label for="name" class="form-label">
+            <wicket:message key="Sector.name"/>
+          </label>
+          <input type="text" wicket:id="name" id="name" class="form-control" maxlength="100"/>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col">
+          <label for="abbreviation" class="form-label">
+            <wicket:message key="Sector.abbreviation"/>
+          </label>
+          <input type="text" wicket:id="abbreviation" id="abbreviation" class="form-control" maxlength="50"/>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="row mb-3">
+        <div class="col">
+          <label for="description" class="form-label">
+            <wicket:message key="Sector.description"/>
+          </label>
+          <input type="text" wicket:id="description" id="description" class="form-control" maxlength="100"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

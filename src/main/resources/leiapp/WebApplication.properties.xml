@@ -168,6 +168,7 @@
     <entry key="HomePage.langGeos">Language geography</entry>
     <entry key="HomePage.moleculeClassifiers">Molecule classifiers</entry>
     <entry key="HomePage.overview">Dashboard</entry>
+    <entry key="HomePage.sectors">Sectors</entry>
     <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
@@ -242,6 +243,14 @@
     <entry key="Role.STUDENT">Student</entry>
     <entry key="Role.USER">User</entry>
     <entry key="Role.ADMIN">Administrator</entry>
+    <entry key="Sector.abbreviation">Abbreviation</entry>
+    <entry key="Sector.description">Description</entry>
+    <entry key="Sector.name">Name</entry>
+    <entry key="SectorEditPanel.createTitle">Create sector</entry>
+    <entry key="SectorEditPanel.editTitle">Edit sector</entry>
+    <entry key="SectorMappingPage.header">Sectors</entry>
+    <entry key="SectorMappingPanel.create">Create sector</entry>
+    <entry key="SectorMappingPanel.edit">Edit sector</entry>
     <entry key="SignInPage.header">Please sign in</entry>
     <entry key="SignInPage.passwordWrongMessage">This password is wrong.</entry>
     <entry key="SignInPage.password">Password</entry>
