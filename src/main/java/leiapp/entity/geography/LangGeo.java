@@ -131,7 +131,7 @@ public class LangGeo extends DatedEntity implements Serializable {
      * The sector a language geography entity is attached to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "sector_id")
+    @JoinColumn(name = "sector_id", nullable = false)
     private Sector sector;
 
     /**
