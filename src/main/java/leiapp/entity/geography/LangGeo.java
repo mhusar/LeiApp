@@ -137,6 +137,8 @@ public class LangGeo extends DatedEntity implements Serializable {
     /**
      * Bibliographical siglums.
      */
+    @CollectionTable(name="lang_geo__siglum", joinColumns = {@JoinColumn(name = "lang_geo_id")})
+    @Column(name="siglum")
     @ElementCollection(fetch = FetchType.LAZY)
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @SortNatural
