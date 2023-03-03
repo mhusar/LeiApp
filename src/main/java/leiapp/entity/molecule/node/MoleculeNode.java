@@ -86,11 +86,7 @@ public class MoleculeNode extends DatedEntity implements Serializable {
      * Child nodes of a node.
      */
     @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "molecule_node__molecule_node",
-            joinColumns = {@JoinColumn(name = "parent_id")},
-            inverseJoinColumns = {@JoinColumn(name = "child_id")})
-    @OrderColumn(name = "index")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "parent")
     private final List<MoleculeNode> children = new ArrayList<>();
 
     /**
@@ -99,6 +95,13 @@ public class MoleculeNode extends DatedEntity implements Serializable {
     @JsonIgnore
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "node")
     private final List<Molecule> molecules = new ArrayList<>();
+
+    /**
+     * Parent node of a node.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "parent_id")
+    private MoleculeNode parent;
 
     /**
      * Creates a node.
@@ -271,6 +274,24 @@ public class MoleculeNode extends DatedEntity implements Serializable {
      */
     public List<Molecule> getMolecules() {
         return molecules;
+    }
+
+    /**
+     * Returns the parent node of a node.
+     *
+     * @return A parent node.
+     */
+    public MoleculeNode getParent() {
+        return parent;
+    }
+
+    /**
+     * Sets the parent node of a node.
+     *
+     * @param parent a parent node
+     */
+    public void setParent(MoleculeNode parent) {
+        this.parent = parent;
     }
 
     /**
