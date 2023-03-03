@@ -106,7 +106,6 @@ public class Sector extends DatedEntity implements Serializable {
      * Language geography entities attached to a sector.
      */
     @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "sector")
-    @OrderBy("index")
     private final List<LangGeo> langGeos = new ArrayList<>();
 
     /**

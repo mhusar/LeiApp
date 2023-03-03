@@ -62,12 +62,6 @@ public class LangGeo extends DatedEntity implements Serializable {
     private String comment;
 
     /**
-     * Index of language geography entity inside a sector.
-     */
-    @Column(name = "index", nullable = false)
-    private Integer index;
-
-    /**
      * Language name of an entity.
      */
     @Column(name = "language_name")
@@ -273,24 +267,6 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     public void setComment(String comment) {
         this.comment = comment;
-    }
-
-    /**
-     * Returns the index of an entity.
-     *
-     * @return An index.
-     */
-    public Integer getIndex() {
-        return index;
-    }
-
-    /**
-     * Sets the index of an entity.
-     *
-     * @param index an index
-     */
-    public void setIndex(Integer index) {
-        this.index = index;
     }
 
     /**
@@ -568,7 +544,6 @@ public class LangGeo extends DatedEntity implements Serializable {
                 .add("area='" + area + "'")
                 .add("code='" + code + "'")
                 .add("comment='" + comment + "'")
-                .add("index=" + index)
                 .add("languageName='" + languageName + "'")
                 .add("languageName2009='" + languageName2009 + "'")
                 .add("oldArea='" + oldArea + "'")
