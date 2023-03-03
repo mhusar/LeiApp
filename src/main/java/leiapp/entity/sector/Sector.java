@@ -95,11 +95,7 @@ public class Sector extends DatedEntity implements Serializable {
     /**
      * Child sectors of a sector.
      */
-    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
-    @JoinTable(name = "sector__sector",
-            joinColumns = {@JoinColumn(name = "parent_id")},
-            inverseJoinColumns = {@JoinColumn(name = "child_id")})
-    @OrderColumn(name = "index")
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "parent")
     private final List<Sector> children = new ArrayList<>();
 
     /**
@@ -107,6 +103,13 @@ public class Sector extends DatedEntity implements Serializable {
      */
     @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "sector")
     private final List<LangGeo> langGeos = new ArrayList<>();
+
+    /**
+     * Parent sector of a sector.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "parent_id")
+    private Sector parent;
 
     /**
      * Creates a sector.
@@ -315,6 +318,24 @@ public class Sector extends DatedEntity implements Serializable {
      */
     public List<LangGeo> getLangGeos() {
         return langGeos;
+    }
+
+    /**
+     * Returns the parent sector of a sector.
+     *
+     * @return A parent sector.
+     */
+    public Sector getParent() {
+        return parent;
+    }
+
+    /**
+     * Sets the parent sector of a sector.
+     *
+     * @param parent a parent sector
+     */
+    public void setParent(Sector parent) {
+        this.parent = parent;
     }
 
     /**
