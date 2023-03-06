@@ -170,11 +170,11 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
-     * Sets the parent sector for child language geography entities recursively.
+     * Sets the parent sector for child sectors and child language geography entities recursively.
      *
      * @param sector a sector
      */
-    private void setSectorForLangGeos(Sector sector) {
+    private void setSectorForChildren(Sector sector) {
         List<LangGeo> langGeos = sector.getLangGeos();
 
         for (LangGeo langGeo : langGeos) {
@@ -182,7 +182,8 @@ public class JsonImportForm extends Form<Void> {
         }
 
         for (Sector child : sector.getChildren()) {
-            setSectorForLangGeos(child);
+            child.setParent(sector);
+            setSectorForChildren(child);
         }
     }
 
@@ -198,14 +199,25 @@ public class JsonImportForm extends Form<Void> {
         sectorService.init();
 
         List<Sector> roots = sectorService.getRoots();
+        List<Sector> defaults = sectorService.getDefaults();
 
         if (roots.size() > 0) {
             Sector root = roots.get(0);
+            Sector _default = defaults.get(0);
 
             for (Sector sector : sectors) {
-                setSectorForLangGeos(sector);
-                root.getChildren().add(sector);
-                sectorService.persist(sector);
+                if (sector.getType().equals(Sector.Type.DEFAULT)) {
+                    for (Sector child : sector.getChildren()) {
+                        _default.getChildren().add(child);
+                    }
+
+                    setSectorForChildren(_default);
+                } else {
+                    setSectorForChildren(sector);
+                    sector.setParent(root);
+                    root.getChildren().add(sector);
+                    sectorService.persist(sector);
+                }
             }
 
             sectorService.merge(root);

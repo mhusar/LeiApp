@@ -91,6 +91,39 @@ public class SectorService extends GenericService<Sector> {
     }
 
     /**
+     * Returns a list of default sectors.
+     *
+     * @return A list of default sectors.
+     */
+    public List<Sector> getDefaults() throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "FROM Sector WHERE type = :type";
+            TypedQuery<Sector> query = getEntityManager().createQuery(queryString, Sector.class);
+            List<Sector> resultList = query.setParameter("type", Sector.Type.DEFAULT).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Returns the parent sector of a sector.
      *
      * @param sector a sector
