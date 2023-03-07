@@ -27,8 +27,7 @@ public class LangGeoDataProviderForSectors extends MultiSortableDataProvider<Lan
      * @param model             model of parent sector
      * @param defaultSortParams list of default sort params
      */
-    public LangGeoDataProviderForSectors(IModel<Sector> model,
-                                         List<SortParam<String>> defaultSortParams) {
+    public LangGeoDataProviderForSectors(IModel<Sector> model, List<SortParam<String>> defaultSortParams) {
         super(LangGeo.class, defaultSortParams);
         this.model = model;
     }
