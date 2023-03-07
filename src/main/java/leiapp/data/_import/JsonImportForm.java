@@ -206,17 +206,24 @@ public class JsonImportForm extends Form<Void> {
             Sector _default = defaults.get(0);
 
             for (Sector sector : sectors) {
+                // apply default children and language geography entities to the default sector
                 if (sector.getType().equals(Sector.Type.DEFAULT)) {
+                    for (LangGeo langGeo : sector.getLangGeos()) {
+                        _default.getLangGeos().add(langGeo);
+                    }
+
                     for (Sector child : sector.getChildren()) {
                         _default.getChildren().add(child);
                     }
 
                     setSectorForChildren(_default);
-                } else {
+                } else if (sector.getType().equals(Sector.Type.NORMAL)) { // for normal sectors
                     setSectorForChildren(sector);
                     sector.setParent(root);
                     root.getChildren().add(sector);
                     sectorService.persist(sector);
+                } else {
+                    throw new IllegalArgumentException();
                 }
             }
 
