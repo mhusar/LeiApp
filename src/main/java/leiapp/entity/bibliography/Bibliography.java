@@ -245,7 +245,7 @@ public class Bibliography extends DatedEntity implements Serializable {
      *
      * @param siglum a siglum string
      */
-    public void setLeiSiglum(String siglum) {
+    public void setSiglum(String siglum) {
         this.siglum = siglum;
     }
 
