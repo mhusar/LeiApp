@@ -5,10 +5,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
-import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.author.AuthorService;
+import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.bibliography.BibliographyService;
+import leiapp.entity.bibliography.Supplement;
+import leiapp.entity.bibliography.SupplementService;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingService;
 import leiapp.entity.dating.util.DatingUtil;
@@ -57,7 +59,8 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
-            Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class, Sector.class};
+            Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class, Sector.class,
+            Supplement.class};
 
     /**
      * A dropdown choice for entity types.
@@ -232,6 +235,19 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Persists a list of supplements.
+     *
+     * @param supplements list of supplements
+     */
+    private void persistSupplements(List<Supplement> supplements) {
+        SupplementService supplementService = new SupplementService();
+
+        for (Supplement supplement : supplements) {
+            supplementService.persist(supplement);
+        }
+    }
+
+    /**
      * Persists a list of values.
      *
      * @param values     list of values
@@ -255,6 +271,8 @@ public class JsonImportForm extends Form<Void> {
             new MoleculeClassifierService().batchPersist((List<MoleculeClassifier>) values);
         } else if (entityType.equals(Sector.class)) {
             persistSectors((List<Sector>) values);
+        } else if (entityType.equals(Supplement.class)) {
+            persistSupplements((List<Supplement>) values);
         }
     }
 
