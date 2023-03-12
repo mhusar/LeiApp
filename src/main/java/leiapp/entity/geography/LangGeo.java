@@ -497,7 +497,7 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the sectort a language geography entity is attached to.
+     * Sets the sector a language geography entity is attached to.
      *
      * @param sector a sector
      */
