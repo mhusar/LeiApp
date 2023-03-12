@@ -6,9 +6,7 @@ import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Represents a bibliography supplement entry.
@@ -50,6 +48,12 @@ public class Supplement {
      */
     @Column(name = "siglum")
     private String siglum;
+
+    /**
+     * Bibliography entities of a supplement.
+     */
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "supplement")
+    private final List<Bibliography> bibliographies = new ArrayList<>();
 
     /**
      * Creates an instance of a supplement entry.
@@ -150,6 +154,15 @@ public class Supplement {
      */
     public void setSiglum(String siglum) {
         this.siglum = siglum;
+    }
+
+    /**
+     * Returns a list of bibliography entities attached to a supplement.
+     *
+     * @return A list of bibliography entities.
+     */
+    public List<Bibliography> getBibliographies() {
+        return bibliographies;
     }
 
     /**

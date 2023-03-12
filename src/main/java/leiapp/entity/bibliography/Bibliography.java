@@ -113,6 +113,13 @@ public class Bibliography extends DatedEntity implements Serializable {
     private LangGeo langGeo;
 
     /**
+     * The supplement a bibliography entity is attached to.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "supplement_id", nullable = false)
+    private Supplement supplement;
+
+    /**
      * Creates an instance of a bibliography entry.
      */
     public Bibliography() {
@@ -373,6 +380,24 @@ public class Bibliography extends DatedEntity implements Serializable {
      */
     public void setLangGeos(LangGeo langGeo) {
         this.langGeo = langGeo;
+    }
+
+    /**
+     * Returns the supplement a bibliography entity is attached to.
+     *
+     * @return A supplement.
+     */
+    public Supplement getSupplement() {
+        return supplement;
+    }
+
+    /**
+     * Sets the supplement a bibliography entity is attached to.
+     *
+     * @param supplement a supplement
+     */
+    public void setSupplement(Supplement supplement) {
+        this.supplement = supplement;
     }
 
     /**
