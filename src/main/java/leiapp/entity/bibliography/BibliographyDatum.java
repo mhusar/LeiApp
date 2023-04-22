@@ -1,0 +1,458 @@
+package leiapp.entity.bibliography;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
+import leiapp.entity.dating.Dating;
+import leiapp.entity.geography.LangGeo;
+import org.hibernate.annotations.NaturalId;
+import org.hibernate.annotations.OptimisticLockType;
+import org.hibernate.annotations.OptimisticLocking;
+
+import javax.persistence.*;
+import java.io.Serializable;
+import java.util.*;
+
+/**
+ * Represents data belonging to a bibliography entity.
+ */
+@Entity
+@OptimisticLocking(type = OptimisticLockType.VERSION)
+@Table(name = "bibliography_datum", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"end_page", "siglum_dated", "siglum_location", "source_siglum", "start_page"})
+})
+public class BibliographyDatum extends DatedEntity implements Serializable {
+    /**
+     * ID associated with a bibliography datum.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    /**
+     * A UUID used to distinguish data.
+     */
+    @NaturalId
+    @Column(name = "uuid", nullable = false, unique = true)
+    @JsonIgnore
+    private String uuid;
+
+    /**
+     * Version number field used for optimistic locking.
+     */
+    @Column(name = "version")
+    @Version
+    private Long version;
+
+    /**
+     * Siglum in source end page.
+     */
+    @Column(name = "end_page")
+    private String endPage;
+
+    /**
+     * A hyperlink.
+     */
+    @Column(name = "hyperlink")
+    private String hyperlink;
+
+    /**
+     * Notes.
+     */
+    @Column(name = "notes", length = 8000)
+    private String notes;
+
+    /**
+     * Information about page numbering.
+     */
+    @Column(name = "page_number_information")
+    private String pageNumberInformation;
+
+    /**
+     * Indicates if a page number is needed after a siglum.
+     */
+    @Column(name = "page_number_needed", nullable = false)
+    private Boolean pageNumberNeeded;
+
+    /**
+     * Determines if a siglum is dated.
+     */
+    @Column(name = "siglum_dated", nullable = false)
+    private Boolean siglumDated;
+
+    /**
+     * Location of a siglum.
+     */
+    @Column(name = "siglum_location")
+    private String siglumLocation;
+
+    /**
+     * Siglum string in source.
+     */
+    @Column(name = "source_siglum")
+    private String sourceSiglum;
+
+    /**
+     * Siglum in source start page.
+     */
+    @Column(name = "start_page")
+    private String startPage;
+
+    /**
+     * The bibliography entity a bibliography datum is attached to.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "bibliography_id", nullable = false)
+    private Bibliography bibliography;
+
+    /**
+     * Information about bibliography entries.
+     */
+    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST })
+    @JoinColumn(name = "information_id")
+    private BibliographyInformation information;
+
+    /**
+     * Datings of a bibliography datum.
+     */
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
+    @JoinTable(name = "bibliography_datum__dating",
+            joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
+            inverseJoinColumns = {@JoinColumn(name = "dating_id")})
+    private final List<Dating> datings = new ArrayList<>();
+
+    /**
+     * Language geography objects of a bibliography datum.
+     */
+    @ManyToMany(cascade = { CascadeType.MERGE }, fetch = FetchType.LAZY)
+    @JoinTable(name = "bibliography_datum__lang_geo",
+            joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
+            inverseJoinColumns = {@JoinColumn(name = "lang_geo_id")})
+    @OrderBy("code")
+    private final List<LangGeo> langGeos = new ArrayList<>();
+
+    /**
+     * Creates an instance of a bibliography datum.
+     */
+    public BibliographyDatum() {
+        uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Returns the ID associated with a bibliography datum.
+     *
+     * @return Primary key of a bibliography datum.
+     */
+    public Integer getId() {
+        return id;
+    }
+
+    /**
+     * Sets the ID of a bibliography datum.
+     *
+     * @param id ID of a bibliography datum
+     */
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setId(Integer id) {
+        this.id = id;
+    }
+
+    /**
+     * Returns the UUID of a bibliography datum.
+     *
+     * @return UUID of a bibliography datum.
+     */
+    public String getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Sets the UUID of a bibliography datum.
+     *
+     * @param uuid the UUID of a bibliography datum
+     */
+    @SuppressWarnings("unused")
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
+
+    /**
+     * Returns the version of a bibliography datum.
+     *
+     * @return Version number of a bibliography datum.
+     */
+    @SuppressWarnings("unused")
+    Long getVersion() {
+        return version;
+    }
+
+    /**
+     * Sets the version number of a bibliography datum.
+     *
+     * @param version version number of a bibliography datum
+     */
+    @SuppressWarnings({"unused", "SameParameterValue"})
+    void setVersion(Long version) {
+        this.version = version;
+    }
+
+    /**
+     * Returns the end page of a text.
+     *
+     * @return A page string.
+     */
+    public String getEndPage() {
+        return endPage;
+    }
+
+    /**
+     * Sets the end page of a text.
+     *
+     * @param endPage a page string
+     */
+    public void setEndPage(String endPage) {
+        this.endPage = endPage;
+    }
+
+    /**
+     * Returns a hyperlink.
+     *
+     * @return A hyperlink string.
+     */
+    public String getHyperlink() {
+        return hyperlink;
+    }
+
+    /**
+     * Sets a hyperlink.
+     *
+     * @param hyperlink a hyperlink string
+     */
+    public void setHyperlink(String hyperlink) {
+        this.hyperlink = hyperlink;
+    }
+
+    /**
+     * Returns the notes text of a bibliography datum.
+     *
+     * @return A warning text or null.
+     */
+    public String getNotes() {
+        return notes;
+    }
+
+    /**
+     * Sets the notes text of a bibliography datum.
+     *
+     * @param notes a text with notes
+     */
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    /**
+     * Returns information about page numbering.
+     *
+     * @return A string or null.
+     */
+    public String getPageNumberInformation() {
+        return pageNumberInformation;
+    }
+
+    /**
+     * Sets information about page numbering.
+     *
+     * @param pageNumberInformation an information string
+     */
+    public void setPageNumberInformation(String pageNumberInformation) {
+        this.pageNumberInformation = pageNumberInformation;
+    }
+
+    /**
+     * Determines if a page number is needed.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getPageNumberNeeded() {
+        return pageNumberNeeded;
+    }
+
+    /**
+     * Sets if a page number is needed.
+     *
+     * @param pageNumberNeeded a boolean value
+     */
+    public void setPageNumberNeeded(Boolean pageNumberNeeded) {
+        this.pageNumberNeeded = pageNumberNeeded;
+    }
+
+    /**
+     * Returns the siglum dated status of a datum.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getSiglumDated() {
+        return siglumDated;
+    }
+
+    /**
+     * Sets the siglum dated status of a datum.
+     *
+     * @param siglumDated a boolean value
+     */
+    public void setSiglumDated(Boolean siglumDated) {
+        this.siglumDated = siglumDated;
+    }
+
+    /**
+     * Returns the location of a siglum.
+     *
+     * @return A location string or null.
+     */
+    public String getSiglumLocation() {
+        return siglumLocation;
+    }
+
+    /**
+     * Sets the location of a siglum.
+     *
+     * @param siglumLocation a location string
+     */
+    public void setSiglumLocation(String siglumLocation) {
+        this.siglumLocation = siglumLocation;
+    }
+
+    /**
+     * Returns the source siglum.
+     *
+     * @return A string.
+     */
+    public String getSourceSiglum() {
+        return sourceSiglum;
+    }
+
+    /**
+     * Sets the source siglum.
+     *
+     * @param sourceSiglum a string
+     */
+    public void setSourceSiglum(String sourceSiglum) {
+        this.sourceSiglum = sourceSiglum;
+    }
+
+    /**
+     * Returns the start page of a text.
+     *
+     * @return A page string.
+     */
+    public String getStartPage() {
+        return startPage;
+    }
+
+    /**
+     * Sets the start page of a text.
+     *
+     * @param startPage a page string
+     */
+    public void setStartPage(String startPage) {
+        this.startPage = startPage;
+    }
+
+    /**
+     * Returns the bibliography entity a bibliography datum is attached to.
+     *
+     * @return A bibliography entity.
+     */
+    public Bibliography getBibliography() {
+        return bibliography;
+    }
+
+    /**
+     * Sets the bibliography entity a bibliography datum is attached to.
+     *
+     * @param bibliography a bibliography entity
+     */
+    public void setBibliography(Bibliography bibliography) {
+        this.bibliography = bibliography;
+    }
+
+    /**
+     * Returns information about a bibliography datum.
+     *
+     * @return An information object or null.
+     */
+    public BibliographyInformation getInformation() {
+        return information;
+    }
+
+    /**
+     * Sets information of a bibliography datum.
+     *
+     * @param information an information object
+     */
+    public void setInformation(BibliographyInformation information) {
+        this.information = information;
+    }
+
+    /**
+     * Returns datings of a bibliography datum.
+     *
+     * @return A list of datings.
+     */
+    public List<Dating> getDatings() {
+        return datings;
+    }
+
+    /**
+     * Returns the language geography objects of a bibliography datum.
+     *
+     * @return A list of language geography objects.
+     */
+    public List<LangGeo> getLangGeos() {
+        return langGeos;
+    }
+
+    /**
+     * Indicates if some other object is equal to this one.
+     *
+     * @param object the reference object with which to compare
+     * @return True if this object is the same as the object argument; false otherwise.
+     */
+    @Override
+    public final boolean equals(Object object) {
+        if (this == object)
+            return true;
+        if (!(object instanceof BibliographyDatum))
+            return false;
+
+        BibliographyDatum bibliographyDatum = (BibliographyDatum) object;
+        return Objects.equals(uuid, bibliographyDatum.getUuid());
+    }
+
+    /**
+     * Returns a hash code value for a bibliography datum.
+     *
+     * @return A hash code value for a bibliography datum.
+     */
+    @Override
+    public final int hashCode() {
+        return uuid.hashCode();
+    }
+
+    /**
+     * Returns a string representation of a bibliography datum.
+     *
+     * @return A string value for a bibliography datum.
+     */
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", BibliographyDatum.class.getSimpleName() + "[", "]")
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("endPage='" + endPage + "'")
+                .add("hyperlink='" + hyperlink + "'")
+                .add("sourceSiglum='" + sourceSiglum + "'")
+                .add("startPage='" + startPage + "'")
+                .toString();
+    }
+}

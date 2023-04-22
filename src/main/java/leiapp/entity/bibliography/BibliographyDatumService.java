@@ -1,0 +1,73 @@
+package leiapp.entity.bibliography;
+
+import leiapp.data.ExceptionHandler;
+import leiapp.data.GenericService;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import javax.persistence.TypedQuery;
+import java.util.List;
+
+/**
+ * A composite bibliography service for data access.
+ */
+public class BibliographyDatumService extends GenericService<BibliographyDatum> {
+    /**
+     * Creates a bibliography service.
+     */
+    public BibliographyDatumService() {
+        super(BibliographyDatum.class);
+    }
+
+    /**
+     * Finds a siglum by a string its name starts with.
+     *
+     * @param siglumStart a siglum string
+     * @param maxResults maximum number of results
+     * @return A list of composite bibliography entries.
+     */
+    public List<BibliographyDatum> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM BibliographyDatum WHERE bibliography.siglum LIKE :siglum "
+                + "ORDER BY bibliography.siglum";
+            TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
+            List<BibliographyDatum> resultList = query.setParameter("siglum", siglumStart + "%")
+                    .setMaxResults(maxResults).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Boolean isRemoved(EntityManager entityManager, BibliographyDatum entity) {
+        return entity.getId() != null && entityManager.find(BibliographyDatum.class, entity.getId()) == null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Boolean isTransient(BibliographyDatum entity) {
+        return entity.getId() == null;
+    }
+}
