@@ -11,12 +11,12 @@ import java.util.List;
 /**
  * A language geometry service for data access.
  */
-public class LangGeoService extends GenericService<leiapp.entity.geography.LangGeo> {
+public class LangGeoService extends GenericService<LangGeo> {
     /**
      * Creates a language geometry service.
      */
     public LangGeoService() {
-        super(leiapp.entity.geography.LangGeo.class);
+        super(LangGeo.class);
     }
 
     /**
@@ -163,7 +163,7 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
      * @param id language geography ID
      * @return A language geography object or null.
      */
-    public leiapp.entity.geography.LangGeo initialize(Integer id) throws RuntimeException {
+    public LangGeo initialize(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -173,7 +173,7 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
 
             String queryString = "SELECT l FROM LangGeo l LEFT JOIN FETCH l.wikidataEntities "
                     + "WHERE l.id = :id";
-            List<leiapp.entity.geography.LangGeo> resultList = entityManager.createQuery(queryString, leiapp.entity.geography.LangGeo.class)
+            List<LangGeo> resultList = entityManager.createQuery(queryString, LangGeo.class)
                     .setParameter("id", id).getResultList();
             transaction.commit();
 
@@ -200,15 +200,15 @@ public class LangGeoService extends GenericService<leiapp.entity.geography.LangG
      * {@inheritDoc}
      */
     @Override
-    public Boolean isRemoved(EntityManager entityManager, leiapp.entity.geography.LangGeo langGeo) {
-        return langGeo.getId() != null && entityManager.find(leiapp.entity.geography.LangGeo.class, langGeo.getId()) == null;
+    public Boolean isRemoved(EntityManager entityManager, LangGeo langGeo) {
+        return langGeo.getId() != null && entityManager.find(LangGeo.class, langGeo.getId()) == null;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public Boolean isTransient(leiapp.entity.geography.LangGeo langGeo) {
+    public Boolean isTransient(LangGeo langGeo) {
         return langGeo.getId() == null;
     }
 }
