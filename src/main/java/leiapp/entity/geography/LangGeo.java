@@ -19,7 +19,7 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"area", "subarea", "point"})})
+@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"code", "area", "subarea", "point"})})
 public class LangGeo extends DatedEntity implements Serializable {
     /**
      * ID associated with an entity.
@@ -135,14 +135,14 @@ public class LangGeo extends DatedEntity implements Serializable {
     private Sector sector;
 
     /**
-     * Bibliographical siglums.
+     * Bibliographical siglum names.
      */
-    @CollectionTable(name="lang_geo__siglum", joinColumns = {@JoinColumn(name = "lang_geo_id")})
-    @Column(name="siglum")
+    @CollectionTable(name="lang_geo__siglum_name", joinColumns = {@JoinColumn(name = "lang_geo_id")})
+    @Column(name="siglum_name")
     @ElementCollection(fetch = FetchType.LAZY)
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @SortNatural
-    private final List<String> siglums = new ArrayList<>();
+    private final List<String> siglumNames = new ArrayList<>();
 
     /**
      * Wikidata entities of language geography instance.
@@ -470,12 +470,12 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns bibliographical siglums.
+     * Returns bibliographical siglum names.
      *
-     * @return A list of bibliographical siglums.
+     * @return A list of bibliographical siglum names.
      */
-    public List<String> getSiglums() {
-        return siglums;
+    public List<String> getSiglumNames() {
+        return siglumNames;
     }
 
     /**
