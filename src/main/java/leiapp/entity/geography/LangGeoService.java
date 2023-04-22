@@ -125,6 +125,39 @@ public class LangGeoService extends GenericService<LangGeo> {
     }
 
     /**
+     * Finds a language geography entity by its code.
+     *
+     * @param code a code
+     * @return A list of language geography entities.
+     */
+    public List<LangGeo> findByCode(String code) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<LangGeo> query = getEntityManager()
+                    .createQuery("FROM LangGeo WHERE code = :code", LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("code", code).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Finds a language geography entity by its point.
      *
      * @param point point
