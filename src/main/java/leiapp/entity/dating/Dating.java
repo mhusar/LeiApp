@@ -74,6 +74,12 @@ public class Dating extends DatedEntity implements Serializable {
     private String orderString;
 
     /**
+     * Indicates if a dating has to be specified.
+     */
+    @Column(name = "specification_required", nullable = false)
+    private Boolean specificationRequired;
+
+    /**
      * First start dating.
      */
     @OneToOne(cascade = CascadeType.ALL)
@@ -246,6 +252,24 @@ public class Dating extends DatedEntity implements Serializable {
      */
     public void setOrderString(String orderString) {
         this.orderString = orderString;
+    }
+
+    /**
+     * Determines if a dating has to be specified.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getSpecificationRequired() {
+        return specificationRequired;
+    }
+
+    /**
+     * Sets if a dating has to be specified.
+     *
+     * @param specificationRequired a boolean value
+     */
+    public void setSpecificationRequired(Boolean specificationRequired) {
+        this.specificationRequired = specificationRequired;
     }
 
     /**
