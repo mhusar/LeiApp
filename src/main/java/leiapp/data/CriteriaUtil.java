@@ -113,7 +113,7 @@ final class CriteriaUtil {
             Join<Object, Object> cardJoin = root.join("card", JoinType.INNER);
 
             joins.put("card", cardJoin);
-            joins.put("bibliography", root.join("bibliography", JoinType.LEFT));
+            joins.put("bibliographyDatum", root.join("bibliographyDatum", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
         } else if (typeClass.equals(CompositeBibliography.class)) {

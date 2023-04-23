@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
 import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.card.Card;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.geography.LangGeo;
@@ -132,11 +133,11 @@ public class Atom extends DatedEntity implements Serializable {
     private Card card;
 
     /**
-     * Bibliography of an atom.
+     * Bibliography datum of an atom.
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "bibliography_id")
-    private Bibliography bibliography;
+    private BibliographyDatum bibliographyDatum;
 
     /**
      * Diaphasia of an atom.
@@ -466,21 +467,21 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the bibliography object of an object.
+     * Returns the bibliography object of an atom.
      *
-     * @return A bibliography object.
+     * @return A bibliography datum object.
      */
-    public Bibliography getBibliography() {
-        return bibliography;
+    public BibliographyDatum getBibliographyDatum() {
+        return bibliographyDatum;
     }
 
     /**
-     * Sets the bibliography object of an object.
+     * Sets the bibliography datum object of an atom.
      *
-     * @param bibliography a bibliography object
+     * @param bibliographyDatum a bibliography datum object
      */
-    public void setBibliography(Bibliography bibliography) {
-        this.bibliography = bibliography;
+    public void setBibliographyDatum(BibliographyDatum bibliographyDatum) {
+        this.bibliographyDatum = bibliographyDatum;
     }
 
     /**
@@ -625,7 +626,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("textPassageFootnote='" + textPassageFootnote + "'")
                 .add("article=" + article)
                 .add("card=" + card)
-                .add("bibliography=" + bibliography)
+                .add("bibliography=" + bibliographyDatum)
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
