@@ -117,11 +117,10 @@ final class CriteriaUtil {
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
         } else if (typeClass.equals(CompositeBibliography.class)) {
-            Join<Object, Object> bibliographyJoin = root.join("bibliography", JoinType.INNER);
-
-            joins.put("bibliography", bibliographyJoin);
-            joins.put("bibliography.dating", bibliographyJoin.join("dating", JoinType.LEFT));
+            joins.put("bibliography", root.join("bibliography", JoinType.INNER));
+            joins.put("bibliographyDatum", root.join("bibliographyDatum", JoinType.INNER));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+            joins.put("dating", root.join("dating", JoinType.LEFT));
         } else if (typeClass.equals(Molecule.class)) {
             Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);
 
