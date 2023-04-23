@@ -16,16 +16,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * A text field for displaying the siglum of bibliography objects.
+ * A text field for displaying the siglum of bibliography datum objects.
  */
-public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bibliography> {
+public class BibliographyDatumAutoCompleteTextField extends AutoCompleteTextField<BibliographyDatum> {
     /**
-     * Creates a text field for bibliography objects.
+     * Creates a text field for bibliography datum objects.
      *
      * @param id ID of the text field
      */
-    public BibliographyAutoCompleteTextField(String id) {
-        super(id, Bibliography.class, new BibliographyChoiceRenderer());
+    public BibliographyDatumAutoCompleteTextField(String id) {
+        super(id, BibliographyDatum.class, new BibliographyDatumChoiceRenderer());
     }
 
     /**
@@ -48,15 +48,15 @@ public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bib
      * Returns choices for an input string.
      *
      * @param input input string
-     * @return An iterator over matching bibliography objects.
+     * @return An iterator over matching bibliography datum objects.
      */
     @Override
-    protected Iterator<Bibliography> getChoices(String input) {
-        return new BibliographyService().findBySiglumStart(input, 10).iterator();
+    protected Iterator<BibliographyDatum> getChoices(String input) {
+        return new BibliographyDatumService().findBySiglumStart(input, 10).iterator();
     }
 
     /**
-     * Returns a converter for bibliography objects.
+     * Returns a converter for bibliography datum objects.
      *
      * @param type class type
      * @param <C>  entity type
@@ -65,45 +65,46 @@ public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bib
     @Override
     @SuppressWarnings("unchecked")
     public <C> IConverter<C> getConverter(Class<C> type) {
-        return (IConverter<C>) new BibliographyConverter();
+        return (IConverter<C>) new BibliographyDatumConverter();
     }
 
     /**
-     * A choice renderer for bibliography objects.
+     * A choice renderer for bibliography datum objects.
      */
-    private static class BibliographyChoiceRenderer extends AbstractAutoCompleteTextRenderer<Bibliography> {
+    private static class BibliographyDatumChoiceRenderer extends AbstractAutoCompleteTextRenderer<BibliographyDatum> {
         /**
-         * Returns a text representation on a bibliography object.
+         * Returns a text representation on a bibliography datum object.
          *
-         * @param bibliography a bibliography object
+         * @param datum a bibliography datum object
          * @return A string.
          */
         @Override
-        protected String getTextValue(Bibliography bibliography) {
-            return String.format("%s [%d]", bibliography.getSiglum(), bibliography.getId());
+        protected String getTextValue(BibliographyDatum datum) {
+            return String.format("%s [%d]", datum.getBibliography().getSiglum(), datum.getId());
         }
     }
 
     /**
-     * A converter renderer for Bibliography objects.
+     * A converter renderer for bibliography datum objects.
      */
-    public static class BibliographyConverter implements IConverter<Bibliography> {
+    public static class BibliographyDatumConverter implements IConverter<BibliographyDatum> {
         /**
          * Converts a string to an object.
          *
          * @param value  a string value
          * @param locale a locale
-         * @return A bibliography object or null.
+         * @return A bibliography datum object or null.
          * @throws ConversionException thrown when conversion fails
          */
         @Override
-        public Bibliography convertToObject(String value, Locale locale) throws ConversionException {
+        public BibliographyDatum convertToObject(String value, Locale locale) throws ConversionException {
             Pattern pattern = Pattern.compile("^[^\\[\\]]+ \\[([0-9]+)]$");
             Matcher matcher = pattern.matcher(value);
 
             if (matcher.matches()) {
                 Integer id = Integer.valueOf(matcher.group(1));
-                return new BibliographyService().find(id);
+
+                return new BibliographyDatumService().find(id);
             }
 
             return null;
@@ -112,13 +113,13 @@ public class BibliographyAutoCompleteTextField extends AutoCompleteTextField<Bib
         /**
          * Converts an object to a string.
          *
-         * @param bibliography a bibliography object
-         * @param locale  a locale
+         * @param datum  a bibliography datum object
+         * @param locale a locale
          * @return A string.
          */
         @Override
-        public String convertToString(Bibliography bibliography, Locale locale) {
-            return String.format("%s [%d]", bibliography.getSiglum(), bibliography.getId());
+        public String convertToString(BibliographyDatum datum, Locale locale) {
+            return String.format("%s [%d]", datum.getBibliography().getSiglum(), datum.getId());
         }
     }
 }

@@ -1,7 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
-import leiapp.entity.bibliography.BibliographyAutoCompleteTextField;
+import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.etymon.EtymonAutoCompleteTextField;
@@ -56,16 +56,13 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
         UrlTextField cardUrlTextField = new UrlTextField("card.url",
                 new PropertyModel<>(getDefaultModel(), "url"));
-        TextField<String> cardSourceTextField = new TextField<>("card.source");
-        EtymonAutoCompleteTextField cardEtymonTextField = new EtymonAutoCompleteTextField("card.etymon");
-        TextArea<String> cardContextTextarea = new TextArea<>("card.context");
 
         TextField<String> formTextField = new RequiredTextField<>("form");
         TextField<String> orderForm1TextField = new TextField<>("orderForm1");
         TextField<String> orderForm2TextField = new TextField<>("orderForm2");
         DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
-        BibliographyAutoCompleteTextField bibliographyTextField = new BibliographyAutoCompleteTextField("bibliography");
+        BibliographyDatumAutoCompleteTextField bibliographyTextField = new BibliographyDatumAutoCompleteTextField("bibliographyDatum");
         AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
@@ -79,9 +76,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
         getForm().add(feedbackPanel);
         getForm().add(cardUrlTextField);
-        getForm().add(cardSourceTextField);
-        getForm().add(cardEtymonTextField.setLabel(new ResourceModel("AtomEditPanel.etymonOfCard")));
-        getForm().add(cardContextTextarea);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(orderForm1TextField);
         getForm().add(orderForm2TextField);
