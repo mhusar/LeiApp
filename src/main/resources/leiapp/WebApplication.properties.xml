@@ -104,7 +104,7 @@
     <entry key="Bibliography.langGeoPoint">Point</entry>
     <entry key="Bibliography.siglum">Siglum</entry>
     <entry key="Bibliography.rowId">Row ID</entry>
-    <entry key="Bibliography.siglumInSource">Siglum in source</entry>
+    <entry key="Bibliography.sourceSiglum">Siglum in source</entry>
     <entry key="Bibliography.endPage">Pagina finale</entry>
     <entry key="Bibliography.startPage">Pagina iniziale</entry>
     <entry key="Bibliography.siglumOnPaper">Timbro</entry>

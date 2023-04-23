@@ -2,34 +2,30 @@ package leiapp.entity.bibliography;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.entity.dating.Dating;
-import leiapp.entity.geography.LangGeo;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
- * Represents a bibliography entry.
+ * Represents a bibliography entity.
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "bibliography")
+@Table(name = "bibliography", uniqueConstraints = {@UniqueConstraint(columnNames = {"description", "siglum", "type"})})
 public class Bibliography extends DatedEntity implements Serializable {
     /**
-     * ID associated with a bibliography entry.
+     * ID associated with a bibliography entity.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     /**
-     * A UUID used to distinguish entries.
+     * A UUID used to distinguish entities.
      */
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
@@ -44,22 +40,10 @@ public class Bibliography extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Description of a bibliography entry.
+     * Description of a bibliography entity.
      */
     @Column(name = "description", length = 3000)
     private String description;
-
-    /**
-     * A hyperlink.
-     */
-    @Column(name = "hyperlink")
-    private String hyperlink;
-
-    /**
-     * Information about a bibliography entry.
-     */
-    @Column(name = "information", length = 10000)
-    private String information;
 
     /**
      * A LEI siglum.
@@ -68,49 +52,17 @@ public class Bibliography extends DatedEntity implements Serializable {
     private String siglum;
 
     /**
-     * ID of the row in the source table.
-     */
-    @Column(name = "row_id", nullable = false)
-    private String rowId;
-
-    /**
-     * Siglum string in source.
-     */
-    @Column(name = "siglum_in_source")
-    private String siglumInSource;
-
-    /**
-     * Siglum in source end page.
-     */
-    @Column(name = "end_page")
-    private String endPage;
-
-    /**
-     * Siglum in source start page.
-     */
-    @Column(name = "start_page")
-    private String startPage;
-
-    /**
-     * Type of bibliography entry.
+     * Type of bibliography entity.
      */
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
     private BibliographyType.Type type;
 
     /**
-     * Dating of a bibliography entry.
+     * Bibliography data of a bibliography entity.
      */
-    @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "dating_id")
-    private Dating dating;
-
-    /**
-     * Language geography object of a bibliography entry.
-     */
-    @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "lang_geo_id")
-    private LangGeo langGeo;
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "bibliography")
+    private final List<BibliographyDatum> bibliographyData = new ArrayList<>();
 
     /**
      * The supplement a bibliography entity is attached to.
@@ -120,25 +72,25 @@ public class Bibliography extends DatedEntity implements Serializable {
     private Supplement supplement;
 
     /**
-     * Creates an instance of a bibliography entry.
+     * Creates an instance of a bibliography entity.
      */
     public Bibliography() {
         uuid = UUID.randomUUID().toString();
     }
 
     /**
-     * Returns the ID associated with a bibliography entry.
+     * Returns the ID associated with a bibliography entity.
      *
-     * @return Primary key of a bibliography entry.
+     * @return Primary key of a bibliography entity.
      */
     public Integer getId() {
         return id;
     }
 
     /**
-     * Sets the ID of a bibliography entry.
+     * Sets the ID of a bibliography entity.
      *
-     * @param id ID of a bibliography entry
+     * @param id ID of a bibliography entity
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {
@@ -146,18 +98,18 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the UUID of a bibliography entry.
+     * Returns the UUID of a bibliography entity.
      *
-     * @return UUID of a bibliography entry.
+     * @return UUID of a bibliography entity.
      */
     public String getUuid() {
         return uuid;
     }
 
     /**
-     * Sets the UUID of a bibliography entry.
+     * Sets the UUID of a bibliography entity.
      *
-     * @param uuid the UUID of a bibliography entry
+     * @param uuid the UUID of a bibliography entity
      */
     @SuppressWarnings("unused")
     public void setUuid(String uuid) {
@@ -165,9 +117,9 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the version of a bibliography entry.
+     * Returns the version of a bibliography entity.
      *
-     * @return Version number of a bibliography entry.
+     * @return Version number of a bibliography entity.
      */
     @SuppressWarnings("unused")
     Long getVersion() {
@@ -175,9 +127,9 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the version number of a bibliography entry.
+     * Sets the version number of a bibliography entity.
      *
-     * @param version version number of a bibliography entry
+     * @param version version number of a bibliography entity
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
@@ -185,7 +137,7 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the description of a bibliography entry.
+     * Returns the description of a bibliography entity.
      *
      * @return A description string.
      */
@@ -194,48 +146,12 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the description of a bibliography entry.
+     * Sets the description of a bibliography entity.
      *
      * @param description a description string
      */
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    /**
-     * Returns a hyperlink.
-     *
-     * @return A hyperlink string.
-     */
-    public String getHyperlink() {
-        return hyperlink;
-    }
-
-    /**
-     * Sets a hyperlink.
-     *
-     * @param hyperlink a hyperlink string
-     */
-    public void setHyperlink(String hyperlink) {
-        this.hyperlink = hyperlink;
-    }
-
-    /**
-     * Returns information about a bibliography entry.
-     *
-     * @return A JSON string.
-     */
-    public String getInformation() {
-        return information;
-    }
-
-    /**
-     * Sets information about a bibliography entry.
-     *
-     * @param information a JSON string
-     */
-    public void setInformation(String information) {
-        this.information = information;
     }
 
     /**
@@ -257,129 +173,30 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the row ID.
+     * Returns the bibliography entity type.
      *
-     * @return A row ID.
-     */
-    public String getRowId() {
-        return rowId;
-    }
-
-    /**
-     * Sets the row ID.
-     *
-     * @param rowId a row ID
-     */
-    public void setRowId(String rowId) {
-        this.rowId = rowId;
-    }
-
-    /**
-     * Returns the siglum in source.
-     *
-     * @return A string.
-     */
-    public String getSiglumInSource() {
-        return siglumInSource;
-    }
-
-    /**
-     * Sets the siglum in source.
-     *
-     * @param siglumInSource a string
-     */
-    public void setSiglumInSource(String siglumInSource) {
-        this.siglumInSource = siglumInSource;
-    }
-
-    /**
-     * Returns the end page of a text.
-     *
-     * @return A page string.
-     */
-    public String getEndPage() {
-        return endPage;
-    }
-
-    /**
-     * Sets the end page of a text.
-     *
-     * @param endPage a page string
-     */
-    public void setEndPage(String endPage) {
-        this.endPage = endPage;
-    }
-
-    /**
-     * Returns the start page of a text.
-     *
-     * @return A page string.
-     */
-    public String getStartPage() {
-        return startPage;
-    }
-
-    /**
-     * Sets the start page of a text.
-     *
-     * @param startPage a page string
-     */
-    public void setStartPage(String startPage) {
-        this.startPage = startPage;
-    }
-
-    /**
-     * Returns the bibliography entry type.
-     *
-     * @return A bibliography entry type.
+     * @return A bibliography entity type.
      */
     public BibliographyType.Type getType() {
         return type;
     }
 
     /**
-     * Sets a bibliography entry type.
+     * Sets a bibliography entity type.
      *
-     * @param type a bibliography entry type
+     * @param type a bibliography entity type
      */
     public void setType(BibliographyType.Type type) {
         this.type = type;
     }
 
     /**
-     * Returns dating of a bibliography entry.
+     * Returns bibliography data of a bibliography entity.
      *
-     * @return A dating object.
+     * @return A list of bibliography datum entities.
      */
-    public Dating getDating() {
-        return dating;
-    }
-
-    /**
-     * Sets dating of a bibliography entry.
-     *
-     * @param dating a dating object
-     */
-    public void setDating(Dating dating) {
-        this.dating = dating;
-    }
-
-    /**
-     * Returns the language geography object of a bibliography entry.
-     *
-     * @return A language geography object.
-     */
-    public LangGeo getLangGeo() {
-        return langGeo;
-    }
-
-    /**
-     * Sets the language geography object of a bibliography entry.
-     *
-     * @param langGeo a language geography object
-     */
-    public void setLangGeos(LangGeo langGeo) {
-        this.langGeo = langGeo;
+    public List<BibliographyDatum> getBibliographyData() {
+        return bibliographyData;
     }
 
     /**
@@ -418,9 +235,9 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns a hash code value for a bibliography entry.
+     * Returns a hash code value for a bibliography entity.
      *
-     * @return A hash code value for a bibliography entry.
+     * @return A hash code value for a bibliography entity.
      */
     @Override
     public final int hashCode() {
@@ -428,9 +245,9 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns a string representation of a bibliography entry.
+     * Returns a string representation of a bibliography entity.
      *
-     * @return A string value for a bibliography entry.
+     * @return A string value for a bibliography entity.
      */
     @Override
     public String toString() {
@@ -439,16 +256,8 @@ public class Bibliography extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("description='" + description + "'")
-                .add("hyperlink='" + hyperlink + "'")
-                .add("information='" + information + "'")
                 .add("siglum='" + siglum + "'")
-                .add("rowId=" + rowId)
-                .add("siglumInSource='" + siglumInSource + "'")
-                .add("endPage='" + endPage + "'")
-                .add("startPage='" + startPage + "'")
                 .add("type=" + type)
-                .add("dating=" + dating)
-                .add("langGeo=" + langGeo)
                 .toString();
     }
 }

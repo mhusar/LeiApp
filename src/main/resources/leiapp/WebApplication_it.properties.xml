@@ -6,12 +6,11 @@
     <entry key="Bibliography.information">Meta</entry>
     <entry key="Bibliography.langGeoArea">Area</entry>
     <entry key="Bibliography.langGeoCode">Codice geoling</entry>
-    <entry key="Bibliography.siglumInSource">Sigla in fonte</entry>
     <entry key="Bibliography.langGeoPoint">Punto</entry>
     <entry key="Bibliography.siglum">Sigla LEI</entry>
     <entry key="Bibliography.hyperlink">Link</entry>
     <entry key="Bibliography.rowId">ID-BiG</entry>
-    <entry key="Bibliography.siglumInSource">Sigla in fonte</entry>
+    <entry key="Bibliography.sourceSiglum">Sigla in fonte</entry>
     <entry key="Bibliography.endPage">End</entry>
     <entry key="Bibliography.startPage">Start</entry>
     <entry key="Bibliography.siglumOnPaper">Timbro</entry>
