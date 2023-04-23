@@ -1,29 +1,31 @@
 package leiapp.entity.bibliography;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.*;
 
 /**
- * Represents a bibliography supplement entry.
+ * Represents a bibliography supplement entity.
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "supplement")
-public class Supplement {
+@Table(name = "supplement", uniqueConstraints = {@UniqueConstraint(columnNames = {"description", "siglum", "type"})})
+public class Supplement extends DatedEntity implements Serializable {
     /**
-     * ID associated with a supplement entry.
+     * ID associated with a supplement entity.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     /**
-     * A UUID used to distinguish entries.
+     * A UUID used to distinguish entities.
      */
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
@@ -38,7 +40,7 @@ public class Supplement {
     private Long version;
 
     /**
-     * Description of a supplement entry.
+     * Description of a supplement entity.
      */
     @Column(name = "description", length = 3000)
     private String description;
@@ -50,31 +52,38 @@ public class Supplement {
     private String siglum;
 
     /**
+     * Type of supplement entity.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private BibliographyType.Type type;
+
+    /**
      * Bibliography entities of a supplement.
      */
     @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "supplement")
     private final List<Bibliography> bibliographies = new ArrayList<>();
 
     /**
-     * Creates an instance of a supplement entry.
+     * Creates an instance of a supplement entity.
      */
     public Supplement() {
         uuid = UUID.randomUUID().toString();
     }
 
     /**
-     * Returns the ID associated with a supplement entry.
+     * Returns the ID associated with a supplement entity.
      *
-     * @return Primary key of a supplement entry.
+     * @return Primary key of a supplement entity.
      */
     public Integer getId() {
         return id;
     }
 
     /**
-     * Sets the ID of a supplement entry.
+     * Sets the ID of a supplement entity.
      *
-     * @param id ID of a supplement entry
+     * @param id ID of a supplement entity
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {
@@ -82,18 +91,18 @@ public class Supplement {
     }
 
     /**
-     * Returns the UUID of a supplement entry.
+     * Returns the UUID of a supplement entity.
      *
-     * @return UUID of a supplement entry.
+     * @return UUID of a supplement entity.
      */
     public String getUuid() {
         return uuid;
     }
 
     /**
-     * Sets the UUID of a supplement entry.
+     * Sets the UUID of a supplement entity.
      *
-     * @param uuid the UUID of a supplement entry
+     * @param uuid the UUID of a supplement entity
      */
     @SuppressWarnings("unused")
     public void setUuid(String uuid) {
@@ -101,9 +110,9 @@ public class Supplement {
     }
 
     /**
-     * Returns the version of a supplement entry.
+     * Returns the version of a supplement entity.
      *
-     * @return Version number of a supplement entry.
+     * @return Version number of a supplement entity.
      */
     @SuppressWarnings("unused")
     Long getVersion() {
@@ -111,9 +120,9 @@ public class Supplement {
     }
 
     /**
-     * Sets the version number of a supplement entry.
+     * Sets the version number of a supplement entity.
      *
-     * @param version version number of a supplement entry
+     * @param version version number of a supplement entity
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
@@ -121,7 +130,7 @@ public class Supplement {
     }
 
     /**
-     * Returns the description of a supplement entry.
+     * Returns the description of a supplement entity.
      *
      * @return A description string.
      */
@@ -130,7 +139,7 @@ public class Supplement {
     }
 
     /**
-     * Sets the description of a supplement entry.
+     * Sets the description of a supplement entity.
      *
      * @param description a description string
      */
@@ -154,6 +163,24 @@ public class Supplement {
      */
     public void setSiglum(String siglum) {
         this.siglum = siglum;
+    }
+
+    /**
+     * Returns the supplement entity type.
+     *
+     * @return A supplement entity type.
+     */
+    public BibliographyType.Type getType() {
+        return type;
+    }
+
+    /**
+     * Sets a supplement entity type.
+     *
+     * @param type a supplement entity type
+     */
+    public void setType(BibliographyType.Type type) {
+        this.type = type;
     }
 
     /**
@@ -183,9 +210,9 @@ public class Supplement {
     }
 
     /**
-     * Returns a hash code value for a supplement entry.
+     * Returns a hash code value for a supplement entity.
      *
-     * @return A hash code value for a supplement entry.
+     * @return A hash code value for a supplement entity.
      */
     @Override
     public final int hashCode() {
@@ -193,9 +220,9 @@ public class Supplement {
     }
 
     /**
-     * Returns a string representation of a supplement entry.
+     * Returns a string representation of a supplement entity.
      *
-     * @return A string value for a supplement entry.
+     * @return A string value for a supplement entity.
      */
     @Override
     public String toString() {
@@ -205,6 +232,7 @@ public class Supplement {
                 .add("version=" + version)
                 .add("description='" + description + "'")
                 .add("siglum='" + siglum + "'")
+                .add("type=" + type)
                 .toString();
     }
 }
