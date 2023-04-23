@@ -7,10 +7,7 @@ import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorService;
 import leiapp.entity.author.authorname.AuthorName;
-import leiapp.entity.bibliography.Bibliography;
-import leiapp.entity.bibliography.BibliographyService;
-import leiapp.entity.bibliography.Supplement;
-import leiapp.entity.bibliography.SupplementService;
+import leiapp.entity.bibliography.*;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingService;
 import leiapp.entity.dating.util.DatingUtil;
@@ -177,16 +174,14 @@ public class JsonImportForm extends Form<Void> {
      *
      * @param sector a sector
      */
-    private void setSectorForChildren(Sector sector) {
-        List<LangGeo> langGeos = sector.getLangGeos();
-
-        for (LangGeo langGeo : langGeos) {
+    private void setParentForChildren(Sector sector) {
+        for (LangGeo langGeo : sector.getLangGeos()) {
             langGeo.setSector(sector);
         }
 
         for (Sector child : sector.getChildren()) {
             child.setParent(sector);
-            setSectorForChildren(child);
+            setParentForChildren(child);
         }
     }
 
@@ -196,6 +191,7 @@ public class JsonImportForm extends Form<Void> {
      * @param sectors list of sectors
      */
     private void persistSectors(List<Sector> sectors) {
+        LangGeoService langGeoService = new LangGeoService();
         SectorService sectorService = new SectorService();
 
         // create default and root sector if needed
@@ -212,25 +208,32 @@ public class JsonImportForm extends Form<Void> {
                 // apply default children and language geography entities to the default sector
                 if (sector.getType().equals(Sector.Type.DEFAULT)) {
                     for (LangGeo langGeo : sector.getLangGeos()) {
-                        _default.getLangGeos().add(langGeo);
+                        langGeo.setSector(_default);
+                        langGeoService.persist(langGeo);
                     }
 
                     for (Sector child : sector.getChildren()) {
-                        _default.getChildren().add(child);
+                        child.setParent(_default);
+
+                        setParentForChildren(child);
+                        sectorService.persist(child);
+                    }
+                } else if (sector.getType().equals(Sector.Type.NORMAL)) { // for normal sectors
+                    for (LangGeo langGeo : sector.getLangGeos()) {
+                        langGeo.setSector(sector);
                     }
 
-                    setSectorForChildren(_default);
-                } else if (sector.getType().equals(Sector.Type.NORMAL)) { // for normal sectors
-                    setSectorForChildren(sector);
+                    for (Sector child : sector.getChildren()) {
+                        child.setParent(sector);
+                        setParentForChildren(child);
+                    }
+
                     sector.setParent(root);
-                    root.getChildren().add(sector);
                     sectorService.persist(sector);
                 } else {
                     throw new IllegalArgumentException();
                 }
             }
-
-            sectorService.merge(root);
         }
     }
 
@@ -240,9 +243,39 @@ public class JsonImportForm extends Form<Void> {
      * @param supplements list of supplements
      */
     private void persistSupplements(List<Supplement> supplements) {
+        LangGeoService langGeoService = new LangGeoService();
         SupplementService supplementService = new SupplementService();
 
         for (Supplement supplement : supplements) {
+            for (Bibliography bibliography : supplement.getBibliographies()) {
+                bibliography.setSupplement(supplement);
+
+                for (BibliographyDatum bibliographyDatum : bibliography.getBibliographyData()) {
+                    List<Dating> datings = bibliographyDatum.getDatings();
+                    List<LangGeo> langGeos = bibliographyDatum.getLangGeos();
+
+                    bibliographyDatum.setBibliography(bibliography);
+
+                    for (Dating dating : datings) {
+                        DatingUtil.applyDatingString(dating);
+                        DatingUtil.applyOrderString(dating);
+                    }
+
+                    for (int i = 0; i < langGeos.size(); i++) {
+                        LangGeo langGeo = langGeos.get(i);
+                        List<LangGeo> persistentLangGeos = langGeoService.findByCode(langGeo.getCode());
+
+                        if (persistentLangGeos.isEmpty()) {
+                            System.err.println(bibliography.getSiglum());
+                            System.err.println(bibliographyDatum.getLangGeos());
+                            throw new IllegalArgumentException();
+                        } else {
+                            langGeos.set(i, persistentLangGeos.get(0));
+                        }
+                    }
+                }
+            }
+
             supplementService.persist(supplement);
         }
     }
