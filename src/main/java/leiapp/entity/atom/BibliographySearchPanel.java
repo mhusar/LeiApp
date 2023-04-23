@@ -2,6 +2,7 @@ package leiapp.entity.atom;
 
 import leiapp.data.MultiSortableDataProvider;
 import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.geography.LangGeo;
@@ -49,7 +50,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         super("bibliographySearchPanel", DialogType.CANCEL);
 
         this.atomEditPanel = atomEditPanel;
-        TextField<String> siglumInSourceTextField = new TextField<>("siglumInSource");
+        TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> startPageTextField = new TextField<>("startPage");
         TextField<String> endPageTextField = new TextField<>("endPage");
         TextField<String> siglumTextField = new TextField<>("siglum");
@@ -58,19 +59,20 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         TextField<String> langGeoPointTextField = new TextField<>("langGeoPoint");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
-        sortParams.add(new SortParam<>("bibliography.siglumInSource", true));
-        sortParams.add(new SortParam<>("bibliography.startPage", true));
-        sortParams.add(new SortParam<>("bibliography.endPage", true));
+        sortParams.add(new SortParam<>("bibliographyDatum.sourceSiglum", true));
+        sortParams.add(new SortParam<>("bibliographyDatum.startPage", true));
+        sortParams.add(new SortParam<>("bibliographyDatum.endPage", true));
         sortParams.add(new SortParam<>("bibliography.siglum", true));
-        sortParams.add(new SortParam<>("bibliography.dating.datingString", true));
+        sortParams.add(new SortParam<>("dating.datingString", true));
         sortParams.add(new SortParam<>("langGeo.area", true));
+        sortParams.add(new SortParam<>("langGeo.subarea", true));
         sortParams.add(new SortParam<>("langGeo.point", true));
 
         dataProvider = new CompositeBibliographyDataProvider(sortParams);
         BibliographyDataView dataView = new BibliographyDataView(dataProvider);
         WebMarkupContainer container = new WebMarkupContainer("container");
 
-        getForm().add(siglumInSourceTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(sourceSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(startPageTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(endPageTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(siglumTextField.add(new FilterUpdatingBehavior(dataView)));
@@ -134,9 +136,10 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
     @SuppressWarnings("unchecked")
     protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
         IModel<Atom> atomModel = (IModel<Atom>) atomEditPanel.getForm().getDefaultModel();
-        Component bibliographyTextField = atomEditPanel.getForm().get("bibliography");
+        Component bibliographyTextField = atomEditPanel.getForm().get("bibliographyDatum");
 
-        atomModel.getObject().setBibliography(model.getObject().getBibliography());
+        atomModel.getObject().setBibliographyDatum(model.getObject().getBibliographyDatum());
+        // TODO: set dating of atom
         atomModel.getObject().setLangGeo(model.getObject().getLangGeo());
         hide(target);
         target.add(bibliographyTextField);
@@ -155,7 +158,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
      */
     @SuppressWarnings("unused")
     static class BibliographyFilter implements Serializable {
-        String siglumInSource;
+        String sourceSiglum;
         String startPage;
         String endPage;
         String siglum;
@@ -165,16 +168,16 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
 
         static String toCompositeBibliographyProperty(String property) {
             switch (property) {
-                case "siglumInSource":
-                    return "bibliography.siglumInSource";
+                case "sourceSiglum":
+                    return "bibliographyDatum.sourceSiglum";
                 case "startPage":
-                    return "bibliography.startPage";
+                    return "bibliographyDatum.startPage";
                 case "endPage":
-                    return "bibliography.endPage";
+                    return "bibliographyDatum.endPage";
                 case "leiSiglum":
                     return "bibliography.siglum";
                 case "dating":
-                    return "bibliography.dating.datingString";
+                    return "dating.datingString";
                 case "langGeoArea":
                     return "langGeo.area";
                 case "langGeoPoint":
@@ -211,7 +214,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
     }
 
     /**
-     * A data view listing found bibliography data entries.
+     * A data view listing found composite bibliography data entries.
      */
     private class BibliographyDataView extends DataView<CompositeBibliography> {
         /**
@@ -231,16 +234,17 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         @Override
         protected void populateItem(Item<CompositeBibliography> item) {
             Bibliography bibliography = item.getModelObject().getBibliography();
-            Dating dating = item.getModelObject().getBibliography().getDating();
+            BibliographyDatum bibliographyDatum = item.getModelObject().getBibliographyDatum();
+            Dating dating = item.getModelObject().getDating();
             LangGeo langGeo = item.getModelObject().getLangGeo();
             String datingString  = (dating != null) ? dating.getDatingString() : null;
             String areaString = (langGeo != null) ? langGeo.getArea() : null;
             String pointString = (langGeo != null) ? langGeo.getPoint() : null;
 
             item.add(new SelectButton(item.getModel()));
-            item.add(new Label("siglumInSource", bibliography.getSiglumInSource()));
-            item.add(new Label("startPage", bibliography.getStartPage()));
-            item.add(new Label("endPage", bibliography.getEndPage()));
+            item.add(new Label("sourceSiglum", bibliographyDatum.getSourceSiglum()));
+            item.add(new Label("startPage", bibliographyDatum.getStartPage()));
+            item.add(new Label("endPage", bibliographyDatum.getEndPage()));
             item.add(new Label("siglum", bibliography.getSiglum()));
             item.add(new Label("dating", datingString));
             item.add(new Label("langGeoArea", areaString));
