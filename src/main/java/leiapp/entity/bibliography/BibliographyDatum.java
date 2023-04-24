@@ -118,6 +118,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     @JoinTable(name = "bibliography_datum__dating",
             joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
             inverseJoinColumns = {@JoinColumn(name = "dating_id")})
+    @OrderBy("orderString")
     private final List<Dating> datings = new ArrayList<>();
 
     /**
@@ -127,7 +128,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     @JoinTable(name = "bibliography_datum__lang_geo",
             joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
             inverseJoinColumns = {@JoinColumn(name = "lang_geo_id")})
-    @OrderBy("code")
+    @OrderBy("code, area, subarea, point")
     private final List<LangGeo> langGeos = new ArrayList<>();
 
     /**
