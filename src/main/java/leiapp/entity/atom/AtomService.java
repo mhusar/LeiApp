@@ -3,7 +3,6 @@ package leiapp.entity.atom;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
-import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.molecule.Molecule;
 
 import javax.persistence.EntityManager;
@@ -55,14 +54,7 @@ public class AtomService extends GenericService<Atom> {
             Molecule defaultMolecule = moleculeQuery.setParameter("article", article)
                     .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
 
-            String bibliographyQueryString = "SELECT b FROM Bibliography b LEFT JOIN FETCH b.langGeos WHERE b.id = :id";
-            TypedQuery<Bibliography> bibliographyQuery = getEntityManager()
-                    .createQuery(bibliographyQueryString, Bibliography.class);
-            Bibliography bibliography = bibliographyQuery.setParameter("id", atom.getBibliography().getId())
-                    .getSingleResult();
-
             atom.setMolecule(defaultMolecule);
-            atom.setBibliography(bibliography);
             entityManager.persist(atom);
             transaction.commit();
         } catch (RuntimeException e) {
