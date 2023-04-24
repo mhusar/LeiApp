@@ -29,17 +29,17 @@ public class BibliographyIndexPage extends BasePage {
      * Creates a bibliography index page.
      */
     public BibliographyIndexPage() {
-        SortableDataProvider<Bibliography> dataProvider = new SortableDataProvider<>(Bibliography.class,
-                new SortParam<>("rowId", true));
-        GenericDataTable<Bibliography> dataTable = new GenericDataTable<>("bibliographyTable", getColumns(),
+        SortableDataProvider<CompositeBibliography> dataProvider = new SortableDataProvider<>(CompositeBibliography.class,
+                new SortParam<>("bibliography.siglum", true));
+        GenericDataTable<CompositeBibliography> dataTable = new GenericDataTable<>("bibliographyTable", getColumns(),
                 dataProvider);
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
-        PagingNavigatorFormPanel<Bibliography> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable,
+        PagingNavigatorFormPanel<CompositeBibliography> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable,
                 container);
-        FilterPanel<Bibliography> filterPanel = new FilterPanel<>(dataTable, dataProvider, container);
+        FilterPanel<CompositeBibliography> filterPanel = new FilterPanel<>(dataTable, dataProvider, container);
 
         add(new FeedbackPanel());
         add(new BibliographyInformationMessagePanel());
@@ -65,26 +65,26 @@ public class BibliographyIndexPage extends BasePage {
      *
      * @return A list of columns.
      */
-    private List<IColumn<Bibliography, String>> getColumns() {
-        List<IColumn<Bibliography, String>> columns = new ArrayList<>();
+    private List<IColumn<CompositeBibliography, String>> getColumns() {
+        List<IColumn<CompositeBibliography, String>> columns = new ArrayList<>();
         List<BibliographyType.Type> dataTypes = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
 
-        columns.add(new CssEnumFilterPropertyColumn<>(new ResourceModel("Bibliography.type"), "type", "type",
-                new ListModel<>(dataTypes), Model.of(BibliographyType.Type.NONE), "w-7-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.rowId"), "rowId", "rowId", "w-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglumInSource"), "siglumInSource",
-                "siglumInSource", "w-7-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.startPage"), "startPage", "startPage",
-                "w-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.endPage"), "endPage",
-                "endPage", "w-5"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglum"), "siglum", "siglum",
-                "w-10"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating", "dating", "w-7-5"));
+        columns.add(new CssEnumFilterPropertyColumn<>(new ResourceModel("Bibliography.type"), "bibliography.type",
+                "bibliography.type", new ListModel<>(dataTypes), Model.of(BibliographyType.Type.NONE), "w-7-5"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.sourceSiglum"),
+                "bibliographyDatum.sourceSiglum", "bibliographyDatum.sourceSiglum", "w-7-5"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.startPage"),
+                "bibliographyDatum.startPage", "bibliographyDatum.startPage", "w-5"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.endPage"), "bibliographyDatum.endPage",
+                "bibliographyDatum.endPage", "w-5"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.siglum"), "bibliography.siglum",
+                "bibliography.siglum", "w-10"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating.orderString",
+                "dating.datingString", "w-7-5"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.langGeoArea"), "langGeoArea",
-                "langGeoArea", "w-7-5"));
+                "langGeo.area", "w-7-5"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.langGeoPoint"), "langGeoPoint",
-                "langGeoPoint", "w-7-5"));
+                "langGeo.point", "w-7-5"));
         columns.add(new BibliographyHyperlinkColumn(new ResourceModel("Bibliography.hyperlink")));
         columns.add(new BibliographyInformationColumn(new ResourceModel("Bibliography.information")));
 
