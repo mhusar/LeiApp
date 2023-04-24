@@ -327,23 +327,6 @@ public class Dating extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns a string representation of a dating object.
-     *
-     * @return A string value for a dating.
-     */
-    @Override
-    public String toString() {
-        return new StringJoiner(", ", Dating.class.getSimpleName() + "[", "]")
-                .add("id=" + id)
-                .add("uuid='" + uuid + "'")
-                .add("version=" + version)
-                .add("datingString='" + datingString + "'")
-                .add("orderString='" + orderString + "'")
-                .add("startYear=" + startYear)
-                .toString();
-    }
-
-    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
@@ -368,5 +351,22 @@ public class Dating extends DatedEntity implements Serializable {
     @Override
     public final int hashCode() {
         return uuid.hashCode();
+    }
+
+    /**
+     * Returns a string representation of a dating object.
+     *
+     * @return A string value for a dating.
+     */
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", Dating.class.getSimpleName() + "[", "]")
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("datingString='" + datingString + "'")
+                .add("orderString='" + orderString + "'")
+                .add("startYear=" + startYear)
+                .toString();
     }
 }
