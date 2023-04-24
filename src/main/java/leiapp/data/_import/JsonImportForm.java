@@ -43,10 +43,7 @@ import javax.json.*;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 /**
  * An import form for JSON files.
@@ -265,7 +262,7 @@ public class JsonImportForm extends Form<Void> {
                         LangGeo langGeo = langGeos.get(i);
                         List<LangGeo> persistentLangGeos = langGeoService.findByCode(langGeo.getCode());
 
-                        if (persistentLangGeos.isEmpty()) {
+                        if (persistentLangGeos.size() != 1) {
                             System.err.println(bibliography.getSiglum());
                             System.err.println(bibliographyDatum.getLangGeos());
                             throw new IllegalArgumentException();
