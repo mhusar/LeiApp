@@ -174,7 +174,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
                     return "bibliographyDatum.startPage";
                 case "endPage":
                     return "bibliographyDatum.endPage";
-                case "leiSiglum":
+                case "siglum":
                     return "bibliography.siglum";
                 case "dating":
                     return "dating.datingString";
