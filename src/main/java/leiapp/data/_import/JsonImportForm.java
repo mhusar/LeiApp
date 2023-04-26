@@ -174,6 +174,10 @@ public class JsonImportForm extends Form<Void> {
     private void setParentForChildren(Sector sector) {
         for (LangGeo langGeo : sector.getLangGeos()) {
             langGeo.setSector(sector);
+
+            for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
+                wikidataEntity.setLangGeo(langGeo);
+            }
         }
 
         for (Sector child : sector.getChildren()) {
@@ -206,6 +210,11 @@ public class JsonImportForm extends Form<Void> {
                 if (sector.getType().equals(Sector.Type.DEFAULT)) {
                     for (LangGeo langGeo : sector.getLangGeos()) {
                         langGeo.setSector(_default);
+
+                        for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
+                            wikidataEntity.setLangGeo(langGeo);
+                        }
+
                         langGeoService.persist(langGeo);
                     }
 
@@ -218,6 +227,10 @@ public class JsonImportForm extends Form<Void> {
                 } else if (sector.getType().equals(Sector.Type.NORMAL)) { // for normal sectors
                     for (LangGeo langGeo : sector.getLangGeos()) {
                         langGeo.setSector(sector);
+
+                        for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
+                            wikidataEntity.setLangGeo(langGeo);
+                        }
                     }
 
                     for (Sector child : sector.getChildren()) {
