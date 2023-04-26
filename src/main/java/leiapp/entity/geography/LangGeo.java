@@ -325,7 +325,9 @@ public class LangGeo extends DatedEntity implements Serializable {
     /**
      * Updates the name of a language geography entity by concatenating area, subarea and point.
      */
-    void setName() {
+    @PrePersist
+    @PreUpdate
+    public void updatedName() {
         StringJoiner stringJoiner = new StringJoiner("").add(area);
 
         if (subarea != null) {
