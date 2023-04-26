@@ -1,5 +1,6 @@
 package leiapp.entity.bibliography;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.dating.Dating;
@@ -7,9 +8,11 @@ import leiapp.entity.geography.LangGeo;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
+import org.hibernate.annotations.SortNatural;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.net.URL;
 import java.util.*;
 
 /**
@@ -120,6 +123,26 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
             inverseJoinColumns = {@JoinColumn(name = "dating_id")})
     @OrderBy("orderString")
     private final List<Dating> datings = new ArrayList<>();
+
+    /**
+     * A list of hyperlinks.
+     */
+    @CollectionTable(name="bibliography_datum__hyperlink", joinColumns = {@JoinColumn(name = "bibliography_datum_id")})
+    @Column(name="hyperlink", length = 1000)
+    @ElementCollection(fetch = FetchType.LAZY)
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    @SortNatural
+    private final List<URL> hyperlinks = new ArrayList<>();
+
+    /**
+     * Bibliographical IDs used to link external data.
+     */
+    @CollectionTable(name="bibliography_datum__id", joinColumns = {@JoinColumn(name = "bibliography_datum_id")})
+    @Column(name="id")
+    @ElementCollection(fetch = FetchType.LAZY)
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    @SortNatural
+    private final List<String> ids = new ArrayList<>();
 
     /**
      * Language geography objects of a bibliography datum.
@@ -401,6 +424,24 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
      */
     public List<Dating> getDatings() {
         return datings;
+    }
+
+    /**
+     * Returns a list of hyperlinks.
+     *
+     * @return A list of hyperlinks.
+     */
+    public List<URL> getHyperlinks() {
+        return hyperlinks;
+    }
+
+    /**
+     * Returns bibliographical IDs.
+     *
+     * @return A list of bibliographical IDs.
+     */
+    public List<String> getIds() {
+        return ids;
     }
 
     /**

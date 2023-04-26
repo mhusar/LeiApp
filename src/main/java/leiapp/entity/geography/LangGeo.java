@@ -19,7 +19,7 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"code", "area", "subarea", "point"})})
+@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"area", "subarea", "point"})})
 public class LangGeo extends DatedEntity implements Serializable {
     /**
      * ID associated with an entity.
@@ -72,6 +72,12 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     @Column(name = "language_name_2009")
     private String languageName2009;
+
+    /**
+     * Area, subarea and point concatenated.
+     */
+    @Column(name = "name")
+    private String name;
 
     /**
      * Old area of an entity.
@@ -308,6 +314,39 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the full name of a language geography entity which is area, subarea and point concatenated.
+     *
+     * @return A name string.
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Updates the name of a language geography entity by concatenating area, subarea and point.
+     */
+    void setName() {
+        StringJoiner stringJoiner = new StringJoiner("").add(area);
+
+        if (subarea != null) {
+            if (area.endsWith(".")) {
+                stringJoiner.add(subarea);
+            } else {
+                stringJoiner.add(" ");
+                stringJoiner.add(subarea);
+            }
+        }
+
+        if (point != null) {
+            stringJoiner.add(" (");
+            stringJoiner.add(point);
+            stringJoiner.add(")");
+        }
+
+        name = stringJoiner.toString();
+    }
+
+    /**
      * Returns the old area of an entity.
      *
      * @return Old area of an entity.
@@ -465,7 +504,7 @@ public class LangGeo extends DatedEntity implements Serializable {
      *
      * @param subarea subarea of an entity
      */
-    public void setSubArea(String subarea) {
+    public void setSubarea(String subarea) {
         this.subarea = subarea;
     }
 
