@@ -89,6 +89,45 @@ public class LangGeoService extends GenericService<LangGeo> {
     }
 
     /**
+     * Finds a language geography entity by its area, subarea and point.
+     *
+     * @param area an area
+     * @param subarea a subarea
+     * @param point a point
+     * @return A list of language geography entities.
+     */
+    public List<LangGeo> findByAreaSubareaAndPoint(String area, String subarea, String point) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<LangGeo> query = getEntityManager()
+                    .createQuery("FROM LangGeo WHERE area = :area "
+                            + "AND ((subarea IS NULL AND :subarea IS NULL) or subarea = :subarea) "
+                            + "AND ((point IS NULL AND :point IS NULL) or point = :point) "
+                            + "ORDER BY area, subarea, point", LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("area", area).setParameter("subarea", subarea)
+                    .setParameter("point", point).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Finds a language geography entity by its area and point start.
      *
      * @param value a value
