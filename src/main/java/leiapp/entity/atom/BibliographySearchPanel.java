@@ -7,12 +7,14 @@ import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.geography.LangGeo;
 import leiapp.ui.panel.ModalFormPanel;
+import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
@@ -44,6 +46,11 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
     private final CompositeBibliographyDataProvider dataProvider;
 
     /**
+     * A container for navigation elements.
+     */
+    private final WebMarkupContainer navigationContainer;
+
+    /**
      * Creates a modal window with a form.
      */
     public BibliographySearchPanel(AtomEditPanel atomEditPanel) {
@@ -55,8 +62,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         TextField<String> endPageTextField = new TextField<>("endPage");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> datingTextField = new TextField<>("dating");
-        TextField<String> langGeoAreaTextField = new TextField<>("langGeoArea");
-        TextField<String> langGeoPointTextField = new TextField<>("langGeoPoint");
+        TextField<String> langGeoNameTextField = new TextField<>("langGeoName");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         sortParams.add(new SortParam<>("bibliographyDatum.sourceSiglum", true));
@@ -64,21 +70,24 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         sortParams.add(new SortParam<>("bibliographyDatum.endPage", true));
         sortParams.add(new SortParam<>("bibliography.siglum", true));
         sortParams.add(new SortParam<>("dating.datingString", true));
-        sortParams.add(new SortParam<>("langGeo.area", true));
-        sortParams.add(new SortParam<>("langGeo.subarea", true));
-        sortParams.add(new SortParam<>("langGeo.point", true));
+        sortParams.add(new SortParam<>("langGeo.name", true));
 
         dataProvider = new CompositeBibliographyDataProvider(sortParams);
-        BibliographyDataView dataView = new BibliographyDataView(dataProvider);
+        BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12);
         WebMarkupContainer container = new WebMarkupContainer("container");
+        navigationContainer = new WebMarkupContainer("navigationContainer");
+        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
         getForm().add(sourceSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(startPageTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(endPageTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(siglumTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(datingTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(langGeoAreaTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(langGeoPointTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(langGeoNameTextField.add(new FilterUpdatingBehavior(dataView)));
+        navigationContainer.add(pagingNavigator);
+        navigationContainer.add(navigatorLabel);
+        getForm().add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
         getForm().add(container.setOutputMarkupId(true));
     }
@@ -163,8 +172,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         String endPage;
         String siglum;
         String dating;
-        String langGeoArea;
-        String langGeoPoint;
+        String langGeoName;
 
         static String toCompositeBibliographyProperty(String property) {
             switch (property) {
@@ -178,10 +186,8 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
                     return "bibliography.siglum";
                 case "dating":
                     return "dating.datingString";
-                case "langGeoArea":
-                    return "langGeo.area";
-                case "langGeoPoint":
-                    return "langGeo.point";
+                case "langGeoName":
+                    return "langGeo.name";
             }
 
             throw new IllegalArgumentException();
@@ -200,17 +206,6 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         public CompositeBibliographyDataProvider(List<SortParam<String>> defaultSortParams) {
             super(CompositeBibliography.class, defaultSortParams);
         }
-
-        /**
-         * Sets the maximum size to 10.
-         *
-         * @return The maximum size.
-         */
-        @Override
-        public long size() {
-            long size = super.size();
-            return (size < 10) ? size : 10;
-        }
     }
 
     /**
@@ -222,8 +217,37 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
          *
          * @param dataProvider a data provider
          */
-        protected BibliographyDataView(IDataProvider<CompositeBibliography> dataProvider) {
-            super("bibliographyDataView", dataProvider);
+        protected BibliographyDataView(IDataProvider<CompositeBibliography> dataProvider, long itemsPerPage) {
+            super("bibliographyDataView", dataProvider, itemsPerPage);
+        }
+
+        /**
+         * Tags source siglum string.
+         *
+         * @param sourceSiglum a siglum string
+         * @return A property tagged HTML string.
+         */
+        private String tagSourceSiglum(String sourceSiglum) {
+            String pageTitle = getString("SourceSiglum.page");
+            String stanzaTitle = getString("SourceSiglum.stanza");
+            String varTitle = getString("SourceSiglum.var");
+            String verseTitle = getString("SourceSiglum.verse");
+
+            // replace “forbidden” characters
+            sourceSiglum = sourceSiglum.replaceAll("&", "&amp;");
+            sourceSiglum = sourceSiglum.replaceAll("<", "&lt;");
+            sourceSiglum = sourceSiglum.replaceAll(">", "&gt;");
+
+            sourceSiglum = sourceSiglum.replaceAll("&lt;page&gt;(.*?)&lt;/page&gt;",
+                    String.format("<strong class=\"page text-primary\" title=\"%s\">$1</strong>", pageTitle));
+            sourceSiglum = sourceSiglum.replaceAll("&lt;stanza&gt;(.*?)&lt;/stanza&gt;",
+                    String.format("<strong class=\"stanza text-primary\" title=\"%s\">$1</strong>", stanzaTitle));
+            sourceSiglum = sourceSiglum.replaceAll("&lt;var&gt;(.*?)&lt;/var&gt;",
+                    String.format("<strong class=\"var text-primary\" title=\"%s\">$1</strong>", varTitle));
+            sourceSiglum = sourceSiglum.replaceAll("&lt;verse&gt;(.*?)&lt;/verse&gt;",
+                    String.format("<strong class=\"verse text-primary\" title=\"%s\">$1</strong>", verseTitle));
+
+            return sourceSiglum;
         }
 
         /**
@@ -235,27 +259,28 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         protected void populateItem(Item<CompositeBibliography> item) {
             Bibliography bibliography = item.getModelObject().getBibliography();
             BibliographyDatum bibliographyDatum = item.getModelObject().getBibliographyDatum();
+            String sourceSiglum = bibliographyDatum.getSourceSiglum();
             Dating dating = item.getModelObject().getDating();
             LangGeo langGeo = item.getModelObject().getLangGeo();
+            String sourceSiglumString = (sourceSiglum != null) ?
+                    tagSourceSiglum(bibliographyDatum.getSourceSiglum()) : null;
             String datingString  = (dating != null) ? dating.getDatingString() : null;
-            String areaString = (langGeo != null) ? langGeo.getArea() : null;
-            String pointString = (langGeo != null) ? langGeo.getPoint() : null;
+            String langGeoNameString = (langGeo != null) ? langGeo.getName() : null;
 
             item.add(new SelectButton(item.getModel()));
-            item.add(new Label("sourceSiglum", bibliographyDatum.getSourceSiglum()));
+            item.add(new Label("sourceSiglum", sourceSiglumString).setEscapeModelStrings(false));
             item.add(new Label("startPage", bibliographyDatum.getStartPage()));
             item.add(new Label("endPage", bibliographyDatum.getEndPage()));
             item.add(new Label("siglum", bibliography.getSiglum()));
             item.add(new Label("dating", datingString));
-            item.add(new Label("langGeoArea", areaString));
-            item.add(new Label("langGeoPoint", pointString));
+            item.add(new Label("langGeoName", langGeoNameString));
         }
     }
 
     /**
      * A filter updating behavior for form components.
      */
-    private static class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
+    private class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
         /**
          * The data view which is updated.
          */
@@ -293,6 +318,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
 
             dataProvider.setFilter(filter);
             target.add(dataView.getParent());
+            target.add(navigationContainer);
         }
     }
 

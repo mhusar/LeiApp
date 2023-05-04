@@ -13,8 +13,12 @@
           <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
           <button type="button" wicket:id="closeButton" class="btn-close" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
+        <div wicket:id="modalBody" class="modal-body">
           <form wicket:id="form">
+            <div wicket:id="navigationContainer" class="float-end mb-2">
+              <div wicket:id="navigatorLabel"></div>
+              <div wicket:id="pagingNavigator"></div>
+            </div>
             <table class="table table-sm table-striped table-fixed mb-0">
               <thead>
               <tr>
@@ -35,10 +39,7 @@
                   <wicket:message key="Bibliography.dating"/>
                 </th>
                 <th class="w-12-5">
-                  <wicket:message key="Bibliography.langGeoArea"/>
-                </th>
-                <th class="w-12-5">
-                  <wicket:message key="Bibliography.langGeoPoint"/>
+                  <wicket:message key="Bibliography.langGeoName"/>
                 </th>
               </tr>
               </thead>
@@ -61,10 +62,7 @@
                   <input type="text" wicket:id="dating" class="form-control"/>
                 </td>
                 <td class="w-12-5">
-                  <input type="text" wicket:id="langGeoArea" class="form-control"/>
-                </td>
-                <td class="w-12-5">
-                  <input type="text" wicket:id="langGeoPoint" class="form-control"/>
+                  <input type="text" wicket:id="langGeoName" class="form-control"/>
                 </td>
               </tr>
               </tbody>
@@ -80,8 +78,7 @@
                 <td class="w-7-5"><span wicket:id="endPage"></span></td>
                 <td class="w-25"><span wicket:id="siglum"></span></td>
                 <td class="w-10"><span wicket:id="dating"></span></td>
-                <td class="w-12-5"><span wicket:id="langGeoArea"></span></td>
-                <td class="w-12-5"><span wicket:id="langGeoPoint"></span></td>
+                <td class="w-12-5"><span wicket:id="langGeoName"></span></td>
               </tr>
               </tbody>
             </table>
