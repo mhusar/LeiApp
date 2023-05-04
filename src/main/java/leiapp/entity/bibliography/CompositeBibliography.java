@@ -1,21 +1,18 @@
 package leiapp.entity.bibliography;
 
-import leiapp.entity.dating.Dating;
-import leiapp.entity.geography.LangGeo;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.Subselect;
 import org.hibernate.annotations.Synchronize;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
 @Immutable
-@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, bd.id AS bibliography_datum_id, "
-        + "d.id AS dating_id, lg.id AS lang_geo_id "
+@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.siglum AS siglum, "
+        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.start_page, bd.end_page, "
+        + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, lg.id AS lang_geo_id, "
+        + "lg.name AS lang_geo_name "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
         + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
@@ -26,38 +23,76 @@ import java.io.Serializable;
         "dating", "lang_geo"})
 public class CompositeBibliography implements Serializable {
     /**
-     * Artificial ID.
+     * An Artificial ID.
      */
     @Id
     private String id;
 
     /**
-     * A bibliography object.
+     * A bibliography datum ID.
      */
-    @OneToOne
-    @JoinColumn(name = "bibliography_id")
-    private Bibliography bibliography;
+    @Column(name = "bibliography_datum_id")
+    private Integer bibliographyDatumId;
 
     /**
-     * A linked bibliography datum entity.
+     * A bibliography ID.
      */
-    @OneToOne
-    @JoinColumn(name = "bibliography_datum_id")
-    private BibliographyDatum bibliographyDatum;
+    @Column(name = "bibliography_id")
+    private Integer bibliographyId;
 
     /**
-     * A linked dating object.
+     * A dating ID.
      */
-    @OneToOne
-    @JoinColumn(name = "dating_id")
-    private Dating dating;
+    @Column(name = "dating_id")
+    private Integer datingId;
+
+    /**
+     * Order string of a dating.
+     */
+    @Column(name = "dating_order_string")
+    private String datingOrderString;
+
+    /**
+     * Dating string of a dating object.
+     */
+    @Column(name = "dating_string")
+    private String datingString;
+
+    /**
+     * End page of a text.
+     */
+    @Column(name = "end_page")
+    private String endPage;
+
+    /**
+     * A language geography ID.
+     */
+    @Column(name = "lang_geo_id")
+    private Integer langGeoId;
 
     /**
      * A linked language geography object.
      */
-    @OneToOne
-    @JoinColumn(name = "lang_geo_id")
-    private LangGeo langGeo;
+    @Column(name = "lang_geo_name")
+    private String langGeoName;
+
+    /**
+     * Siglum of a text.
+     */
+    @Column(name = "siglum")
+    private String siglum;
+
+    /**
+     * Source siglum of a text.
+     */
+    @Column(name = "source_siglum")
+    private String sourceSiglum;
+
+    /**
+     * Start page of a text.
+     */
+    @Column(name = "start_page")
+    private String startPage;
 
     /**
      * Constructs a composite bibliography object.
@@ -65,38 +100,110 @@ public class CompositeBibliography implements Serializable {
     public CompositeBibliography() {}
 
     /**
-     * Returns a bibliography object.
+     * Returns an artificial ID.
      *
-     * @return A bibliography object.
+     * @return An artificial ID.
      */
-    public Bibliography getBibliography() {
-        return bibliography;
+    public String getId() {
+        return id;
     }
 
     /**
-     * Returns a bibliography datum entity.
+     * Return the ID of a bibliography datum object.
      *
-     * @return A bibliography datum entity.
+     * @return An ID.
      */
-    public BibliographyDatum getBibliographyDatum() {
-        return bibliographyDatum;
+    public Integer getBibliographyDatumId() {
+        return bibliographyDatumId;
     }
 
     /**
-     * Returns a dating object.
+     * Returns the ID of a bibliography object.
      *
-     * @return A dating object.
+     * @return An ID.
      */
-    public Dating getDating() {
-        return dating;
+    public Integer getBibliographyId() {
+        return bibliographyId;
     }
 
     /**
-     * Returns a language geography object.
+     * Returns the ID of a dating object.
      *
-     * @return A language geography object.
+     * @return An ID.
      */
-    public LangGeo getLangGeo() {
-        return langGeo;
+    public Integer getDatingId() {
+        return datingId;
+    }
+
+    /**
+     * Returns the order string of a dating.
+     *
+     * @return An order string.
+     */
+    public String getDatingOrderString() {
+        return datingOrderString;
+    }
+
+    /**
+     * Returns the string representation of a dating.
+     *
+     * @return A dating string.
+     */
+    public String getDatingString() {
+        return datingString;
+    }
+
+    /**
+     * Returns the end page of a text.
+     *
+     * @return A page number string.
+     */
+    public String getEndPage() {
+        return endPage;
+    }
+
+    /**
+     * Returns the ID of a language geography object.
+     *
+     * @return An ID.
+     */
+    public Integer getLangGeoId() {
+        return langGeoId;
+    }
+
+    /**
+     * Returns the text representation of a language geography object.
+     *
+     * @return A language geography string.
+     */
+    public String getLangGeoName() {
+        return langGeoName;
+    }
+
+    /**
+     * Returns the siglum of a text.
+     *
+     * @return A siglum string.
+     */
+    public String getSiglum() {
+        return siglum;
+    }
+
+    /**
+     * Returns the source siglum of a text.
+     *
+     * @return A siglum string.
+     */
+    public String getSourceSiglum() {
+        return sourceSiglum;
+    }
+
+    /**
+     * Returns the start page of a text.
+     *
+     * @return A page number string.
+     */
+    public String getStartPage() {
+        return startPage;
     }
 }
