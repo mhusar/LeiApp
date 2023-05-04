@@ -2,21 +2,23 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 <properties>
     <entry key="Bibliography.bibliography">Biblio</entry>
-    <entry key="Bibliography.dating">Cronosigla</entry>
+    <entry key="Bibliography.dating">Datazione</entry>
+    <entry key="Bibliography.endPage">Pagina finale</entry>
+    <entry key="Bibliography.hyperlink">Link</entry>
     <entry key="Bibliography.information">Meta</entry>
     <entry key="Bibliography.langGeoArea">Area</entry>
     <entry key="Bibliography.langGeoCode">Codice geoling</entry>
+    <entry key="Bibliography.langGeoName">Geosigla</entry>
     <entry key="Bibliography.langGeoPoint">Punto</entry>
     <entry key="Bibliography.siglum">Sigla LEI</entry>
-    <entry key="Bibliography.hyperlink">Link</entry>
     <entry key="Bibliography.rowId">ID-BiG</entry>
-    <entry key="Bibliography.sourceSiglum">Sigla in fonte</entry>
-    <entry key="Bibliography.endPage">End</entry>
-    <entry key="Bibliography.startPage">Start</entry>
     <entry key="Bibliography.siglumOnPaper">Timbro</entry>
+    <entry key="Bibliography.sourceSiglum">Sigla in fonte</entry>
+    <entry key="Bibliography.startPage">Pagina iniziale</entry>
     <entry key="Bibliography.type">Provenienza</entry>
     <entry key="BibliographyIndexPage.header">BiG data</entry>
     <entry key="BibliographyInformationMessagePanel.title">Meta</entry>
+    <entry key="BibliographySearchPanel.title">Trova la sigla LEI</entry>
     <entry key="HomePage.authors">Autori</entry>
     <entry key="Homepage.bibliography">BiG</entry>
     <entry key="HomePage.dataImport">Data import</entry>
