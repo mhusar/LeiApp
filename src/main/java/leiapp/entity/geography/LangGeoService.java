@@ -53,50 +53,16 @@ public class LangGeoService extends GenericService<LangGeo> {
     }
 
     /**
-     * Finds a language geography entity by its area.
-     *
-     * @param area  an area
-     * @param point a point
-     * @return A list of language geography entities.
-     */
-    public List<LangGeo> findByAreaAndPoint(String area, String point) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            TypedQuery<LangGeo> query = getEntityManager()
-                    .createQuery("FROM LangGeo WHERE area = :area AND point = :point ORDER BY area, point",
-                            LangGeo.class);
-            List<LangGeo> resultList = query.setParameter("area", area).setParameter("point", point)
-                    .getResultList();
-            transaction.commit();
-
-            return resultList;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Finds a language geography entity by its area, subarea and point.
+     * Finds a language geography entity by its area, subarea, subsubarea and point.
      *
      * @param area an area
      * @param subarea a subarea
+     * @param subsubarea a subsubarea
      * @param point a point
      * @return A list of language geography entities.
      */
-    public List<LangGeo> findByAreaSubareaAndPoint(String area, String subarea, String point) throws RuntimeException {
+    public List<LangGeo> findByAreasAndPoint(String area, String subarea, String subsubarea, String point)
+            throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -106,10 +72,11 @@ public class LangGeoService extends GenericService<LangGeo> {
             TypedQuery<LangGeo> query = getEntityManager()
                     .createQuery("FROM LangGeo WHERE area = :area "
                             + "AND ((subarea IS NULL AND :subarea IS NULL) or subarea = :subarea) "
+                            + "AND ((subsubarea IS NULL AND :subsubarea IS NULL) or subsubarea = :subsubarea) "
                             + "AND ((point IS NULL AND :point IS NULL) or point = :point) "
                             + "ORDER BY area, subarea, point", LangGeo.class);
             List<LangGeo> resultList = query.setParameter("area", area).setParameter("subarea", subarea)
-                    .setParameter("point", point).getResultList();
+                    .setParameter("subsubarea", subsubarea).setParameter("point", point).getResultList();
             transaction.commit();
 
             return resultList;
@@ -128,57 +95,60 @@ public class LangGeoService extends GenericService<LangGeo> {
     }
 
     /**
-     * Finds a language geography entity by its area and point start.
+     * Finds a language geography entity by its name.
      *
-     * @param value a value
+     * @param name a name
+     * @return A language geography entity or null.
+     */
+    public LangGeo findByName(String name) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM LangGeo WHERE name = :name";
+            TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
+            List<LangGeo> resultList = query.setParameter("name", name).getResultList();
+            transaction.commit();
+
+            if (resultList.isEmpty()) {
+                return null;
+            } else {
+                return resultList.get(0);
+            }
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a language geography entity by its name start.
+     *
+     * @param name a name
      * @param maxResults maximum number of results
      * @return A list of language geography entities.
      */
-    public List<LangGeo> findByAreaAndPointStart(String value, int maxResults) throws RuntimeException {
+    public List<LangGeo> findByNameStart(String name, int maxResults) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM LangGeo WHERE area LIKE :value OR CONCAT(area, ' (', point, ')') "
-                    + "LIKE :value ORDER BY area, point";
+            String queryString = "FROM LangGeo WHERE name LIKE :name";
             TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
-            List<LangGeo> resultList = query.setParameter("value", value + "%").setMaxResults(maxResults)
+            List<LangGeo> resultList = query.setParameter("name", name + "%").setMaxResults(maxResults)
                     .getResultList();
-            transaction.commit();
-
-            return resultList;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Finds a language geography entity by its code.
-     *
-     * @param code a code
-     * @return A list of language geography entities.
-     */
-    public List<LangGeo> findByCode(String code) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            TypedQuery<LangGeo> query = getEntityManager()
-                    .createQuery("FROM LangGeo WHERE code = :code", LangGeo.class);
-            List<LangGeo> resultList = query.setParameter("code", code).getResultList();
             transaction.commit();
 
             return resultList;
