@@ -19,7 +19,9 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "lang_geo", uniqueConstraints = {@UniqueConstraint(columnNames = {"area", "subarea", "point"})})
+@Table(name = "lang_geo", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"area", "subarea", "subsubarea", "point"})
+})
 public class LangGeo extends DatedEntity implements Serializable {
     /**
      * ID associated with an entity.
@@ -132,6 +134,12 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     @Column(name = "subarea")
     private String subarea;
+
+    /**
+     * Subsubarea of an entity.
+     */
+    @Column(name = "subsubarea")
+    private String subsubarea;
 
     /**
      * The sector a language geography entity is attached to.
@@ -337,6 +345,15 @@ public class LangGeo extends DatedEntity implements Serializable {
                 stringJoiner.add(" ");
                 stringJoiner.add(subarea);
             }
+
+            if (subsubarea != null) {
+                if (subarea.endsWith(".")) {
+                    stringJoiner.add(subsubarea);
+                } else {
+                    stringJoiner.add(" ");
+                    stringJoiner.add(subsubarea);
+                }
+            }
         }
 
         if (point != null) {
@@ -493,6 +510,24 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the subsubarea of an entity.
+     *
+     * @return Subsubarea of an entity.
+     */
+    public String getSubsubarea() {
+        return subsubarea;
+    }
+
+    /**
+     * Sets the subsubarea of an entity.
+     *
+     * @param subsubarea subsubarea of an entity
+     */
+    public void setSubsubarea(String subsubarea) {
+        this.subsubarea = subsubarea;
+    }
+
+    /**
      * Returns the subarea of an entity.
      *
      * @return Subarea of an entity.
@@ -598,6 +633,7 @@ public class LangGeo extends DatedEntity implements Serializable {
                 .add("selected=" + selected)
                 .add("sources='" + sources + "'")
                 .add("subarea='" + subarea + "'")
+                .add("subsubarea='" + subsubarea + "'")
                 .add("sector=" + sector)
                 .toString();
     }
