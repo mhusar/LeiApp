@@ -85,7 +85,6 @@ public class BibliographyIndexPage extends BasePage {
                 "langGeo.area", "w-7-5"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Bibliography.langGeoPoint"), "langGeoPoint",
                 "langGeo.point", "w-7-5"));
-        columns.add(new BibliographyHyperlinkColumn(new ResourceModel("Bibliography.hyperlink")));
         columns.add(new BibliographyInformationColumn(new ResourceModel("Bibliography.information")));
 
         return columns;
