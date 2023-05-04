@@ -76,7 +76,7 @@ public class LangGeo extends DatedEntity implements Serializable {
     private String languageName2009;
 
     /**
-     * Area, subarea and point concatenated.
+     * Area, subarea, subsubarea and point concatenated.
      */
     @Column(name = "name")
     private String name;
@@ -322,7 +322,7 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the full name of a language geography entity which is area, subarea and point concatenated.
+     * Returns the full name of a language geography entity which is area, subarea, subsubarea and point concatenated.
      *
      * @return A name string.
      */
@@ -331,7 +331,7 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
-     * Updates the name of a language geography entity by concatenating area, subarea and point.
+     * Updates the name of a language geography entity by concatenating area, subarea, subsubarea and point.
      */
     @PrePersist
     @PreUpdate
