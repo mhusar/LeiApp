@@ -273,12 +273,10 @@ public class JsonImportForm extends Form<Void> {
 
                     for (int i = 0; i < langGeos.size(); i++) {
                         LangGeo langGeo = langGeos.get(i);
-                        List<LangGeo> persistentLangGeos = langGeoService.findByAreaSubareaAndPoint(langGeo.getArea(),
-                                langGeo.getSubarea(), langGeo.getPoint());
+                        List<LangGeo> persistentLangGeos = langGeoService.findByAreasAndPoint(langGeo.getArea(),
+                                langGeo.getSubarea(), langGeo.getSubsubarea(), langGeo.getPoint());
 
                         if (persistentLangGeos.size() != 1) {
-                            System.err.println(bibliography.getSiglum());
-                            System.err.println(bibliographyDatum.getLangGeos());
                             throw new IllegalArgumentException();
                         } else {
                             langGeos.set(i, persistentLangGeos.get(0));
