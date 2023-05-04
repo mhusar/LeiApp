@@ -13,7 +13,6 @@ import org.apache.wicket.markup.html.list.LoopItem;
 import org.apache.wicket.markup.html.navigation.paging.IPageable;
 import org.apache.wicket.markup.html.navigation.paging.IPagingLabelProvider;
 import org.apache.wicket.markup.html.navigation.paging.PagingNavigation;
-import org.apache.wicket.markup.html.navigation.paging.PagingNavigationLink;
 
 /**
  * An extended AjaxPagingNavigator with custom markup and style.
@@ -63,7 +62,7 @@ public class PagingNavigator extends AjaxPagingNavigator {
         PagingNavigation navigation = new AjaxPagingNavigation(id, pageable, labelProvider) {
             @Override
             protected Link<?> newPagingNavigationLink(String id, IPageable pageable, long pageIndex) {
-                return new PagingNavigationLink<>(id, pageable, pageIndex) {
+                return new AjaxPagingNavigationLink(id, pageable, pageIndex) {
                     @Override
                     protected void onComponentTag(ComponentTag tag) {
                         super.onComponentTag(tag);
