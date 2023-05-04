@@ -10,10 +10,7 @@ import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
 
 import java.util.Iterator;
-import java.util.List;
 import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * A text field for language geography objects.
@@ -50,7 +47,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
      */
     @Override
     protected Iterator<LangGeo> getChoices(String input) {
-        return new LangGeoService().findByAreaAndPointStart(input, 10).iterator();
+        return new LangGeoService().findByNameStart(input, 10).iterator();
     }
 
     /**
@@ -78,11 +75,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         protected String getTextValue(LangGeo langGeo) {
-            if (langGeo.getPoint() == null) {
-                return String.format("%s", langGeo.getArea());
-            } else {
-                return String.format("%s (%s)", langGeo.getArea(), langGeo.getPoint());
-            }
+           return langGeo.getName();
         }
     }
 
@@ -100,21 +93,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         public LangGeo convertToObject(String value, Locale locale) throws ConversionException {
-            List<LangGeo> foundData;
-            Pattern pattern = Pattern.compile("^([^()]+) \\(([^()]+)\\)$");
-            Matcher matcher = pattern.matcher(value);
-
-            if (matcher.matches()) {
-                foundData = new LangGeoService().findByAreaAndPoint(matcher.group(1), matcher.group(2));
-            } else {
-                foundData = new LangGeoService().findByArea(value);
-            }
-
-            if (foundData.isEmpty()) {
-                return null;
-            } else {
-                return foundData.get(0);
-            }
+            return new LangGeoService().findByName(value);
         }
 
         /**
@@ -126,11 +105,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         public String convertToString(LangGeo langGeo, Locale locale) {
-            if (langGeo.getPoint() == null) {
-                return String.format("%s", langGeo.getArea());
-            } else {
-                return String.format("%s (%s)", langGeo.getArea(), langGeo.getPoint());
-            }
+            return langGeo.getName();
         }
     }
 }
