@@ -4,7 +4,6 @@ import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
-import leiapp.entity.etymon.EtymonAutoCompleteTextField;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.panel.FeedbackPanel;
