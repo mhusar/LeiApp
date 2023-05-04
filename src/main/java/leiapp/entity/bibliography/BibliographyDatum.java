@@ -47,7 +47,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Siglum in source end page.
+     * End page of a text.
      */
     @Column(name = "end_page")
     private String endPage;
@@ -89,13 +89,13 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     private String siglumLocation;
 
     /**
-     * Siglum string in source.
+     * Source siglum string.
      */
     @Column(name = "source_siglum")
     private String sourceSiglum;
 
     /**
-     * Siglum in source start page.
+     * Start page of a text.
      */
     @Column(name = "start_page")
     private String startPage;
@@ -348,7 +348,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Returns the source siglum.
      *
-     * @return A string.
+     * @return A siglum string.
      */
     public String getSourceSiglum() {
         return sourceSiglum;
@@ -357,7 +357,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Sets the source siglum.
      *
-     * @param sourceSiglum a string
+     * @param sourceSiglum a siglum string
      */
     public void setSourceSiglum(String sourceSiglum) {
         this.sourceSiglum = sourceSiglum;
