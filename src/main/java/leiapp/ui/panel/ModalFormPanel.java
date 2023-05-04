@@ -34,6 +34,11 @@ public abstract class ModalFormPanel<T> extends Panel {
     private final String modalWindowId;
 
     /**
+     * The body of the modal window.
+     */
+    private final WebMarkupContainer body;
+
+    /**
      * Container for modal window.
      */
     private final MarkupContainer container;
@@ -65,10 +70,12 @@ public abstract class ModalFormPanel<T> extends Panel {
         this.dialogType = dialogType;
         modalWindowId = id + "-window";
         container = new WebMarkupContainer("modalWindow");
+        body = new WebMarkupContainer("modalBody");
         form = new Form<>("form");
 
         container.setMarkupId(modalWindowId);
-        container.add(form);
+        container.add(body);
+        body.add(form);
         add(container);
     }
 
@@ -101,9 +108,18 @@ public abstract class ModalFormPanel<T> extends Panel {
     }
 
     /**
+     * Returns the body of the modal window.
+     *
+     * @return A WebMarkupContainer.
+     */
+    public WebMarkupContainer getBody() {
+        return body;
+    }
+
+    /**
      * Returns the form of the modal window.
      *
-     * @return a form
+     * @return A form.
      */
     public Form<?> getForm() {
         return form;
