@@ -8,7 +8,7 @@
     <entry key="Bibliography.information">Meta</entry>
     <entry key="Bibliography.langGeoArea">Area</entry>
     <entry key="Bibliography.langGeoCode">Codice geoling</entry>
-    <entry key="Bibliography.langGeoName">Geosigla</entry>
+    <entry key="Bibliography.langGeoString">Geosigla</entry>
     <entry key="Bibliography.langGeoPoint">Punto</entry>
     <entry key="Bibliography.siglum">Sigla LEI</entry>
     <entry key="Bibliography.rowId">ID-BiG</entry>

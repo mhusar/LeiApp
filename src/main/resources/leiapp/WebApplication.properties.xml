@@ -102,10 +102,11 @@
     <entry key="Bibliography.information">Information</entry>
     <entry key="Bibliography.langGeoArea">Area</entry>
     <entry key="Bibliography.langGeoCode">Geo Code</entry>
-    <entry key="Bibliography.langGeoName">Localization</entry>
+    <entry key="Bibliography.langGeoString">Localization</entry>
     <entry key="Bibliography.langGeoPoint">Point</entry>
-    <entry key="Bibliography.siglum">Siglum</entry>
+    <entry key="Bibliography.pageNumbers">Pages</entry>
     <entry key="Bibliography.rowId">Row ID</entry>
+    <entry key="Bibliography.siglum">Siglum</entry>
     <entry key="Bibliography.siglumOnPaper">Stamp</entry>
     <entry key="Bibliography.sourceSiglum">Source siglum</entry>
     <entry key="Bibliography.startPage">Start</entry>

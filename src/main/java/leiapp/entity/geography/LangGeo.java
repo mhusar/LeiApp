@@ -64,6 +64,12 @@ public class LangGeo extends DatedEntity implements Serializable {
     private String comment;
 
     /**
+     * Area, subarea, subsubarea and point concatenated.
+     */
+    @Column(name = "lang_geo_string")
+    private String langGeoString;
+
+    /**
      * Language name of an entity.
      */
     @Column(name = "language_name")
@@ -74,12 +80,6 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     @Column(name = "language_name_2009")
     private String languageName2009;
-
-    /**
-     * Area, subarea, subsubarea and point concatenated.
-     */
-    @Column(name = "name")
-    private String name;
 
     /**
      * Old area of an entity.
@@ -286,6 +286,50 @@ public class LangGeo extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the full name of a language geography entity which is area, subarea, subsubarea and point concatenated.
+     *
+     * @return A name string.
+     */
+    public String getLangGeoString() {
+        return langGeoString;
+    }
+
+    /**
+     * Updates the name of a language geography entity by concatenating area, subarea, subsubarea and point.
+     */
+    @PrePersist
+    @PreUpdate
+    public void updatedLangGeoString() {
+        StringJoiner stringJoiner = new StringJoiner("").add(area);
+
+        if (subarea != null) {
+            if (area.endsWith(".")) {
+                stringJoiner.add(subarea);
+            } else {
+                stringJoiner.add(" ");
+                stringJoiner.add(subarea);
+            }
+
+            if (subsubarea != null) {
+                if (subarea.endsWith(".")) {
+                    stringJoiner.add(subsubarea);
+                } else {
+                    stringJoiner.add(" ");
+                    stringJoiner.add(subsubarea);
+                }
+            }
+        }
+
+        if (point != null) {
+            stringJoiner.add(" (");
+            stringJoiner.add(point);
+            stringJoiner.add(")");
+        }
+
+        langGeoString = stringJoiner.toString();
+    }
+
+    /**
      * Returns the language name of an entity.
      *
      * @return A language name.
@@ -319,50 +363,6 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     public void setLanguageName2009(String languageName2009) {
         this.languageName2009 = languageName2009;
-    }
-
-    /**
-     * Returns the full name of a language geography entity which is area, subarea, subsubarea and point concatenated.
-     *
-     * @return A name string.
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Updates the name of a language geography entity by concatenating area, subarea, subsubarea and point.
-     */
-    @PrePersist
-    @PreUpdate
-    public void updatedName() {
-        StringJoiner stringJoiner = new StringJoiner("").add(area);
-
-        if (subarea != null) {
-            if (area.endsWith(".")) {
-                stringJoiner.add(subarea);
-            } else {
-                stringJoiner.add(" ");
-                stringJoiner.add(subarea);
-            }
-
-            if (subsubarea != null) {
-                if (subarea.endsWith(".")) {
-                    stringJoiner.add(subsubarea);
-                } else {
-                    stringJoiner.add(" ");
-                    stringJoiner.add(subsubarea);
-                }
-            }
-        }
-
-        if (point != null) {
-            stringJoiner.add(" (");
-            stringJoiner.add(point);
-            stringJoiner.add(")");
-        }
-
-        name = stringJoiner.toString();
     }
 
     /**

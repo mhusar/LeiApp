@@ -95,21 +95,21 @@ public class LangGeoService extends GenericService<LangGeo> {
     }
 
     /**
-     * Finds a language geography entity by its name.
+     * Finds a language geography entity by its text representation.
      *
-     * @param name a name
+     * @param langGeoString a string
      * @return A language geography entity or null.
      */
-    public LangGeo findByName(String name) throws RuntimeException {
+    public LangGeo findByLangGeoString(String langGeoString) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM LangGeo WHERE name = :name";
+            String queryString = "FROM LangGeo WHERE lang_geo_string = :langGeoString";
             TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
-            List<LangGeo> resultList = query.setParameter("name", name).getResultList();
+            List<LangGeo> resultList = query.setParameter("langGeoString", langGeoString).getResultList();
             transaction.commit();
 
             if (resultList.isEmpty()) {
@@ -132,23 +132,23 @@ public class LangGeoService extends GenericService<LangGeo> {
     }
 
     /**
-     * Finds a language geography entity by its name start.
+     * Finds a language geography entity by its text representation start.
      *
-     * @param name a name
+     * @param langGeoString a string
      * @param maxResults maximum number of results
      * @return A list of language geography entities.
      */
-    public List<LangGeo> findByNameStart(String name, int maxResults) throws RuntimeException {
+    public List<LangGeo> findByLangGeoStringStart(String langGeoString, int maxResults) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM LangGeo WHERE name LIKE :name";
+            String queryString = "FROM LangGeo WHERE lang_geo_string LIKE :langGeoString";
             TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
-            List<LangGeo> resultList = query.setParameter("name", name + "%").setMaxResults(maxResults)
-                    .getResultList();
+            List<LangGeo> resultList = query.setParameter("langGeoString", langGeoString + "%")
+                    .setMaxResults(maxResults).getResultList();
             transaction.commit();
 
             return resultList;

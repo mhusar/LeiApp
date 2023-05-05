@@ -38,8 +38,9 @@ public class BibliographyInformationMessagePanel extends ModalMessagePanel {
      */
     @Override
     public StringResourceModel getMessageModel() {
+        // TODO: Port to new information class.
         Bibliography bibliography = (Bibliography) getDefaultModelObject();
-        String information = bibliography.getInformation();
+        String information = "";
         ObjectMapper mapper = new ObjectMapper();
         String informationParameter = "";
 

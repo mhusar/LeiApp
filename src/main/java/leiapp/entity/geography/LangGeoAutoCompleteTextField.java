@@ -47,7 +47,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
      */
     @Override
     protected Iterator<LangGeo> getChoices(String input) {
-        return new LangGeoService().findByNameStart(input, 10).iterator();
+        return new LangGeoService().findByLangGeoStringStart(input, 10).iterator();
     }
 
     /**
@@ -75,7 +75,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         protected String getTextValue(LangGeo langGeo) {
-           return langGeo.getName();
+           return langGeo.getLangGeoString();
         }
     }
 
@@ -93,7 +93,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         public LangGeo convertToObject(String value, Locale locale) throws ConversionException {
-            return new LangGeoService().findByName(value);
+            return new LangGeoService().findByLangGeoString(value);
         }
 
         /**
@@ -105,7 +105,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         public String convertToString(LangGeo langGeo, Locale locale) {
-            return langGeo.getName();
+            return langGeo.getLangGeoString();
         }
     }
 }

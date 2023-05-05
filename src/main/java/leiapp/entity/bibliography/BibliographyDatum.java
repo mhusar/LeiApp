@@ -50,7 +50,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
      * End page of a text.
      */
     @Column(name = "end_page")
-    private String endPage;
+    private Integer endPage;
 
     /**
      * A hyperlink.
@@ -77,6 +77,12 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     private Boolean pageNumberNeeded;
 
     /**
+     * A text representation of start page and end page.
+     */
+    @Column(name = "page_numbers")
+    private String pageNumbers;
+
+    /**
      * Determines if a siglum is dated.
      */
     @Column(name = "siglum_dated", nullable = false)
@@ -98,7 +104,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
      * Start page of a text.
      */
     @Column(name = "start_page")
-    private String startPage;
+    private Integer startPage;
 
     /**
      * The bibliography entity a bibliography datum is attached to.
@@ -222,18 +228,18 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Returns the end page of a text.
      *
-     * @return A page string.
+     * @return A page number.
      */
-    public String getEndPage() {
+    public Integer getEndPage() {
         return endPage;
     }
 
     /**
      * Sets the end page of a text.
      *
-     * @param endPage a page string
+     * @param endPage a page number
      */
-    public void setEndPage(String endPage) {
+    public void setEndPage(Integer endPage) {
         this.endPage = endPage;
     }
 
@@ -310,6 +316,36 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the text representation of start page and end page.
+     *
+     * @return A string.
+     */
+    public String getPageNumbers() {
+        return pageNumbers;
+    }
+
+    /**
+     * Updates the text representation of start page and end page.
+     */
+    @PrePersist
+    @PreUpdate
+    public void updatePageNumbers() {
+        if (startPage == null && endPage == null) {
+            pageNumbers = null;
+        }
+
+        if (startPage != null) {
+            StringJoiner stringJoiner = new StringJoiner("–").add(String.valueOf(startPage));
+
+            if (endPage != null && endPage > startPage) {
+                stringJoiner.add(String.valueOf(endPage));
+            }
+
+            pageNumbers = stringJoiner.toString();
+        }
+    }
+
+    /**
      * Returns the siglum dated status of a datum.
      *
      * @return A boolean value.
@@ -366,18 +402,18 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Returns the start page of a text.
      *
-     * @return A page string.
+     * @return A page number.
      */
-    public String getStartPage() {
+    public Integer getStartPage() {
         return startPage;
     }
 
     /**
      * Sets the start page of a text.
      *
-     * @param startPage a page string
+     * @param startPage a page number
      */
-    public void setStartPage(String startPage) {
+    public void setStartPage(Integer startPage) {
         this.startPage = startPage;
     }
 

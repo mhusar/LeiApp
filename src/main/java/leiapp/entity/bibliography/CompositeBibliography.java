@@ -10,9 +10,9 @@ import java.io.Serializable;
 @Entity
 @Immutable
 @Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.siglum AS siglum, "
-        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.start_page, bd.end_page, "
-        + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, lg.id AS lang_geo_id, "
-        + "lg.name AS lang_geo_name "
+        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.start_page, bd.end_page, bd.page_numbers, "
+        + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
+        + "lg.id AS lang_geo_id, lg.lang_geo_string "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
         + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
@@ -71,10 +71,16 @@ public class CompositeBibliography implements Serializable {
     private Integer langGeoId;
 
     /**
-     * A linked language geography object.
+     * Text representation of a language geography object.
      */
-    @Column(name = "lang_geo_name")
-    private String langGeoName;
+    @Column(name = "lang_geo_string")
+    private String langGeoString;
+
+    /**
+     * Text representation of start page and end page.
+     */
+    @Column(name = "page_numbers")
+    private String pageNumbers;
 
     /**
      * Siglum of a text.
@@ -176,8 +182,17 @@ public class CompositeBibliography implements Serializable {
      *
      * @return A language geography string.
      */
-    public String getLangGeoName() {
-        return langGeoName;
+    public String getLangGeoString() {
+        return langGeoString;
+    }
+
+    /**
+     * Returns the text representation of start page and end page.
+     *
+     * @return A page number string.
+     */
+    public String getPageNumbers() {
+        return pageNumbers;
     }
 
     /**

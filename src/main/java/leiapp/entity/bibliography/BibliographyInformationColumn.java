@@ -11,7 +11,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A column with able to show bibliographic information in a popup.
  */
-public class BibliographyInformationColumn extends AbstractColumn<Bibliography, String> {
+public class BibliographyInformationColumn extends AbstractColumn<CompositeBibliography, String> {
     /**
      * Creates a column.
      *
@@ -39,7 +39,8 @@ public class BibliographyInformationColumn extends AbstractColumn<Bibliography, 
      * @param rowModel    model of the row
      */
     @Override
-    public void populateItem(Item<ICellPopulator<Bibliography>> cellItem, String componentId, IModel<Bibliography> rowModel) {
+    public void populateItem(Item<ICellPopulator<CompositeBibliography>> cellItem, String componentId,
+                             IModel<CompositeBibliography> rowModel) {
         cellItem.add(new InformationPanel(componentId, rowModel));
     }
 
@@ -48,13 +49,13 @@ public class BibliographyInformationColumn extends AbstractColumn<Bibliography, 
      */
     private static class InformationPanel extends Panel {
 
-        public InformationPanel(String id, IModel<Bibliography> model) {
+        public InformationPanel(String id, IModel<CompositeBibliography> model) {
             super(id, model);
             add(new AjaxLink<Void>("informationButton") {
 
                 @Override
                 public boolean isEnabled() {
-                    String information = model.getObject().getInformation();
+                    String information = "";
                     return information != null && information.length() > 2;
                 }
 

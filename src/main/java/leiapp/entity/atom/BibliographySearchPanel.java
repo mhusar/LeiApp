@@ -58,11 +58,10 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
 
         this.atomEditPanel = atomEditPanel;
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
-        TextField<String> startPageTextField = new TextField<>("startPage");
-        TextField<String> endPageTextField = new TextField<>("endPage");
+        TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> datingTextField = new TextField<>("datingString");
-        TextField<String> langGeoNameTextField = new TextField<>("langGeoName");
+        TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         sortParams.add(new SortParam<>("sourceSiglum", true));
@@ -70,7 +69,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         sortParams.add(new SortParam<>("endPage", true));
         sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("datingOrderString", true));
-        sortParams.add(new SortParam<>("langGeoName", true));
+        sortParams.add(new SortParam<>("langGeoString", true));
 
         dataProvider = new CompositeBibliographyDataProvider(sortParams);
         BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12);
@@ -80,11 +79,10 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
         getForm().add(sourceSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(startPageTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(endPageTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(pageNumbersTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(siglumTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(datingTextField.add(new FilterUpdatingBehavior(dataView)));
-        getForm().add(langGeoNameTextField.add(new FilterUpdatingBehavior(dataView)));
+        getForm().add(langGeoStringTextField.add(new FilterUpdatingBehavior(dataView)));
         navigationContainer.add(pagingNavigator);
         navigationContainer.add(navigatorLabel);
         getForm().add(navigationContainer.setOutputMarkupId(true));
@@ -179,11 +177,10 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
     @SuppressWarnings("unused")
     static class BibliographyFilter implements Serializable {
         String sourceSiglum;
-        String startPage;
-        String endPage;
+        String pageNumbers;
         String siglum;
         String datingString;
-        String langGeoName;
+        String langGeoString;
     }
 
     /**
@@ -255,11 +252,10 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
 
             item.add(new SelectButton(item.getModel()));
             item.add(new Label("sourceSiglum", sourceSiglum).setEscapeModelStrings(false));
-            item.add(new Label("startPage", compositeBibliography.getStartPage()));
-            item.add(new Label("endPage", compositeBibliography.getEndPage()));
+            item.add(new Label("pageNumbers", compositeBibliography.getPageNumbers()));
             item.add(new Label("siglum", compositeBibliography.getSiglum()));
             item.add(new Label("datingString", compositeBibliography.getDatingString()));
-            item.add(new Label("langGeoName", compositeBibliography.getLangGeoName()));
+            item.add(new Label("langGeoString", compositeBibliography.getLangGeoString()));
         }
     }
 
