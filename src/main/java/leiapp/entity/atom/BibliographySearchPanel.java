@@ -3,6 +3,7 @@ package leiapp.entity.atom;
 import leiapp.data.MultiSortableDataProvider;
 import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyDatumService;
+import leiapp.entity.bibliography.BibliographyType;
 import leiapp.entity.bibliography.CompositeBibliography;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoService;
@@ -18,15 +19,21 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLab
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.markup.html.form.DropDownChoice;
+import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
+import org.apache.wicket.model.ResourceModel;
+import org.apache.wicket.model.util.ListModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -57,6 +64,9 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         super("bibliographySearchPanel", DialogType.CANCEL);
 
         this.atomEditPanel = atomEditPanel;
+        List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
+        DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
+                Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
         TextField<String> siglumTextField = new TextField<>("siglum");
@@ -78,6 +88,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
+        getForm().add(typeDropDownChoice.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(sourceSiglumTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(pageNumbersTextField.add(new FilterUpdatingBehavior(dataView)));
         getForm().add(siglumTextField.add(new FilterUpdatingBehavior(dataView)));
@@ -176,6 +187,7 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
      */
     @SuppressWarnings("unused")
     static class BibliographyFilter implements Serializable {
+        BibliographyType.Type type;
         String sourceSiglum;
         String pageNumbers;
         String siglum;
@@ -249,8 +261,11 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
             CompositeBibliography compositeBibliography = item.getModelObject();
             String sourceSiglum = (compositeBibliography.getSourceSiglum() != null)
                     ? tagSourceSiglum(compositeBibliography.getSourceSiglum()) : null;
+            String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
+            String typeString = compositeBibliography.getType().toString();
 
             item.add(new SelectButton(item.getModel()));
+            item.add(new Label("type", new ResourceModel(String.format("%s.%s", typeClassName, typeString))));
             item.add(new Label("sourceSiglum", sourceSiglum).setEscapeModelStrings(false));
             item.add(new Label("pageNumbers", compositeBibliography.getPageNumbers()));
             item.add(new Label("siglum", compositeBibliography.getSiglum()));
@@ -294,7 +309,15 @@ public class BibliographySearchPanel extends ModalFormPanel<BibliographySearchPa
             filter.remove(property);
 
             if (input != null && input.length() > 0) {
-                filter.put(property, input);
+                if (property.equals("type")) {
+                    BibliographyType.Type type = BibliographyType.Type.valueOf(input);
+
+                    if (type != BibliographyType.Type.NONE) {
+                        filter.put(property, BibliographyType.Type.valueOf(input));
+                    }
+                } else {
+                    filter.put(property, input);
+                }
             }
 
             dataProvider.setFilter(filter);

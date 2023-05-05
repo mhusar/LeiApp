@@ -9,7 +9,7 @@ import java.io.Serializable;
 
 @Entity
 @Immutable
-@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.siglum AS siglum, "
+@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.siglum AS siglum, b.type, "
         + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.start_page, bd.end_page, bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
         + "lg.id AS lang_geo_id, lg.lang_geo_string "
@@ -99,6 +99,13 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "start_page")
     private String startPage;
+
+    /**
+     * Type of bibliography entry.
+     */
+    @Column(name = "type")
+    @Enumerated(EnumType.STRING)
+    private BibliographyType.Type type;
 
     /**
      * Constructs a composite bibliography object.
@@ -220,5 +227,14 @@ public class CompositeBibliography implements Serializable {
      */
     public String getStartPage() {
         return startPage;
+    }
+
+    /**
+     * Returns the type of bibliography entry.
+     *
+     * @return A bibliography type.
+     */
+    public BibliographyType.Type getType() {
+        return type;
     }
 }
