@@ -1,10 +1,8 @@
-package leiapp.entity.atom;
+package leiapp.entity.bibliography;
 
 import leiapp.data.MultiSortableDataProvider;
-import leiapp.entity.bibliography.BibliographyDatum;
-import leiapp.entity.bibliography.BibliographyDatumService;
-import leiapp.entity.bibliography.BibliographyType;
-import leiapp.entity.bibliography.CompositeBibliography;
+import leiapp.entity.atom.Atom;
+import leiapp.entity.atom.AtomEditPanel;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoService;
 import leiapp.ui.panel.ModalFormPanel;

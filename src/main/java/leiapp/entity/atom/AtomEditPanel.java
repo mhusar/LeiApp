@@ -2,6 +2,7 @@ package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
+import leiapp.entity.bibliography.BibliographySearchPanel;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.grammcat.GrammCat;

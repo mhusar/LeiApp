@@ -1,6 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.entity.article.Article;
+import leiapp.entity.bibliography.BibliographySearchPanel;
 import leiapp.entity.card.Card;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.FilterPropertyChoicePanel;
