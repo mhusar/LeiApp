@@ -1,8 +1,9 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.composite;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import leiapp.entity.bibliography.Bibliography;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authorization.Action;

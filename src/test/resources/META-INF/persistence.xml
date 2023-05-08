@@ -12,7 +12,7 @@
         <class>leiapp.entity.bibliography.Bibliography</class>
         <class>leiapp.entity.bibliography.BibliographyDatum</class>
         <class>leiapp.entity.bibliography.BibliographyInformation</class>
-        <class>leiapp.entity.bibliography.CompositeBibliography</class>
+        <class>leiapp.entity.bibliography.composite.CompositeBibliography</class>
         <class>leiapp.entity.bibliography.Supplement</class>
         <class>leiapp.entity.card.Card</class>
         <class>leiapp.entity.dating.Dating</class>

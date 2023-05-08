@@ -4,7 +4,7 @@ import leiapp.data._import.ImportPage;
 import leiapp.entity.article.ArticleIndexPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
-import leiapp.entity.bibliography.BibliographyIndexPage;
+import leiapp.entity.bibliography.composite.BibliographyIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;

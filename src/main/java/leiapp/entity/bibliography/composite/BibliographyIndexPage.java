@@ -1,0 +1,139 @@
+package leiapp.entity.bibliography.composite;
+
+import leiapp.entity.bibliography.BibliographyType;
+import leiapp.ui.label.TitleLabel;
+import leiapp.ui.page.BasePage;
+import leiapp.ui.panel.FeedbackPanel;
+import leiapp.ui.table.*;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
+import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
+import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.form.DropDownChoice;
+import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
+import org.apache.wicket.markup.html.form.Form;
+import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
+import org.apache.wicket.model.util.ListModel;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * An index page that lists all available bibliography entries in a data table.
+ */
+@AuthorizeInstantiation({"SIGNED_IN"})
+public class BibliographyIndexPage extends BasePage {
+    /**
+     * A data provider.
+     */
+    private final BibliographyDataProvider dataProvider;
+
+    /**
+     * A container for navigation elements.
+     */
+    private final WebMarkupContainer navigationContainer;
+
+    /**
+     * Creates a bibliography index page.
+     */
+    public BibliographyIndexPage() {
+        List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
+        DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
+                Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
+        TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
+        TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
+        TextField<String> siglumTextField = new TextField<>("siglum");
+        TextField<String> datingTextField = new TextField<>("datingString");
+        TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
+        List<SortParam<String>> sortParams = new ArrayList<>();
+
+        sortParams.add(new SortParam<>("sourceSiglum", true));
+        sortParams.add(new SortParam<>("startPage", true));
+        sortParams.add(new SortParam<>("endPage", true));
+        sortParams.add(new SortParam<>("siglum", true));
+        sortParams.add(new SortParam<>("datingOrderString", true));
+        sortParams.add(new SortParam<>("langGeoString", true));
+
+        dataProvider = new BibliographyDataProvider(sortParams);
+        BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12) {
+            @Override
+            protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
+                BibliographyIndexPage.this.onSelect(target, model);
+            }
+        };
+        WebMarkupContainer container = new WebMarkupContainer("container");
+        Form<CompositeBibliography> form = new Form<>("form");
+        navigationContainer = new WebMarkupContainer("navigationContainer");
+        NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
+        PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
+
+        add(new FeedbackPanel());
+        add(new BibliographyInformationMessagePanel());
+        form.add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(datingTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(langGeoStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        add(form);
+        navigationContainer.add(pagingNavigator);
+        navigationContainer.add(navigatorLabel);
+        form.add(navigationContainer.setOutputMarkupId(true));
+        container.add(dataView);
+        form.add(container.setOutputMarkupId(true));
+    }
+
+    /**
+     * Called when a bibliography index page is configured.
+     */
+    @Override
+    protected void onConfigure() {
+        super.onConfigure();
+        Map<String, Object> filter = dataProvider.getFilter();
+
+        filter.clear();
+        dataProvider.setFilter(filter);
+    }
+
+    /**
+     * Called when a bibliography index page is initialized.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
+        add(new TitleLabel(getString("BibliographyIndexPage.header")));
+    }
+
+    /**
+     * Called when a model is selected.
+     *
+     * @param target target that produces an Ajax response
+     * @param model the selected model
+     */
+    protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
+    }
+
+    /**
+     * A filter updating behavior for form components.
+     */
+    private class CompositeFilterUpdatingBehavior extends FilterUpdatingBehavior {
+        /**
+         * Creates a behavior.
+         *
+         * @param dataView a data view
+         */
+        public CompositeFilterUpdatingBehavior(BibliographyDataView dataView) {
+            super(dataView);
+        }
+
+        @Override
+        protected void onUpdateExternal(AjaxRequestTarget target) {
+            target.add(navigationContainer);
+        }
+    }
+}

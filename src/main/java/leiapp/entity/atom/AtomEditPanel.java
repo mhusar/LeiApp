@@ -2,7 +2,7 @@ package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
-import leiapp.entity.bibliography.BibliographySearchPanel;
+import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.grammcat.GrammCat;
@@ -16,7 +16,6 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
-import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
@@ -188,11 +187,9 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         public void onClick(AjaxRequestTarget target) {
             BibliographySearchPanel bibliographySearchPanel = (BibliographySearchPanel) AtomEditPanel.this.getParent()
                     .get("bibliographySearchPanel");
-            BibliographySearchPanel.BibliographyFilter bibliographyFilter = new BibliographySearchPanel
-                    .BibliographyFilter();
 
             AtomEditPanel.this.hide(target);
-            bibliographySearchPanel.show(target, new CompoundPropertyModel<>(bibliographyFilter));
+            bibliographySearchPanel.show(target);
         }
     }
 

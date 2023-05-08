@@ -1,5 +1,6 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.composite;
 
+import leiapp.entity.bibliography.BibliographyType;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.Subselect;
 import org.hibernate.annotations.Synchronize;

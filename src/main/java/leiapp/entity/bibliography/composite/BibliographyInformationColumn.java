@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.composite;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
