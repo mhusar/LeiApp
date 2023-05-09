@@ -132,12 +132,30 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the ID of a bibliography datum object.
+     *
+     * @param bibliographyDatumId an ID
+     */
+    public void setBibliographyDatumId(Integer bibliographyDatumId) {
+        this.bibliographyDatumId = bibliographyDatumId;
+    }
+
+    /**
      * Returns the ID of a bibliography object.
      *
      * @return An ID.
      */
     public Integer getBibliographyId() {
         return bibliographyId;
+    }
+
+    /**
+     * Sets the ID of a bibliography object.
+     *
+     * @param bibliographyId an ID
+     */
+    public void setBibliographyId(Integer bibliographyId) {
+        this.bibliographyId = bibliographyId;
     }
 
     /**
@@ -150,12 +168,30 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the ID of a dating object.
+     *
+     * @param datingId an ID
+     */
+    public void setDatingId(Integer datingId) {
+        this.datingId = datingId;
+    }
+
+    /**
      * Returns the order string of a dating.
      *
      * @return An order string.
      */
     public String getDatingOrderString() {
         return datingOrderString;
+    }
+
+    /**
+     * Sets the order string of a dating.
+     *
+     * @param datingOrderString an order string
+     */
+    public void setDatingOrderString(String datingOrderString) {
+        this.datingOrderString = datingOrderString;
     }
 
     /**
@@ -168,12 +204,30 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the string representation of a dating.
+     *
+     * @param datingString a dating string
+     */
+    public void setDatingString(String datingString) {
+        this.datingString = datingString;
+    }
+
+    /**
      * Returns the end page of a text.
      *
      * @return A page number string.
      */
     public String getEndPage() {
         return endPage;
+    }
+
+    /**
+     * Sets the end page of a text.
+     *
+     * @param endPage a page number string
+     */
+    public void setEndPage(String endPage) {
+        this.endPage = endPage;
     }
 
     /**
@@ -186,12 +240,30 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the ID of a language geography object.
+     *
+     * @param langGeoId an ID
+     */
+    public void setLangGeoId(Integer langGeoId) {
+        this.langGeoId = langGeoId;
+    }
+
+    /**
      * Returns the text representation of a language geography object.
      *
      * @return A language geography string.
      */
     public String getLangGeoString() {
         return langGeoString;
+    }
+
+    /**
+     * Sets the text representation of a language geography object.
+     *
+     * @param langGeoString a language geography string
+     */
+    public void setLangGeoString(String langGeoString) {
+        this.langGeoString = langGeoString;
     }
 
     /**
@@ -204,12 +276,30 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the text representation of start page and end page.
+     *
+     * @param pageNumbers a page number string
+     */
+    public void setPageNumbers(String pageNumbers) {
+        this.pageNumbers = pageNumbers;
+    }
+
+    /**
      * Returns the siglum of a text.
      *
      * @return A siglum string.
      */
     public String getSiglum() {
         return siglum;
+    }
+
+    /**
+     * Sets the siglum of a text.
+     *
+     * @param siglum a siglum string
+     */
+    public void setSiglum(String siglum) {
+        this.siglum = siglum;
     }
 
     /**
@@ -222,6 +312,15 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the source siglum of a text.
+     *
+     * @param sourceSiglum a siglum string
+     */
+    public void setSourceSiglum(String sourceSiglum) {
+        this.sourceSiglum = sourceSiglum;
+    }
+
+    /**
      * Returns the start page of a text.
      *
      * @return A page number string.
@@ -231,11 +330,29 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Sets the start page of a text.
+     *
+     * @param startPage a page number string
+     */
+    public void setStartPage(String startPage) {
+        this.startPage = startPage;
+    }
+
+    /**
      * Returns the type of bibliography entry.
      *
      * @return A bibliography type.
      */
     public BibliographyType.Type getType() {
         return type;
+    }
+
+    /**
+     * Sets the type of bibliography entry.
+     *
+     * @param type a bibliography type
+     */
+    public void setType(BibliographyType.Type type) {
+        this.type = type;
     }
 }

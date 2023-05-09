@@ -3,6 +3,7 @@ package leiapp.entity.atom;
 import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
+import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.grammcat.GrammCat;
@@ -16,6 +17,7 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
@@ -61,7 +63,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> orderForm2TextField = new TextField<>("orderForm2");
         DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
         DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
-        BibliographyDatumAutoCompleteTextField bibliographyTextField = new BibliographyDatumAutoCompleteTextField("bibliographyDatum");
+        BibliographyDatumAutoCompleteTextField bibliographyTextField =
+                new BibliographyDatumAutoCompleteTextField("bibliographyDatum");
         AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
@@ -189,7 +192,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
                     .get("bibliographySearchPanel");
 
             AtomEditPanel.this.hide(target);
-            bibliographySearchPanel.show(target);
+            bibliographySearchPanel.show(target, new CompoundPropertyModel<>(new CompositeBibliography()));
         }
     }
 

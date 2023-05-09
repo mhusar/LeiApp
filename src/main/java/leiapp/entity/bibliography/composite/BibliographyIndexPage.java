@@ -14,14 +14,12 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.util.ListModel;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * An index page that lists all available bibliography entries in a data table.
@@ -32,6 +30,11 @@ public class BibliographyIndexPage extends BasePage {
      * A data provider.
      */
     private final BibliographyDataProvider dataProvider;
+
+    /**
+     * A form used for filtering the data table.
+     */
+    private final Form<CompositeBibliography> form;
 
     /**
      * A container for navigation elements.
@@ -67,7 +70,7 @@ public class BibliographyIndexPage extends BasePage {
             }
         };
         WebMarkupContainer container = new WebMarkupContainer("container");
-        Form<CompositeBibliography> form = new Form<>("form");
+        form = new Form<>("form");
         navigationContainer = new WebMarkupContainer("navigationContainer");
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
@@ -94,6 +97,7 @@ public class BibliographyIndexPage extends BasePage {
     @Override
     protected void onConfigure() {
         super.onConfigure();
+        form.setDefaultModel(new CompoundPropertyModel<>(new CompositeBibliography()));
         Map<String, Object> filter = dataProvider.getFilter();
 
         filter.clear();
@@ -116,6 +120,13 @@ public class BibliographyIndexPage extends BasePage {
      * @param model the selected model
      */
     protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
+        CompositeBibliography bibliography = model.getObject();
+        StringJoiner stringJoiner = new StringJoiner("\t", "", "")
+                .add(bibliography.getSourceSiglum())
+                .add(bibliography.getSiglum())
+                .add(bibliography.getDatingString())
+                .add(bibliography.getLangGeoString());
+        String clipboardText = stringJoiner.toString();
     }
 
     /**

@@ -33,7 +33,7 @@ import java.util.Map;
  * A panel containing a modal window dialog to search bibliography data entries. This is called from another modal form panel.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class BibliographySearchPanel extends ModalFormPanel<FilterUpdatingBehavior> {
+public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliography> {
     /**
      * Another modal form panel.
      */
@@ -192,6 +192,11 @@ public class BibliographySearchPanel extends ModalFormPanel<FilterUpdatingBehavi
             super(dataView);
         }
 
+        /**
+         * Called on update. Overridden in external class.
+         *
+         * @param target target that produces an Ajax response
+         */
         @Override
         protected void onUpdateExternal(AjaxRequestTarget target) {
             target.add(navigationContainer);

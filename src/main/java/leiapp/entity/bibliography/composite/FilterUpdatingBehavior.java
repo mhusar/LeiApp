@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * A filter updating behavior for form components.
  */
-class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
+public class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
     /**
      * The data view which is updated.
      */
