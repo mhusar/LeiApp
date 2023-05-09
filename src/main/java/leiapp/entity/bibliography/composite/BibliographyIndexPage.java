@@ -119,6 +119,16 @@ public class BibliographyIndexPage extends BasePage {
     }
 
     /**
+     * Remove tags from a source siglum string.
+     *
+     * @param sourceSiglum a source siglum string.
+     * @return A string.
+     */
+    private String removeTagsFromSourceSiglum(String sourceSiglum) {
+        return sourceSiglum.replaceAll("</?(page|stanza|verse|var)>", "");
+    }
+
+    /**
      * Called when a model is selected.
      *
      * @param target target that produces an Ajax response
@@ -132,6 +142,7 @@ public class BibliographyIndexPage extends BasePage {
         try {
             Integer bibliographyDatumId = bibliography.getBibliographyDatumId();
             BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
+            String sourceSiglum = removeTagsFromSourceSiglum(bibliography.getSourceSiglum());
             Map<String, Object> bibliographyDatumMap = new HashMap<>();
 
             bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
@@ -143,7 +154,7 @@ public class BibliographyIndexPage extends BasePage {
             StringJoiner stringJoiner = new StringJoiner("\t", "", "")
                     .add(bibliography.getType().toString())
                     .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
-                    .add(bibliography.getSourceSiglum())
+                    .add(sourceSiglum)
                     .add(bibliography.getSiglum())
                     .add("")
                     .add(bibliography.getDatingString())
