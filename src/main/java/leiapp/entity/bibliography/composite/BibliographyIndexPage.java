@@ -145,6 +145,7 @@ public class BibliographyIndexPage extends BasePage {
                     .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
                     .add(bibliography.getSourceSiglum())
                     .add(bibliography.getSiglum())
+                    .add("")
                     .add(bibliography.getDatingString())
                     .add(bibliography.getLangGeoCode())
                     .add(bibliography.getLangGeoString());
