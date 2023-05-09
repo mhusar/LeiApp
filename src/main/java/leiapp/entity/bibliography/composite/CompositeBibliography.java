@@ -13,7 +13,7 @@ import java.io.Serializable;
 @Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.siglum AS siglum, b.type, "
         + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.start_page, bd.end_page, bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
-        + "lg.id AS lang_geo_id, lg.lang_geo_string "
+        + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.lang_geo_string "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
         + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
@@ -72,6 +72,12 @@ public class CompositeBibliography implements Serializable {
     private Integer langGeoId;
 
     /**
+     * A language geography code.
+     */
+    @Column(name = "lang_geo_code")
+    private String langGeoCode;
+
+    /**
      * Text representation of a language geography object.
      */
     @Column(name = "lang_geo_string")
@@ -120,6 +126,15 @@ public class CompositeBibliography implements Serializable {
      */
     public String getId() {
         return id;
+    }
+
+    /**
+     * Sets the ID.
+     *
+     * @param id an ID
+     */
+    public void setId(String id) {
+        this.id = id;
     }
 
     /**
@@ -246,6 +261,24 @@ public class CompositeBibliography implements Serializable {
      */
     public void setLangGeoId(Integer langGeoId) {
         this.langGeoId = langGeoId;
+    }
+
+    /**
+     * Returns the code of a language geography object.
+     *
+     * @return A language geography code.
+     */
+    public String getLangGeoCode() {
+        return langGeoCode;
+    }
+
+    /**
+     * Sets the code of a language geography object.
+     *
+     * @param langGeoCode language geography code
+     */
+    public void setLangGeoCode(String langGeoCode) {
+        this.langGeoCode = langGeoCode;
     }
 
     /**
