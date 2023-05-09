@@ -1,10 +1,14 @@
 package leiapp.entity.bibliography.composite;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import leiapp.entity.bibliography.BibliographyDatum;
+import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.BibliographyType;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
-import leiapp.ui.table.*;
+import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
@@ -118,20 +122,38 @@ public class BibliographyIndexPage extends BasePage {
      * Called when a model is selected.
      *
      * @param target target that produces an Ajax response
-     * @param model the selected model
+     * @param model  the selected model
      */
     protected void onSelect(AjaxRequestTarget target, BibliographyDataView.SelectButton button,
                             IModel<CompositeBibliography> model) {
         CompositeBibliography bibliography = model.getObject();
-        StringJoiner stringJoiner = new StringJoiner("\t", "", "")
-                .add(bibliography.getSourceSiglum())
-                .add(bibliography.getSiglum())
-                .add(bibliography.getDatingString())
-                .add(bibliography.getLangGeoString());
         String buttonMarkupId = button.getMarkupId();
-        String clipboardText = stringJoiner.toString();
 
-        target.appendJavaScript(String.format("copyToClipboard(\"%s\", \"%s\");", buttonMarkupId, clipboardText));
+        try {
+            Integer bibliographyDatumId = bibliography.getBibliographyDatumId();
+            BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
+            Map<String, Object> bibliographyDatumMap = new HashMap<>();
+
+            bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
+            bibliographyDatumMap.put("siglumDated", bibliographyDatum.getSiglumDated());
+            bibliographyDatumMap.put("siglumLocation", bibliographyDatum.getSiglumLocation());
+            bibliographyDatumMap.put("sourceSiglum", bibliographyDatum.getSourceSiglum());
+            bibliographyDatumMap.put("startPage", bibliographyDatum.getStartPage());
+
+            StringJoiner stringJoiner = new StringJoiner("\t", "", "")
+                    .add(bibliography.getType().toString())
+                    .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
+                    .add(bibliography.getSourceSiglum())
+                    .add(bibliography.getSiglum())
+                    .add(bibliography.getDatingString())
+                    .add(bibliography.getLangGeoCode())
+                    .add(bibliography.getLangGeoString());
+            String clipboardText = stringJoiner.toString().replace("'", "\\'");
+
+            target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, clipboardText));
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
