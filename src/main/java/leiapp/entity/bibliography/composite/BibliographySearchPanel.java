@@ -76,8 +76,9 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         dataProvider = new BibliographyDataProvider(sortParams);
         BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12) {
             @Override
-            protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
-                BibliographySearchPanel.this.onSelect(target, model);
+            protected void onSelect(AjaxRequestTarget target, SelectButton button,
+                                    IModel<CompositeBibliography> model) {
+                BibliographySearchPanel.this.onSelect(target, button, model);
             }
         };
         WebMarkupContainer container = new WebMarkupContainer("container");
@@ -156,7 +157,8 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
      * @param model the selected model
      */
     @SuppressWarnings("unchecked")
-    protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
+    protected void onSelect(AjaxRequestTarget target, BibliographyDataView.SelectButton button,
+                            IModel<CompositeBibliography> model) {
         IModel<Atom> atomModel = (IModel<Atom>) atomEditPanel.getForm().getDefaultModel();
         Component bibliographyTextField = atomEditPanel.getForm().get("bibliographyDatum");
         Integer bibliographyDatumId = model.getObject().getBibliographyDatumId();

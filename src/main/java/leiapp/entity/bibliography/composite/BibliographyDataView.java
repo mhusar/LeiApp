@@ -67,7 +67,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         item.add(new SelectButton(item.getModel()) {
             @Override
             void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
-                BibliographyDataView.this.onSelect(target, model);
+                BibliographyDataView.this.onSelect(target, this, model);
             }
         });
         item.add(new Label("type", new ResourceModel(String.format("%s.%s", typeClassName, typeString))));
@@ -84,7 +84,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
      * @param target target that produces an Ajax response
      * @param model the selected model
      */
-    protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
+    protected void onSelect(AjaxRequestTarget target, SelectButton button, IModel<CompositeBibliography> model) {
     }
 
     /**
@@ -98,6 +98,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
          */
         public SelectButton(IModel<CompositeBibliography> model) {
             super("selectButton", model);
+            setOutputMarkupId(true);
         }
 
         /**

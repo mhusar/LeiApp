@@ -65,8 +65,9 @@ public class BibliographyIndexPage extends BasePage {
         dataProvider = new BibliographyDataProvider(sortParams);
         BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12) {
             @Override
-            protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
-                BibliographyIndexPage.this.onSelect(target, model);
+            protected void onSelect(AjaxRequestTarget target, SelectButton button,
+                                    IModel<CompositeBibliography> model) {
+                BibliographyIndexPage.this.onSelect(target, button, model);
             }
         };
         WebMarkupContainer container = new WebMarkupContainer("container");
@@ -119,14 +120,18 @@ public class BibliographyIndexPage extends BasePage {
      * @param target target that produces an Ajax response
      * @param model the selected model
      */
-    protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
+    protected void onSelect(AjaxRequestTarget target, BibliographyDataView.SelectButton button,
+                            IModel<CompositeBibliography> model) {
         CompositeBibliography bibliography = model.getObject();
         StringJoiner stringJoiner = new StringJoiner("\t", "", "")
                 .add(bibliography.getSourceSiglum())
                 .add(bibliography.getSiglum())
                 .add(bibliography.getDatingString())
                 .add(bibliography.getLangGeoString());
+        String buttonMarkupId = button.getMarkupId();
         String clipboardText = stringJoiner.toString();
+
+        target.appendJavaScript(String.format("copyToClipboard(\"%s\", \"%s\");", buttonMarkupId, clipboardText));
     }
 
     /**
