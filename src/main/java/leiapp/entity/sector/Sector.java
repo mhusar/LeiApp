@@ -12,7 +12,7 @@ import java.io.Serializable;
 import java.util.*;
 
 /**
- * Represents a sector of an etymon.
+ * Represents a sector.
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
@@ -33,7 +33,7 @@ public class Sector extends DatedEntity implements Serializable {
     private Integer id;
 
     /**
-     * A UUID used to distinguish etymons.
+     * A UUID used to distinguish stamps.
      */
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
