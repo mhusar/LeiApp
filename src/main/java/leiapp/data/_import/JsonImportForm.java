@@ -24,6 +24,8 @@ import leiapp.entity.molecule.classifier.MoleculeClassifier;
 import leiapp.entity.molecule.classifier.MoleculeClassifierService;
 import leiapp.entity.sector.Sector;
 import leiapp.entity.sector.SectorService;
+import leiapp.entity.stamp.Stamp;
+import leiapp.entity.stamp.StampService;
 import org.apache.commons.fileupload.FileItem;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
@@ -54,7 +56,7 @@ public class JsonImportForm extends Form<Void> {
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
             Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class, Sector.class,
-            Supplement.class};
+            Stamp.class, Supplement.class};
 
     /**
      * A dropdown choice for entity types.
@@ -248,15 +250,27 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Persists a list of stamps.
+     *
+     * @param stamps list of stamps
+     */
+    private void persistStamps(List<Stamp> stamps) {
+        new StampService().batchPersist(stamps);
+    }
+
+    /**
      * Persists a list of supplements.
      *
      * @param supplements list of supplements
      */
     private void persistSupplements(List<Supplement> supplements) {
         LangGeoService langGeoService = new LangGeoService();
+        StampService stampService = new StampService();
         SupplementService supplementService = new SupplementService();
 
         for (Supplement supplement : supplements) {
+            List<Stamp> stamps = supplement.getStamps();
+
             for (Bibliography bibliography : supplement.getBibliographies()) {
                 bibliography.setSupplement(supplement);
 
@@ -282,6 +296,18 @@ public class JsonImportForm extends Form<Void> {
                             langGeos.set(i, persistentLangGeos.get(0));
                         }
                     }
+                }
+            }
+
+            for (int i = 0; i < stamps.size(); i++) {
+                Stamp stamp = stamps.get(i);
+                List<Stamp> persistentStamps = stampService.findByIdentifierAndText(stamp.getIdentifier(),
+                        stamp.getText());
+
+                if (persistentStamps.size() != 1) {
+                    throw new IllegalArgumentException();
+                } else {
+                    stamps.set(i, persistentStamps.get(0));
                 }
             }
 
@@ -313,6 +339,8 @@ public class JsonImportForm extends Form<Void> {
             new MoleculeClassifierService().batchPersist((List<MoleculeClassifier>) values);
         } else if (entityType.equals(Sector.class)) {
             persistSectors((List<Sector>) values);
+        } else if (entityType.equals(Stamp.class)) {
+            persistStamps((List<Stamp>) values);
         } else if (entityType.equals(Supplement.class)) {
             persistSupplements((List<Supplement>) values);
         }

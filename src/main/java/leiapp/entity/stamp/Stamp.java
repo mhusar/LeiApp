@@ -15,7 +15,7 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "stamp")
+@Table(name = "stamp", uniqueConstraints = {@UniqueConstraint(columnNames = {"identifier", "text"})})
 public class Stamp extends DatedEntity implements Serializable {
     /**
      * ID associated with a stamp.

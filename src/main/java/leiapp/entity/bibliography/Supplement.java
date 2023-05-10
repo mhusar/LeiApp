@@ -2,6 +2,7 @@ package leiapp.entity.bibliography;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.stamp.Stamp;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -63,6 +64,16 @@ public class Supplement extends DatedEntity implements Serializable {
      */
     @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "supplement")
     private final List<Bibliography> bibliographies = new ArrayList<>();
+
+    /**
+     * Stamps associated with a supplement.
+     */
+    @ManyToMany(cascade = { CascadeType.MERGE }, fetch = FetchType.LAZY)
+    @JoinTable(name = "supplement__stamp",
+            joinColumns = {@JoinColumn(name = "supplement_id")},
+            inverseJoinColumns = {@JoinColumn(name = "stamp_id")})
+    @OrderBy("text")
+    private final List<Stamp> stamps = new ArrayList<>();
 
     /**
      * Creates an instance of a supplement entity.
@@ -190,6 +201,15 @@ public class Supplement extends DatedEntity implements Serializable {
      */
     public List<Bibliography> getBibliographies() {
         return bibliographies;
+    }
+
+    /**
+     * Returns the stamps associated with a supplement.
+     *
+     * @return A list of stamp objects.
+     */
+    public List<Stamp> getStamps() {
+        return stamps;
     }
 
     /**
