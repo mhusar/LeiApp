@@ -101,6 +101,12 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     private String sourceSiglum;
 
     /**
+     * Source siglum string with tags.
+     */
+    @Column(name = "source_siglum_tagged")
+    private String sourceSiglumTagged;
+
+    /**
      * Start page of a text.
      */
     @Column(name = "start_page")
@@ -165,6 +171,31 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
      */
     public BibliographyDatum() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Updates source siglum and the text representation of start page and end page.
+     */
+    @PrePersist
+    @PreUpdate
+    public void update() {
+        if (sourceSiglumTagged != null) {
+            sourceSiglum = sourceSiglumTagged.replaceAll("</?(page|stanza|verse|var)>", "");
+        } else {
+            sourceSiglum = null;
+        }
+
+        if (startPage != null) {
+            StringJoiner stringJoiner = new StringJoiner("–").add(String.valueOf(startPage));
+
+            if (endPage != null && endPage > startPage) {
+                stringJoiner.add(String.valueOf(endPage));
+            }
+
+            pageNumbers = stringJoiner.toString();
+        } else {
+            pageNumbers = null;
+        }
     }
 
     /**
@@ -325,27 +356,6 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     }
 
     /**
-     * Updates the text representation of start page and end page.
-     */
-    @PrePersist
-    @PreUpdate
-    public void updatePageNumbers() {
-        if (startPage == null && endPage == null) {
-            pageNumbers = null;
-        }
-
-        if (startPage != null) {
-            StringJoiner stringJoiner = new StringJoiner("–").add(String.valueOf(startPage));
-
-            if (endPage != null && endPage > startPage) {
-                stringJoiner.add(String.valueOf(endPage));
-            }
-
-            pageNumbers = stringJoiner.toString();
-        }
-    }
-
-    /**
      * Returns the siglum dated status of a datum.
      *
      * @return A boolean value.
@@ -391,12 +401,21 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the source siglum.
+     * Returns the source siglum with tags.
      *
-     * @param sourceSiglum a siglum string
+     * @return A siglum string.
      */
-    public void setSourceSiglum(String sourceSiglum) {
-        this.sourceSiglum = sourceSiglum;
+    public String getSourceSiglumTagged() {
+        return sourceSiglumTagged;
+    }
+
+    /**
+     * Sets the source siglum with tags.
+     *
+     * @param sourceSiglumTagged a siglum string
+     */
+    public void setSourceSiglumTagged(String sourceSiglumTagged) {
+        this.sourceSiglumTagged = sourceSiglumTagged;
     }
 
     /**
@@ -527,10 +546,17 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("endPage='" + endPage + "'")
+                .add("endPage=" + endPage)
                 .add("hyperlink='" + hyperlink + "'")
+                .add("notes='" + notes + "'")
+                .add("pageNumberInformation='" + pageNumberInformation + "'")
+                .add("pageNumberNeeded=" + pageNumberNeeded)
+                .add("pageNumbers='" + pageNumbers + "'")
+                .add("siglumDated=" + siglumDated)
+                .add("siglumLocation='" + siglumLocation + "'")
                 .add("sourceSiglum='" + sourceSiglum + "'")
-                .add("startPage='" + startPage + "'")
+                .add("sourceSiglumTagged='" + sourceSiglumTagged + "'")
+                .add("startPage=" + startPage)
                 .toString();
     }
 }

@@ -59,8 +59,8 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
     @Override
     protected void populateItem(Item<CompositeBibliography> item) {
         CompositeBibliography compositeBibliography = item.getModelObject();
-        String sourceSiglum = (compositeBibliography.getSourceSiglum() != null)
-                ? tagSourceSiglum(compositeBibliography.getSourceSiglum()) : null;
+        String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
+                ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
         String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
         String typeString = compositeBibliography.getType().toString();
 

@@ -10,8 +10,10 @@ import java.io.Serializable;
 
 @Entity
 @Immutable
-@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.siglum AS siglum, b.type, "
-        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.start_page, bd.end_page, bd.page_numbers, "
+@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.description, "
+        + "b.siglum AS siglum, b.type, "
+        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.source_siglum_tagged, bd.start_page, bd.end_page, "
+        + "bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
         + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.lang_geo_string "
         + "FROM bibliography b "
@@ -60,6 +62,12 @@ public class CompositeBibliography implements Serializable {
     private String datingString;
 
     /**
+     * Description of a text.
+     */
+    @Column(name = "description")
+    private String description;
+
+    /**
      * End page of a text.
      */
     @Column(name = "end_page")
@@ -100,6 +108,12 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "source_siglum")
     private String sourceSiglum;
+
+    /**
+     * Source siglum of a text with tags.
+     */
+    @Column(name = "source_siglum_tagged")
+    private String sourceSiglumTagged;
 
     /**
      * Start page of a text.
@@ -216,6 +230,24 @@ public class CompositeBibliography implements Serializable {
      */
     public String getDatingString() {
         return datingString;
+    }
+
+    /**
+     * Returns the description of a text.
+     *
+     * @return A description text.
+     */
+    public String getDescription() {
+        return description;
+    }
+
+    /**
+     * Sets the description of a text.
+     *
+     * @param description a description text
+     */
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     /**
@@ -351,6 +383,24 @@ public class CompositeBibliography implements Serializable {
      */
     public void setSourceSiglum(String sourceSiglum) {
         this.sourceSiglum = sourceSiglum;
+    }
+
+    /**
+     * Returns the source siglum of a text with tags.
+     *
+     * @return A siglum string.
+     */
+    public String getSourceSiglumTagged() {
+        return sourceSiglumTagged;
+    }
+
+    /**
+     * Sets the source siglum of a text with tags.
+     *
+     * @param sourceSiglumTagged a siglum string
+     */
+    public void setSourceSiglumTagged(String sourceSiglumTagged) {
+        this.sourceSiglumTagged = sourceSiglumTagged;
     }
 
     /**
