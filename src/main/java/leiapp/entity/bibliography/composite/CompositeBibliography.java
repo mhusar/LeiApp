@@ -15,13 +15,17 @@ import java.io.Serializable;
         + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.source_siglum_tagged, bd.start_page, bd.end_page, "
         + "bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
-        + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.lang_geo_string "
+        + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.lang_geo_string, "
+        + "st.text AS stamp_text "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
         + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
         + "LEFT JOIN dating d ON bd__d.dating_id = d.id "
         + "LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id "
-        + "LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id")
+        + "LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id "
+        + "JOIN supplement su on b.supplement_id = su.id "
+        + "LEFT JOIN supplement__stamp sust on sust.supplement_id = su.id "
+        + "LEFT JOIN stamp st ON st.id = sust.stamp_id")
 @Synchronize({"bibliography", "bibliography_datum", "bibliography_datum__dating", "bibliography_datum__lang_geo",
         "dating", "lang_geo"})
 public class CompositeBibliography implements Serializable {
@@ -114,6 +118,12 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "source_siglum_tagged")
     private String sourceSiglumTagged;
+
+    /**
+     * Text of an associated stamp.
+     */
+    @Column(name = "stamp_text")
+    private String stampText;
 
     /**
      * Start page of a text.
@@ -437,5 +447,23 @@ public class CompositeBibliography implements Serializable {
      */
     public void setType(BibliographyType.Type type) {
         this.type = type;
+    }
+
+    /**
+     * Returns the text of an associated stamp.
+     *
+     * @return A string.
+     */
+    public String getStampText() {
+        return stampText;
+    }
+
+    /**
+     * Sets the text of an associated stamp.
+     *
+     * @param stampText a string
+     */
+    public void setStampText(String stampText) {
+        this.stampText = stampText;
     }
 }
