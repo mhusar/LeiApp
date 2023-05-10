@@ -13,7 +13,7 @@ import java.util.List;
  */
 public class LangGeoService extends GenericService<LangGeo> {
     /**
-     * Creates a language geometry service.
+     * Creates a language geography service.
      */
     public LangGeoService() {
         super(LangGeo.class);
