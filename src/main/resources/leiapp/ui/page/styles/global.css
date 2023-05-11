@@ -228,9 +228,13 @@ table td * {
 
 .table-fixed .w-2-5 { width: 2.5%; }
 
+.table-fixed .w-3 { width: 3%; }
+
 .table-fixed .w-4 { width: 4%; }
 
 .table-fixed .w-5 { width: 5%; }
+
+.table-fixed .w-6 { width: 6%; }
 
 .table-fixed .w-7-5 { width: 7.5%; }
 
