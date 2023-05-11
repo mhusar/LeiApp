@@ -22,6 +22,10 @@ public class InformationButton extends AjaxLink<CompositeBibliography> {
     public InformationButton(IModel<CompositeBibliography> model, InformationOffCanvasPanel panel) {
         super("informationButton", model);
         this.panel = panel;
+
+        if (model.getObject().getBibliographyInformation() == null) {
+            setVisible(false);
+        }
     }
 
     /**
