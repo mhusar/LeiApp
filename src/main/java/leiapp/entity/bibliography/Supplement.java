@@ -43,13 +43,13 @@ public class Supplement extends DatedEntity implements Serializable {
     /**
      * Description of a supplement entity.
      */
-    @Column(name = "description", length = 3000)
+    @Column(name = "description", length = 3000, nullable = false)
     private String description;
 
     /**
      * A LEI siglum.
      */
-    @Column(name = "siglum")
+    @Column(name = "siglum", nullable = false)
     private String siglum;
 
     /**
