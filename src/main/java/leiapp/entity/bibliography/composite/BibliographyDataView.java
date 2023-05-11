@@ -1,5 +1,6 @@
 package leiapp.entity.bibliography.composite;
 
+import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.basic.Label;
@@ -63,6 +64,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
                 ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
         String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
         String typeString = compositeBibliography.getType().toString();
+        Component parent = BibliographyDataView.this.getParent();
 
         item.add(new SelectButton(item.getModel()) {
             @Override
@@ -77,8 +79,8 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         item.add(new Label("datingString", compositeBibliography.getDatingString()));
         item.add(new Label("langGeoString", compositeBibliography.getLangGeoString()));
         item.add(new Label("stampText", compositeBibliography.getStampText()));
-        item.add(new DescriptionButton(item.getModel()));
-        item.add(new InformationButton(item.getModel()));
+        item.add(new DescriptionButton(item.getModel(), (DescriptionOffCanvasPanel) parent.get("descriptionPanel")));
+        item.add(new InformationButton(item.getModel(), (InformationOffCanvasPanel) parent.get("informationPanel")));
     }
 
     /**

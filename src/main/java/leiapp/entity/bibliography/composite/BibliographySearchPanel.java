@@ -99,6 +99,8 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         navigationContainer.add(navigatorLabel);
         getForm().add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
+        container.add(new DescriptionOffCanvasPanel());
+        container.add(new InformationOffCanvasPanel());
         getForm().add(container.setOutputMarkupId(true));
     }
 

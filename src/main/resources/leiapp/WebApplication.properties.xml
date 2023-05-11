@@ -115,6 +115,16 @@
     <entry key="BibliographyBibliographyMessagePanel.noInformation">No information available.</entry>
     <entry key="BibliographyBibliographyMessagePanel.title">Bibliography</entry>
     <entry key="BibliographyIndexPage.header">BiG data</entry>
+    <entry key="BibliographyInformation.datings">Datings</entry>
+    <entry key="BibliographyInformation.definitions">Definitions</entry>
+    <entry key="BibliographyInformation.lexicography">Lexicography</entry>
+    <entry key="BibliographyInformation.localisations">Localisations</entry>
+    <entry key="BibliographyInformation.observations">Observations</entry>
+    <entry key="BibliographyInformation.otherEditions">Other editions</entry>
+    <entry key="BibliographyInformation.phonetics">Phonetics</entry>
+    <entry key="BibliographyInformation.siglums">Siglums</entry>
+    <entry key="BibliographyInformation.technicalDetails">Technical details</entry>
+    <entry key="BibliographyInformation.wordClasses">Word classes</entry>
     <entry key="BibliographyInformationMessagePanel.message">{0}</entry>
     <entry key="BibliographyInformationMessagePanel.noInformation">No information available.</entry>
     <entry key="BibliographyInformationMessagePanel.title">Information</entry>
@@ -133,6 +143,7 @@
     <entry key="Class.REGION_OF_ITALY">Region of Italy</entry>
     <entry key="Class.SOVEREIGN_STATE">Sovereign state</entry>
     <entry key="Class.UNIONE_TERRITORIALE_INTERCOMUNALE">Unione Territoriale Intercomunale</entry>
+    <entry key="DescriptionOffCanvasPanel.title">Description</entry>
     <entry key="Diaphasia.abbreviation">Abbreviation</entry>
     <entry key="Diaphasia.name">Name</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.message">Are you sure you want to delete Diaphasia “{0}”?</entry>
@@ -174,6 +185,7 @@
     <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
+    <entry key="InformationOffCanvasPanel.title">Information</entry>
     <entry key="LangGeo.area">Area</entry>
     <entry key="LangGeo.bibliography">Bibliography</entry>
     <entry key="LangGeo.code">Code</entry>

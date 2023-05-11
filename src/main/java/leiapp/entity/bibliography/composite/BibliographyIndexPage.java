@@ -83,7 +83,6 @@ public class BibliographyIndexPage extends BasePage {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
         add(new FeedbackPanel());
-        add(new BibliographyInformationMessagePanel());
         form.add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
@@ -96,6 +95,8 @@ public class BibliographyIndexPage extends BasePage {
         navigationContainer.add(navigatorLabel);
         form.add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
+        container.add(new DescriptionOffCanvasPanel());
+        container.add(new InformationOffCanvasPanel());
         form.add(container.setOutputMarkupId(true));
     }
 

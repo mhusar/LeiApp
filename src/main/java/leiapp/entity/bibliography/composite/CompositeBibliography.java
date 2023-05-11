@@ -1,5 +1,6 @@
 package leiapp.entity.bibliography.composite;
 
+import leiapp.entity.bibliography.BibliographyInformation;
 import leiapp.entity.bibliography.BibliographyType;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.Subselect;
@@ -15,12 +16,14 @@ import java.io.Serializable;
         + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.source_siglum_tagged, bd.start_page, bd.end_page, "
         + "bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
+        + "bi.id AS bibliography_information_id, "
         + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.point AS lang_geo_point, lg.lang_geo_string, "
         + "st.text AS stamp_text "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
         + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
         + "LEFT JOIN dating d ON bd__d.dating_id = d.id "
+        + "LEFT JOIN bibliography_information bi ON bi.id = bd.information_id "
         + "LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id "
         + "LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id "
         + "JOIN supplement su on b.supplement_id = su.id "
@@ -46,6 +49,13 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "bibliography_id")
     private Integer bibliographyId;
+
+    /**
+     * A bibliography information object.
+     */
+    @OneToOne
+    @JoinColumn(name = "bibliography_information_id")
+    private BibliographyInformation bibliographyInformation;
 
     /**
      * A dating ID.
@@ -201,6 +211,24 @@ public class CompositeBibliography implements Serializable {
      */
     public void setBibliographyId(Integer bibliographyId) {
         this.bibliographyId = bibliographyId;
+    }
+
+    /**
+     * Returns a bibliography information object.
+     *
+     * @return An object.
+     */
+    public BibliographyInformation getBibliographyInformation() {
+        return bibliographyInformation;
+    }
+
+    /**
+     * Sets a bibliography information object.
+     *
+     * @param bibliographyInformation an object
+     */
+    public void setBibliographyInformation(BibliographyInformation bibliographyInformation) {
+        this.bibliographyInformation = bibliographyInformation;
     }
 
     /**

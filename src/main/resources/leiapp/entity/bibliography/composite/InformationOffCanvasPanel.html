@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="offcanvas offcanvas-end" wicket:id="offCanvasPanel" tabindex="-1" aria-labelledby="offcanvasLabel">
+    <div class="offcanvas-header" wicket:id="header">
+      <h5 class="offcanvas-title" wicket:id="title"></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" wicket:id="body">
+      <div class="accordion" id="information-accordion">
+        <div class="accordion-item" wicket:id="datingsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-datings" aria-expanded="true" aria-controls="collapse-datings">
+              <span><wicket:message key="BibliographyInformation.datings"/></span>
+            </button>
+          </h2>
+          <div id="collapse-datings" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="datingsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="definitionsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-definitions" aria-expanded="true" aria-controls="collapse-definitions">
+              <span><wicket:message key="BibliographyInformation.definitions"/></span>
+            </button>
+          </h2>
+          <div id="collapse-definitions" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="definitionsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="lexicographyItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-lexicography" aria-expanded="true" aria-controls="collapse-lexicography">
+              <span><wicket:message key="BibliographyInformation.lexicography"/></span>
+            </button>
+          </h2>
+          <div id="collapse-lexicography" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="lexicographyLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="localisationsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-localisations" aria-expanded="true" aria-controls="collapse-localisations">
+              <span><wicket:message key="BibliographyInformation.localisations"/></span>
+            </button>
+          </h2>
+          <div id="collapse-localisations" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="localisationsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="observationsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-observations" aria-expanded="true" aria-controls="collapse-observations">
+              <span><wicket:message key="BibliographyInformation.observations"/></span>
+            </button>
+          </h2>
+          <div id="collapse-observations" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="observationsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="otherEditionsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-otherEditions" aria-expanded="true" aria-controls="collapse-otherEditions">
+              <span><wicket:message key="BibliographyInformation.otherEditions"/></span>
+            </button>
+          </h2>
+          <div id="collapse-otherEditions" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="otherEditionsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="phoneticsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-phonetics" aria-expanded="true" aria-controls="collapse-phonetics">
+              <span><wicket:message key="BibliographyInformation.phonetics"/></span>
+            </button>
+          </h2>
+          <div id="collapse-phonetics" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="phoneticsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="siglumsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-siglums" aria-expanded="true" aria-controls="collapse-siglums">
+              <span><wicket:message key="BibliographyInformation.siglums"/></span>
+            </button>
+          </h2>
+          <div id="collapse-siglums" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="siglumsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="technicalDetailsItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-technicalDetails" aria-expanded="true" aria-controls="collapse-technicalDetails">
+              <span><wicket:message key="BibliographyInformation.technicalDetails"/></span>
+            </button>
+          </h2>
+          <div id="collapse-technicalDetails" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="technicalDetailsLabel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" wicket:id="wordClassesItem">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-wordClasses" aria-expanded="true" aria-controls="collapse-wordClasses">
+              <span><wicket:message key="BibliographyInformation.wordClasses"/></span>
+            </button>
+          </h2>
+          <div id="collapse-wordClasses" class="accordion-collapse collapse" data-bs-parent="#information-accordion">
+            <div class="accordion-body">
+              <div wicket:id="wordClassesLabel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>

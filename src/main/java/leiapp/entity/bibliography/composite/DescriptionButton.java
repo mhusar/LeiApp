@@ -2,6 +2,7 @@ package leiapp.entity.bibliography.composite;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 
 /**
@@ -9,12 +10,19 @@ import org.apache.wicket.model.IModel;
  */
 public class DescriptionButton extends AjaxLink<CompositeBibliography> {
     /**
+     * The description panel.
+     */
+    private final DescriptionOffCanvasPanel panel;
+
+    /**
      * Creates a button.
      *
      * @param model model of row
+     * @param panel description panel
      */
-    public DescriptionButton(IModel<CompositeBibliography> model) {
+    public DescriptionButton(IModel<CompositeBibliography> model, DescriptionOffCanvasPanel panel) {
         super("descriptionButton", model);
+        this.panel = panel;
     }
 
     /**
@@ -24,5 +32,6 @@ public class DescriptionButton extends AjaxLink<CompositeBibliography> {
      */
     @Override
     public void onClick(AjaxRequestTarget target) {
+        panel.show(target, new CompoundPropertyModel<>(getModel()));
     }
 }
