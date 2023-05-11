@@ -84,12 +84,12 @@ public class EmptyBasePage extends WebPage {
                 "scripts/global.js");
 
         HeaderItem bootstrapStyleItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap/5.1.3/css/bootstrap.min.css");
+                .forUrl("/webjars/bootstrap/5.2.3/css/bootstrap.min.css");
         HeaderItem bootStrapIconItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap-icons/1.8.3/font/bootstrap-icons.css");
+                .forUrl("/webjars/bootstrap-icons/1.10.3/font/bootstrap-icons.css");
         CssHeaderItem globalStyleItem = CssHeaderItem.forReference(globalStyle);
         HeaderItem bootstrapScriptItem = JavaScriptUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap/5.1.3/js/bootstrap.bundle.js");
+                .forUrl("/webjars/bootstrap/5.2.3/js/bootstrap.bundle.js");
         JavaScriptHeaderItem globalScriptItem = JavaScriptHeaderItem.forReference(globalScript);
         HeaderItem codeMirrorStyleItem = CssUrlReferenceHeaderItem
                 .forUrl("/webjars/codemirror/5.65.6/lib/codemirror.css");
