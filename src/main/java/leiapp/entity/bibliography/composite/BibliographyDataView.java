@@ -76,6 +76,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         item.add(new Label("siglum", compositeBibliography.getSiglum()));
         item.add(new Label("datingString", compositeBibliography.getDatingString()));
         item.add(new Label("langGeoString", compositeBibliography.getLangGeoString()));
+        item.add(new Label("stampText", compositeBibliography.getStampText()));
     }
 
     /**

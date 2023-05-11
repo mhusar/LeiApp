@@ -64,6 +64,7 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> datingTextField = new TextField<>("datingString");
         TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
+        TextField<String> stampTextTextField = new TextField<>("stampText");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         sortParams.add(new SortParam<>("sourceSiglum", true));
@@ -72,6 +73,7 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("datingOrderString", true));
         sortParams.add(new SortParam<>("langGeoString", true));
+        sortParams.add(new SortParam<>("stampText", true));
 
         dataProvider = new BibliographyDataProvider(sortParams);
         BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12) {
@@ -92,6 +94,7 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         getForm().add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(datingTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(langGeoStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        getForm().add(stampTextTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         navigationContainer.add(pagingNavigator);
         navigationContainer.add(navigatorLabel);
         getForm().add(navigationContainer.setOutputMarkupId(true));

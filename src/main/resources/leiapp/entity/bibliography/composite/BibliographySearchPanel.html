@@ -22,17 +22,17 @@
             <table class="table table-sm table-striped table-fixed mb-0">
               <thead>
               <tr>
-                <th class="w-4"></th>
+                <th class="w-3"></th>
                 <th class="w-7-5">
                   <wicket:message key="Bibliography.type"/>
                 </th>
-                <th class="w-20">
+                <th class="w-15">
                   <wicket:message key="Bibliography.sourceSiglum"/>
                 </th>
                 <th class="w-7-5">
                   <wicket:message key="Bibliography.pageNumbers"/>
                 </th>
-                <th class="w-25">
+                <th class="w-20">
                   <wicket:message key="Bibliography.siglum"/>
                 </th>
                 <th class="w-10">
@@ -41,21 +41,26 @@
                 <th class="w-12-5">
                   <wicket:message key="Bibliography.langGeoString"/>
                 </th>
+                <th class="w-15">
+                  <wicket:message key="Stamp.stamp"/>
+                </th>
+                <th class="w-3"></th>
+                <th class="w-3"></th>
               </tr>
               </thead>
               <tbody>
               <tr>
-                <td class="w-4"></td>
+                <td class="w-3"></td>
                 <td class="w-7-5">
                   <select wicket:id="type" class="form-select"></select>
                 </td>
-                <td class="w-20">
+                <td class="w-15">
                   <input type="text" wicket:id="sourceSiglum" class="form-control"/>
                 </td>
                 <td class="w-7-5">
                   <input type="text" wicket:id="pageNumbers" class="form-control"/>
                 </td>
-                <td class="w-25">
+                <td class="w-20">
                   <input type="text" wicket:id="siglum" class="form-control"/>
                 </td>
                 <td class="w-10">
@@ -64,21 +69,29 @@
                 <td class="w-12-5">
                   <input type="text" wicket:id="langGeoString" class="form-control"/>
                 </td>
+                <td class="w-15">
+                  <input type="text" wicket:id="stampText" class="form-control"/>
+                </td>
+                <td class="w-3"></td>
+                <td class="w-3"></td>
               </tr>
               </tbody>
               <tbody wicket:id="container">
               <tr wicket:id="bibliographyDataView">
-                <td class="w-4">
+                <td class="w-3">
                   <button type="button" wicket:id="selectButton" class="btn btn-secondary">
                     <i class="bi bi-check2"></i>
                   </button>
                 </td>
                 <td class="w-7-5"><span wicket:id="type"></span></td>
-                <td class="w-20"><span wicket:id="sourceSiglum"></span></td>
+                <td class="w-15"><span wicket:id="sourceSiglum"></span></td>
                 <td class="w-7-5"><span wicket:id="pageNumbers"></span></td>
-                <td class="w-25"><span wicket:id="siglum"></span></td>
+                <td class="w-20"><span wicket:id="siglum"></span></td>
                 <td class="w-10"><span wicket:id="datingString"></span></td>
                 <td class="w-12-5"><span wicket:id="langGeoString"></span></td>
+                <td class="w-15"><span wicket:id="stampText"></span></td>
+                <td class="w-3"></td>
+                <td class="w-3"></td>
               </tr>
               </tbody>
             </table>
