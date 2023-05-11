@@ -15,7 +15,7 @@ import java.io.Serializable;
         + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.source_siglum_tagged, bd.start_page, bd.end_page, "
         + "bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
-        + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.lang_geo_string, "
+        + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.point AS lang_geo_point, lg.lang_geo_string, "
         + "st.text AS stamp_text "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
@@ -88,6 +88,12 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "lang_geo_code")
     private String langGeoCode;
+
+    /**
+     * A language geography point.
+     */
+    @Column(name = "lang_geo_point")
+    private String langGeoPoint;
 
     /**
      * Text representation of a language geography object.
@@ -321,6 +327,24 @@ public class CompositeBibliography implements Serializable {
      */
     public void setLangGeoCode(String langGeoCode) {
         this.langGeoCode = langGeoCode;
+    }
+
+    /**
+     * Returns the point of a language geography object.
+     *
+     * @return A language geography point.
+     */
+    public String getLangGeoPoint() {
+        return langGeoPoint;
+    }
+
+    /**
+     * Sets the point of a language geography object.
+     *
+     * @param langGeoPoint language geography point
+     */
+    public void setLangGeoPoint(String langGeoPoint) {
+        this.langGeoPoint = langGeoPoint;
     }
 
     /**

@@ -148,7 +148,8 @@ public class BibliographyIndexPage extends BasePage {
                     .add("")
                     .add(bibliography.getDatingString())
                     .add(bibliography.getLangGeoCode())
-                    .add(bibliography.getLangGeoString());
+                    .add(bibliography.getLangGeoString())
+                    .add(bibliography.getLangGeoPoint());
             String clipboardText = stringJoiner.toString().replace("'", "\\'");
 
             target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, clipboardText));
