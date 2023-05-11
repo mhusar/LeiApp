@@ -3,6 +3,7 @@ package leiapp.entity.bibliography.composite;
 import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.ui.panel.OffCanvasPanel;
+import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.basic.MultiLineLabel;
 import org.apache.wicket.markup.html.link.ExternalLink;
 import org.apache.wicket.markup.html.list.ListItem;
@@ -36,7 +37,13 @@ public class DescriptionOffCanvasPanel extends OffCanvasPanel<CompositeBibliogra
         hyperlinkListView = new ListView<>("hyperlinkListView", new ArrayList<>()) {
             protected void populateItem(ListItem item) {
                 URL url = (URL) item.getModelObject();
-                ExternalLink link = new ExternalLink("hyperlink", String.valueOf(url), String.valueOf(url));
+                ExternalLink link = new ExternalLink("hyperlink", String.valueOf(url), String.valueOf(url)) {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
+                        tag.put("target", "_blank");
+                    }
+                };
 
                 item.add(link);
             }
