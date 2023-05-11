@@ -41,13 +41,13 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         sourceSiglum = sourceSiglum.replaceAll(">", "&gt;");
 
         sourceSiglum = sourceSiglum.replaceAll("&lt;page&gt;(.*?)&lt;/page&gt;",
-                String.format("<strong class=\"page text-primary\" title=\"%s\">$1</strong>", pageTitle));
+                String.format("<strong class=\"text-success\" title=\"%s\">$1</strong>", pageTitle));
         sourceSiglum = sourceSiglum.replaceAll("&lt;stanza&gt;(.*?)&lt;/stanza&gt;",
-                String.format("<strong class=\"stanza text-primary\" title=\"%s\">$1</strong>", stanzaTitle));
+                String.format("<strong class=\"text-primary-emphasis\" title=\"%s\">$1</strong>", stanzaTitle));
         sourceSiglum = sourceSiglum.replaceAll("&lt;var&gt;(.*?)&lt;/var&gt;",
-                String.format("<strong class=\"var text-primary\" title=\"%s\">$1</strong>", varTitle));
+                String.format("<strong class=\"text-secondary\" title=\"%s\">$1</strong>", varTitle));
         sourceSiglum = sourceSiglum.replaceAll("&lt;verse&gt;(.*?)&lt;/verse&gt;",
-                String.format("<strong class=\"verse text-primary\" title=\"%s\">$1</strong>", verseTitle));
+                String.format("<strong class=\"text-primary\" title=\"%s\">$1</strong>", verseTitle));
 
         return sourceSiglum;
     }
