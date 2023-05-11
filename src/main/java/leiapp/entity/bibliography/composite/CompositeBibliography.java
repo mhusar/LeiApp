@@ -16,6 +16,7 @@ import java.io.Serializable;
         + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.source_siglum_tagged, bd.start_page, bd.end_page, "
         + "bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
+        + "d.start_year AS dating_start_year, "
         + "bi.id AS bibliography_information_id, "
         + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.point AS lang_geo_point, lg.lang_geo_string, "
         + "st.text AS stamp_text "
@@ -68,6 +69,12 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "dating_order_string")
     private String datingOrderString;
+
+    /**
+     * Start year of a dating.
+     */
+    @Column(name = "dating_start_year")
+    private Integer datingStartYear;
 
     /**
      * Dating string of a dating object.
@@ -268,12 +275,39 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Returns the start year of a dating.
+     *
+     * @return A start year.
+     */
+    public Integer getDatingStartYear() {
+        return datingStartYear;
+    }
+
+    /**
+     * Sets the start year of a dating.
+     *
+     * @param datingStartYear a start year
+     */
+    public void setDatingStartYear(Integer datingStartYear) {
+        this.datingStartYear = datingStartYear;
+    }
+
+    /**
      * Returns the string representation of a dating.
      *
      * @return A dating string.
      */
     public String getDatingString() {
         return datingString;
+    }
+
+    /**
+     * Sets the string representation of a dating.
+     *
+     * @param datingString a dating string
+     */
+    public void setDatingString(String datingString) {
+        this.datingString = datingString;
     }
 
     /**
@@ -292,15 +326,6 @@ public class CompositeBibliography implements Serializable {
      */
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    /**
-     * Sets the string representation of a dating.
-     *
-     * @param datingString a dating string
-     */
-    public void setDatingString(String datingString) {
-        this.datingString = datingString;
     }
 
     /**

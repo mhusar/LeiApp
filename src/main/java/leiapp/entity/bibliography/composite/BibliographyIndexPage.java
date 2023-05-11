@@ -148,13 +148,14 @@ public class BibliographyIndexPage extends BasePage {
             StringJoiner stringJoiner = new StringJoiner("\t", "", "")
                     .add(bibliography.getType().toString())
                     .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
-                    .add(bibliographyDatum.getSourceSiglum())
-                    .add(bibliography.getSiglum())
+                    .add(Objects.toString(bibliographyDatum.getSourceSiglum(), ""))
+                    .add(Objects.toString(bibliography.getSiglum(), ""))
                     .add("")
-                    .add(bibliography.getDatingString())
-                    .add(bibliography.getLangGeoCode())
-                    .add(bibliography.getLangGeoString())
-                    .add(bibliography.getLangGeoPoint());
+                    .add(Objects.toString(bibliography.getDatingStartYear(), ""))
+                    .add(Objects.toString(bibliography.getLangGeoCode(), ""))
+                    .add(Objects.toString(bibliography.getLangGeoString(), ""))
+                    .add(Objects.toString(bibliography.getLangGeoPoint(), ""));
+
             String clipboardText = stringJoiner.toString().replace("'", "\\'");
 
             target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, clipboardText));
