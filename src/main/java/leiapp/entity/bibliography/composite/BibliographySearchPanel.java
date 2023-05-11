@@ -67,6 +67,7 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         TextField<String> stampTextTextField = new TextField<>("stampText");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
+        sortParams.add(new SortParam<>("type", true));
         sortParams.add(new SortParam<>("sourceSiglum", true));
         sortParams.add(new SortParam<>("startPage", true));
         sortParams.add(new SortParam<>("endPage", true));
