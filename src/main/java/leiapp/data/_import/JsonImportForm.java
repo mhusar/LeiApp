@@ -160,7 +160,7 @@ public class JsonImportForm extends Form<Void> {
      *
      * @param molecules list of molecules
      */
-    private void persistsMolecules(List<Molecule> molecules) {
+    private void persistMolecules(List<Molecule> molecules) {
         MoleculeService moleculeService = new MoleculeService();
 
         for (Molecule molecule : molecules) {
@@ -396,7 +396,7 @@ public class JsonImportForm extends Form<Void> {
             }
         }
 
-        persistsMolecules(molecules);
+        persistMolecules(molecules);
     }
 
     /**
