@@ -161,11 +161,7 @@ public class JsonImportForm extends Form<Void> {
      * @param molecules list of molecules
      */
     private void persistMolecules(List<Molecule> molecules) {
-        MoleculeService moleculeService = new MoleculeService();
-
-        for (Molecule molecule : molecules) {
-            moleculeService.persist(molecule);
-        }
+        new MoleculeService().batchPersist(molecules);
     }
 
     /**
