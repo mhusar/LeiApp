@@ -2,6 +2,8 @@ package leiapp.data._import;
 
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import leiapp.data.EntityManagerListener;
+import leiapp.data.ExceptionHandler;
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
@@ -42,6 +44,8 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.util.lang.Bytes;
 
 import javax.json.*;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -97,6 +101,15 @@ public class JsonImportForm extends Form<Void> {
         add(entityChoice);
         add(new SubmitButton(this));
         add(messageTextArea.setOutputMarkupId(true));
+    }
+
+    /**
+     * Creates an entity manager.
+     *
+     * @return An entity manager.
+     */
+    public EntityManager getEntityManager() {
+        return EntityManagerListener.createEntityManager();
     }
 
     /**
@@ -190,7 +203,6 @@ public class JsonImportForm extends Form<Void> {
      * @param sectors list of sectors
      */
     private void persistSectors(List<Sector> sectors) {
-        LangGeoService langGeoService = new LangGeoService();
         SectorService sectorService = new SectorService();
 
         // create default and root sector if needed
@@ -198,50 +210,65 @@ public class JsonImportForm extends Form<Void> {
 
         List<Sector> roots = sectorService.getRoots();
         List<Sector> defaults = sectorService.getDefaults();
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
 
-        if (roots.size() > 0) {
-            Sector root = roots.get(0);
-            Sector _default = defaults.get(0);
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
 
-            for (Sector sector : sectors) {
-                // apply default children and language geography entities to the default sector
-                if (sector.getType().equals(Sector.Type.DEFAULT)) {
-                    for (LangGeo langGeo : sector.getLangGeos()) {
-                        langGeo.setSector(_default);
+            if (roots.size() > 0) {
+                Sector root = roots.get(0);
+                Sector _default = defaults.get(0);
 
-                        for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
-                            wikidataEntity.setLangGeo(langGeo);
+                for (Sector sector : sectors) {
+                    // apply default children and language geography entities to the default sector
+                    if (sector.getType().equals(Sector.Type.DEFAULT)) {
+                        for (LangGeo langGeo : sector.getLangGeos()) {
+                            langGeo.setSector(_default);
+
+                            for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
+                                wikidataEntity.setLangGeo(langGeo);
+                            }
+
+                            entityManager.persist(langGeo);
                         }
 
-                        langGeoService.persist(langGeo);
-                    }
+                        for (Sector child : sector.getChildren()) {
+                            child.setParent(_default);
 
-                    for (Sector child : sector.getChildren()) {
-                        child.setParent(_default);
-
-                        setParentForChildren(child);
-                        sectorService.persist(child);
-                    }
-                } else if (sector.getType().equals(Sector.Type.NORMAL)) { // for normal sectors
-                    for (LangGeo langGeo : sector.getLangGeos()) {
-                        langGeo.setSector(sector);
-
-                        for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
-                            wikidataEntity.setLangGeo(langGeo);
+                            setParentForChildren(child);
+                            entityManager.persist(child);
                         }
-                    }
+                    } else if (sector.getType().equals(Sector.Type.NORMAL)) { // for normal sectors
+                        for (LangGeo langGeo : sector.getLangGeos()) {
+                            langGeo.setSector(sector);
 
-                    for (Sector child : sector.getChildren()) {
-                        child.setParent(sector);
-                        setParentForChildren(child);
-                    }
+                            for (WikidataEntity wikidataEntity : langGeo.getWikidataEntities()) {
+                                wikidataEntity.setLangGeo(langGeo);
+                            }
+                        }
 
-                    sector.setParent(root);
-                    sectorService.persist(sector);
-                } else {
-                    throw new IllegalArgumentException();
+                        for (Sector child : sector.getChildren()) {
+                            child.setParent(sector);
+                            setParentForChildren(child);
+                        }
+
+                        sector.setParent(root);
+                        entityManager.persist(sector);
+                    } else {
+                        throw new IllegalArgumentException();
+                    }
                 }
             }
+        } catch (RuntimeException e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            throw e;
+        } finally {
+            entityManager.close();
         }
     }
 
