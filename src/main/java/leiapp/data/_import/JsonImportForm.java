@@ -333,9 +333,9 @@ public class JsonImportForm extends Form<Void> {
                     stamps.set(i, persistentStamps.get(0));
                 }
             }
-
-            supplementService.persist(supplement);
         }
+
+        new SupplementService().batchPersist(supplements);
     }
 
     /**
