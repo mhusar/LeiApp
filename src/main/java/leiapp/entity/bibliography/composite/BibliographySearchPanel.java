@@ -59,19 +59,19 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
         DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
                 Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
+        TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
-        TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> datingTextField = new TextField<>("datingString");
         TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
         TextField<String> stampTextTextField = new TextField<>("stampText");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         sortParams.add(new SortParam<>("type", true));
+        sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("sourceSiglum", true));
         sortParams.add(new SortParam<>("startPage", true));
         sortParams.add(new SortParam<>("endPage", true));
-        sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("datingOrderString", true));
         sortParams.add(new SortParam<>("langGeoString", true));
         sortParams.add(new SortParam<>("stampText", true));

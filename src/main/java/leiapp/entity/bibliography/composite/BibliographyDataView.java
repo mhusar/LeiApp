@@ -73,9 +73,9 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
             }
         });
         item.add(new Label("type", new ResourceModel(String.format("%s.%s", typeClassName, typeString))));
+        item.add(new Label("siglum", compositeBibliography.getSiglum()));
         item.add(new Label("sourceSiglum", sourceSiglum).setEscapeModelStrings(false));
         item.add(new Label("pageNumbers", compositeBibliography.getPageNumbers()));
-        item.add(new Label("siglum", compositeBibliography.getSiglum()));
         item.add(new Label("datingString", compositeBibliography.getDatingString()));
         item.add(new Label("langGeoString", compositeBibliography.getLangGeoString()));
         item.add(new Label("stampText", compositeBibliography.getStampText()));
