@@ -260,6 +260,8 @@ public class JsonImportForm extends Form<Void> {
                     }
                 }
             }
+
+            transaction.commit();
         } catch (RuntimeException e) {
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
