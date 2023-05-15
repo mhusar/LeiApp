@@ -290,7 +290,6 @@ public class JsonImportForm extends Form<Void> {
     private void persistSupplements(List<Supplement> supplements) {
         LangGeoService langGeoService = new LangGeoService();
         StampService stampService = new StampService();
-        SupplementService supplementService = new SupplementService();
 
         for (Supplement supplement : supplements) {
             List<Stamp> stamps = supplement.getStamps();
@@ -315,7 +314,11 @@ public class JsonImportForm extends Form<Void> {
                                 langGeo.getSubarea(), langGeo.getSubsubarea(), langGeo.getPoint());
 
                         if (persistentLangGeos.size() != 1) {
-                            throw new IllegalArgumentException();
+                            String message = String.format("%d LangGeo objects found by %s, %s, %s, %s.",
+                                    persistentLangGeos.size(), langGeo.getArea(), langGeo.getSubarea(),
+                                    langGeo.getSubsubarea(), langGeo.getPoint());
+
+                            throw new IllegalArgumentException(message);
                         } else {
                             langGeos.set(i, persistentLangGeos.get(0));
                         }
