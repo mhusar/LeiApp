@@ -10,7 +10,10 @@ import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
+import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -46,6 +49,11 @@ public class BibliographyIndexPage extends BasePage {
     private final WebMarkupContainer navigationContainer;
 
     /**
+     * All text fields used to filter bibliography objects.
+     */
+    private final List<TextField<String>> filterTextFields = new ArrayList<>();
+
+    /**
      * Creates a bibliography index page.
      */
     public BibliographyIndexPage() {
@@ -55,10 +63,17 @@ public class BibliographyIndexPage extends BasePage {
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
-        TextField<String> datingTextField = new TextField<>("datingString");
+        TextField<String> datingStringTextField = new TextField<>("datingString");
         TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
         TextField<String> stampTextTextField = new TextField<>("stampText");
         List<SortParam<String>> sortParams = new ArrayList<>();
+
+        filterTextFields.add(siglumTextField);
+        filterTextFields.add(sourceSiglumTextField);
+        filterTextFields.add(pageNumbersTextField);
+        filterTextFields.add(datingStringTextField);
+        filterTextFields.add(langGeoStringTextField);
+        filterTextFields.add(stampTextTextField);
 
         sortParams.add(new SortParam<>("type", true));
         sortParams.add(new SortParam<>("siglum", true));
@@ -88,9 +103,10 @@ public class BibliographyIndexPage extends BasePage {
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
-        form.add(datingTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(langGeoStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(stampTextTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(new ClearAllButton());
         add(form);
         navigationContainer.add(pagingNavigator);
         navigationContainer.add(navigatorLabel);
@@ -171,6 +187,37 @@ public class BibliographyIndexPage extends BasePage {
             target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, clipboardText));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * A button clearing all form fields.
+     */
+    private class ClearAllButton extends AjaxLink<Void> {
+        /**
+         * Creates a clear-all button.
+         */
+        public ClearAllButton() {
+            super("clearAllButton");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            for (TextField<String> filterTextField : filterTextFields) {
+                filterTextField.setModelObject(null);
+                target.add(filterTextField);
+
+                for (Behavior behavior : filterTextField.getBehaviors()) {
+                    if (behavior instanceof FilterUpdatingBehavior) {
+                        ((FilterUpdatingBehavior) behavior).onUpdate(target);
+                    }
+                }
+            }
         }
     }
 

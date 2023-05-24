@@ -48,8 +48,6 @@
           </th>
           <th class="w-6"></th>
         </tr>
-        </thead>
-        <tbody>
         <tr>
           <td class="w-3"></td>
           <td class="w-7-5">
@@ -73,9 +71,12 @@
           <td class="w-15">
             <input type="text" wicket:id="stampText" class="form-control"/>
           </td>
-          <td class="w-6"></td>
+          <td class="w-6">
+            <button type="button" wicket:id="clearAllButton" class="btn btn-light bi bi-x-lg">
+            </button>
+          </td>
         </tr>
-        </tbody>
+        </thead>
         <tbody wicket:id="container">
         <div wicket:id="descriptionPanel"></div>
         <div wicket:id="informationPanel"></div>

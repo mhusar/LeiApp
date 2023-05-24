@@ -11,8 +11,10 @@ import leiapp.ui.panel.ModalFormPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -50,6 +52,11 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
     private final WebMarkupContainer navigationContainer;
 
     /**
+     * All text fields used to filter bibliography objects.
+     */
+    private final List<TextField<String>> filterTextFields = new ArrayList<>();
+
+    /**
      * Creates a modal window with a form.
      */
     public BibliographySearchPanel(AtomEditPanel atomEditPanel) {
@@ -62,10 +69,17 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
-        TextField<String> datingTextField = new TextField<>("datingString");
+        TextField<String> datingStringTextField = new TextField<>("datingString");
         TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
         TextField<String> stampTextTextField = new TextField<>("stampText");
         List<SortParam<String>> sortParams = new ArrayList<>();
+
+        filterTextFields.add(siglumTextField);
+        filterTextFields.add(sourceSiglumTextField);
+        filterTextFields.add(pageNumbersTextField);
+        filterTextFields.add(datingStringTextField);
+        filterTextFields.add(langGeoStringTextField);
+        filterTextFields.add(stampTextTextField);
 
         sortParams.add(new SortParam<>("type", true));
         sortParams.add(new SortParam<>("siglum", true));
@@ -93,9 +107,10 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         getForm().add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
-        getForm().add(datingTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        getForm().add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(langGeoStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(stampTextTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        getForm().add(new ClearAllButton());
         navigationContainer.add(pagingNavigator);
         navigationContainer.add(navigatorLabel);
         getForm().add(navigationContainer.setOutputMarkupId(true));
@@ -185,6 +200,37 @@ public class BibliographySearchPanel extends ModalFormPanel<CompositeBibliograph
         hide(target);
         target.add(bibliographyTextField);
         atomEditPanel.show(target);
+    }
+
+    /**
+     * A button clearing all form fields.
+     */
+    private class ClearAllButton extends AjaxLink<Void> {
+        /**
+         * Creates a clear-all button.
+         */
+        public ClearAllButton() {
+            super("clearAllButton");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            for (TextField<String> filterTextField : filterTextFields) {
+                filterTextField.setModelObject(null);
+                target.add(filterTextField);
+
+                for (Behavior behavior : filterTextField.getBehaviors()) {
+                    if (behavior instanceof FilterUpdatingBehavior) {
+                        ((FilterUpdatingBehavior) behavior).onUpdate(target);
+                    }
+                }
+            }
+        }
     }
 
     /**
