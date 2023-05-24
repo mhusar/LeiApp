@@ -1,13 +1,14 @@
 package leiapp.entity.bibliography.composite;
 
+import leiapp.ui.label.TitleAttributeLabel;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
 /**
@@ -60,10 +61,6 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
     @Override
     protected void populateItem(Item<CompositeBibliography> item) {
         CompositeBibliography compositeBibliography = item.getModelObject();
-        String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
-                ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
-        String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
-        String typeString = compositeBibliography.getType().toString();
         Component parent = BibliographyDataView.this.getParent();
 
         item.add(new SelectButton(item.getModel()) {
@@ -72,13 +69,24 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
                 BibliographyDataView.this.onSelect(target, this, model);
             }
         });
-        item.add(new Label("type", new ResourceModel(String.format("%s.%s", typeClassName, typeString))));
-        item.add(new Label("siglum", compositeBibliography.getSiglum()));
-        item.add(new Label("sourceSiglum", sourceSiglum).setEscapeModelStrings(false));
-        item.add(new Label("pageNumbers", compositeBibliography.getPageNumbers()));
-        item.add(new Label("datingString", compositeBibliography.getDatingString()));
-        item.add(new Label("langGeoString", compositeBibliography.getLangGeoString()));
-        item.add(new Label("stampText", compositeBibliography.getStampText()));
+        String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
+        String typeString = compositeBibliography.getType().toString();
+        ResourceModel typeResourceModel = new ResourceModel(String.format("%s.%s", typeClassName, typeString));
+        String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
+                ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
+
+        item.add(new TitleAttributeLabel("type", typeResourceModel, typeResourceModel.getObject()));
+        item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),
+                compositeBibliography.getSiglum()));
+        item.add(new TitleAttributeLabel("sourceSiglum", sourceSiglum, compositeBibliography.getSourceSiglum()));
+        item.add(new TitleAttributeLabel("pageNumbers", compositeBibliography.getPageNumbers(),
+                compositeBibliography.getPageNumbers()));
+        item.add(new TitleAttributeLabel("datingString", compositeBibliography.getDatingString(),
+                compositeBibliography.getDatingString()));
+        item.add(new TitleAttributeLabel("langGeoString", compositeBibliography.getLangGeoString(),
+                compositeBibliography.getLangGeoString()));
+        item.add(new TitleAttributeLabel("stampText", compositeBibliography.getStampText(),
+                compositeBibliography.getStampText()));
         item.add(new DescriptionButton(item.getModel(), (DescriptionOffCanvasPanel) parent.get("descriptionPanel")));
         item.add(new InformationButton(item.getModel(), (InformationOffCanvasPanel) parent.get("informationPanel")));
     }
@@ -87,7 +95,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
      * Called when a model is selected.
      *
      * @param target target that produces an Ajax response
-     * @param model the selected model
+     * @param model  the selected model
      */
     protected void onSelect(AjaxRequestTarget target, SelectButton button, IModel<CompositeBibliography> model) {
     }
@@ -120,7 +128,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
          * Called when a model is selected.
          *
          * @param target target that produces an Ajax response
-         * @param model the selected model
+         * @param model  the selected model
          */
         abstract void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model);
     }
