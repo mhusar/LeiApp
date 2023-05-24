@@ -138,6 +138,7 @@ public class BibliographyIndexPage extends BasePage {
             Integer bibliographyDatumId = bibliography.getBibliographyDatumId();
             BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
             Map<String, Object> bibliographyDatumMap = new HashMap<>();
+            String siglumString = "";
 
             bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
             bibliographyDatumMap.put("siglumDated", bibliographyDatum.getSiglumDated());
@@ -145,15 +146,24 @@ public class BibliographyIndexPage extends BasePage {
             bibliographyDatumMap.put("sourceSiglum", bibliographyDatum.getSourceSiglumTagged());
             bibliographyDatumMap.put("startPage", bibliographyDatum.getStartPage());
 
+            if (bibliography.getSiglum() != null) {
+                if (bibliography.getSiglumDated()) {
+                    siglumString = Objects.toString(bibliography.getDatingString(), "…") + ", "
+                            + bibliography.getSiglum();
+                } else {
+                    siglumString = bibliography.getSiglum();
+                }
+            }
+
             StringJoiner stringJoiner = new StringJoiner("\t", "", "")
                     .add(bibliography.getType().toString())
                     .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
                     .add(Objects.toString(bibliographyDatum.getSourceSiglum(), ""))
-                    .add(Objects.toString(bibliography.getSiglum(), ""))
+                    .add(siglumString)
                     .add("")
                     .add(Objects.toString(bibliography.getDatingStartYear(), ""))
                     .add(Objects.toString(bibliography.getLangGeoCode(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoString(), ""))
+                    .add(Objects.toString(bibliography.getLangGeoArea(), ""))
                     .add(Objects.toString(bibliography.getLangGeoPoint(), ""));
 
             String clipboardText = stringJoiner.toString().replace("'", "\\'");
@@ -177,6 +187,11 @@ public class BibliographyIndexPage extends BasePage {
             super(dataView);
         }
 
+        /**
+         * Called on update. Overridden in external class.
+         *
+         * @param target target that produces an Ajax response
+         */
         @Override
         protected void onUpdateExternal(AjaxRequestTarget target) {
             target.add(navigationContainer);

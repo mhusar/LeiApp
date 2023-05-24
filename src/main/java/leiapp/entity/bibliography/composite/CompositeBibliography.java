@@ -13,12 +13,13 @@ import java.io.Serializable;
 @Immutable
 @Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.description, "
         + "b.siglum AS siglum, b.type, "
-        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.source_siglum_tagged, bd.start_page, bd.end_page, "
-        + "bd.page_numbers, "
+        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.siglum_dated, bd.source_siglum_tagged, bd.start_page, "
+        + "bd.end_page, bd.page_numbers, "
         + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
         + "d.start_year AS dating_start_year, "
         + "bi.id AS bibliography_information_id, "
-        + "lg.id AS lang_geo_id, lg.code AS lang_geo_code, lg.point AS lang_geo_point, lg.lang_geo_string, "
+        + "lg.id AS lang_geo_id, lg.area AS lang_geo_area, lg.code AS lang_geo_code, lg.point AS lang_geo_point, "
+        + "lg.lang_geo_string, "
         + "st.text AS stamp_text "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
@@ -101,6 +102,12 @@ public class CompositeBibliography implements Serializable {
     private Integer langGeoId;
 
     /**
+     * Area of a language geography object.
+     */
+    @Column(name = "lang_geo_area")
+    private String langGeoArea;
+
+    /**
      * A language geography code.
      */
     @Column(name = "lang_geo_code")
@@ -129,6 +136,12 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "siglum")
     private String siglum;
+
+    /**
+     * Determines if a siglum is dated.
+     */
+    @Column(name = "siglum_dated")
+    private Boolean siglumDated;
 
     /**
      * Source siglum of a text.
@@ -365,6 +378,24 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Returns the rea of a language geography object.
+     *
+     * @return An area string.
+     */
+    public String getLangGeoArea() {
+        return langGeoArea;
+    }
+
+    /**
+     * Sets the area of a language geography object.
+     *
+     * @param langGeoArea an area string
+     */
+    public void setLangGeoArea(String langGeoArea) {
+        this.langGeoArea = langGeoArea;
+    }
+
+    /**
      * Returns the code of a language geography object.
      *
      * @return A language geography code.
@@ -452,6 +483,24 @@ public class CompositeBibliography implements Serializable {
      */
     public void setSiglum(String siglum) {
         this.siglum = siglum;
+    }
+
+    /**
+     * Returns the siglum dated status of a datum.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getSiglumDated() {
+        return siglumDated;
+    }
+
+    /**
+     * Sets the siglum dated status of a datum.
+     *
+     * @param siglumDated a boolean value
+     */
+    public void setSiglumDated(Boolean siglumDated) {
+        this.siglumDated = siglumDated;
     }
 
     /**
