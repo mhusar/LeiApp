@@ -2,36 +2,75 @@ package leiapp.entity.bibliography.composite;
 
 import leiapp.entity.bibliography.BibliographyType;
 import org.hibernate.annotations.Immutable;
-import org.hibernate.annotations.Subselect;
-import org.hibernate.annotations.Synchronize;
 
 import javax.persistence.*;
 import java.io.Serializable;
 
-@Entity
-@Immutable
-@Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.description, "
-        + "b.siglum AS siglum, b.type, "
-        + "bd.id AS bibliography_datum_id, bd.end_page, bd.page_numbers, bd.siglum_dated, bd.source_siglum, "
-        + "bd.source_siglum_tagged, bd.start_page, "
-        + "d.id AS dating_id, d.order_string AS dating_order_string, d.start_year AS dating_start_year, "
-        + "d.dating_string, "
-        + "lg.id AS lang_geo_id, lg.area AS lang_geo_area, lg.code AS lang_geo_code, lg.point AS lang_geo_point, "
-        + "lg.lang_geo_string, "
-        + "bi.id AS bibliography_information_id, "
-        + "st.id AS stamp_id, st.text AS stamp_text "
-        + "FROM bibliography b "
-        + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
-        + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
-        + "LEFT JOIN dating d ON bd__d.dating_id = d.id "
-        + "LEFT JOIN bibliography_information bi ON bi.id = bd.information_id "
-        + "LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id "
-        + "LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id "
-        + "JOIN supplement su on b.supplement_id = su.id "
-        + "LEFT JOIN supplement__stamp sust on sust.supplement_id = su.id "
-        + "LEFT JOIN stamp st ON st.id = sust.stamp_id")
+/*
+To create a materialized view:
+
+CREATE MATERIALIZED VIEW composite_bibliography AS
+SELECT CONCAT_WS('#', b.id, bd.id, d.id, lg.id, st.id) AS id,
+       b.id AS bibliography_id,
+       b.description,
+       b.siglum AS siglum,
+       b.type,
+       bd.id AS bibliography_datum_id,
+       bd.end_page,
+       bd.page_numbers,
+       bd.siglum_dated,
+       bd.source_siglum,
+       bd.source_siglum_tagged,
+       bd.start_page,
+       d.id AS dating_id,
+       d.order_string AS dating_order_string,
+       d.start_year AS dating_start_year,
+       d.dating_string,
+       lg.id AS lang_geo_id,
+       lg.area AS lang_geo_area,
+       lg.code AS lang_geo_code,
+       lg.point AS lang_geo_point,
+       lg.lang_geo_string,
+       bi.id AS bibliography_information_id,
+       st.id AS stamp_id,
+       st.text AS stamp_text
+FROM bibliography b
+JOIN bibliography_datum bd ON b.id = bd.bibliography_id
+LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
+LEFT JOIN dating d ON bd__d.dating_id = d.id
+LEFT JOIN bibliography_information bi ON bi.id = bd.information_id
+LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
+LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+JOIN supplement su ON b.supplement_id = su.id
+LEFT JOIN supplement__stamp sust ON sust.supplement_id = su.id
+LEFT JOIN stamp st ON st.id = sust.stamp_id;
+
+ALTER MATERIALIZED VIEW composite_bibliography OWNER TO leiapp;
+
+CREATE UNIQUE INDEX id_index ON composite_bibliography (id);
+CREATE INDEX dating_order_string_index ON composite_bibliography (dating_order_string);
+CREATE INDEX dating_string_index ON composite_bibliography (dating_string);
+CREATE INDEX end_page_index ON composite_bibliography (end_page);
+CREATE INDEX lang_geo_string_index ON composite_bibliography (lang_geo_string);
+CREATE INDEX page_numbers_index ON composite_bibliography (page_numbers);
+CREATE INDEX siglum_index ON composite_bibliography (siglum);
+CREATE INDEX source_siglum_index ON composite_bibliography (source_siglum);
+CREATE INDEX stamp_text_index ON composite_bibliography (stamp_text);
+CREATE INDEX start_page_index ON composite_bibliography (start_page);
+CREATE INDEX type_index ON composite_bibliography (type);
+ */
+
+/*
+To create a sub-select (identical select query, except id):
+
+@Subselect(value = "SELECT gen_random_uuid() AS id, …")
 @Synchronize({"bibliography", "bibliography_datum", "bibliography_datum__dating", "bibliography_datum__lang_geo",
         "dating", "lang_geo"})
+*/
+
+@Entity
+@Immutable
+@Table(name = "composite_bibliography")
 public class CompositeBibliography implements Serializable {
     /**
      * An Artificial ID.
