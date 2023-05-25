@@ -5,11 +5,11 @@ import leiapp.data.GenericService;
 import javax.persistence.EntityManager;
 
 /**
- * A bibliography service for data access.
+ * A bibliography information service for data access.
  */
 public class BibliographyInformationService extends GenericService<BibliographyInformation> {
     /**
-     * Creates a bibliography service.
+     * Creates a bibliography information service.
      */
     public BibliographyInformationService() {
         super(BibliographyInformation.class);
