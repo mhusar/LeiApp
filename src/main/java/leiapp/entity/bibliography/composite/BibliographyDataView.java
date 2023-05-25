@@ -78,7 +78,8 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         item.add(new TitleAttributeLabel("type", typeResourceModel, typeResourceModel.getObject()));
         item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),
                 compositeBibliography.getSiglum()));
-        item.add(new TitleAttributeLabel("sourceSiglum", sourceSiglum, compositeBibliography.getSourceSiglum()));
+        item.add(new TitleAttributeLabel("sourceSiglum", sourceSiglum, compositeBibliography.getSourceSiglum())
+                .setEscapeModelStrings(false));
         item.add(new TitleAttributeLabel("pageNumbers", compositeBibliography.getPageNumbers(),
                 compositeBibliography.getPageNumbers()));
         item.add(new TitleAttributeLabel("datingString", compositeBibliography.getDatingString(),
