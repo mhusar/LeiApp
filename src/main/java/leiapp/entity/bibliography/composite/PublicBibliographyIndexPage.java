@@ -1,9 +1,5 @@
 package leiapp.entity.bibliography.composite;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import leiapp.entity.bibliography.BibliographyDatum;
-import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.BibliographyType;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
@@ -20,7 +16,6 @@ import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.util.ListModel;
 
@@ -57,38 +52,25 @@ public class PublicBibliographyIndexPage extends BasePage {
         List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
         DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
                 Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
+        TextField<String> datingStringTextField = new TextField<>("datingString");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
-        TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
-        TextField<String> datingStringTextField = new TextField<>("datingString");
         TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
-        TextField<String> stampTextTextField = new TextField<>("stampText");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
         filterTextFields.add(siglumTextField);
-        filterTextFields.add(sourceSiglumTextField);
-        filterTextFields.add(pageNumbersTextField);
         filterTextFields.add(datingStringTextField);
+        filterTextFields.add(sourceSiglumTextField);
         filterTextFields.add(langGeoStringTextField);
-        filterTextFields.add(stampTextTextField);
 
         sortParams.add(new SortParam<>("type", true));
+        sortParams.add(new SortParam<>("datingOrderString", true));
         sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("sourceSiglum", true));
-        sortParams.add(new SortParam<>("startPage", true));
-        sortParams.add(new SortParam<>("endPage", true));
-        sortParams.add(new SortParam<>("datingOrderString", true));
         sortParams.add(new SortParam<>("langGeoString", true));
-        sortParams.add(new SortParam<>("stampText", true));
 
         dataProvider = new BibliographyDataProvider(sortParams);
-        BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12) {
-            @Override
-            protected void onSelect(AjaxRequestTarget target, SelectButton button,
-                                    IModel<CompositeBibliography> model) {
-                PublicBibliographyIndexPage.this.onSelect(target, button, model);
-            }
-        };
+        PublicBibliographyDataView dataView = new PublicBibliographyDataView(dataProvider, 12);
         WebMarkupContainer container = new WebMarkupContainer("container");
         form = new Form<>("form");
         navigationContainer = new WebMarkupContainer("navigationContainer");
@@ -97,12 +79,10 @@ public class PublicBibliographyIndexPage extends BasePage {
 
         add(new FeedbackPanel());
         form.add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
-        form.add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
-        form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(langGeoStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
-        form.add(stampTextTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(new ClearAllButton());
         add(form);
         navigationContainer.add(pagingNavigator);
@@ -110,7 +90,6 @@ public class PublicBibliographyIndexPage extends BasePage {
         form.add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
         container.add(new DescriptionOffCanvasPanel());
-        container.add(new InformationOffCanvasPanel());
         form.add(container.setOutputMarkupId(true));
     }
 
@@ -134,57 +113,6 @@ public class PublicBibliographyIndexPage extends BasePage {
     protected void onInitialize() {
         super.onInitialize();
         add(new TitleLabel(getString("BibliographyIndexPage.header")));
-    }
-
-    /**
-     * Called when a model is selected.
-     *
-     * @param target target that produces an Ajax response
-     * @param model  the selected model
-     */
-    protected void onSelect(AjaxRequestTarget target, BibliographyDataView.SelectButton button,
-                            IModel<CompositeBibliography> model) {
-        CompositeBibliography bibliography = model.getObject();
-        String buttonMarkupId = button.getMarkupId();
-
-        try {
-            Integer bibliographyDatumId = bibliography.getBibliographyDatumId();
-            BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
-            Map<String, Object> bibliographyDatumMap = new HashMap<>();
-            String siglumString = "";
-
-            bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
-            bibliographyDatumMap.put("siglumDated", bibliographyDatum.getSiglumDated());
-            bibliographyDatumMap.put("siglumLocation", bibliographyDatum.getSiglumLocation());
-            bibliographyDatumMap.put("sourceSiglum", bibliographyDatum.getSourceSiglumTagged());
-            bibliographyDatumMap.put("startPage", bibliographyDatum.getStartPage());
-
-            if (bibliography.getSiglum() != null) {
-                if (bibliography.getSiglumDated()) {
-                    siglumString = Objects.toString(bibliography.getDatingString(), "…") + ", "
-                            + bibliography.getSiglum();
-                } else {
-                    siglumString = bibliography.getSiglum();
-                }
-            }
-
-            StringJoiner stringJoiner = new StringJoiner("\t", "", "")
-                    .add(bibliography.getType().toString())
-                    .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
-                    .add(Objects.toString(bibliographyDatum.getSourceSiglum(), ""))
-                    .add(siglumString)
-                    .add("")
-                    .add(Objects.toString(bibliography.getDatingStartYear(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoCode(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoArea(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoPoint(), ""));
-
-            String clipboardText = stringJoiner.toString().replace("'", "\\'");
-
-            target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, clipboardText));
-        } catch (JsonProcessingException e) {
-            e.printStackTrace();
-        }
     }
 
     /**
@@ -221,13 +149,13 @@ public class PublicBibliographyIndexPage extends BasePage {
     /**
      * A filter updating behavior for form components.
      */
-    private class CompositeFilterUpdatingBehavior extends FilterUpdatingBehavior {
+    private class CompositeFilterUpdatingBehavior extends PublicFilterUpdatingBehavior {
         /**
          * Creates a behavior.
          *
          * @param dataView a data view
          */
-        public CompositeFilterUpdatingBehavior(BibliographyDataView dataView) {
+        public CompositeFilterUpdatingBehavior(PublicBibliographyDataView dataView) {
             super(dataView);
         }
 
