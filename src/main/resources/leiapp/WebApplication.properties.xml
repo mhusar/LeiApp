@@ -257,6 +257,7 @@
     <entry key="Role.STUDENT">Student</entry>
     <entry key="Role.USER">User</entry>
     <entry key="Role.ADMIN">Administrator</entry>
+    <entry key="PublicBibliographyIndexPage.header">Bibliography</entry>
     <entry key="Sector.abbreviation">Abbreviation</entry>
     <entry key="Sector.description">Description</entry>
     <entry key="Sector.name">Name</entry>

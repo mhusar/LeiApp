@@ -2,7 +2,7 @@ package leiapp.entity.bibliography.composite._public;
 
 import leiapp.entity.bibliography.BibliographyType;
 import leiapp.ui.label.TitleLabel;
-import leiapp.ui.page.BasePage;
+import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -24,7 +24,7 @@ import java.util.*;
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
-public class BibliographyIndexPage extends BasePage {
+public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A data provider.
      */
@@ -48,7 +48,7 @@ public class BibliographyIndexPage extends BasePage {
     /**
      * Creates a bibliography index page.
      */
-    public BibliographyIndexPage() {
+    public PublicBibliographyIndexPage() {
         List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
         DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
                 Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
@@ -112,7 +112,7 @@ public class BibliographyIndexPage extends BasePage {
     @Override
     protected void onInitialize() {
         super.onInitialize();
-        add(new TitleLabel(getString("BibliographyIndexPage.header")));
+        add(new TitleLabel(getString("PublicBibliographyIndexPage.header")));
     }
 
     /**
