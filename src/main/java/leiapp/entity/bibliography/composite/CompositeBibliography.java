@@ -133,7 +133,7 @@ public class CompositeBibliography implements Serializable {
      * End page of a text.
      */
     @Column(name = "end_page")
-    private String endPage;
+    private Integer endPage;
 
     /**
      * A language geography ID.
@@ -211,7 +211,7 @@ public class CompositeBibliography implements Serializable {
      * Start page of a text.
      */
     @Column(name = "start_page")
-    private String startPage;
+    private Integer startPage;
 
     /**
      * Type of bibliography entry.
@@ -390,18 +390,18 @@ public class CompositeBibliography implements Serializable {
     /**
      * Returns the end page of a text.
      *
-     * @return A page number string.
+     * @return A page number.
      */
-    public String getEndPage() {
+    public Integer getEndPage() {
         return endPage;
     }
 
     /**
      * Sets the end page of a text.
      *
-     * @param endPage a page number string
+     * @param endPage a page number
      */
-    public void setEndPage(String endPage) {
+    public void setEndPage(Integer endPage) {
         this.endPage = endPage;
     }
 
@@ -588,18 +588,18 @@ public class CompositeBibliography implements Serializable {
     /**
      * Returns the start page of a text.
      *
-     * @return A page number string.
+     * @return A page number.
      */
-    public String getStartPage() {
+    public Integer getStartPage() {
         return startPage;
     }
 
     /**
      * Sets the start page of a text.
      *
-     * @param startPage a page number string
+     * @param startPage a page number
      */
-    public void setStartPage(String startPage) {
+    public void setStartPage(Integer startPage) {
         this.startPage = startPage;
     }
 
