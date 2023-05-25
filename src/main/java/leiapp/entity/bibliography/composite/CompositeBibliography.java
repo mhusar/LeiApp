@@ -1,6 +1,5 @@
 package leiapp.entity.bibliography.composite;
 
-import leiapp.entity.bibliography.BibliographyInformation;
 import leiapp.entity.bibliography.BibliographyType;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.Subselect;
@@ -13,14 +12,14 @@ import java.io.Serializable;
 @Immutable
 @Subselect(value = "SELECT gen_random_uuid() AS id, b.id AS bibliography_id, b.description, "
         + "b.siglum AS siglum, b.type, "
-        + "bd.id AS bibliography_datum_id, bd.source_siglum, bd.siglum_dated, bd.source_siglum_tagged, bd.start_page, "
-        + "bd.end_page, bd.page_numbers, "
-        + "d.id AS dating_id, d.dating_string, d.order_string AS dating_order_string, "
-        + "d.start_year AS dating_start_year, "
-        + "bi.id AS bibliography_information_id, "
+        + "bd.id AS bibliography_datum_id, bd.end_page, bd.page_numbers, bd.siglum_dated, bd.source_siglum, "
+        + "bd.source_siglum_tagged, bd.start_page, "
+        + "d.id AS dating_id, d.order_string AS dating_order_string, d.start_year AS dating_start_year, "
+        + "d.dating_string, "
         + "lg.id AS lang_geo_id, lg.area AS lang_geo_area, lg.code AS lang_geo_code, lg.point AS lang_geo_point, "
         + "lg.lang_geo_string, "
-        + "st.text AS stamp_text "
+        + "bi.id AS bibliography_information_id, "
+        + "st.id AS stamp_id, st.text AS stamp_text "
         + "FROM bibliography b "
         + "JOIN bibliography_datum bd ON b.id = bd.bibliography_id "
         + "LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id "
@@ -55,9 +54,8 @@ public class CompositeBibliography implements Serializable {
     /**
      * A bibliography information object.
      */
-    @OneToOne
-    @JoinColumn(name = "bibliography_information_id")
-    private BibliographyInformation bibliographyInformation;
+    @Column(name = "bibliography_information_id")
+    private Integer bibliographyInformationId;
 
     /**
      * A dating ID.
@@ -156,6 +154,12 @@ public class CompositeBibliography implements Serializable {
     private String sourceSiglumTagged;
 
     /**
+     * ID of an associated stamp.
+     */
+    @Column(name = "stamp_id")
+    private Integer stampId;
+
+    /**
      * Text of an associated stamp.
      */
     @Column(name = "stamp_text")
@@ -234,21 +238,21 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
-     * Returns a bibliography information object.
+     * Returns a bibliography information ID.
      *
-     * @return An object.
+     * @return An ID.
      */
-    public BibliographyInformation getBibliographyInformation() {
-        return bibliographyInformation;
+    public Integer getBibliographyInformationId() {
+        return bibliographyInformationId;
     }
 
     /**
-     * Sets a bibliography information object.
+     * Sets a bibliography information ID.
      *
-     * @param bibliographyInformation an object
+     * @param bibliographyInformationId an ID
      */
-    public void setBibliographyInformation(BibliographyInformation bibliographyInformation) {
-        this.bibliographyInformation = bibliographyInformation;
+    public void setBibliographyInformationId(Integer bibliographyInformationId) {
+        this.bibliographyInformationId = bibliographyInformationId;
     }
 
     /**
@@ -573,6 +577,24 @@ public class CompositeBibliography implements Serializable {
      */
     public void setType(BibliographyType.Type type) {
         this.type = type;
+    }
+
+    /**
+     * Returns the ID of an associated stamp.
+     *
+     * @return An ID.
+     */
+    public Integer getStampId() {
+        return stampId;
+    }
+
+    /**
+     * Sets the ID of an associated stamp.
+     *
+     * @param stampId an ID
+     */
+    public void setStampId(Integer stampId) {
+        this.stampId = stampId;
     }
 
     /**

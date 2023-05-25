@@ -1,6 +1,7 @@
 package leiapp.entity.bibliography.composite;
 
 import leiapp.entity.bibliography.BibliographyInformation;
+import leiapp.entity.bibliography.BibliographyInformationService;
 import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.MultiLineLabel;
@@ -164,7 +165,8 @@ public class InformationOffCanvasPanel extends OffCanvasPanel<CompositeBibliogra
     @Override
     protected void updateContent() {
         CompositeBibliography bibliography = (CompositeBibliography) getDefaultModelObject();
-        BibliographyInformation bibliographyInformation = bibliography.getBibliographyInformation();
+        Integer id = bibliography.getBibliographyInformationId();
+        BibliographyInformation bibliographyInformation = new BibliographyInformationService().find(id);
 
         if (bibliographyInformation != null) {
             if (bibliographyInformation.getDatings() != null) {

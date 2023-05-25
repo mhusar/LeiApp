@@ -23,7 +23,7 @@ public class InformationButton extends AjaxLink<CompositeBibliography> {
         super("informationButton", model);
         this.panel = panel;
 
-        if (model.getObject().getBibliographyInformation() == null) {
+        if (model.getObject().getBibliographyInformationId() == null) {
             setVisible(false);
         }
     }
