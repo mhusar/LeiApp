@@ -1,0 +1,37 @@
+package leiapp.entity.bibliography.composite._public;
+
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.IModel;
+
+/**
+ * A button for bibliography descriptions.
+ */
+public class DescriptionButton extends AjaxLink<PublicCompositeBibliography> {
+    /**
+     * The description panel.
+     */
+    private final DescriptionOffCanvasPanel panel;
+
+    /**
+     * Creates a button.
+     *
+     * @param model model of row
+     * @param panel description panel
+     */
+    public DescriptionButton(IModel<PublicCompositeBibliography> model, DescriptionOffCanvasPanel panel) {
+        super("descriptionButton", model);
+        this.panel = panel;
+    }
+
+    /**
+     * Called on click.
+     *
+     * @param target target that produces an Ajax response
+     */
+    @Override
+    public void onClick(AjaxRequestTarget target) {
+        panel.show(target, new CompoundPropertyModel<>(getModel()));
+    }
+}

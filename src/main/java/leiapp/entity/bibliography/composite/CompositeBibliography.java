@@ -47,17 +47,17 @@ LEFT JOIN stamp st ON st.id = sust.stamp_id;
 
 ALTER MATERIALIZED VIEW composite_bibliography OWNER TO leiapp;
 
-CREATE UNIQUE INDEX id_index ON composite_bibliography (id);
-CREATE INDEX dating_order_string_index ON composite_bibliography (dating_order_string);
-CREATE INDEX dating_string_index ON composite_bibliography (dating_string);
-CREATE INDEX end_page_index ON composite_bibliography (end_page);
-CREATE INDEX lang_geo_string_index ON composite_bibliography (lang_geo_string);
-CREATE INDEX page_numbers_index ON composite_bibliography (page_numbers);
-CREATE INDEX siglum_index ON composite_bibliography (siglum);
-CREATE INDEX source_siglum_index ON composite_bibliography (source_siglum);
-CREATE INDEX stamp_text_index ON composite_bibliography (stamp_text);
-CREATE INDEX start_page_index ON composite_bibliography (start_page);
-CREATE INDEX type_index ON composite_bibliography (type);
+CREATE UNIQUE INDEX c_id_index ON composite_bibliography (id);
+CREATE INDEX c_dating_order_string_index ON composite_bibliography (dating_order_string);
+CREATE INDEX c_dating_string_index ON composite_bibliography (dating_string);
+CREATE INDEX c_end_page_index ON composite_bibliography (end_page);
+CREATE INDEX c_lang_geo_string_index ON composite_bibliography (lang_geo_string);
+CREATE INDEX c_page_numbers_index ON composite_bibliography (page_numbers);
+CREATE INDEX c_siglum_index ON composite_bibliography (siglum);
+CREATE INDEX c_source_siglum_index ON composite_bibliography (source_siglum);
+CREATE INDEX c_stamp_text_index ON composite_bibliography (stamp_text);
+CREATE INDEX c_start_page_index ON composite_bibliography (start_page);
+CREATE INDEX c_type_index ON composite_bibliography (type);
 
 To refresh materialized view:
 REFRESH MATERIALIZED VIEW CONCURRENTLY composite_bibliography;

@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite;
+package leiapp.entity.bibliography.composite._public;
 
 import leiapp.data.MultiSortableDataProvider;
 import leiapp.entity.bibliography.BibliographyType;
@@ -10,18 +10,18 @@ import java.util.Map;
 /**
  * A filter updating behavior for form components.
  */
-public class PublicFilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
+public class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
     /**
      * The data view which is updated.
      */
-    private final PublicBibliographyDataView dataView;
+    private final BibliographyDataView dataView;
 
     /**
      * Creates a behavior.
      *
      * @param dataView a data view
      */
-    public PublicFilterUpdatingBehavior(PublicBibliographyDataView dataView) {
+    public FilterUpdatingBehavior(BibliographyDataView dataView) {
         super("input");
         this.dataView = dataView;
     }
@@ -33,8 +33,8 @@ public class PublicFilterUpdatingBehavior extends AjaxFormComponentUpdatingBehav
      */
     @Override
     protected void onUpdate(AjaxRequestTarget target) {
-        MultiSortableDataProvider<CompositeBibliography> dataProvider =
-                (MultiSortableDataProvider<CompositeBibliography>) dataView.getDataProvider();
+        MultiSortableDataProvider<PublicCompositeBibliography> dataProvider =
+                (MultiSortableDataProvider<PublicCompositeBibliography>) dataView.getDataProvider();
         Map<String, Object> filter = dataProvider.getFilter();
         String property = getFormComponent().getId();
         String input = getFormComponent().getInput();

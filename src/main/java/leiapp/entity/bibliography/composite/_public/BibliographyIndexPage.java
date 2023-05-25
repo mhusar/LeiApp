@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite;
+package leiapp.entity.bibliography.composite._public;
 
 import leiapp.entity.bibliography.BibliographyType;
 import leiapp.ui.label.TitleLabel;
@@ -24,7 +24,7 @@ import java.util.*;
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
-public class PublicBibliographyIndexPage extends BasePage {
+public class BibliographyIndexPage extends BasePage {
     /**
      * A data provider.
      */
@@ -33,7 +33,7 @@ public class PublicBibliographyIndexPage extends BasePage {
     /**
      * A form used for filtering the data table.
      */
-    private final Form<CompositeBibliography> form;
+    private final Form<PublicCompositeBibliography> form;
 
     /**
      * A container for navigation elements.
@@ -48,7 +48,7 @@ public class PublicBibliographyIndexPage extends BasePage {
     /**
      * Creates a bibliography index page.
      */
-    public PublicBibliographyIndexPage() {
+    public BibliographyIndexPage() {
         List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
         DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
                 Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
@@ -70,7 +70,7 @@ public class PublicBibliographyIndexPage extends BasePage {
         sortParams.add(new SortParam<>("langGeoString", true));
 
         dataProvider = new BibliographyDataProvider(sortParams);
-        PublicBibliographyDataView dataView = new PublicBibliographyDataView(dataProvider, 12);
+        BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12);
         WebMarkupContainer container = new WebMarkupContainer("container");
         form = new Form<>("form");
         navigationContainer = new WebMarkupContainer("navigationContainer");
@@ -99,7 +99,7 @@ public class PublicBibliographyIndexPage extends BasePage {
     @Override
     protected void onConfigure() {
         super.onConfigure();
-        form.setDefaultModel(new CompoundPropertyModel<>(new CompositeBibliography()));
+        form.setDefaultModel(new CompoundPropertyModel<>(new PublicCompositeBibliography()));
         Map<String, Object> filter = dataProvider.getFilter();
 
         filter.clear();
@@ -149,13 +149,13 @@ public class PublicBibliographyIndexPage extends BasePage {
     /**
      * A filter updating behavior for form components.
      */
-    private class CompositeFilterUpdatingBehavior extends PublicFilterUpdatingBehavior {
+    private class CompositeFilterUpdatingBehavior extends FilterUpdatingBehavior {
         /**
          * Creates a behavior.
          *
          * @param dataView a data view
          */
-        public CompositeFilterUpdatingBehavior(PublicBibliographyDataView dataView) {
+        public CompositeFilterUpdatingBehavior(BibliographyDataView dataView) {
             super(dataView);
         }
 

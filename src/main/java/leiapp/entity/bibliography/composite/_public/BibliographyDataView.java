@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite;
+package leiapp.entity.bibliography.composite._public;
 
 import leiapp.ui.label.TitleAttributeLabel;
 import org.apache.wicket.Component;
@@ -10,13 +10,13 @@ import org.apache.wicket.model.ResourceModel;
 /**
  * A data view listing found composite bibliography data entries.
  */
-class PublicBibliographyDataView extends DataView<CompositeBibliography> {
+class BibliographyDataView extends DataView<PublicCompositeBibliography> {
     /**
      * Creates a data view.
      *
      * @param dataProvider a data provider
      */
-    protected PublicBibliographyDataView(IDataProvider<CompositeBibliography> dataProvider, long itemsPerPage) {
+    protected BibliographyDataView(IDataProvider<PublicCompositeBibliography> dataProvider, long itemsPerPage) {
         super("bibliographyDataView", dataProvider, itemsPerPage);
     }
 
@@ -55,9 +55,9 @@ class PublicBibliographyDataView extends DataView<CompositeBibliography> {
      * @param item row item of the data view
      */
     @Override
-    protected void populateItem(Item<CompositeBibliography> item) {
-        CompositeBibliography compositeBibliography = item.getModelObject();
-        Component parent = PublicBibliographyDataView.this.getParent();
+    protected void populateItem(Item<PublicCompositeBibliography> item) {
+        PublicCompositeBibliography compositeBibliography = item.getModelObject();
+        Component parent = BibliographyDataView.this.getParent();
         String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
         String typeString = compositeBibliography.getType().toString();
         ResourceModel typeResourceModel = new ResourceModel(String.format("%s.%s", typeClassName, typeString));
