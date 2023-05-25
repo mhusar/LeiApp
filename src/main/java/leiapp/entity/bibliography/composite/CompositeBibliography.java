@@ -58,7 +58,10 @@ CREATE INDEX source_siglum_index ON composite_bibliography (source_siglum);
 CREATE INDEX stamp_text_index ON composite_bibliography (stamp_text);
 CREATE INDEX start_page_index ON composite_bibliography (start_page);
 CREATE INDEX type_index ON composite_bibliography (type);
- */
+
+To refresh materialized view:
+REFRESH MATERIALIZED VIEW CONCURRENTLY composite_bibliography;
+*/
 
 /*
 To create a sub-select (identical select query, except id):
