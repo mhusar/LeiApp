@@ -5,7 +5,6 @@ import org.apache.wicket.Component;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
-import org.apache.wicket.model.ResourceModel;
 
 /**
  * A data view listing found composite bibliography data entries.
@@ -58,13 +57,9 @@ class BibliographyDataView extends DataView<PublicCompositeBibliography> {
     protected void populateItem(Item<PublicCompositeBibliography> item) {
         PublicCompositeBibliography compositeBibliography = item.getModelObject();
         Component parent = BibliographyDataView.this.getParent();
-        String typeClassName = compositeBibliography.getType().getClass().getSimpleName();
-        String typeString = compositeBibliography.getType().toString();
-        ResourceModel typeResourceModel = new ResourceModel(String.format("%s.%s", typeClassName, typeString));
         String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
                 ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
 
-        item.add(new TitleAttributeLabel("type", typeResourceModel, typeResourceModel.getObject()));
         item.add(new TitleAttributeLabel("datingString", compositeBibliography.getDatingString(),
                 compositeBibliography.getDatingString()));
         item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),

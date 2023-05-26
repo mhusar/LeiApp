@@ -24,9 +24,6 @@
       <table class="table table-sm table-striped table-fixed mb-0">
         <thead>
         <tr>
-          <th class="w-10">
-            <wicket:message key="Bibliography.type"/>
-          </th>
           <th class="w-15">
             <wicket:message key="Bibliography.dating"/>
           </th>
@@ -42,9 +39,6 @@
           <th class="w-5"></th>
         </tr>
         <tr>
-          <td class="w-10">
-            <select wicket:id="type" class="form-select"></select>
-          </td>
           <td class="w-15">
             <input type="text" wicket:id="datingString" class="form-control show-filled" placeholder="&#x3000;"/>
           </td>
@@ -66,7 +60,6 @@
         <tbody wicket:id="container">
         <div wicket:id="descriptionPanel"></div>
         <tr wicket:id="bibliographyDataView">
-          <td class="w-10"><span wicket:id="type"></span></td>
           <td class="w-15"><span wicket:id="datingString"></span></td>
           <td class="w-20"><span wicket:id="siglum"></span></td>
           <td class="w-20"><span wicket:id="sourceSiglum"></span></td>

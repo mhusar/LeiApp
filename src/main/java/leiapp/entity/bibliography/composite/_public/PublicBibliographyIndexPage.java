@@ -1,29 +1,26 @@
 package leiapp.entity.bibliography.composite._public;
 
-import leiapp.entity.bibliography.BibliographyType;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
-import org.apache.wicket.markup.html.form.DropDownChoice;
-import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.Model;
-import org.apache.wicket.model.util.ListModel;
 
 import java.util.*;
 
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
+@AuthorizeInstantiation({"SIGNED_IN"})
 public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A data provider.
@@ -49,9 +46,6 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
      * Creates a bibliography index page.
      */
     public PublicBibliographyIndexPage() {
-        List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
-        DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
-                Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
         TextField<String> datingStringTextField = new TextField<>("datingString");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
@@ -63,7 +57,6 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         filterTextFields.add(sourceSiglumTextField);
         filterTextFields.add(langGeoStringTextField);
 
-        sortParams.add(new SortParam<>("type", true));
         sortParams.add(new SortParam<>("datingOrderString", true));
         sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("sourceSiglum", true));
@@ -78,7 +71,6 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
         add(new FeedbackPanel());
-        form.add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
