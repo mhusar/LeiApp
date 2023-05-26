@@ -25,6 +25,7 @@
     <entry key="HomePage.diaphasia">Marche d’uso</entry>
     <entry key="HomePage.grammCats">Morpfosigle</entry>
     <entry key="HomePage.langGeos">Geosigle</entry>
+    <entry key="Homepage.publicBibliography">Supplemento bibliografico</entry>
     <entry key="NavigatorLabel">Mostra risultati da ${from} a ${to} di ${of}</entry>
     <entry key="PagingNavigator.firstItem">Primo</entry>
     <entry key="PagingNavigator.nextItem">Prossimo</entry>
