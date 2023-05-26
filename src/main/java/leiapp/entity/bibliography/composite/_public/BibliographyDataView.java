@@ -57,11 +57,11 @@ class BibliographyDataView extends DataView<PublicCompositeBibliography> {
     protected void populateItem(Item<PublicCompositeBibliography> item) {
         PublicCompositeBibliography compositeBibliography = item.getModelObject();
         Component parent = BibliographyDataView.this.getParent();
+        String datingString = (compositeBibliography.getSiglumDated()) ? compositeBibliography.getDatingString() : null;
         String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
                 ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
 
-        item.add(new TitleAttributeLabel("datingString", compositeBibliography.getDatingString(),
-                compositeBibliography.getDatingString()));
+        item.add(new TitleAttributeLabel("datingString", datingString, datingString));
         item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),
                 compositeBibliography.getSiglum()));
         item.add(new TitleAttributeLabel("sourceSiglum", sourceSiglum, compositeBibliography.getSourceSiglum())
