@@ -52,8 +52,8 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         TextField<String> langGeoStringTextField = new TextField<>("langGeoString");
         List<SortParam<String>> sortParams = new ArrayList<>();
 
-        filterTextFields.add(siglumTextField);
         filterTextFields.add(datingStringTextField);
+        filterTextFields.add(siglumTextField);
         filterTextFields.add(sourceSiglumTextField);
         filterTextFields.add(langGeoStringTextField);
 
