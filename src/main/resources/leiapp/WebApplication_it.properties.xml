@@ -25,6 +25,11 @@
     <entry key="HomePage.diaphasia">Marche d’uso</entry>
     <entry key="HomePage.grammCats">Morpfosigle</entry>
     <entry key="HomePage.langGeos">Geosigle</entry>
+    <entry key="NavigatorLabel">Mostra risultati da ${from} a ${to} di ${of}</entry>
+    <entry key="PagingNavigator.firstItem">Primo</entry>
+    <entry key="PagingNavigator.nextItem">Prossimo</entry>
+    <entry key="PagingNavigator.lastItem">Ultimo</entry>
+    <entry key="PagingNavigator.prevItem">Precedente</entry>
     <entry key="PublicBibliographyIndexPage.header">Supplemento bibliografico</entry>
     <entry key="Stamp.stamp">Timbro</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
