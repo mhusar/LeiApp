@@ -9,13 +9,13 @@ import org.apache.wicket.markup.repeater.data.IDataProvider;
 /**
  * A data view listing found composite bibliography data entries.
  */
-class BibliographyDataView extends DataView<PublicCompositeBibliography> {
+class PublicBibliographyDataView extends DataView<PublicCompositeBibliography> {
     /**
      * Creates a data view.
      *
      * @param dataProvider a data provider
      */
-    protected BibliographyDataView(IDataProvider<PublicCompositeBibliography> dataProvider, long itemsPerPage) {
+    protected PublicBibliographyDataView(IDataProvider<PublicCompositeBibliography> dataProvider, long itemsPerPage) {
         super("bibliographyDataView", dataProvider, itemsPerPage);
     }
 
@@ -56,7 +56,7 @@ class BibliographyDataView extends DataView<PublicCompositeBibliography> {
     @Override
     protected void populateItem(Item<PublicCompositeBibliography> item) {
         PublicCompositeBibliography compositeBibliography = item.getModelObject();
-        Component parent = BibliographyDataView.this.getParent();
+        Component parent = PublicBibliographyDataView.this.getParent();
         String datingString = (compositeBibliography.getSiglumDated()) ? compositeBibliography.getDatingString() : null;
         String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
                 ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
@@ -68,6 +68,6 @@ class BibliographyDataView extends DataView<PublicCompositeBibliography> {
                 .setEscapeModelStrings(false));
         item.add(new TitleAttributeLabel("langGeoString", compositeBibliography.getLangGeoString(),
                 compositeBibliography.getLangGeoString()));
-        item.add(new DescriptionButton(item.getModel(), (DescriptionOffCanvasPanel) parent.get("descriptionPanel")));
+        item.add(new PublicDescriptionButton(item.getModel(), (PublicDescriptionOffCanvasPanel) parent.get("descriptionPanel")));
     }
 }

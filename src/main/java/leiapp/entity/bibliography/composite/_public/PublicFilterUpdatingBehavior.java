@@ -10,18 +10,18 @@ import java.util.Map;
 /**
  * A filter updating behavior for form components.
  */
-public class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
+public class PublicFilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
     /**
      * The data view which is updated.
      */
-    private final BibliographyDataView dataView;
+    private final PublicBibliographyDataView dataView;
 
     /**
      * Creates a behavior.
      *
      * @param dataView a data view
      */
-    public FilterUpdatingBehavior(BibliographyDataView dataView) {
+    public PublicFilterUpdatingBehavior(PublicBibliographyDataView dataView) {
         super("input");
         this.dataView = dataView;
     }

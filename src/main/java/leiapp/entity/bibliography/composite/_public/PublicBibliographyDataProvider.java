@@ -8,13 +8,13 @@ import java.util.List;
 /**
  * A data provider for composite bibliography objects.
  */
-class BibliographyDataProvider extends MultiSortableDataProvider<PublicCompositeBibliography> {
+class PublicBibliographyDataProvider extends MultiSortableDataProvider<PublicCompositeBibliography> {
     /**
      * Creates a data provider.
      *
      * @param defaultSortParams default sort params.
      */
-    public BibliographyDataProvider(List<SortParam<String>> defaultSortParams) {
+    public PublicBibliographyDataProvider(List<SortParam<String>> defaultSortParams) {
         super(PublicCompositeBibliography.class, defaultSortParams);
     }
 }

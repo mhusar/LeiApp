@@ -25,7 +25,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A data provider.
      */
-    private final BibliographyDataProvider dataProvider;
+    private final PublicBibliographyDataProvider dataProvider;
 
     /**
      * A form used for filtering the data table.
@@ -62,8 +62,8 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         sortParams.add(new SortParam<>("sourceSiglum", true));
         sortParams.add(new SortParam<>("langGeoString", true));
 
-        dataProvider = new BibliographyDataProvider(sortParams);
-        BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12);
+        dataProvider = new PublicBibliographyDataProvider(sortParams);
+        PublicBibliographyDataView dataView = new PublicBibliographyDataView(dataProvider, 12);
         WebMarkupContainer container = new WebMarkupContainer("container");
         form = new Form<>("form");
         navigationContainer = new WebMarkupContainer("navigationContainer");
@@ -81,7 +81,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         navigationContainer.add(navigatorLabel);
         form.add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
-        container.add(new DescriptionOffCanvasPanel());
+        container.add(new PublicDescriptionOffCanvasPanel());
         form.add(container.setOutputMarkupId(true));
     }
 
@@ -130,8 +130,8 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
                 target.add(filterTextField);
 
                 for (Behavior behavior : filterTextField.getBehaviors()) {
-                    if (behavior instanceof FilterUpdatingBehavior) {
-                        ((FilterUpdatingBehavior) behavior).onUpdate(target);
+                    if (behavior instanceof PublicFilterUpdatingBehavior) {
+                        ((PublicFilterUpdatingBehavior) behavior).onUpdate(target);
                     }
                 }
             }
@@ -141,13 +141,13 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A filter updating behavior for form components.
      */
-    private class CompositeFilterUpdatingBehavior extends FilterUpdatingBehavior {
+    private class CompositeFilterUpdatingBehavior extends PublicFilterUpdatingBehavior {
         /**
          * Creates a behavior.
          *
          * @param dataView a data view
          */
-        public CompositeFilterUpdatingBehavior(BibliographyDataView dataView) {
+        public CompositeFilterUpdatingBehavior(PublicBibliographyDataView dataView) {
             super(dataView);
         }
 

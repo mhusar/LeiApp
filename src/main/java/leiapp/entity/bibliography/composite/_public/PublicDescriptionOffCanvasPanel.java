@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * A panel for bibliography descriptions.
  */
-public class DescriptionOffCanvasPanel extends OffCanvasPanel<PublicCompositeBibliography> {
+public class PublicDescriptionOffCanvasPanel extends OffCanvasPanel<PublicCompositeBibliography> {
     /**
      * Multi-line description label.
      */
@@ -30,7 +30,7 @@ public class DescriptionOffCanvasPanel extends OffCanvasPanel<PublicCompositeBib
     /**
      * Create an off-canvas panel.
      */
-    public DescriptionOffCanvasPanel() {
+    public PublicDescriptionOffCanvasPanel() {
         super("descriptionPanel");
 
         descriptionLabel = new MultiLineLabel("description", "");
