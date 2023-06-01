@@ -153,6 +153,10 @@ body {
     margin-top: 0;
 }
 
+.popover {
+    --bs-popover-max-width: 500px;
+}
+
 .special-characters {
 	background: rgba(81, 81, 81, .7);
 	bottom: 0;

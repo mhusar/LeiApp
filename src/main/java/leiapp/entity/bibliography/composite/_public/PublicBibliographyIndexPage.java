@@ -10,11 +10,16 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.PropertyModel;
+import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 
@@ -25,6 +30,11 @@ import java.util.*;
  */
 @AuthorizeInstantiation({"SIGNED_IN"})
 public class PublicBibliographyIndexPage extends EmptyBasePage {
+    /**
+     * A guide link.
+     */
+    private final WebMarkupContainer guideLink;
+
     /**
      * A data provider.
      */
@@ -72,8 +82,11 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         navigationContainer = new WebMarkupContainer("navigationContainer");
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
+        guideLink = new GuideLink();
+        GuideImage guideImage = new GuideImage();
 
-        add(new GuideImage());
+        guideLink.add(guideImage);
+        add(guideLink.setOutputMarkupId(true));
         add(new LetteringImage());
         add(new MailImage());
         add(new FeedbackPanel());
@@ -111,6 +124,22 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
     protected void onInitialize() {
         super.onInitialize();
         add(new TitleLabel(getString("PublicBibliographyIndexPage.header")));
+    }
+
+    /**
+     * Renders items in the head.
+     *
+     * @param response a response
+     */
+    @Override
+    public void renderHead(IHeaderResponse response) {
+        super.renderHead(response);
+
+        String guideLinkId = guideLink.getMarkupId();
+        String javaScriptString = String.format("const guideLink = document.getElementById('%s')\n" +
+                "const guidePopover = new bootstrap.Popover(guideLink, {html: true, trigger: 'focus'})", guideLinkId);
+
+        response.render(OnDomReadyHeaderItem.forScript(javaScriptString));
     }
 
     /**
@@ -187,6 +216,32 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         @Override
         protected ResourceReference getImageResourceReference() {
             return new PackageResourceReference(EmptyBasePage.class, "images/guide_icon.svg");
+        }
+    }
+
+    /**
+     *A guide link.
+     */
+    private class GuideLink extends WebMarkupContainer {
+        /**
+         * Create a guide link.
+         */
+        public GuideLink() {
+            super("guideLink");
+        }
+
+        /**
+         * Called on component tag.
+         *
+         * @param tag component tag
+         */
+        @Override
+        protected void onComponentTag(ComponentTag tag) {
+            super.onComponentTag(tag);
+
+            String contentString = new StringResourceModel("guidePopoverContent", PublicBibliographyIndexPage.this)
+                    .setParameters(new Object[] {"#"}).getString();
+            tag.put("data-bs-content", contentString);
         }
     }
 

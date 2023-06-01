@@ -9,12 +9,15 @@
 <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light">
   <div class="container">
     <a class="navbar-brand" href="#">
-      <img wicket:id="lettering" src="" alt="Lessico Etimologico Italiano" height="60"/>
+      <img wicket:id="lettering" src="" alt="Lessico Etimologico Italiano" height="60" role="button"/>
     </a>
     <div class="d-flex gap-4">
-      <img wicket:id="guide" src="" alt="Guida d’uso" height="60"/>
+      <a wicket:id="guideLink" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="bottom"
+         data-trigger="focus" tabindex="0">
+        <img wicket:id="guide" src="" alt="Guida d’uso" height="60" role="button"/>
+      </a>
       <a href="mailto:lei@adwmainz.de?subject=Supplemento bibliografico">
-        <img wicket:id="mail" src="" alt="Posta elettronica" height="60"/>
+        <img wicket:id="mail" src="" alt="Posta elettronica" height="60" role="button"/>
       </a>
     </div>
   </div>
