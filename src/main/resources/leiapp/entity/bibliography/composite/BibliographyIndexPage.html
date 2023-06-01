@@ -7,10 +7,20 @@
 </head>
 <body>
 <wicket:extend>
-  <div class="container mb-4">
-    <h1>
-      <wicket:message key="BibliographyIndexPage.header"/>
-    </h1>
+  <div class="container mb-2">
+    <div class="row">
+      <div class="col-md-auto">
+        <h1>
+          <wicket:message key="BibliographyIndexPage.header"/>
+        </h1>
+      </div>
+      <div class="col">
+        <a wicket:id="guideLink" class="float-start fs-2" href="#" data-bs-container="body" data-bs-toggle="popover"
+           data-bs-placement="bottom" tabindex="-1">
+          <i class="bi bi-question-circle"></i>
+        </a>
+      </div>
+    </div>
   </div>
   <div class="container">
     <div wicket:id="feedbackPanel"></div>

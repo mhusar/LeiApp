@@ -11,11 +11,13 @@ import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
+import org.apache.wicket.markup.ComponentTag;
+import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
@@ -24,6 +26,7 @@ import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.model.util.ListModel;
 
 import java.util.*;
@@ -33,6 +36,11 @@ import java.util.*;
  */
 @AuthorizeInstantiation({"SIGNED_IN"})
 public class BibliographyIndexPage extends BasePage {
+    /**
+     * A guide link.
+     */
+    private final WebMarkupContainer guideLink;
+
     /**
      * A data provider.
      */
@@ -97,7 +105,9 @@ public class BibliographyIndexPage extends BasePage {
         navigationContainer = new WebMarkupContainer("navigationContainer");
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
+        guideLink = new GuideLink();
 
+        add(guideLink.setOutputMarkupId(true));
         add(new FeedbackPanel());
         form.add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
@@ -137,6 +147,23 @@ public class BibliographyIndexPage extends BasePage {
     protected void onInitialize() {
         super.onInitialize();
         add(new TitleLabel(getString("BibliographyIndexPage.header")));
+    }
+
+    /**
+     * Renders items in the head.
+     *
+     * @param response a response
+     */
+    @Override
+    public void renderHead(IHeaderResponse response) {
+        super.renderHead(response);
+
+        String guideLinkId = guideLink.getMarkupId();
+        String javaScriptString = String.format("const guideLink = document.getElementById('%s')\n" +
+                        "const guidePopover = new bootstrap.Popover(guideLink, {html: true})",
+                guideLinkId);
+
+        response.render(OnDomReadyHeaderItem.forScript(javaScriptString));
     }
 
     /**
@@ -242,6 +269,32 @@ public class BibliographyIndexPage extends BasePage {
         @Override
         protected void onUpdateExternal(AjaxRequestTarget target) {
             target.add(navigationContainer);
+        }
+    }
+
+    /**
+     *A guide link.
+     */
+    private class GuideLink extends WebMarkupContainer {
+        /**
+         * Create a guide link.
+         */
+        public GuideLink() {
+            super("guideLink");
+        }
+
+        /**
+         * Called on component tag.
+         *
+         * @param tag component tag
+         */
+        @Override
+        protected void onComponentTag(ComponentTag tag) {
+            super.onComponentTag(tag);
+
+            String contentString = new StringResourceModel("guidePopoverContent", BibliographyIndexPage.this)
+                    .setParameters(new Object[] {"#"}).getString();
+            tag.put("data-bs-content", contentString);
         }
     }
 }

@@ -22,7 +22,9 @@ import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 /**
  * An index page that lists all available bibliography entries in a data table.
@@ -136,7 +138,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
 
         String guideLinkId = guideLink.getMarkupId();
         String javaScriptString = String.format("const guideLink = document.getElementById('%s')\n" +
-                "const guidePopover = new bootstrap.Popover(guideLink, {html: true})",
+                        "const guidePopover = new bootstrap.Popover(guideLink, {html: true})",
                 guideLinkId);
 
         response.render(OnDomReadyHeaderItem.forScript(javaScriptString));
