@@ -13,7 +13,10 @@ import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.request.resource.PackageResourceReference;
+import org.apache.wicket.request.resource.ResourceReference;
 
 import java.util.*;
 
@@ -70,6 +73,9 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
+        add(new GuideImage());
+        add(new LetteringImage());
+        add(new MailImage());
         add(new FeedbackPanel());
         form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
@@ -159,6 +165,72 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         @Override
         protected void onUpdateExternal(AjaxRequestTarget target) {
             target.add(navigationContainer);
+        }
+    }
+
+    /**
+     * A guide image.
+     */
+    private static class GuideImage extends Image {
+        /**
+         * Creates a guide image.
+         */
+        protected GuideImage() {
+            super("guide");
+        }
+
+        /**
+         * Returns an image resource reference.
+         *
+         * @return An image resource reference.
+         */
+        @Override
+        protected ResourceReference getImageResourceReference() {
+            return new PackageResourceReference(EmptyBasePage.class, "images/guide_icon.svg");
+        }
+    }
+
+    /**
+     * A lettering image.
+     */
+    private static class LetteringImage extends Image {
+        /**
+         * Creates a lettering image.
+         */
+        protected LetteringImage() {
+            super("lettering");
+        }
+
+        /**
+         * Returns an image resource reference.
+         *
+         * @return An image resource reference.
+         */
+        @Override
+        protected ResourceReference getImageResourceReference() {
+            return new PackageResourceReference(EmptyBasePage.class, "images/lei_lettering.svg");
+        }
+    }
+
+    /**
+     * A mail image.
+     */
+    private static class MailImage extends Image {
+        /**
+         * Creates a mail image.
+         */
+        protected MailImage() {
+            super("mail");
+        }
+
+        /**
+         * Returns an image resource reference.
+         *
+         * @return An image resource reference.
+         */
+        @Override
+        protected ResourceReference getImageResourceReference() {
+            return new PackageResourceReference(EmptyBasePage.class, "images/mail_icon.svg");
         }
     }
 }

@@ -5,19 +5,27 @@
   <title wicket:id="title"></title>
   <meta charset="utf-8"/>
 </head>
-<body>
-<main>
-  <div class="container mb-1 mt-5">
-    <h1>
-      <wicket:message key="PublicBibliographyIndexPage.header"/>
-    </h1>
+<body class="navbar-fixed-top">
+<nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img wicket:id="lettering" src="" alt="Lessico Etimologico Italiano" height="60"/>
+    </a>
+    <div class="d-flex gap-4">
+      <img wicket:id="guide" src="" alt="Guida d’uso" height="60"/>
+      <a href="mailto:lei@adwmainz.de?subject=Supplemento bibliografico">
+        <img wicket:id="mail" src="" alt="Posta elettronica" height="60"/>
+      </a>
+    </div>
   </div>
+</nav>
+<main>
   <div class="container">
     <div wicket:id="feedbackPanel"></div>
   </div>
   <div class="container">
     <form wicket:id="form">
-      <div wicket:id="navigationContainer" class="float-end mb-2">
+      <div wicket:id="navigationContainer" class="float-end mb-2 mt-4">
         <div wicket:id="navigatorLabel"></div>
         <div wicket:id="pagingNavigator"></div>
       </div>
