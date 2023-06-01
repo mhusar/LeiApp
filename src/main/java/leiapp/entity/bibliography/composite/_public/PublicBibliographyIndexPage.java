@@ -137,7 +137,8 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
 
         String guideLinkId = guideLink.getMarkupId();
         String javaScriptString = String.format("const guideLink = document.getElementById('%s')\n" +
-                "const guidePopover = new bootstrap.Popover(guideLink, {html: true, trigger: 'focus'})", guideLinkId);
+                "const guidePopover = new bootstrap.Popover(guideLink, {html: true})",
+                guideLinkId);
 
         response.render(OnDomReadyHeaderItem.forScript(javaScriptString));
     }
