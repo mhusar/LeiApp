@@ -2,80 +2,89 @@
 <!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
 <head>
-    <title wicket:id="title"></title>
-    <meta charset="utf-8"/>
+  <title wicket:id="title"></title>
+  <meta charset="utf-8"/>
 </head>
 <body>
 <wicket:extend>
-    <div class="container">
-        <div class="mb-4">
-            <h1>
-                <wicket:message key="HomePage.overview"/>
-            </h1>
-        </div>
-        <div>
-            <p>
-                <a wicket:id="articleIndexPageLink">
-                    <wicket:message key="HomePage.articles"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="moleculeClassifierIndexPageLink">
-                    <wicket:message key="HomePage.moleculeClassifiers"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="authorIndexPageLink">
-                    <wicket:message key="HomePage.authors"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="bibliographyIndexPageLink">
-                    <wicket:message key="Homepage.bibliography"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="publicBibliographyIndexPageLink">
-                    <wicket:message key="Homepage.publicBibliography"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="editableAuthorIndexPageLink">
-                    <wicket:message key="HomePage.authors"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="diaphasiaIndexPageLink">
-                    <wicket:message key="HomePage.diaphasia"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="grammCatIndexPageLink">
-                    <wicket:message key="HomePage.grammCats"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="sectorMappingPageLink">
-                    <wicket:message key="HomePage.sectors"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="langGeoIndexPageLink">
-                    <wicket:message key="HomePage.langGeos"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="userEditPageLink">
-                    <wicket:message key="HomePage.userManagement"/>
-                </a>
-            </p>
-            <p>
-                <a wicket:id="importPageLink">
-                    <wicket:message key="HomePage.dataImport"/>
-                </a>
-            </p>
-        </div>
+  <div class="container">
+    <div class="mb-4">
+      <h1>
+        <wicket:message key="HomePage.overview"/>
+      </h1>
     </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-4">
+        <p class="mb-2">
+          <a wicket:id="articleIndexPageLink">
+            <wicket:message key="HomePage.articles"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="bibliographyIndexPageLink">
+            <wicket:message key="Homepage.bibliography"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="publicBibliographyIndexPageLink">
+            <wicket:message key="Homepage.publicBibliography"/>
+          </a>
+        </p>
+      </div>
+      <div class="col-4">
+        <!-- Base data -->
+        <h2 wicket:id="baseDataHeader">
+          <wicket:message key="HomePage.baseDataHeader"/>
+        </h2>
+        <p class="mb-2">
+          <a wicket:id="authorIndexPageLink">
+            <wicket:message key="HomePage.authors"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="editableAuthorIndexPageLink">
+            <wicket:message key="HomePage.authors"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="diaphasiaIndexPageLink">
+            <wicket:message key="HomePage.diaphasia"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="grammCatIndexPageLink">
+            <wicket:message key="HomePage.grammCats"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="langGeoIndexPageLink">
+            <wicket:message key="HomePage.langGeos"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="moleculeClassifierIndexPageLink">
+            <wicket:message key="HomePage.moleculeClassifiers"/>
+          </a>
+        </p>
+        <p class="mb-2">
+          <a wicket:id="sectorMappingPageLink">
+            <wicket:message key="HomePage.sectors"/>
+          </a>
+        </p>
+        <!-- Administration -->
+        <h2 class="mt-3" wicket:id="administrationHeader">
+          <wicket:message key="HomePage.administrationHeader"/>
+        </h2>
+        <p class="mb-2">
+          <a wicket:id="importPageLink">
+            <wicket:message key="HomePage.dataImport"/>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
 </wicket:extend>
 </body>
 </html>

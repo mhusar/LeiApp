@@ -172,8 +172,10 @@
     <entry key="HeaderPanel.logout">Logout</entry>
     <entry key="HeaderPanel.overview">Dashboard</entry>
     <entry key="HeaderPanel.userManagement">User management</entry>
+    <entry key="HomePage.administrationHeader">Administration</entry>
     <entry key="HomePage.articles">Articles</entry>
     <entry key="HomePage.authors">Authors</entry>
+    <entry key="HomePage.baseDataHeader">Base data</entry>
     <entry key="Homepage.bibliography">Bibliography</entry>
     <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.diaphasia">Diaphasia</entry>
@@ -183,7 +185,6 @@
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="Homepage.publicBibliography">Bibliography supplement</entry>
     <entry key="HomePage.sectors">Sectors</entry>
-    <entry key="HomePage.userManagement">User management</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
     <entry key="InformationOffCanvasPanel.title">Information</entry>

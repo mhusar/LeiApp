@@ -11,10 +11,10 @@ import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
 import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
 import leiapp.entity.sector.SectorMappingPage;
+import leiapp.ui.html.AdminTag;
 import leiapp.ui.label.TitleLabel;
-import leiapp.ui.link.AdminBookmarkablePageLink;
+import leiapp.ui.html.AdminLink;
 import leiapp.ui.page.BasePage;
-import leiapp.user.UserEditPage;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.link.BookmarkablePageLink;
 
@@ -29,41 +29,42 @@ public class HomePage extends BasePage {
     public HomePage() {
         BookmarkablePageLink<Void> articleIndexPageLink = new BookmarkablePageLink<>("articleIndexPageLink",
                 ArticleIndexPage.class);
-        BookmarkablePageLink<Void> moleculeClassifierIndexPageLink = new BookmarkablePageLink<>("moleculeClassifierIndexPageLink",
+
+        // Administration
+        AdminTag administrationHeader = new AdminTag("administrationHeader");
+        AdminLink importPageLink = new AdminLink("importPageLink", ImportPage.class);
+
+        // Base data
+        AdminTag baseDataHeader = new AdminTag("baseDataHeader");
+        AdminLink authorIndexPageLink = new AdminLink("authorIndexPageLink", AuthorIndexPage.class);
+        AdminLink editableAuthorIndexPageLink = new AdminLink("editableAuthorIndexPageLink",
+                EditableAuthorIndexPage.class);
+        AdminLink diaphasiaIndexPageLink = new AdminLink("diaphasiaIndexPageLink", DiaphasiaIndexPage.class);
+        AdminLink grammCatIndexPageLink = new AdminLink("grammCatIndexPageLink", GrammCatIndexPage.class);
+        AdminLink langGeoIndexPageLink = new AdminLink("langGeoIndexPageLink", LangGeoIndexPage.class);
+        AdminLink moleculeClassifierIndexPageLink = new AdminLink("moleculeClassifierIndexPageLink",
                 MoleculeClassifierIndexPage.class);
-        BookmarkablePageLink<Void> authorIndexPageLink = new AdminBookmarkablePageLink("authorIndexPageLink",
-                AuthorIndexPage.class);
+        AdminLink sectorMappingPageLink = new AdminLink("sectorMappingPageLink", SectorMappingPage.class);
+
+        // Bibliography
         BookmarkablePageLink<Void> bibliographyIndexPageLink = new BookmarkablePageLink<>("bibliographyIndexPageLink",
                 BibliographyIndexPage.class);
         BookmarkablePageLink<Void> publicBibliographyIndexPageLink = new BookmarkablePageLink<>(
                 "publicBibliographyIndexPageLink", PublicBibliographyIndexPage.class);
-        BookmarkablePageLink<Void> editableAuthorIndexPageLink = new AdminBookmarkablePageLink("editableAuthorIndexPageLink",
-                EditableAuthorIndexPage.class);
-        BookmarkablePageLink<Void> diaphasiaIndexPageLink = new AdminBookmarkablePageLink("diaphasiaIndexPageLink",
-                DiaphasiaIndexPage.class);
-        BookmarkablePageLink<Void> grammCatIndexPageLink = new AdminBookmarkablePageLink("grammCatIndexPageLink",
-                GrammCatIndexPage.class);
-        BookmarkablePageLink<Void> sectorMappingPageLink = new AdminBookmarkablePageLink("sectorMappingPageLink",
-                SectorMappingPage.class);
-        BookmarkablePageLink<Void> langGeoIndexPageLink = new AdminBookmarkablePageLink("langGeoIndexPageLink",
-                LangGeoIndexPage.class);
-        BookmarkablePageLink<Void> userEditPageLink = new BookmarkablePageLink<>("userEditPageLink",
-                UserEditPage.class);
-        BookmarkablePageLink<Void> importPageLink = new AdminBookmarkablePageLink("importPageLink",
-                ImportPage.class);
 
+        add(administrationHeader);
         add(articleIndexPageLink);
-        add(moleculeClassifierIndexPageLink);
         add(authorIndexPageLink);
+        add(baseDataHeader);
         add(bibliographyIndexPageLink);
-        add(publicBibliographyIndexPageLink);
-        add(editableAuthorIndexPageLink);
         add(diaphasiaIndexPageLink);
+        add(editableAuthorIndexPageLink);
         add(grammCatIndexPageLink);
-        add(sectorMappingPageLink);
-        add(langGeoIndexPageLink);
-        add(userEditPageLink);
         add(importPageLink);
+        add(langGeoIndexPageLink);
+        add(moleculeClassifierIndexPageLink);
+        add(publicBibliographyIndexPageLink);
+        add(sectorMappingPageLink);
     }
 
     /**
