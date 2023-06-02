@@ -55,9 +55,9 @@ public class DiaphasiaEditPage extends BasePage {
         this.nextPageClass = nextPageClass;
 
         if (model != null) {
-            Diaphasia Diaphasia = model.getObject();
+            Diaphasia diaphasia = model.getObject();
             this.model = new CompoundPropertyModel<>(model);
-            new DiaphasiaService().refresh(Diaphasia);
+            new DiaphasiaService().refresh(diaphasia);
         }
     }
 
