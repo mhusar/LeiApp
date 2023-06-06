@@ -4,10 +4,13 @@ import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.RequiredTextField;
-import org.apache.wicket.markup.html.form.TextArea;
+import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.validation.ValidationError;
+
+import java.util.List;
+import java.util.Objects;
 
 /**
  * A form for editing bibliography supplement entities.
@@ -19,6 +22,11 @@ class SupplementEditForm extends Form<Supplement> {
     private final Class<? extends Page> nextPageClass;
 
     /**
+     * Model of supplement object.
+     */
+    private final IModel<Supplement> model;
+
+    /**
      * Creates a supplement edit form.
      *
      * @param model         supplement model that is edited
@@ -26,12 +34,17 @@ class SupplementEditForm extends Form<Supplement> {
      */
     public SupplementEditForm(IModel<Supplement> model, Class<? extends Page> nextPageClass) {
         super("supplementEditForm", model);
-        this.nextPageClass = nextPageClass;
 
-        add(new RequiredTextField<>("siglum"));
-        add(new TextArea<>("description").setRequired(true));
+        this.model = model;
+        this.nextPageClass = nextPageClass;
+        TextField<String> siglumTextField = new RequiredTextField<>("siglum");
+        TextArea<String> descriptionTextArea = new TextArea<>("description");
+
+        add(siglumTextField);
+        add(descriptionTextArea.setRequired(true));
         add(new CancelButton());
         add(new DeleteButton(model).setVisible(!(isSupplementTransient(model))));
+        add(new SupplementValidator(siglumTextField, descriptionTextArea));
     }
 
     /**
@@ -121,6 +134,84 @@ class SupplementEditForm extends Form<Supplement> {
             ModalMessagePanel SupplementDeleteConfirmPanel = (ModalMessagePanel) getPage()
                     .get("supplementDeleteConfirmPanel");
             SupplementDeleteConfirmPanel.show(target, getModel());
+        }
+    }
+
+    /**
+     * A validator for supplement objects.
+     */
+    private class SupplementValidator extends AbstractFormValidator {
+        /**
+         * Form components.
+         */
+        private final FormComponent<?>[] components;
+
+        /**
+         * Creates a validator for supplement objects.
+         *
+         * @param siglumTextField     text field for supplement siglum
+         * @param descriptionTextArea textarea for supplement description
+         */
+        public SupplementValidator(TextField<String> siglumTextField, TextArea<String> descriptionTextArea) {
+            components = new FormComponent<?>[]{siglumTextField, descriptionTextArea};
+        }
+
+        /**
+         * Returns an array of dependent form components.
+         *
+         * @return Form components.
+         */
+        @Override
+        public FormComponent<?>[] getDependentFormComponents() {
+            return components;
+        }
+
+        /**
+         * Validates components of a form.
+         *
+         * @param form a form
+         */
+        @Override
+        @SuppressWarnings("unchecked")
+        public void validate(Form<?> form) {
+            TextField<String> siglumTextField = (TextField<String>) components[0];
+            TextArea<String> descriptionTextArea = (TextArea<String>) components[1];
+            BibliographyType.Type type = BibliographyType.Type.CARD; // type is always CARD
+            String siglum = siglumTextField.getInput();
+            String description = descriptionTextArea.getInput();
+
+            if (siglum.equals("") || description.equals("")) {
+                ValidationError error = new ValidationError();
+
+                error.addKey("SupplementEditForm.siglum-and-description-are-required");
+                siglumTextField.error(error);
+            } else {
+                Supplement supplement = model.getObject();
+                SupplementService supplementService = new SupplementService();
+
+                List<Supplement> foundSupplements = supplementService
+                        .findByTypeSiglumAndDescription(type, siglum, description);
+
+                if (supplementService.isTransient(supplement)) {
+                    if (foundSupplements.size() > 0) {
+                        ValidationError error = new ValidationError();
+
+                        error.addKey("SupplementEditForm.supplement-is-non-unique");
+                        siglumTextField.error(error);
+                    }
+                } else {
+                    if (foundSupplements.size() == 1) {
+                        if (!supplement.getId().equals(foundSupplements.get(0).getId())) {
+                            ValidationError error = new ValidationError();
+
+                            error.addKey("SupplementEditForm.supplement-is-non-unique");
+                            siglumTextField.error(error);
+                        }
+                    } else {
+                        throw new IllegalStateException();
+                    }
+                }
+            }
         }
     }
 }
