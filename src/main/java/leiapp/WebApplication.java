@@ -9,6 +9,7 @@ import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.authorname.AuthorNameEditPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
+import leiapp.entity.bibliography.SupplementIndexPage;
 import leiapp.entity.bibliography.composite.BibliographyIndexPage;
 import leiapp.entity.bibliography.composite._public.PublicBibliographyIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaEditPage;
@@ -92,6 +93,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/author/AuthorNameEditPage", AuthorNameEditPage.class);
         mountPage("/author/EditableAuthorIndexPage", EditableAuthorIndexPage.class);
         mountPage("/bibliography/BibliographyIndexPage", BibliographyIndexPage.class);
+        mountPage("/bibliography/SupplementIndexPage", SupplementIndexPage.class);
         mountPage("/bibliography", PublicBibliographyIndexPage.class);
         mountPage("/diaphasia/DiaphasiaEditPage", DiaphasiaEditPage.class);
         mountPage("/diaphasia/DiaphasiaIndexPage", DiaphasiaIndexPage.class);

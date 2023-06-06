@@ -260,6 +260,16 @@ table td * {
 
 .table-fixed .w-25 { width: 25%; }
 
+.table-fixed .w-30 { width: 30%; }
+
+.table-fixed .w-40 { width: 40%; }
+
+.table-fixed .w-50 { width: 50%; }
+
+.table-fixed .w-60 { width: 60%; }
+
+.table-fixed .w-70 { width: 70%; }
+
 .table-shrinkable td div {
     overflow: hidden;
     text-overflow: ellipsis;

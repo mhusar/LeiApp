@@ -185,6 +185,7 @@
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="Homepage.publicBibliography">Bibliography supplement</entry>
     <entry key="HomePage.sectors">Sectors</entry>
+    <entry key="Homepage.supplements">Bibliography supplements</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
     <entry key="InformationOffCanvasPanel.title">Information</entry>
@@ -279,6 +280,14 @@
     <entry key="SourceSiglum.stanza">Stanza</entry>
     <entry key="SourceSiglum.var">Variable</entry>
     <entry key="SourceSiglum.verse">Verse</entry>
+    <entry key="Supplement.description">Description</entry>
+    <entry key="Supplement.siglum">Siglum</entry>
+    <entry key="SupplementDeleteConfirmPanel.message">Are you sure you want to delete the supplement {0}?</entry>
+    <entry key="SupplementDeleteConfirmPanel.title">Delete supplement</entry>
+    <entry key="SupplementEditPage.createHeader">Create supplement</entry>
+    <entry key="SupplementEditPage.editHeader">Edit supplement</entry>
+    <entry key="SupplementIndexPage.create">Create supplement</entry>
+    <entry key="SupplementIndexPage.header">Bibliography supplements</entry>
     <entry key="Stamp.stamp">Stamp</entry>
     <entry key="TitleLabel.branding">- LeiApp</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
