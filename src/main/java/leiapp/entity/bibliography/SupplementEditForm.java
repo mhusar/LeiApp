@@ -10,7 +10,6 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.validation.ValidationError;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
  * A form for editing bibliography supplement entities.
