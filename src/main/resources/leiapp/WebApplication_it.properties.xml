@@ -46,4 +46,5 @@
     <entry key="Type.REMEDIA">ReMediA</entry>
     <entry key="Type.OVI">OVI</entry>
     <entry key="Type.VEV">VEV</entry>
+    <entry key="datatable.no-records-found">Nessun record trovato</entry>
 </properties>
