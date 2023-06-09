@@ -48,6 +48,7 @@ public class HomePage extends BasePage {
         AdminLink sectorMappingPageLink = new AdminLink("sectorMappingPageLink", SectorMappingPage.class);
 
         // Bibliography
+        AdminTag bibliographyHeader = new AdminTag("bibliographyHeader");
         BookmarkablePageLink<Void> bibliographyIndexPageLink = new BookmarkablePageLink<>("bibliographyIndexPageLink",
                 BibliographyIndexPage.class);
         BookmarkablePageLink<Void> publicBibliographyIndexPageLink = new BookmarkablePageLink<>(
@@ -58,6 +59,7 @@ public class HomePage extends BasePage {
         add(articleIndexPageLink);
         add(authorIndexPageLink);
         add(baseDataHeader);
+        add(bibliographyHeader);
         add(bibliographyIndexPageLink);
         add(diaphasiaIndexPageLink);
         add(editableAuthorIndexPageLink);
