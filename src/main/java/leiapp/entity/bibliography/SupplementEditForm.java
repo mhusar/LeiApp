@@ -1,5 +1,7 @@
 package leiapp.entity.bibliography;
 
+import leiapp.entity.stamp.Stamp;
+import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -7,6 +9,7 @@ import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
 import org.apache.wicket.validation.ValidationError;
 
 import java.util.List;
@@ -130,9 +133,28 @@ class SupplementEditForm extends Form<Supplement> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            ModalMessagePanel SupplementDeleteConfirmPanel = (ModalMessagePanel) getPage()
+            ModalMessagePanel supplementDeleteConfirmPanel = (ModalMessagePanel) getPage()
                     .get("supplementDeleteConfirmPanel");
-            SupplementDeleteConfirmPanel.show(target, getModel());
+            SupplementService supplementService = new SupplementService();
+            Supplement supplement = getModelObject();
+            List<Bibliography> bibliographies = supplementService.getBibliographies(supplement);
+            List<Stamp> stamps = supplementService.getStamps(supplement);
+
+            if (bibliographies.size() == 0 && stamps.size() == 0) {
+                supplementDeleteConfirmPanel.show(target, Model.of(supplement));
+            } else {
+                FeedbackPanel feedbackPanel = (FeedbackPanel) getPage().get("feedbackPanel");
+
+                if (bibliographies.size() > 0) {
+                    error(getString("SupplementEditForm.supplement-has-bibliography-objects"));
+                }
+
+                if (stamps.size() > 0) {
+                    error(getString("SupplementEditForm.supplement-has-stamp-objects"));
+                }
+
+                target.add(feedbackPanel);
+            }
         }
     }
 

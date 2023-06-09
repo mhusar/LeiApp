@@ -2,6 +2,7 @@ package leiapp.entity.bibliography;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.stamp.Stamp;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -43,6 +44,74 @@ public class SupplementService extends GenericService<Supplement> {
             transaction.commit();
 
             return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns bibliography objects of a supplement entity.
+     *
+     * @param entity a supplement entity
+     * @return A list of bibliography objects.
+     */
+    public List<Bibliography> getBibliographies(Supplement entity) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "SELECT s FROM Supplement s LEFT JOIN FETCH s.bibliographies WHERE s = :entity";
+            Supplement supplement = entityManager.createQuery(queryString, Supplement.class)
+                    .setParameter("entity", entity).getSingleResult();
+
+            transaction.commit();
+            return supplement.getBibliographies();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns stamp objects of a supplement entity.
+     *
+     * @param entity a supplement entity
+     * @return A list of stamp objects.
+     */
+    public List<Stamp> getStamps(Supplement entity) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "SELECT s FROM Supplement s LEFT JOIN FETCH s.stamps WHERE s = :entity";
+            Supplement supplement = entityManager.createQuery(queryString, Supplement.class)
+                    .setParameter("entity", entity).getSingleResult();
+
+            transaction.commit();
+            return supplement.getStamps();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 

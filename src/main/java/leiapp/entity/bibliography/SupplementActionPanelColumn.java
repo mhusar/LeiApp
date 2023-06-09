@@ -1,5 +1,7 @@
 package leiapp.entity.bibliography;
 
+import leiapp.entity.stamp.Stamp;
+import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -9,6 +11,9 @@ import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
+
+import java.util.List;
 
 /**
  * A custom column with actions for supplements and a filter panel as filter.
@@ -70,8 +75,26 @@ public class SupplementActionPanelColumn extends AbstractColumn<Supplement, Stri
                 public void onClick(AjaxRequestTarget target) {
                     ModalMessagePanel supplementDeleteConfirmPanel = (ModalMessagePanel) getPage()
                             .get("supplementDeleteConfirmPanel");
+                    SupplementService supplementService = new SupplementService();
+                    Supplement supplement = model.getObject();
+                    List<Bibliography> bibliographies = supplementService.getBibliographies(supplement);
+                    List<Stamp> stamps = supplementService.getStamps(supplement);
 
-                    supplementDeleteConfirmPanel.show(target, model);
+                    if (bibliographies.size() == 0 && stamps.size() == 0) {
+                        supplementDeleteConfirmPanel.show(target, Model.of(supplement));
+                    } else {
+                        FeedbackPanel feedbackPanel = (FeedbackPanel) getPage().get("feedbackPanel");
+
+                        if (bibliographies.size() > 0) {
+                            error(getString("SupplementActionPanelColumn.supplement-has-bibliography-objects"));
+                        }
+
+                        if (stamps.size() > 0) {
+                            error(getString("SupplementActionPanelColumn.supplement-has-stamp-objects"));
+                        }
+
+                        target.add(feedbackPanel);
+                    }
                 }
             });
         }

@@ -282,10 +282,21 @@
     <entry key="SourceSiglum.verse">Verse</entry>
     <entry key="Supplement.description">Description</entry>
     <entry key="Supplement.siglum">Siglum</entry>
+    <entry key="SupplementActionPanelColumn.supplement-has-bibliography-objects">A supplement with bibliography objects
+        cannot be deleted.
+    </entry>
+    <entry key="SupplementActionPanelColumn.supplement-has-stamp-objects">A supplement with stamp objects cannot be
+        deleted.
+    </entry>
     <entry key="SupplementDeleteConfirmPanel.message">Are you sure you want to delete the supplement {0}?</entry>
     <entry key="SupplementDeleteConfirmPanel.title">Delete supplement</entry>
     <entry key="SupplementEditForm.siglum-and-description-are-required">Please fill out fields for siglum and
         description.
+    </entry>
+    <entry key="SupplementEditForm.supplement-has-bibliography-objects">A supplement with bibliography objects cannot be
+        deleted.
+    </entry>
+    <entry key="SupplementEditForm.supplement-has-stamp-objects">A supplement with stamp objects cannot be deleted.
     </entry>
     <entry key="SupplementEditForm.supplement-is-non-unique">A supplement with this designation already exists.</entry>
     <entry key="SupplementEditPage.createHeader">Create supplement</entry>
