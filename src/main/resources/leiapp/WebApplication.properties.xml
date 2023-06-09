@@ -257,6 +257,7 @@
     <entry key="PagingNavigator.nextItem">Next</entry>
     <entry key="PagingNavigator.lastItem">End</entry>
     <entry key="PagingNavigatorFormPanel.Page">Page</entry>
+    <entry key="PublicBibliographyIndexPage.headerAbbreviation">(SuBibLEI)</entry>
     <entry key="Required">Field ${label} is required.</entry>
     <entry key="Role.STUDENT">Student</entry>
     <entry key="Role.USER">User</entry>
