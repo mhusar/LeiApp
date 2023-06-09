@@ -3,6 +3,7 @@ package leiapp.entity.bibliography.composite._public;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
+import leiapp.ui.panel.NoRecordsPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -101,6 +102,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         navigationContainer.add(navigatorLabel);
         form.add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
+        container.add(new NoRecordsPanel(dataProvider, 5).setOutputMarkupId(true));
         container.add(new PublicDescriptionOffCanvasPanel());
         form.add(container.setOutputMarkupId(true));
     }
