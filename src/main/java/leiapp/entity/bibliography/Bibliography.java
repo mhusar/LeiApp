@@ -2,6 +2,7 @@ package leiapp.entity.bibliography;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.bibliography.supplement.Supplement;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;

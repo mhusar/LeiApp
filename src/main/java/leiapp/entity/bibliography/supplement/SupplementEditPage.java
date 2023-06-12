@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.supplement;
 
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;

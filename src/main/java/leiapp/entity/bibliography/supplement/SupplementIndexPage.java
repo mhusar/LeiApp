@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.supplement;
 
 import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;

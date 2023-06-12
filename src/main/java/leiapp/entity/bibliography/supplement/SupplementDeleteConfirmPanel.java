@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.supplement;
 
 import leiapp.ui.panel.ModalMessagePanel;
 import leiapp.ui.table.GenericDataTable;

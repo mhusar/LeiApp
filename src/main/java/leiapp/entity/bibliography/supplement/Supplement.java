@@ -1,7 +1,9 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.supplement;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.BibliographyType;
 import leiapp.entity.stamp.Stamp;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;

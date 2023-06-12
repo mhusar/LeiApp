@@ -1,5 +1,7 @@
-package leiapp.entity.bibliography;
+package leiapp.entity.bibliography.supplement;
 
+import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.BibliographyType;
 import leiapp.entity.stamp.Stamp;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalMessagePanel;

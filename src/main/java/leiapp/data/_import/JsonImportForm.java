@@ -9,6 +9,8 @@ import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorService;
 import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.bibliography.*;
+import leiapp.entity.bibliography.supplement.Supplement;
+import leiapp.entity.bibliography.supplement.SupplementService;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingService;
 import leiapp.entity.dating.util.DatingUtil;
