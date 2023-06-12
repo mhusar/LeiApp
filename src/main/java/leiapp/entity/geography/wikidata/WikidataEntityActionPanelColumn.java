@@ -54,7 +54,7 @@ public class WikidataEntityActionPanelColumn extends AbstractColumn<WikidataEnti
          * Creates an action panel.
          *
          * @param id    ID of the panel
-         * @param model Wikidata entity model of a cell item
+         * @param model wikidata entity model of a cell item
          */
         public ActionPanel(String id, final IModel<WikidataEntity> model) {
             super(id, model);
