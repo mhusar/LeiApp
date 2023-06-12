@@ -32,6 +32,8 @@
     <entry key="PagingNavigator.lastItem">Ultimo</entry>
     <entry key="PagingNavigator.prevItem">Precedente</entry>
     <entry key="PublicBibliographyIndexPage.header">Supplemento bibliografico</entry>
+    <entry key="PublicBibliographyIndexPage.lastModified">Questi dati sono stati aggiornati l’ultima volta il {0}.
+    </entry>
     <entry key="Stamp.stamp">Timbro</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
     <entry key="Type.ATLISOR">ATLiSOr</entry>

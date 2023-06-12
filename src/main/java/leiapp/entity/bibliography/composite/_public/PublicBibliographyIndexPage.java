@@ -5,6 +5,7 @@ import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.NoRecordsPanel;
 import leiapp.ui.table.PagingNavigator;
+import org.apache.wicket.Session;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
@@ -15,17 +16,22 @@ import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.Model;
 import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
 
 /**
  * An index page that lists all available bibliography entries in a data table.
@@ -92,6 +98,8 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         add(new LetteringImage());
         add(new MailImage());
         add(new FeedbackPanel());
+        add(new Label("lastModified", new StringResourceModel("PublicBibliographyIndexPage.lastModified")
+                .setParameters(Model.of(getDateString()))));
         form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
@@ -144,6 +152,28 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
                 guideLinkId);
 
         response.render(OnDomReadyHeaderItem.forScript(javaScriptString));
+    }
+
+    /**
+     * Returns a localized date string.
+     *
+     * @return A date string.
+     */
+    private String getDateString() {
+        Instant instant = Instant.now().truncatedTo(ChronoUnit.DAYS);
+        LocalDateTime localDateTime = instant.atZone(TimeZone.getDefault().toZoneId()).toLocalDate().atStartOfDay();
+        String language = Session.get().getLocale().getLanguage();
+        DateTimeFormatter formatter;
+
+        if (language.equals(Locale.ITALIAN.getLanguage())) {
+            formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
+                    .withLocale(Locale.ITALIAN).withZone(TimeZone.getDefault().toZoneId());
+        } else {
+            formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
+                    .withLocale(Locale.ENGLISH).withZone(TimeZone.getDefault().toZoneId());
+        }
+
+        return formatter.format(localDateTime);
     }
 
     /**
