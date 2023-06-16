@@ -166,10 +166,10 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         DateTimeFormatter formatter;
 
         if (language.equals(Locale.ITALIAN.getLanguage())) {
-            formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
+            formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.LONG, FormatStyle.SHORT)
                     .withLocale(Locale.ITALIAN).withZone(TimeZone.getDefault().toZoneId());
         } else {
-            formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
+            formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.LONG, FormatStyle.SHORT)
                     .withLocale(Locale.ENGLISH).withZone(TimeZone.getDefault().toZoneId());
         }
 
