@@ -258,7 +258,7 @@
     <entry key="PagingNavigator.lastItem">End</entry>
     <entry key="PagingNavigatorFormPanel.Page">Page</entry>
     <entry key="PublicBibliographyIndexPage.headerAbbreviation">(SuBibLEI)</entry>
-    <entry key="PublicBibliographyIndexPage.lastModified">This data was last updated on {0}.
+    <entry key="PublicBibliographyIndexPage.lastModified">Last update: {0}.
     </entry>
     <entry key="Required">Field ${label} is required.</entry>
     <entry key="Role.STUDENT">Student</entry>
