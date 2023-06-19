@@ -8,6 +8,7 @@
     <packaging>war</packaging>
 
     <properties>
+        <!-- version properties -->
         <bootstrap.version>5.2.3</bootstrap.version>
         <bootstrap.icons.version>1.10.3</bootstrap.icons.version>
         <codemirror.version>5.65.6</codemirror.version>
@@ -39,6 +40,8 @@
         <db.hbm2ddl.auto.test>create</db.hbm2ddl.auto.test>
         <db.dialect.test>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect.test>
         <db.driver.test>org.postgresql.Driver</db.driver.test>
+        <!-- other properties -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <repositories>
@@ -120,6 +123,7 @@
                         <nonFilteredFileExtension>woff</nonFilteredFileExtension>
                         <nonFilteredFileExtension>woff2</nonFilteredFileExtension>
                     </nonFilteredFileExtensions>
+                    <propertiesEncoding>UTF-8</propertiesEncoding>
                 </configuration>
             </plugin>
             <plugin>
