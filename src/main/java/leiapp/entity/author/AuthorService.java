@@ -6,6 +6,7 @@ import leiapp.entity.article.Article;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
+import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import java.util.List;
 
@@ -171,7 +172,6 @@ public class AuthorService extends GenericService<Author> {
      * @param id author ID
      * @return An author object or null.
      */
-    // TODO: Use a single result.
     public Author initialize(Integer id) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
@@ -181,15 +181,17 @@ public class AuthorService extends GenericService<Author> {
             transaction.begin();
 
             String queryString = "SELECT a FROM Author a LEFT JOIN FETCH a.authorNames WHERE a.id = :id";
-            List<Author> resultList = entityManager.createQuery(queryString, Author.class)
-                    .setParameter("id", id).getResultList();
+            Author result = entityManager.createQuery(queryString, Author.class)
+                    .setParameter("id", id).getSingleResult();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
+            return result;
+        } catch (NoResultException e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
             }
+
+            return null;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 

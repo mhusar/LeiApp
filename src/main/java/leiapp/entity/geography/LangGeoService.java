@@ -5,6 +5,7 @@ import leiapp.data.GenericService;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
+import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import java.util.List;
 
@@ -215,15 +216,17 @@ public class LangGeoService extends GenericService<LangGeo> {
 
             String queryString = "SELECT l FROM LangGeo l LEFT JOIN FETCH l.wikidataEntities "
                     + "WHERE l.id = :id";
-            List<LangGeo> resultList = entityManager.createQuery(queryString, LangGeo.class)
-                    .setParameter("id", id).getResultList();
+            LangGeo result = entityManager.createQuery(queryString, LangGeo.class)
+                    .setParameter("id", id).getSingleResult();
             transaction.commit();
 
-            if (resultList.isEmpty()) {
-                return null;
-            } else {
-                return resultList.get(0);
+            return result;
+        } catch (NoResultException e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
             }
+
+            return null;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
