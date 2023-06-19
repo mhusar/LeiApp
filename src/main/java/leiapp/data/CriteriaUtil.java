@@ -120,8 +120,9 @@ final class CriteriaUtil {
             Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);
 
             joins.put("baseAtom", baseAtomJoin);
-            joins.put("baseAtom.bibliography", baseAtomJoin.join("bibliography", JoinType.INNER));
-            joins.put("baseAtom.langGeo", baseAtomJoin.join("langGeo", JoinType.INNER));
+            joins.put("baseAtom.bibliographyDatum", baseAtomJoin.join("bibliographyDatum", JoinType.LEFT));
+            joins.put("baseAtom.grammCat", baseAtomJoin.join("grammCat", JoinType.LEFT));
+            joins.put("baseAtom.langGeo", baseAtomJoin.join("langGeo", JoinType.LEFT));
         }
 
         return (joins.isEmpty()) ? null : joins;
