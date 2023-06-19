@@ -36,7 +36,6 @@ import java.util.*;
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
-@AuthorizeInstantiation({"SIGNED_IN"})
 public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A guide link.
