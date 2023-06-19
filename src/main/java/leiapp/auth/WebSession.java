@@ -2,7 +2,6 @@ package leiapp.auth;
 
 import leiapp.user.User;
 import leiapp.user.UserService;
-import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebSession;
 import org.apache.wicket.authroles.authorization.strategies.role.Roles;
 import org.apache.wicket.feedback.DefaultCleanupFeedbackMessageFilter;
@@ -62,21 +61,6 @@ public class WebSession extends AuthenticatedWebSession {
             return user;
         } else {
             return null;
-        }
-    }
-
-    /**
-     * Checks if the session is expired. Throws a RestartResponseException to
-     * send the user to the sign-in page if the session user is invalid.
-     * <p>
-     * TODO: Remove, but first make sure it isn’t needed.
-     */
-    @SuppressWarnings("unused")
-    public void checkSessionExpired() {
-        if (!isSignedIn()) {
-            logger.error("Session is expired. Redirect to sign-in page.");
-
-            throw new RestartResponseException(SignInPage.class);
         }
     }
 
