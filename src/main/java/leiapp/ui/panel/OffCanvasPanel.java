@@ -5,6 +5,7 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.Model;
 
 /**
  * A panel for off-canvas content.
@@ -12,6 +13,11 @@ import org.apache.wicket.model.CompoundPropertyModel;
  * @param <T> class type
  */
 public abstract class OffCanvasPanel<T> extends Panel {
+    /**
+     * A title label.
+     */
+    private final Label titleLabel;
+
     /**
      * Body of off-canvas panel.
      */
@@ -35,13 +41,22 @@ public abstract class OffCanvasPanel<T> extends Panel {
         offCanvasPanelId = id + "-offcanvas";
         body = new WebMarkupContainer("body");
         WebMarkupContainer header = new WebMarkupContainer("header");
-        Label titleLabel = new Label("title", getTitleString());
+        titleLabel = new Label("title", "");
 
         header.add(titleLabel);
         container.setMarkupId(offCanvasPanelId);
         container.add(body);
         container.add(header);
         add(container);
+    }
+
+    /**
+     * Called on initialize.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
+        titleLabel.setDefaultModel(Model.of(getTitleString()));
     }
 
     /**
