@@ -8,7 +8,6 @@ import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.DataView;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
 /**
@@ -46,7 +45,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         sourceSiglum = sourceSiglum.replaceAll("&lt;stanza&gt;(.*?)&lt;/stanza&gt;",
                 String.format("<strong class=\"text-primary-emphasis\" title=\"%s\">$1</strong>", stanzaTitle));
         sourceSiglum = sourceSiglum.replaceAll("&lt;var&gt;(.*?)&lt;/var&gt;",
-                String.format("<strong class=\"text-secondary\" title=\"%s\">$1</strong>", varTitle));
+                String.format("<strong class=\"text-info\" title=\"%s\">$1</strong>", varTitle));
         sourceSiglum = sourceSiglum.replaceAll("&lt;verse&gt;(.*?)&lt;/verse&gt;",
                 String.format("<strong class=\"text-primary\" title=\"%s\">$1</strong>", verseTitle));
 
@@ -74,6 +73,10 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         ResourceModel typeResourceModel = new ResourceModel(String.format("%s.%s", typeClassName, typeString));
         String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
                 ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
+        String langGeoTitle = (compositeBibliography.getLangGeoCode() != null
+                && compositeBibliography.getLangGeoString() != null) ?
+                String.format("[%s] %s", compositeBibliography.getLangGeoCode(),
+                        compositeBibliography.getLangGeoString()) : "";
 
         item.add(new TitleAttributeLabel("type", typeResourceModel, typeResourceModel.getObject()));
         item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),
@@ -85,7 +88,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         item.add(new TitleAttributeLabel("datingString", compositeBibliography.getDatingString(),
                 compositeBibliography.getDatingString()));
         item.add(new TitleAttributeLabel("langGeoString", compositeBibliography.getLangGeoString(),
-                compositeBibliography.getLangGeoString()));
+                langGeoTitle));
         item.add(new TitleAttributeLabel("stampText", compositeBibliography.getStampText(),
                 compositeBibliography.getStampText()));
         item.add(new DescriptionButton(item.getModel(), (DescriptionOffCanvasPanel) parent.get("descriptionPanel")));
