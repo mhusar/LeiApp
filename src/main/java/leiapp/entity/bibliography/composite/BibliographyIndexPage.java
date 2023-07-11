@@ -7,6 +7,7 @@ import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.BibliographyType;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
+import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -28,6 +29,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.StringResourceModel;
 import org.apache.wicket.model.util.ListModel;
+import org.apache.wicket.request.cycle.RequestCycle;
+import org.apache.wicket.request.resource.PackageResourceReference;
+import org.apache.wicket.request.resource.ResourceReference;
 
 import java.util.*;
 
@@ -292,8 +296,10 @@ public class BibliographyIndexPage extends BasePage {
         protected void onComponentTag(ComponentTag tag) {
             super.onComponentTag(tag);
 
+            ResourceReference guideResourceReference = new PackageResourceReference(EmptyBasePage.class, "assets/guide.pdf");
+            CharSequence urlCharSequence = RequestCycle.get().urlFor(guideResourceReference, null);
             String contentString = new StringResourceModel("guidePopoverContent", BibliographyIndexPage.this)
-                    .setParameters(new Object[] {"#"}).getString();
+                    .setParameters(new Object[]{urlCharSequence.toString()}).getString();
             tag.put("data-bs-content", contentString);
         }
     }
