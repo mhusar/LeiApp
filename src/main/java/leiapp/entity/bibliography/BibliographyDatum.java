@@ -22,7 +22,7 @@ import java.util.*;
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "bibliography_datum", uniqueConstraints = {
         @UniqueConstraint(columnNames = {
-                "end_page", "siglum_dated", "siglum_location", "source_siglum_tagged", "start_page"
+                "bibliography_id", "end_page", "siglum_dated", "siglum_location", "source_siglum_tagged", "start_page"
         })
 })
 public class BibliographyDatum extends DatedEntity implements Serializable {
