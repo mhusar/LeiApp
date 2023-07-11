@@ -23,6 +23,7 @@ import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.StringResourceModel;
+import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 
@@ -36,6 +37,7 @@ import java.util.*;
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
+@AuthorizeInstantiation({"SIGNED_IN"})
 public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A guide link.
@@ -253,7 +255,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
     }
 
     /**
-     *A guide link.
+     * A guide link.
      */
     private class GuideLink extends WebMarkupContainer {
         /**
@@ -272,8 +274,10 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
         protected void onComponentTag(ComponentTag tag) {
             super.onComponentTag(tag);
 
+            ResourceReference guideResourceReference = new PackageResourceReference(EmptyBasePage.class, "assets/guide.pdf");
+            CharSequence urlCharSequence = RequestCycle.get().urlFor(guideResourceReference, null);
             String contentString = new StringResourceModel("guidePopoverContent", PublicBibliographyIndexPage.this)
-                    .setParameters(new Object[] {"#"}).getString();
+                    .setParameters(new Object[]{urlCharSequence.toString()}).getString();
             tag.put("data-bs-content", contentString);
         }
     }
