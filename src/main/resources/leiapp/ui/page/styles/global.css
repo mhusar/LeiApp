@@ -215,10 +215,20 @@ body {
     overflow: hidden;
 }
 
+.table-multiline td p {
+    text-align: justify;
+    white-space: pre-wrap;
+  	word-wrap: break-word;
+}
+
 .table td {
     outline: none !important;
     user-select: none; /* prevent td to be selected */
     vertical-align: middle;
+}
+
+.table-multiline td {
+    vertical-align: top;
 }
 
 table td * {
@@ -271,6 +281,8 @@ table td * {
 .table-fixed .w-30 { width: 30%; }
 
 .table-fixed .w-40 { width: 40%; }
+
+.table-fixed .w-50 { width: 45%; }
 
 .table-fixed .w-50 { width: 50%; }
 

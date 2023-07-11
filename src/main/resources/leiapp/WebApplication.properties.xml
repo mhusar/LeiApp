@@ -97,6 +97,7 @@
     <entry key="AuthorIndexTab.title">Authors</entry>
     <entry key="Bibliography.bibliography">Biblio</entry>
     <entry key="Bibliography.dating">Dating</entry>
+    <entry key="Bibliography.description">Description</entry>
     <entry key="Bibliography.endPage">End</entry>
     <entry key="Bibliography.hyperlink">Link</entry>
     <entry key="Bibliography.information">Information</entry>
@@ -185,6 +186,7 @@
     <entry key="HomePage.moleculeClassifiers">Molecule classifiers</entry>
     <entry key="HomePage.overview">Dashboard</entry>
     <entry key="HomePage.publicBibliography">Bibliography supplement</entry>
+    <entry key="HomePage.publicBibliography2">Bibliography supplement 2</entry>
     <entry key="HomePage.sectors">Sectors</entry>
     <entry key="HomePage.supplements">Bibliography supplements</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>

@@ -4,6 +4,7 @@ import leiapp.data._import.ImportPage;
 import leiapp.entity.article.ArticleIndexPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
+import leiapp.entity.bibliography.composite.public2.PublicBibliographyIndexPage2;
 import leiapp.entity.bibliography.supplement.SupplementIndexPage;
 import leiapp.entity.bibliography.composite.BibliographyIndexPage;
 import leiapp.entity.bibliography.composite._public.PublicBibliographyIndexPage;
@@ -36,6 +37,9 @@ public class HomePage extends BasePage {
         AdminLink importPageLink = new AdminLink("importPageLink", ImportPage.class);
 
         // Base data
+        BookmarkablePageLink<Void> moleculeClassifierIndexPageLink = new BookmarkablePageLink<>(
+                "moleculeClassifierIndexPageLink", MoleculeClassifierIndexPage.class);
+
         AdminTag baseDataHeader = new AdminTag("baseDataHeader");
         AdminLink authorIndexPageLink = new AdminLink("authorIndexPageLink", AuthorIndexPage.class);
         AdminLink editableAuthorIndexPageLink = new AdminLink("editableAuthorIndexPageLink",
@@ -43,8 +47,6 @@ public class HomePage extends BasePage {
         AdminLink diaphasiaIndexPageLink = new AdminLink("diaphasiaIndexPageLink", DiaphasiaIndexPage.class);
         AdminLink grammCatIndexPageLink = new AdminLink("grammCatIndexPageLink", GrammCatIndexPage.class);
         AdminLink langGeoIndexPageLink = new AdminLink("langGeoIndexPageLink", LangGeoIndexPage.class);
-        AdminLink moleculeClassifierIndexPageLink = new AdminLink("moleculeClassifierIndexPageLink",
-                MoleculeClassifierIndexPage.class);
         AdminLink sectorMappingPageLink = new AdminLink("sectorMappingPageLink", SectorMappingPage.class);
 
         // Bibliography
@@ -53,6 +55,8 @@ public class HomePage extends BasePage {
                 BibliographyIndexPage.class);
         BookmarkablePageLink<Void> publicBibliographyIndexPageLink = new BookmarkablePageLink<>(
                 "publicBibliographyIndexPageLink", PublicBibliographyIndexPage.class);
+        BookmarkablePageLink<Void> publicBibliographyIndexPageLink2 = new BookmarkablePageLink<>(
+                "publicBibliographyIndexPageLink2", PublicBibliographyIndexPage2.class);
         AdminLink supplementIndexPageLink = new AdminLink("supplementIndexPageLink", SupplementIndexPage.class);
 
         add(administrationHeader);
@@ -68,6 +72,7 @@ public class HomePage extends BasePage {
         add(langGeoIndexPageLink);
         add(moleculeClassifierIndexPageLink);
         add(publicBibliographyIndexPageLink);
+        add(publicBibliographyIndexPageLink2);
         add(sectorMappingPageLink);
         add(supplementIndexPageLink);
     }

@@ -9,6 +9,7 @@ import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.authorname.AuthorNameEditPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
+import leiapp.entity.bibliography.composite.public2.PublicBibliographyIndexPage2;
 import leiapp.entity.bibliography.supplement.SupplementIndexPage;
 import leiapp.entity.bibliography.composite.BibliographyIndexPage;
 import leiapp.entity.bibliography.composite._public.PublicBibliographyIndexPage;
@@ -53,6 +54,7 @@ public class WebApplication extends AuthenticatedWebApplication {
 
         packageResourceGuard.addPattern("+*.css.map");
         packageResourceGuard.addPattern("+*.dtd");
+        packageResourceGuard.addPattern("+*.pdf");
         packageResourceGuard.addPattern("+*.xsd");
         getSecuritySettings().setAuthorizationStrategy(new AnnotationsRoleAuthorizationStrategy(this));
 
@@ -95,6 +97,7 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/bibliography/BibliographyIndexPage", BibliographyIndexPage.class);
         mountPage("/bibliography/SupplementIndexPage", SupplementIndexPage.class);
         mountPage("/bibliography", PublicBibliographyIndexPage.class);
+        mountPage("/bibliography2", PublicBibliographyIndexPage2.class);
         mountPage("/diaphasia/DiaphasiaEditPage", DiaphasiaEditPage.class);
         mountPage("/diaphasia/DiaphasiaIndexPage", DiaphasiaIndexPage.class);
         mountPage("/grammcat/GrammCatEditPage", GrammCatEditPage.class);

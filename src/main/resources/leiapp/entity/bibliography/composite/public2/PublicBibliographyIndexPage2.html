@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <title wicket:id="title"></title>
+  <meta charset="utf-8"/>
+</head>
+<body class="navbar-fixed-top">
+<nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img wicket:id="lettering" src="" alt="Lessico Etimologico Italiano" height="60" role="button"/>
+    </a>
+    <div class="d-flex gap-4">
+      <a wicket:id="guideLink" href="#" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="bottom"
+         tabindex="-1">
+        <img wicket:id="guide" src="" alt="Guida d’uso" height="60" role="button"/>
+      </a>
+      <a href="mailto:lei@adwmainz.de?subject=Supplemento bibliografico">
+        <img wicket:id="mail" src="" alt="Posta elettronica" height="60" role="button"/>
+      </a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="container mt-4">
+    <h1 class="wine-red">
+      <wicket:message key="PublicBibliographyIndexPage.header"/>
+      <span>
+        <wicket:message key="PublicBibliographyIndexPage.headerAbbreviation"/>
+      </span>
+    </h1>
+  </div>
+  <div class="container">
+    <div wicket:id="feedbackPanel"></div>
+  </div>
+  <div class="container">
+    <form wicket:id="form">
+      <div wicket:id="navigationContainer" class="float-end mb-2">
+        <div wicket:id="navigatorLabel"></div>
+        <div wicket:id="pagingNavigator"></div>
+      </div>
+      <table class="table table-striped table-fixed table-multiline mb-0">
+        <thead>
+        <tr>
+          <th class="w-25">
+            <wicket:message key="Bibliography.siglum"/>
+          </th>
+          <th class="w-45">
+            <wicket:message key="Bibliography.description"/>
+          </th>
+          <th class="w-12-5">
+            <wicket:message key="Bibliography.dating"/>
+          </th>
+          <th class="w-12-5">
+            <wicket:message key="Bibliography.langGeoString"/>
+          </th>
+          <th class="w-5"></th>
+        </tr>
+        <tr>
+          <td class="w-25">
+            <input type="text" wicket:id="siglum" class="form-control show-filled" placeholder="&#x3000;"/>
+          </td>
+          <td class="w-45">
+            <input type="text" wicket:id="description" class="form-control show-filled" placeholder="&#x3000;"/>
+          </td>
+          <td class="w-12-5">
+            <input type="text" wicket:id="datingString" class="form-control show-filled" placeholder="&#x3000;"/>
+          </td>
+          <td class="w-12-5">
+            <input type="text" wicket:id="langGeoString" class="form-control show-filled" placeholder="&#x3000;"/>
+          </td>
+          <td class="w-5">
+            <button type="button" wicket:id="clearAllButton" class="btn btn-light bi bi-x-lg">
+            </button>
+          </td>
+        </tr>
+        </thead>
+        <tbody wicket:id="container">
+        <tr wicket:id="bibliographyDataView">
+          <td class="w-25"><span wicket:id="siglum"></span></td>
+          <td class="w-45"><span wicket:id="description"></span></td>
+          <td class="w-12-5"><span wicket:id="datingString"></span></td>
+          <td class="w-12-5"><span wicket:id="langGeoString"></span></td>
+          <td class="w-5">
+          </td>
+        </tr>
+        <tr class="noRecordsPanel" wicket:id="noRecordsPanel">
+        </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+  <div class="container">
+    <div class="row mt-4">
+      <div class="col">
+        <span class="wine-red" wicket:id="lastModified"></span>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
