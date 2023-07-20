@@ -8,7 +8,6 @@ import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.Session;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
@@ -23,7 +22,6 @@ import org.apache.wicket.markup.html.image.Image;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.StringResourceModel;
-import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 
@@ -37,7 +35,6 @@ import java.util.*;
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
-@AuthorizeInstantiation({"SIGNED_IN"})
 public class PublicBibliographyIndexPage2 extends EmptyBasePage {
     /**
      * A guide link.
@@ -148,8 +145,7 @@ public class PublicBibliographyIndexPage2 extends EmptyBasePage {
 
         String guideLinkId = guideLink.getMarkupId();
         String javaScriptString = String.format("const guideLink = document.getElementById('%s')\n" +
-                        "const guidePopover = new bootstrap.Popover(guideLink, {html: true})",
-                guideLinkId);
+                        "const guidePopover = new bootstrap.Popover(guideLink, {html: true})", guideLinkId);
 
         response.render(OnDomReadyHeaderItem.forScript(javaScriptString));
     }
@@ -273,10 +269,8 @@ public class PublicBibliographyIndexPage2 extends EmptyBasePage {
         protected void onComponentTag(ComponentTag tag) {
             super.onComponentTag(tag);
 
-            ResourceReference guideResourceReference = new PackageResourceReference(EmptyBasePage.class, "assets/guide.pdf");
-            CharSequence urlCharSequence = RequestCycle.get().urlFor(guideResourceReference, null);
             String contentString = new StringResourceModel("guidePopoverContent", PublicBibliographyIndexPage2.this)
-                    .setParameters(new Object[]{urlCharSequence.toString()}).getString();
+                    .getString();
             tag.put("data-bs-content", contentString);
         }
     }
