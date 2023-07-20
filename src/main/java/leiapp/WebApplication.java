@@ -12,7 +12,6 @@ import leiapp.entity.author.EditableAuthorIndexPage;
 import leiapp.entity.bibliography.composite.public2.PublicBibliographyIndexPage2;
 import leiapp.entity.bibliography.supplement.SupplementIndexPage;
 import leiapp.entity.bibliography.composite.BibliographyIndexPage;
-import leiapp.entity.bibliography.composite._public.PublicBibliographyIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaEditPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoEditPage;
@@ -96,8 +95,8 @@ public class WebApplication extends AuthenticatedWebApplication {
         mountPage("/author/EditableAuthorIndexPage", EditableAuthorIndexPage.class);
         mountPage("/bibliography/BibliographyIndexPage", BibliographyIndexPage.class);
         mountPage("/bibliography/SupplementIndexPage", SupplementIndexPage.class);
-        mountPage("/bibliography", PublicBibliographyIndexPage.class);
-        mountPage("/bibliography2", PublicBibliographyIndexPage2.class);
+        mountPage("/bibliography", PublicBibliographyIndexPage2.class);
+        //mountPage("/bibliography2", PublicBibliographyIndexPage2.class);
         mountPage("/diaphasia/DiaphasiaEditPage", DiaphasiaEditPage.class);
         mountPage("/diaphasia/DiaphasiaIndexPage", DiaphasiaIndexPage.class);
         mountPage("/grammcat/GrammCatEditPage", GrammCatEditPage.class);

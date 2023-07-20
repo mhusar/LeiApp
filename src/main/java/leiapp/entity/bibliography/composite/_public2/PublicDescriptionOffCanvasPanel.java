@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite._public;
+package leiapp.entity.bibliography.composite._public2;
 
 import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyDatumService;
