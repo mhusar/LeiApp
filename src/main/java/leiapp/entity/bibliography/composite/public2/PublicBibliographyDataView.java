@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite._public2;
+package leiapp.entity.bibliography.composite.public2;
 
 import leiapp.ui.label.TitleAttributeLabel;
 import org.apache.wicket.Component;

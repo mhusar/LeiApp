@@ -1,8 +1,8 @@
 package leiapp.data;
 
 import leiapp.entity.bibliography.composite.CompositeBibliography;
-import leiapp.entity.bibliography.composite._public2.PublicCompositeBibliography;
-import leiapp.entity.bibliography.composite._public.PublicCompositeBibliography2;
+import leiapp.entity.bibliography.composite.public2.PublicCompositeBibliography;
+import leiapp.entity.bibliography.composite.public1.PublicCompositeBibliography2;
 import org.hibernate.boot.model.relational.Namespace;
 import org.hibernate.boot.model.relational.Sequence;
 import org.hibernate.mapping.Table;
