@@ -71,6 +71,9 @@ To create a sub-select (identical select query, except id):
         "dating", "lang_geo"})
 */
 
+/**
+ * A composite bibliography entity based on a materialized view.
+ */
 @Entity
 @Immutable
 @Table(name = "composite_bibliography")

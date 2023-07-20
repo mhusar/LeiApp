@@ -181,6 +181,9 @@ To refresh materialized view:
 REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography1;
 */
 
+/**
+ * A composite bibliography entity based on a materialized view.
+ */
 @Entity
 @Immutable
 @Table(name = "public_composite_bibliography1")
