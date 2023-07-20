@@ -9,7 +9,7 @@ import leiapp.entity.author.AuthorEditPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.authorname.AuthorNameEditPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
-import leiapp.entity.bibliography.composite.public2.PublicBibliographyIndexPage2;
+import leiapp.entity.bibliography.composite._public.PublicBibliographyIndexPage2;
 import leiapp.entity.bibliography.supplement.SupplementIndexPage;
 import leiapp.entity.bibliography.composite.BibliographyIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaEditPage;

@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite.public2;
+package leiapp.entity.bibliography.composite._public;
 
 import leiapp.data.MultiSortableDataProvider;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;

@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite.public2;
+package leiapp.entity.bibliography.composite._public;
 
 import leiapp.entity.bibliography.BibliographyType;
 import org.hibernate.annotations.Immutable;

@@ -1,4 +1,4 @@
-package leiapp.entity.bibliography.composite.public2;
+package leiapp.entity.bibliography.composite._public;
 
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
