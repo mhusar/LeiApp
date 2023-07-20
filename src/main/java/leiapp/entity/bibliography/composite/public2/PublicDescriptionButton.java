@@ -8,7 +8,7 @@ import org.apache.wicket.model.IModel;
 /**
  * A button for bibliography descriptions.
  */
-public class PublicDescriptionButton extends AjaxLink<PublicCompositeBibliography> {
+public class PublicDescriptionButton extends AjaxLink<PublicCompositeBibliography2> {
     /**
      * The description panel.
      */
@@ -20,7 +20,7 @@ public class PublicDescriptionButton extends AjaxLink<PublicCompositeBibliograph
      * @param model model of row
      * @param panel description panel
      */
-    public PublicDescriptionButton(IModel<PublicCompositeBibliography> model, PublicDescriptionOffCanvasPanel panel) {
+    public PublicDescriptionButton(IModel<PublicCompositeBibliography2> model, PublicDescriptionOffCanvasPanel panel) {
         super("descriptionButton", model);
         this.panel = panel;
     }

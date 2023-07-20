@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * A panel for bibliography descriptions.
  */
-public class PublicDescriptionOffCanvasPanel extends OffCanvasPanel<PublicCompositeBibliography> {
+public class PublicDescriptionOffCanvasPanel extends OffCanvasPanel<PublicCompositeBibliography2> {
     /**
      * Multi-line description label.
      */
@@ -132,7 +132,7 @@ public class PublicDescriptionOffCanvasPanel extends OffCanvasPanel<PublicCompos
      */
     @Override
     protected void updateContent() {
-        PublicCompositeBibliography bibliography = (PublicCompositeBibliography) getDefaultModelObject();
+        PublicCompositeBibliography2 bibliography = (PublicCompositeBibliography2) getDefaultModelObject();
         String description = createDescription(bibliography.getType(), bibliography.getSiglum(),
                 bibliography.getDescription());
         BibliographyDatumService bibliographyDatumService = new BibliographyDatumService();

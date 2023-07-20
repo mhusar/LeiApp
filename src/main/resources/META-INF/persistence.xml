@@ -13,8 +13,8 @@
         <class>leiapp.entity.bibliography.BibliographyDatum</class>
         <class>leiapp.entity.bibliography.BibliographyInformation</class>
         <class>leiapp.entity.bibliography.composite.CompositeBibliography</class>
-        <class>leiapp.entity.bibliography.composite.public2.PublicCompositeBibliography</class>
-        <class>leiapp.entity.bibliography.composite.public1.PublicCompositeBibliography2</class>
+        <class>leiapp.entity.bibliography.composite.public1.PublicCompositeBibliography1</class>
+        <class>leiapp.entity.bibliography.composite.public2.PublicCompositeBibliography2</class>
         <class>leiapp.entity.bibliography.supplement.Supplement</class>
         <class>leiapp.entity.card.Card</class>
         <class>leiapp.entity.dating.Dating</class>

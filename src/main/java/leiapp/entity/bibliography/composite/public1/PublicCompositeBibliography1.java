@@ -9,7 +9,7 @@ import java.io.Serializable;
 /*
 To create a materialized view:
 
-CREATE MATERIALIZED VIEW public_composite_bibliography2 AS
+CREATE MATERIALIZED VIEW public_composite_bibliography1 AS
 SELECT id,
 CASE
     WHEN type = 'CARD' THEN
@@ -167,24 +167,24 @@ JOIN supplement su ON b.supplement_id = su.id)
 
 ) AS sub;
 
-ALTER MATERIALIZED VIEW public_composite_bibliography2 OWNER TO leiapp;
+ALTER MATERIALIZED VIEW public_composite_bibliography1 OWNER TO leiapp;
 
-CREATE UNIQUE INDEX pc2_id_index ON public_composite_bibliography2 (id);
-CREATE INDEX pc2_dating_order_string_index ON public_composite_bibliography2 (dating_order_string);
-CREATE INDEX pc2_dating_string_index ON public_composite_bibliography2 (dating_string);
-CREATE INDEX pc2_description_index ON public_composite_bibliography2 (description);
-CREATE INDEX pc2_lang_geo_string_index ON public_composite_bibliography2 (lang_geo_string);
-CREATE INDEX pc2_siglum_index ON public_composite_bibliography2 (siglum);
-CREATE INDEX pc2_type_index ON public_composite_bibliography2 (type);
+CREATE UNIQUE INDEX pc2_id_index ON public_composite_bibliography1 (id);
+CREATE INDEX pc2_dating_order_string_index ON public_composite_bibliography1 (dating_order_string);
+CREATE INDEX pc2_dating_string_index ON public_composite_bibliography1 (dating_string);
+CREATE INDEX pc2_description_index ON public_composite_bibliography1 (description);
+CREATE INDEX pc2_lang_geo_string_index ON public_composite_bibliography1 (lang_geo_string);
+CREATE INDEX pc2_siglum_index ON public_composite_bibliography1 (siglum);
+CREATE INDEX pc2_type_index ON public_composite_bibliography1 (type);
 
 To refresh materialized view:
-REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography2;
+REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography1;
 */
 
 @Entity
 @Immutable
-@Table(name = "public_composite_bibliography2")
-public class PublicCompositeBibliography2 implements Serializable {
+@Table(name = "public_composite_bibliography1")
+public class PublicCompositeBibliography1 implements Serializable {
     /**
      * An Artificial ID.
      */
@@ -237,7 +237,7 @@ public class PublicCompositeBibliography2 implements Serializable {
     /**
      * Constructs a composite bibliography object.
      */
-    public PublicCompositeBibliography2() {}
+    public PublicCompositeBibliography1() {}
 
     /**
      * Returns an artificial ID.

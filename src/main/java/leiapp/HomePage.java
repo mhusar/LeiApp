@@ -4,10 +4,8 @@ import leiapp.data._import.ImportPage;
 import leiapp.entity.article.ArticleIndexPage;
 import leiapp.entity.author.AuthorIndexPage;
 import leiapp.entity.author.EditableAuthorIndexPage;
-import leiapp.entity.bibliography.composite.public1.PublicBibliographyIndexPage2;
 import leiapp.entity.bibliography.supplement.SupplementIndexPage;
 import leiapp.entity.bibliography.composite.BibliographyIndexPage;
-import leiapp.entity.bibliography.composite.public2.PublicBibliographyIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
@@ -53,10 +51,12 @@ public class HomePage extends BasePage {
         AdminTag bibliographyHeader = new AdminTag("bibliographyHeader");
         BookmarkablePageLink<Void> bibliographyIndexPageLink = new BookmarkablePageLink<>("bibliographyIndexPageLink",
                 BibliographyIndexPage.class);
-        BookmarkablePageLink<Void> publicBibliographyIndexPageLink = new BookmarkablePageLink<>(
-                "publicBibliographyIndexPageLink", PublicBibliographyIndexPage.class);
+        BookmarkablePageLink<Void> publicBibliographyIndexPageLink1 = new BookmarkablePageLink<>(
+                "publicBibliographyIndexPageLink1",
+                leiapp.entity.bibliography.composite.public1.PublicBibliographyIndexPage.class);
         BookmarkablePageLink<Void> publicBibliographyIndexPageLink2 = new BookmarkablePageLink<>(
-                "publicBibliographyIndexPageLink2", PublicBibliographyIndexPage2.class);
+                "publicBibliographyIndexPageLink2",
+                leiapp.entity.bibliography.composite.public2.PublicBibliographyIndexPage.class);
         AdminLink supplementIndexPageLink = new AdminLink("supplementIndexPageLink", SupplementIndexPage.class);
 
         add(administrationHeader);
@@ -71,7 +71,7 @@ public class HomePage extends BasePage {
         add(importPageLink);
         add(langGeoIndexPageLink);
         add(moleculeClassifierIndexPageLink);
-        add(publicBibliographyIndexPageLink);
+        add(publicBibliographyIndexPageLink1);
         add(publicBibliographyIndexPageLink2);
         add(sectorMappingPageLink);
         add(supplementIndexPageLink);

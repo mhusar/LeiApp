@@ -9,7 +9,7 @@ import java.io.Serializable;
 /*
 To create a materialized view:
 
-CREATE MATERIALIZED VIEW public_composite_bibliography AS
+CREATE MATERIALIZED VIEW public_composite_bibliography2 AS
 SELECT CONCAT_WS('#', b.id, bd.id, d.id, lg.id) AS id,
        b.id AS bibliography_id,
        b.description,
@@ -40,18 +40,18 @@ LEFT JOIN bibliography_information bi ON bi.id = bd.information_id
 LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
 LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id;
 
-ALTER MATERIALIZED VIEW public_composite_bibliography OWNER TO leiapp;
+ALTER MATERIALIZED VIEW public_composite_bibliography2 OWNER TO leiapp;
 
-CREATE UNIQUE INDEX pc_id_index ON public_composite_bibliography (id);
-CREATE INDEX pc_dating_order_string_index ON public_composite_bibliography (dating_order_string);
-CREATE INDEX pc_dating_string_index ON public_composite_bibliography (dating_string);
-CREATE INDEX pc_lang_geo_string_index ON public_composite_bibliography (lang_geo_string);
-CREATE INDEX pc_siglum_index ON public_composite_bibliography (siglum);
-CREATE INDEX pc_source_siglum_index ON public_composite_bibliography (source_siglum);
-CREATE INDEX pc_type_index ON public_composite_bibliography (type);
+CREATE UNIQUE INDEX pc_id_index ON public_composite_bibliography2 (id);
+CREATE INDEX pc_dating_order_string_index ON public_composite_bibliography2 (dating_order_string);
+CREATE INDEX pc_dating_string_index ON public_composite_bibliography2 (dating_string);
+CREATE INDEX pc_lang_geo_string_index ON public_composite_bibliography2 (lang_geo_string);
+CREATE INDEX pc_siglum_index ON public_composite_bibliography2 (siglum);
+CREATE INDEX pc_source_siglum_index ON public_composite_bibliography2 (source_siglum);
+CREATE INDEX pc_type_index ON public_composite_bibliography2 (type);
 
 To refresh materialized view:
-REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography;
+REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography2;
 */
 
 /*
@@ -64,8 +64,8 @@ To create a sub-select (identical select query, except id):
 
 @Entity
 @Immutable
-@Table(name = "public_composite_bibliography")
-public class PublicCompositeBibliography implements Serializable {
+@Table(name = "public_composite_bibliography2")
+public class PublicCompositeBibliography2 implements Serializable {
     /**
      * An Artificial ID.
      */
@@ -202,7 +202,7 @@ public class PublicCompositeBibliography implements Serializable {
     /**
      * Constructs a composite bibliography object.
      */
-    public PublicCompositeBibliography() {}
+    public PublicCompositeBibliography2() {}
 
     /**
      * Returns an artificial ID.

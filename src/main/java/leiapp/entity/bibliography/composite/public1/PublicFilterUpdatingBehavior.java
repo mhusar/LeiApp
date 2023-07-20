@@ -33,8 +33,8 @@ public class PublicFilterUpdatingBehavior extends AjaxFormComponentUpdatingBehav
      */
     @Override
     protected void onUpdate(AjaxRequestTarget target) {
-        MultiSortableDataProvider<PublicCompositeBibliography2> dataProvider =
-                (MultiSortableDataProvider<PublicCompositeBibliography2>) dataView.getDataProvider();
+        MultiSortableDataProvider<PublicCompositeBibliography1> dataProvider =
+                (MultiSortableDataProvider<PublicCompositeBibliography1>) dataView.getDataProvider();
         Map<String, Object> filter = dataProvider.getFilter();
         String property = getFormComponent().getId();
         String input = getFormComponent().getInput();

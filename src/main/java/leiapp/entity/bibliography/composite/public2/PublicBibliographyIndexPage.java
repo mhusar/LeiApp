@@ -52,7 +52,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A form used for filtering the data table.
      */
-    private final Form<PublicCompositeBibliography> form;
+    private final Form<PublicCompositeBibliography2> form;
 
     /**
      * A container for navigation elements.
@@ -122,7 +122,7 @@ public class PublicBibliographyIndexPage extends EmptyBasePage {
     @Override
     protected void onConfigure() {
         super.onConfigure();
-        form.setDefaultModel(new CompoundPropertyModel<>(new PublicCompositeBibliography()));
+        form.setDefaultModel(new CompoundPropertyModel<>(new PublicCompositeBibliography2()));
         Map<String, Object> filter = dataProvider.getFilter();
 
         filter.clear();

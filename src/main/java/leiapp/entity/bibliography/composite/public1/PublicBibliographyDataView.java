@@ -10,13 +10,13 @@ import org.apache.wicket.model.Model;
 /**
  * A data view listing found composite bibliography data entries.
  */
-class PublicBibliographyDataView extends DataView<PublicCompositeBibliography2> {
+class PublicBibliographyDataView extends DataView<PublicCompositeBibliography1> {
     /**
      * Creates a data view.
      *
      * @param dataProvider a data provider
      */
-    protected PublicBibliographyDataView(IDataProvider<PublicCompositeBibliography2> dataProvider, long itemsPerPage) {
+    protected PublicBibliographyDataView(IDataProvider<PublicCompositeBibliography1> dataProvider, long itemsPerPage) {
         super("bibliographyDataView", dataProvider, itemsPerPage);
     }
 
@@ -26,8 +26,8 @@ class PublicBibliographyDataView extends DataView<PublicCompositeBibliography2> 
      * @param item row item of the data view
      */
     @Override
-    protected void populateItem(Item<PublicCompositeBibliography2> item) {
-        PublicCompositeBibliography2 compositeBibliography = item.getModelObject();
+    protected void populateItem(Item<PublicCompositeBibliography1> item) {
+        PublicCompositeBibliography1 compositeBibliography = item.getModelObject();
         String datingString = (compositeBibliography.getSiglumDated()) ? compositeBibliography.getDatingString() : null;
 
         item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),

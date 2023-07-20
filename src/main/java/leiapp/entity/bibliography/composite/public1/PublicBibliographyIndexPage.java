@@ -35,7 +35,7 @@ import java.util.*;
 /**
  * An index page that lists all available bibliography entries in a data table.
  */
-public class PublicBibliographyIndexPage2 extends EmptyBasePage {
+public class PublicBibliographyIndexPage extends EmptyBasePage {
     /**
      * A guide link.
      */
@@ -49,7 +49,7 @@ public class PublicBibliographyIndexPage2 extends EmptyBasePage {
     /**
      * A form used for filtering the data table.
      */
-    private final Form<PublicCompositeBibliography2> form;
+    private final Form<PublicCompositeBibliography1> form;
 
     /**
      * A container for navigation elements.
@@ -64,7 +64,7 @@ public class PublicBibliographyIndexPage2 extends EmptyBasePage {
     /**
      * Creates a bibliography index page.
      */
-    public PublicBibliographyIndexPage2() {
+    public PublicBibliographyIndexPage() {
         TextField<String> datingStringTextField = new TextField<>("datingString");
         TextField<String> descriptionTextField = new TextField<>("description");
         TextField<String> siglumTextField = new TextField<>("siglum");
@@ -118,7 +118,7 @@ public class PublicBibliographyIndexPage2 extends EmptyBasePage {
     @Override
     protected void onConfigure() {
         super.onConfigure();
-        form.setDefaultModel(new CompoundPropertyModel<>(new PublicCompositeBibliography2()));
+        form.setDefaultModel(new CompoundPropertyModel<>(new PublicCompositeBibliography1()));
         Map<String, Object> filter = dataProvider.getFilter();
 
         filter.clear();
@@ -269,7 +269,7 @@ public class PublicBibliographyIndexPage2 extends EmptyBasePage {
         protected void onComponentTag(ComponentTag tag) {
             super.onComponentTag(tag);
 
-            String contentString = new StringResourceModel("guidePopoverContent", PublicBibliographyIndexPage2.this)
+            String contentString = new StringResourceModel("guidePopoverContent", PublicBibliographyIndexPage.this)
                     .getString();
             tag.put("data-bs-content", contentString);
         }
