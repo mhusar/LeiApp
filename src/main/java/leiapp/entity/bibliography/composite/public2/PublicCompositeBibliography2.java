@@ -10,76 +10,79 @@ import java.io.Serializable;
 To create a materialized view:
 
 CREATE MATERIALIZED VIEW public_composite_bibliography2 AS
-SELECT DISTINCT CONCAT_WS('#', su.id, b.id, d.dating_string, lg.id) AS id,
+SELECT id,
 CASE
-    WHEN su.type = 'CARD' THEN
+    WHEN type = 'CARD' THEN
         CASE
-            WHEN su.siglum != 'Aprosio-1' AND su.siglum LIKE '%Aprosio-1' THEN
-                su.description || E'\n\nIn:\n' ||
+            WHEN siglum != 'Aprosio-1' AND siglum LIKE '%Aprosio-1' THEN
+                description || E'\n\nIn:\n' ||
                 'Sergio Aprosio: Vocabolario ligure storico-bibliografico. Sec. X-XX. '
                 || 'Parte prima - Latino. Volume primo (A-L), 2001; Volume secondo (M-X), 2002. '
                 || 'Savona, Marco Sabatelli Editore, 2002.'
-            WHEN su.siglum != 'Aprosio-2' AND su.siglum LIKE '%Aprosio-2' THEN
-                su.description || E'\n\nIn:\n' ||
+            WHEN siglum != 'Aprosio-2' AND siglum LIKE '%Aprosio-2' THEN
+                description || E'\n\nIn:\n' ||
                 'Sergio Aprosio: Vocabolario ligure storico-bibliografico. Sec. X-XX. '
                 || 'Parte seconda - Volgare e dialetto. Volume primo (A-L), 2002; Volume secondo (M-X), 2003. '
                 || 'Savona, Marco Sabatelli Editore, 2003.'
+            ELSE description
         END
-    WHEN su.type = 'ARTESIA' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'ARTESIA' THEN
+        description || E'\n\nIn:\n' ||
         'Istituto Opera del Vocabolario Italiano: Corpus Artesia - Archivio Testuale del '
         || 'Siciliano Antico,  diretto da M. Pagano; vicedirettori: Salvatore Arcidiacono / F. Raffaele. '
         || 'Data di prima pubblicazione online: 24.7.2008. Università degli Studi di Catania - Centro di '
         || 'studi filologici e linguistici siciliani [http://artesia.ovi.cnr.it/].'
-    WHEN su.type = 'ATLISOR' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'ATLISOR' THEN
+        description || E'\n\nIn:\n' ||
         'Istituto Opera del Vocabolario Italiano: Corpus ATLiSOr - Archivio Testuale della '
         || 'Lingua Sarda delle Origini, a cura di Giovanni Lupinu (Università degli Studi di Sassari). '
         || 'Realizzato con il finanziamento della Regione Sardegna [http://atlisorweb.ovi.cnr.it/].'
-    WHEN su.type = 'BATTAGLIA' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'BATTAGLIA' THEN
+        description || E'\n\nIn:\n' ||
         'Battaglia, S. (ed.), Grande dizionario della lingua italiana, 21 voll., '
-        || 'Torino, 1961-2004 [Dopo la scomparsa di Salvatore Battaglia (1971) la stesura del '
-        || E'Dizionario è opera della red. lessicografica dell\'UTET sotto la dir. scientifica '
-        || 'di Giorgio Barberi Squarotti].'
-    WHEN su.type = 'CHVA' THEN
-        su.description || E'\n\nIn:\n' ||
+        || 'Torino, 1961-2004.'
+    WHEN type = 'CHVA' THEN
+        description || E'\n\nIn:\n' ||
         'Istituto Opera del Vocabolario Italiano: Chartae Vulgares Antiquiores, i più antichi '
         || 'testi italoromanzi riprodotti, editi e commentati, a cura di Vittorio Formentin '
         || '(Università di Udine), Nello Bertoletti (Università di Trento) e Antonio Ciaralli '
         || '(Università di Perugia) [http://chva.ovi.cnr.it/].'
-    WHEN su.type = 'DATINI' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'DATINI' THEN
+        description || E'\n\nIn:\n' ||
         'Istituto Opera del Vocabolario Italiano: Archivio Datini, corpus lemmatizzato del '
         || 'carteggio Datini. Archivio Datini, Archivio di Stato di Prato [http://aspweb.ovi.cnr.it/].'
-    WHEN su.type = 'DIVO' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'DIVO' THEN
+        description || E'\n\nIn:\n' ||
         'Istituto Opera del Vocabolario Italiano: Corpus DiVo - Corpus del Dizionario dei '
         || 'Volgarizzamenti, diretto da Cosimo Burgassi, Diego Dotto, Elisa Guadagnini, Giulio Vaccaro. '
         || 'Data di prima pubblicazione: 10.10.2010 [http://divo.ovi.cnr.it/].'
-    WHEN su.type = 'ITALART' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'ITALART' THEN
+        description || E'\n\nIn:\n' ||
         E'Istituto Opera del Vocabolario Italiano: Corpus ItalArt - L\'italiano delle arti fra '
         || 'Medioevo e Rinascimento, a c. di Alessandro Aresti. Data di prima pubblicazione 15-10-2020 '
         || '[http://italart.ovi.cnr.it/].'
-    WHEN su.type = 'REMEDIA' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'REMEDIA' THEN
+        description || E'\n\nIn:\n' ||
         'Istituto Opera del Vocabolario Italiano: Corpus ReMediA - Repertorio di Medicina '
         || 'Antica, a c. di Elena Artale e Ilaria Zamuner. Data di prima pubblicazione: 29.07.2014 '
         || '[http://remedia.ovi.cnr.it/].'
-    WHEN su.type = 'OVI' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'OVI' THEN
+        description || E'\n\nIn:\n' ||
         E'Istituto Opera del Vocabolario Italiano: Corpus OVI dell\'italiano antico, diretto da '
         || 'Pär Larson, Elena Artale, Diego Dotto. Data di prima pubblicazione online 15.10.2005 '
         || '[http://gattoweb.ovi.cnr.it/].'
-    WHEN su.type = 'VEV' THEN
-        su.description || E'\n\nIn:\n' ||
+    WHEN type = 'VEV' THEN
+        description || E'\n\nIn:\n' ||
         E'Istituto Opera del Vocabolario Italiano: Corpus VEV - Testi antichi per il Vocabolario '
         || E'storico-etimologico del veneziano. Direttori: Luca D\'Onghia (SNS - Scuola Normale Superiore '
         || 'di Pisa) e Lorenzo Tomasin (UNIL - Université de Lausanne). Finanziato dal FNSNF - Fondo '
         || 'Nazionale Svizzero per la Promozione della Ricerca Scientifica [http://vevweb.ovi.cnr.it/].'
-    ELSE su.description
+    ELSE description
 END AS description,
+siglum, type, siglum_dated, dating_order_string, dating_string, lang_geo_string FROM (
+
+SELECT DISTINCT CONCAT_WS('#', su.id, d.dating_string, lg.id) AS id,
+       su.description,
        su.siglum AS siglum,
        su.type,
        bd.siglum_dated,
@@ -92,17 +95,87 @@ LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_i
 LEFT JOIN dating d ON bd__d.dating_id = d.id
 LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
 LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
-JOIN supplement su ON b.supplement_id = su.id;
+JOIN supplement su ON b.supplement_id = su.id
+WHERE su.type != 'CARD'
+
+UNION ALL
+
+SELECT DISTINCT CONCAT_WS('#', su.id, d.dating_string, lg.id) AS id,
+       su.description,
+       su.siglum AS siglum,
+       su.type,
+       bd.siglum_dated,
+       d.order_string AS dating_order_string,
+       d.dating_string,
+       lg.lang_geo_string
+FROM bibliography b
+JOIN bibliography_datum bd ON b.id = bd.bibliography_id
+LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
+LEFT JOIN dating d ON bd__d.dating_id = d.id
+LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
+LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+JOIN supplement su ON b.supplement_id = su.id
+WHERE su.id IN (
+SELECT DISTINCT su.id
+FROM bibliography b
+JOIN bibliography_datum bd ON b.id = bd.bibliography_id
+LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
+LEFT JOIN dating d ON bd__d.dating_id = d.id
+LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
+LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+JOIN supplement su ON b.supplement_id = su.id
+WHERE su.type = 'CARD' GROUP BY su.id HAVING COUNT(DISTINCT d.dating_string) <= 1 AND COUNT(lg.id) <= 1)
+
+UNION ALL
+
+SELECT DISTINCT CONCAT_WS('#', su.id, NULL, NULL) AS id,
+       su.description,
+       su.siglum AS siglum,
+       su.type,
+       FALSE AS siglum_dated,
+       NULL AS dating_order_string,
+       NULL AS dating_string,
+       NULL AS lang_geo_string
+FROM bibliography b
+JOIN supplement su ON b.supplement_id = su.id
+WHERE su.id IN (
+SELECT DISTINCT su.id
+FROM bibliography b
+JOIN bibliography_datum bd ON b.id = bd.bibliography_id
+LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
+LEFT JOIN dating d ON bd__d.dating_id = d.id
+LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
+LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+JOIN supplement su ON b.supplement_id = su.id
+WHERE su.type = 'CARD' GROUP BY su.id HAVING COUNT(DISTINCT d.dating_string) > 1 AND COUNT(lg.id) > 1)
+
+UNION ALL
+
+SELECT DISTINCT CONCAT_WS('#', su.id, NULL, NULL) AS id,
+       su.description,
+       su.siglum AS siglum,
+       su.type,
+       FALSE AS siglum_dated,
+       NULL AS dating_order_string,
+       NULL AS dating_string,
+       NULL AS lang_geo_string
+FROM supplement su
+WHERE su.id NOT IN (
+SELECT DISTINCT su.id
+FROM bibliography b
+JOIN supplement su ON b.supplement_id = su.id)
+
+) AS sub;
 
 ALTER MATERIALIZED VIEW public_composite_bibliography2 OWNER TO leiapp;
 
-CREATE UNIQUE INDEX pc2_id_index ON public_composite_bibliography (id);
-CREATE INDEX pc2_dating_order_string_index ON public_composite_bibliography (dating_order_string);
-CREATE INDEX pc2_dating_string_index ON public_composite_bibliography (dating_string);
-CREATE INDEX pc2_description_index ON public_composite_bibliography (description);
-CREATE INDEX pc2_lang_geo_string_index ON public_composite_bibliography (lang_geo_string);
-CREATE INDEX pc2_siglum_index ON public_composite_bibliography (siglum);
-CREATE INDEX pc2_type_index ON public_composite_bibliography (type);
+CREATE UNIQUE INDEX pc2_id_index ON public_composite_bibliography2 (id);
+CREATE INDEX pc2_dating_order_string_index ON public_composite_bibliography2 (dating_order_string);
+CREATE INDEX pc2_dating_string_index ON public_composite_bibliography2 (dating_string);
+CREATE INDEX pc2_description_index ON public_composite_bibliography2 (description);
+CREATE INDEX pc2_lang_geo_string_index ON public_composite_bibliography2 (lang_geo_string);
+CREATE INDEX pc2_siglum_index ON public_composite_bibliography2 (siglum);
+CREATE INDEX pc2_type_index ON public_composite_bibliography2 (type);
 
 To refresh materialized view:
 REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography2;
