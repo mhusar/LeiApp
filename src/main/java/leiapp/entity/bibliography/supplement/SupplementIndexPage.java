@@ -69,7 +69,7 @@ public class SupplementIndexPage extends BasePage {
         columns.add(new CssPropertyColumn<>(new ResourceModel("Supplement.siglum"), "siglum", "siglum",
                 "w-20"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Supplement.description"), "description", "description",
-                "w-70"));
+                "w-60"));
         columns.add(new SupplementActionPanelColumn(Model.of("")));
 
         return columns;
