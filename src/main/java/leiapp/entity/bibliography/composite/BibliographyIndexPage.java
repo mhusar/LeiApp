@@ -66,6 +66,11 @@ public class BibliographyIndexPage extends BasePage {
     private final List<TextField<String>> filterTextFields = new ArrayList<>();
 
     /**
+     * A button which selects all bibliography objects.
+     */
+    private final SelectAllButton selectAllButton = new SelectAllButton();
+
+    /**
      * Creates a bibliography index page.
      */
     public BibliographyIndexPage() {
@@ -120,6 +125,7 @@ public class BibliographyIndexPage extends BasePage {
         form.add(datingStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(langGeoStringTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(stampTextTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(selectAllButton);
         form.add(new ClearAllButton());
         add(form);
         navigationContainer.add(pagingNavigator);
@@ -171,6 +177,47 @@ public class BibliographyIndexPage extends BasePage {
     }
 
     /**
+     * Creates a clipboard text from a composite bibliography object.
+     *
+     * @param bibliography a composite bibliography object
+     * @return A string.
+     */
+    private String createClipboardText(CompositeBibliography bibliography) throws JsonProcessingException {
+        Integer bibliographyDatumId = bibliography.getBibliographyDatumId();
+        BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
+        Map<String, Object> bibliographyDatumMap = new HashMap<>();
+        String siglumString = "";
+
+        bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
+        bibliographyDatumMap.put("siglumDated", bibliographyDatum.getSiglumDated());
+        bibliographyDatumMap.put("siglumLocation", bibliographyDatum.getSiglumLocation());
+        bibliographyDatumMap.put("sourceSiglum", bibliographyDatum.getSourceSiglumTagged());
+        bibliographyDatumMap.put("startPage", bibliographyDatum.getStartPage());
+
+        if (bibliography.getSiglum() != null) {
+            if (bibliography.getSiglumDated()) {
+                siglumString = Objects.toString(bibliography.getDatingString(), "…") + ", "
+                        + bibliography.getSiglum();
+            } else {
+                siglumString = bibliography.getSiglum();
+            }
+        }
+
+        StringJoiner stringJoiner = new StringJoiner("\t", "", "")
+                .add(bibliography.getType().toString())
+                .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
+                .add(Objects.toString(bibliographyDatum.getSourceSiglum(), ""))
+                .add(siglumString)
+                .add("")
+                .add(Objects.toString(bibliography.getDatingStartYear(), ""))
+                .add(Objects.toString(bibliography.getLangGeoCode(), ""))
+                .add(Objects.toString(bibliography.getLangGeoArea(), ""))
+                .add(Objects.toString(bibliography.getLangGeoPoint(), ""));
+
+        return stringJoiner.toString().replace("'", "\\'").replace("\n", "\\n");
+    }
+
+    /**
      * Called when a model is selected.
      *
      * @param target target that produces an Ajax response
@@ -182,40 +229,34 @@ public class BibliographyIndexPage extends BasePage {
         String buttonMarkupId = button.getMarkupId();
 
         try {
-            Integer bibliographyDatumId = bibliography.getBibliographyDatumId();
-            BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
-            Map<String, Object> bibliographyDatumMap = new HashMap<>();
-            String siglumString = "";
-
-            bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
-            bibliographyDatumMap.put("siglumDated", bibliographyDatum.getSiglumDated());
-            bibliographyDatumMap.put("siglumLocation", bibliographyDatum.getSiglumLocation());
-            bibliographyDatumMap.put("sourceSiglum", bibliographyDatum.getSourceSiglumTagged());
-            bibliographyDatumMap.put("startPage", bibliographyDatum.getStartPage());
-
-            if (bibliography.getSiglum() != null) {
-                if (bibliography.getSiglumDated()) {
-                    siglumString = Objects.toString(bibliography.getDatingString(), "…") + ", "
-                            + bibliography.getSiglum();
-                } else {
-                    siglumString = bibliography.getSiglum();
-                }
-            }
-
-            StringJoiner stringJoiner = new StringJoiner("\t", "", "")
-                    .add(bibliography.getType().toString())
-                    .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
-                    .add(Objects.toString(bibliographyDatum.getSourceSiglum(), ""))
-                    .add(siglumString)
-                    .add("")
-                    .add(Objects.toString(bibliography.getDatingStartYear(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoCode(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoArea(), ""))
-                    .add(Objects.toString(bibliography.getLangGeoPoint(), ""));
-
-            String clipboardText = stringJoiner.toString().replace("'", "\\'");
+            String clipboardText = createClipboardText(bibliography);
 
             target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, clipboardText));
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Called when all models are selected.
+     *
+     * @param target target that produces an Ajax response
+     */
+    protected void onSelectAll(AjaxRequestTarget target, SelectAllButton button) {
+        String buttonMarkupId = button.getMarkupId();
+        long size = dataProvider.size();
+        Iterator<CompositeBibliography> iterator = dataProvider.iterator(0, size);
+        StringJoiner stringJoiner = new StringJoiner("\\r\\n", "", "");
+
+        try {
+            while (iterator.hasNext()) {
+                CompositeBibliography bibliography = iterator.next();
+                String clipboardText = createClipboardText(bibliography);
+
+                stringJoiner.add(clipboardText);
+            }
+
+            target.appendJavaScript(String.format("copyToClipboard('%s', '%s');", buttonMarkupId, stringJoiner));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
@@ -273,6 +314,9 @@ public class BibliographyIndexPage extends BasePage {
         @Override
         protected void onUpdateExternal(AjaxRequestTarget target) {
             target.add(navigationContainer);
+
+            selectAllButton.setEnabled(dataProvider.size() < 1000);
+            target.add(selectAllButton);
         }
     }
 
@@ -301,6 +345,30 @@ public class BibliographyIndexPage extends BasePage {
             String contentString = new StringResourceModel("guidePopoverContent", BibliographyIndexPage.this)
                     .setParameters(new Object[]{urlCharSequence.toString()}).getString();
             tag.put("data-bs-content", contentString);
+        }
+    }
+
+    /**
+     * A select button for all bibliography data entries.
+     */
+    private class SelectAllButton extends AjaxLink<CompositeBibliography> {
+        /**
+         * Creates a button.
+         */
+        public SelectAllButton() {
+            super("selectAllButton");
+            setEnabled(false);
+            setOutputMarkupId(true);
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            BibliographyIndexPage.this.onSelectAll(target, this);
         }
     }
 }
