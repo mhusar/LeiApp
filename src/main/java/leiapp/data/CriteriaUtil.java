@@ -3,6 +3,7 @@ package leiapp.data;
 import leiapp.entity.atom.Atom;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.molecule.Molecule;
+import leiapp.entity.stamp.Stamp;
 
 import javax.persistence.criteria.*;
 import java.lang.reflect.Array;
@@ -123,6 +124,8 @@ final class CriteriaUtil {
             joins.put("baseAtom.bibliographyDatum", baseAtomJoin.join("bibliographyDatum", JoinType.LEFT));
             joins.put("baseAtom.grammCat", baseAtomJoin.join("grammCat", JoinType.LEFT));
             joins.put("baseAtom.langGeo", baseAtomJoin.join("langGeo", JoinType.LEFT));
+        } else if (typeClass.equals(Stamp.class)) {
+            joins.put("supplements", root.joinList("supplements"));
         }
 
         return (joins.isEmpty()) ? null : joins;

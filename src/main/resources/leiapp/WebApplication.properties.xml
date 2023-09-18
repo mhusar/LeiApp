@@ -288,6 +288,7 @@
     <entry key="SourceSiglum.verse">Verse</entry>
     <entry key="Supplement.description">Description</entry>
     <entry key="Supplement.siglum">Siglum</entry>
+    <entry key="SupplementActionPanelColumn.editStamps">Edit stamps</entry>
     <entry key="SupplementActionPanelColumn.supplement-has-bibliography-objects">A supplement with bibliography objects
         cannot be deleted.
     </entry>
@@ -309,7 +310,15 @@
     <entry key="SupplementEditPage.editHeader">Edit supplement</entry>
     <entry key="SupplementIndexPage.create">Create supplement</entry>
     <entry key="SupplementIndexPage.header">Bibliography supplements</entry>
+    <entry key="Stamp.identifier">Identifier</entry>
     <entry key="Stamp.stamp">Stamp</entry>
+    <entry key="Stamp.text">Text</entry>
+    <entry key="StampDeleteConfirmPanel.title">Delete stamp</entry>
+    <entry key="StampEditPage.create">Create stamp</entry>
+    <entry key="StampEditPage.edit">Edit stamp</entry>
+    <entry key="StampEditPage.header">Edit stamps</entry>
+    <entry key="StampEditPanel.createTitle">Create stamp</entry>
+    <entry key="StampEditPanel.editTitle">Edit stamp</entry>
     <entry key="TitleLabel.branding">- LeiApp</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
     <entry key="Type.ATLISOR">ATLiSOr</entry>

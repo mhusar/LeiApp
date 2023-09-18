@@ -8,6 +8,7 @@ import leiapp.entity.stamp.Stamp;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
+import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import java.util.List;
 
@@ -114,6 +115,47 @@ public class SupplementService extends GenericService<Supplement> {
 
             transaction.commit();
             return supplement.getStamps();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a supplement entity by its primary key and initializes its collections.
+     *
+     * @param id supplement ID
+     * @return A supplement object or null.
+     */
+    public Supplement initialize(Integer id) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "SELECT s FROM Supplement s LEFT JOIN FETCH s.stamps "
+                    + "WHERE s.id = :id";
+            Supplement result = entityManager.createQuery(queryString, Supplement.class)
+                    .setParameter("id", id).getSingleResult();
+            transaction.commit();
+
+            return result;
+        } catch (NoResultException e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            return null;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 

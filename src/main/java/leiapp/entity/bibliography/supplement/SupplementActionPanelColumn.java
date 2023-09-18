@@ -2,6 +2,7 @@ package leiapp.entity.bibliography.supplement;
 
 import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.stamp.Stamp;
+import leiapp.entity.stamp.StampEditPage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -36,7 +37,7 @@ public class SupplementActionPanelColumn extends AbstractColumn<Supplement, Stri
      */
     @Override
     public String getCssClass() {
-        return "actionColumn w-10";
+        return "actionColumn w-20";
     }
 
     /**
@@ -96,6 +97,12 @@ public class SupplementActionPanelColumn extends AbstractColumn<Supplement, Stri
 
                         target.add(feedbackPanel);
                     }
+                }
+            });
+            add(new Link<Void>("editStampsLink") {
+                @Override
+                public void onClick() {
+                    setResponsePage(new StampEditPage(model));
                 }
             });
         }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div wicket:id="feedbackPanel"></div>
+    <div class="row mb-3">
+        <div class="col">
+            <text for="identifier" class="form-text">
+                <wicket:message key="Stamp.identifier"/>
+            </text>
+            <input type="text" wicket:id="identifier" id="identifier" class="form-control" maxlength="200"
+                   autofocus="autofocus"/>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <text for="text" class="form-text">
+                <wicket:message key="Stamp.text"/>
+            </text>
+            <textarea type="text" wicket:id="text" id="text" class="form-control" rows="5"></textarea>
+        </div>
+    </div>
+</wicket:extend>
+</body>
+</html>
