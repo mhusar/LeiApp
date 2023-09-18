@@ -1,5 +1,6 @@
 package leiapp.entity.molecule.classifier;
 
+import leiapp.auth.WebSession;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -67,6 +68,11 @@ public class MoleculeClassifierActionPanelColumn extends AbstractColumn<Molecule
 
                     moleculeClassifierEditPanel.show(target, new CompoundPropertyModel<>(model.getObject()));
                 }
+
+                @Override
+                public boolean isVisible() {
+                    return WebSession.get().getRoles().hasRole("ADMIN");
+                }
             });
             add(new AjaxLink<Void>("deleteLink") {
                 @Override
@@ -75,6 +81,11 @@ public class MoleculeClassifierActionPanelColumn extends AbstractColumn<Molecule
                             .get("moleculeClassifierDeleteConfirmPanel");
 
                     moleculeClassifierDeleteConfirmPanel.show(target, model);
+                }
+
+                @Override
+                public boolean isVisible() {
+                    return WebSession.get().getRoles().hasRole("ADMIN");
                 }
             });
         }

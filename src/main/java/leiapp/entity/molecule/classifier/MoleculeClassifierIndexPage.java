@@ -1,5 +1,6 @@
 package leiapp.entity.molecule.classifier;
 
+import leiapp.auth.WebSession;
 import leiapp.data.SortableDataProvider;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
@@ -102,6 +103,16 @@ public class MoleculeClassifierIndexPage extends BasePage {
             MoleculeClassifierEditPanel moleculeClassifierEditPanel = (MoleculeClassifierEditPanel) getPage()
                     .get("moleculeClassifierEditPanel");
             moleculeClassifierEditPanel.show(target, model);
+        }
+
+        /**
+         * Returns whether this component and any children are visible.
+         *
+         * @return A boolean value.
+         */
+        @Override
+        public boolean isVisible() {
+            return WebSession.get().getRoles().hasRole("ADMIN");
         }
     }
 }
