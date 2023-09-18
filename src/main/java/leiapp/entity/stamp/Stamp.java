@@ -2,6 +2,7 @@ package leiapp.entity.stamp;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
+import leiapp.entity.bibliography.supplement.Supplement;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -50,6 +51,12 @@ public class Stamp extends DatedEntity implements Serializable {
      */
     @Column(name = "text", nullable = false)
     private String text;
+
+    /**
+     * Parent supplements of a stamp.
+     */
+    @ManyToMany(mappedBy = "stamps")
+    private final List<Supplement> supplements = new ArrayList<>();
 
     /**
      * Creates a stamp.
@@ -150,6 +157,15 @@ public class Stamp extends DatedEntity implements Serializable {
      */
     public void setText(String text) {
         this.text = text;
+    }
+
+    /**
+     * Returns the parent supplements of a stamp.
+     *
+     * @return A list of supplements.
+     */
+    public List<Supplement> getSupplements() {
+        return supplements;
     }
 
     /**

@@ -69,13 +69,15 @@ public class Supplement extends DatedEntity implements Serializable {
 
     /**
      * Stamps associated with a supplement.
+     *
+     * Instance variable stamps can’t be final because of reverse mapping in class Stamp.
      */
     @ManyToMany(cascade = { CascadeType.MERGE }, fetch = FetchType.LAZY)
     @JoinTable(name = "supplement__stamp",
             joinColumns = {@JoinColumn(name = "supplement_id")},
             inverseJoinColumns = {@JoinColumn(name = "stamp_id")})
     @OrderBy("text")
-    private final List<Stamp> stamps = new ArrayList<>();
+    private List<Stamp> stamps = new ArrayList<>();
 
     /**
      * Creates an instance of a supplement entity.
