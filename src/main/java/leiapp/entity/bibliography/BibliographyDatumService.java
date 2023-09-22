@@ -2,6 +2,8 @@ package leiapp.entity.bibliography;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.dating.Dating;
+import leiapp.entity.geography.LangGeo;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -57,6 +59,39 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     }
 
     /**
+     * Returns the dating objects of a bibliography datum.
+     *
+     * @param entity a bibliography datum
+     * @return A list of dating objects.
+     */
+    public List<Dating> getDatings(BibliographyDatum entity) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH bd.datings WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
+            BibliographyDatum bibliographyDatum= query.setParameter("id", entity.getId()).getSingleResult();
+            transaction.commit();
+
+            return bibliographyDatum.getDatings();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Returns the hyperlinks of a bibliography datum.
      *
      * @param entity a bibliography datum
@@ -75,6 +110,39 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             transaction.commit();
 
             return bibliographyDatum.getHyperlinks();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns the language geography objects of a bibliography datum.
+     *
+     * @param entity a bibliography datum
+     * @return A list of language geography objects.
+     */
+    public List<LangGeo> getLangGeos(BibliographyDatum entity) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH bd.langGeos WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
+            BibliographyDatum bibliographyDatum= query.setParameter("id", entity.getId()).getSingleResult();
+            transaction.commit();
+
+            return bibliographyDatum.getLangGeos();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
