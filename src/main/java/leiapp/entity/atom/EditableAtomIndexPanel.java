@@ -1,9 +1,13 @@
 package leiapp.entity.atom;
 
 import leiapp.entity.article.Article;
+import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyDatumPropertyColumn;
+import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel2;
+import leiapp.entity.dating.Dating;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.table.ControlsContainer;
@@ -120,10 +124,10 @@ public class EditableAtomIndexPanel extends Panel {
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.definition"), "definition", "definition"));
         columns.add(new BibliographyDatumPropertyColumn(new ResourceModel("Atom.siglum"),
                 "bibliographyDatum.bibliography.siglum", "bibliographyDatum"));
-        columns.add(new TextFieldPropertyColumn(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
-                "langGeo.langGeoString"));
-        columns.add(new TextFieldPropertyColumn(new ResourceModel("Bibliography.dating"), "dating.orderString",
-                "dating.datingString"));
+        columns.add(new LangGeoPropertyColumn(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
+                "langGeo"));
+        columns.add(new DatingPropertyColumn(new ResourceModel("Bibliography.dating"), "dating.orderString",
+                "dating"));
         columns.add(new AtomActionPanelColumn(Model.of("")));
 
         return columns;
@@ -146,6 +150,53 @@ public class EditableAtomIndexPanel extends Panel {
 
         /**
          * Called on update
+         *
+         * @param target   request target
+         * @param rowModel row model
+         */
+        @Override
+        protected void onUpdate(AjaxRequestTarget target, IModel<Atom> rowModel) {
+            atomService.merge(rowModel.getObject());
+            target.add(dataTable);
+        }
+    }
+
+    /**
+     * A drop-down choice property column for dating objects.
+     */
+    private static class DatingPropertyColumn extends DropDownChoicePropertyColumn<Atom, Dating> {
+        /**
+         * Creates a DropDownChoicePropertyColumn.
+         *
+         * @param displayModel       display model
+         * @param sortProperty       sort property
+         * @param propertyExpression property expression
+         */
+        public DatingPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression) {
+            super(displayModel, sortProperty, propertyExpression);
+        }
+
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        protected List<Dating> getChoices() {
+            BibliographyDatum bibliographyDatum = getRowModel().getObject().getBibliographyDatum();
+            return new BibliographyDatumService().getDatings(bibliographyDatum);
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        protected IChoiceRenderer<Dating> getRenderer() {
+            return Dating::getDatingString;
+        }
+
+        /**
+         * Called on update.
          *
          * @param target   request target
          * @param rowModel row model
@@ -188,6 +239,53 @@ public class EditableAtomIndexPanel extends Panel {
          */
         protected IChoiceRenderer<GrammCat> getRenderer() {
             return GrammCat::getAbbreviation;
+        }
+
+        /**
+         * Called on update.
+         *
+         * @param target   request target
+         * @param rowModel row model
+         */
+        @Override
+        protected void onUpdate(AjaxRequestTarget target, IModel<Atom> rowModel) {
+            atomService.merge(rowModel.getObject());
+            target.add(dataTable);
+        }
+    }
+
+    /**
+     * A drop-down choice property column for language geography objects.
+     */
+    private static class LangGeoPropertyColumn extends DropDownChoicePropertyColumn<Atom, LangGeo> {
+        /**
+         * Creates a DropDownChoicePropertyColumn.
+         *
+         * @param displayModel       display model
+         * @param sortProperty       sort property
+         * @param propertyExpression property expression
+         */
+        public LangGeoPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression) {
+            super(displayModel, sortProperty, propertyExpression);
+        }
+
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        protected List<LangGeo> getChoices() {
+            BibliographyDatum bibliographyDatum = getRowModel().getObject().getBibliographyDatum();
+            return new BibliographyDatumService().getLangGeos(bibliographyDatum);
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        protected IChoiceRenderer<LangGeo> getRenderer() {
+            return LangGeo::getLangGeoString;
         }
 
         /**
