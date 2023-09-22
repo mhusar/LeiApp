@@ -2,8 +2,8 @@ package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
-import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
+import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.grammcat.GrammCat;
@@ -18,7 +18,6 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.model.ResourceModel;
 
 import java.util.List;
@@ -55,9 +54,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
 
-        UrlTextField cardUrlTextField = new UrlTextField("card.url",
-                new PropertyModel<>(getDefaultModel(), "url"));
-
         TextField<String> formTextField = new RequiredTextField<>("form");
         TextField<String> orderForm1TextField = new TextField<>("orderForm1");
         TextField<String> orderForm2TextField = new TextField<>("orderForm2");
@@ -77,7 +73,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
 
         getForm().add(feedbackPanel);
-        getForm().add(cardUrlTextField);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(orderForm1TextField);
         getForm().add(orderForm2TextField);
