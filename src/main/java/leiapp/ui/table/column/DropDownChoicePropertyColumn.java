@@ -21,6 +21,20 @@ import java.util.List;
  */
 public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<T, String> {
     /**
+     * Model of the row.
+     */
+    private IModel<T> rowModel;
+
+    /**
+     * Returns the model of the row.
+     *
+     * @return Model of the row.
+     */
+    protected IModel<T> getRowModel() {
+        return rowModel;
+    }
+
+    /**
      * Creates a DropDownChoicePropertyColumn.
      *
      * @param displayModel       display model
@@ -50,6 +64,7 @@ public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<
      */
     @Override
     public void populateItem(Item<ICellPopulator<T>> item, String componentId, IModel<T> rowModel) {
+        this.rowModel = rowModel;
         item.add(new DropDownChoicePanel(componentId, rowModel));
     }
 
