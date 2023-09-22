@@ -105,6 +105,9 @@ public class EditableAuthorIndexPage extends BasePage {
         return columns;
     }
 
+    /**
+     * A checkbox property column for authors.
+     */
     private class CheckBoxPropertyColumn extends leiapp.ui.table.column.CheckBoxPropertyColumn<Author> {
         /**
          * Creates a CheckBoxPropertyColumn.
@@ -131,7 +134,7 @@ public class EditableAuthorIndexPage extends BasePage {
     }
 
     /**
-     * A property column with a text field.
+     * A property column with a text field for authors.
      */
     private class TextFieldPropertyColumn extends leiapp.ui.table.column.TextFieldPropertyColumn<Author> {
         /**
