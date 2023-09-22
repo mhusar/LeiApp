@@ -3,9 +3,8 @@ package leiapp.entity.atom;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
-import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.bibliography.BibliographyDatum;
-import leiapp.entity.card.Card;
+import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
@@ -126,18 +125,18 @@ public class Atom extends DatedEntity implements Serializable {
     private Article article;
 
     /**
-     * A card belonging to an atom.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "card_id", nullable = false)
-    private Card card;
-
-    /**
      * Bibliography datum of an atom.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "bibliography_id")
+    @JoinColumn(name = "bibliography_datum_id")
     private BibliographyDatum bibliographyDatum;
+
+    /**
+     * Dating of an atom.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "dating_id")
+    private Dating dating;
 
     /**
      * Diaphasia of an atom.
@@ -485,21 +484,21 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the card belonging to an atom.
+     * Returns the dating of an atom.
      *
-     * @return A card object.
+     * @return A dating object.
      */
-    public Card getCard() {
-        return card;
+    public Dating getDating() {
+        return dating;
     }
 
     /**
-     * Sets the card belonging to an atom.
+     * Sets the dating of an atom.
      *
-     * @param card a card object
+     * @param dating a dating object
      */
-    public void setCard(Card card) {
-        this.card = card;
+    public void setDating(Dating dating) {
+        this.dating = dating;
     }
 
     /**
@@ -625,8 +624,8 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("textPassage='" + textPassage + "'")
                 .add("textPassageFootnote='" + textPassageFootnote + "'")
                 .add("article=" + article)
-                .add("card=" + card)
                 .add("bibliography=" + bibliographyDatum)
+                .add("dating=" + dating)
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
