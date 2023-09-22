@@ -6,6 +6,7 @@ import org.apache.wicket.extensions.ajax.markup.html.autocomplete.DefaultCssAuto
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.CssReferenceHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
@@ -26,6 +27,16 @@ public class BibliographyDatumAutoCompleteTextField extends AutoCompleteTextFiel
      */
     public BibliographyDatumAutoCompleteTextField(String id) {
         super(id, BibliographyDatum.class, new BibliographyDatumChoiceRenderer());
+    }
+
+    /**
+     * Creates a text field for bibliography datum objects.
+     *
+     * @param id    ID of the text field
+     * @param model model of a bibliography datum
+     */
+    public BibliographyDatumAutoCompleteTextField(String id, IModel<BibliographyDatum> model) {
+        super(id, model, new BibliographyDatumChoiceRenderer());
     }
 
     /**
