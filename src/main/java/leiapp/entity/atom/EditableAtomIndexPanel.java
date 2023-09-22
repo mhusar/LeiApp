@@ -152,11 +152,7 @@ public class EditableAtomIndexPanel extends Panel {
          */
         @Override
         protected void onUpdate(AjaxRequestTarget target, IModel<Atom> rowModel) {
-            Atom atom = rowModel.getObject();
-            //Article article = atom.getArticle();
-
-            atomService.merge(atom);
-            //dataProvider.getEntityManager().refresh(article);
+            atomService.merge(rowModel.getObject());
             target.add(dataTable);
         }
     }
@@ -202,12 +198,7 @@ public class EditableAtomIndexPanel extends Panel {
          */
         @Override
         protected void onUpdate(AjaxRequestTarget target, IModel<Atom> rowModel) {
-            Atom atom = rowModel.getObject();
-            //Article article = atom.getArticle();
-
-            Atom mergedAtom = atomService.merge(atom);
-
-            //dataProvider.getEntityManager().refresh(article);
+            atomService.merge(rowModel.getObject());
             target.add(dataTable);
         }
     }
@@ -235,11 +226,7 @@ public class EditableAtomIndexPanel extends Panel {
          */
         @Override
         protected void onUpdate(AjaxRequestTarget target, IModel<Atom> rowModel) {
-            Atom atom = rowModel.getObject();
-            //Article article = atom.getArticle();
-
-            atomService.merge(atom);
-            //dataProvider.getEntityManager().refresh(article);
+            atomService.merge(rowModel.getObject());
             target.add(dataTable);
         }
     }
