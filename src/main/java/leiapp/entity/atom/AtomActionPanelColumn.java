@@ -42,8 +42,7 @@ public class AtomActionPanelColumn extends AbstractColumn<Atom, String> {
      * @param rowModel    model of the row
      */
     @Override
-    public void populateItem(Item<ICellPopulator<Atom>> cellItem, String componentId,
-                             IModel<Atom> rowModel) {
+    public void populateItem(Item<ICellPopulator<Atom>> cellItem, String componentId, IModel<Atom> rowModel) {
         cellItem.add(new ActionPanel(componentId, rowModel));
     }
 
