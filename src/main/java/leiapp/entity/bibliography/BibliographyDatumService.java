@@ -10,11 +10,11 @@ import java.net.URL;
 import java.util.List;
 
 /**
- * A composite bibliography service for data access.
+ * A bibliography datum service for data access.
  */
 public class BibliographyDatumService extends GenericService<BibliographyDatum> {
     /**
-     * Creates a bibliography service.
+     * Creates a bibliography datum service.
      */
     public BibliographyDatumService() {
         super(BibliographyDatum.class);
@@ -25,7 +25,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
      *
      * @param siglumStart a siglum string
      * @param maxResults maximum number of results
-     * @return A list of composite bibliography entries.
+     * @return A list of bibliography datum entries.
      */
     public List<BibliographyDatum> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
@@ -56,6 +56,12 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
         }
     }
 
+    /**
+     * Returns the hyperlinks of a bibliography datum.
+     *
+     * @param entity a bibliography datum
+     * @return A list of URLs.
+     */
     public List<URL> getHyperlinks(BibliographyDatum entity) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
