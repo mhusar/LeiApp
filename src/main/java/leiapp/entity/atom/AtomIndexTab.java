@@ -36,6 +36,6 @@ public class AtomIndexTab extends AbstractTab {
      */
     @Override
     public WebMarkupContainer getPanel(String id) {
-        return new AtomIndexPanel(id, model);
+        return new EditableAtomIndexPanel(id, model);
     }
 }
