@@ -26,15 +26,6 @@ public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<
     private IModel<T> rowModel;
 
     /**
-     * Returns the model of the row.
-     *
-     * @return Model of the row.
-     */
-    protected IModel<T> getRowModel() {
-        return rowModel;
-    }
-
-    /**
      * Creates a DropDownChoicePropertyColumn.
      *
      * @param displayModel       display model
