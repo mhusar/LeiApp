@@ -74,6 +74,15 @@ public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<
     protected abstract IChoiceRenderer<Y> getRenderer();
 
     /**
+     * Returns the model of the row.
+     *
+     * @return Model of the row.
+     */
+    protected IModel<T> getRowModel() {
+        return rowModel;
+    }
+
+    /**
      * Called on update.
      *
      * @param target   request target
@@ -97,6 +106,10 @@ public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<
             PropertyModel<Y> propertyModel = new PropertyModel<>(rowModel, getPropertyExpression());
             DropDownChoice<Y> dropDownChoice = new DropDownChoice<>("choice", propertyModel, getChoices(),
                     getRenderer());
+
+            if (getChoices().size() < 2) {
+                dropDownChoice.setEnabled(false);
+            }
 
             add(dropDownChoice);
             dropDownChoice.add(new AjaxFormComponentUpdatingBehavior("change") {
