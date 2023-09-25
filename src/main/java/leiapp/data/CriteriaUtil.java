@@ -111,7 +111,10 @@ final class CriteriaUtil {
         Map<String,Join<?,?>> joins = new HashMap<>();
 
         if (typeClass.equals(Atom.class)) {
-            joins.put("bibliographyDatum", root.join("bibliographyDatum", JoinType.LEFT));
+            Join<Object, Object> bibliographyDatumJoin = root.join("bibliographyDatum", JoinType.LEFT);
+
+            joins.put("bibliographyDatum", bibliographyDatumJoin);
+            joins.put("bibliographyDatum.bibliography", bibliographyDatumJoin.join("bibliography", JoinType.LEFT));
             joins.put("dating", root.join("dating", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
