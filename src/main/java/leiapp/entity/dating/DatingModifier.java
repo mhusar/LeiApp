@@ -169,7 +169,7 @@ public class DatingModifier {
      * Modifiers applied to normal modifiers.
      */
     public enum PreModifier {
-        AFTER, BEFORE
+        AFTER, BEFORE1, BEFORE2
     }
 
     /**
@@ -200,7 +200,8 @@ public class DatingModifier {
         switch (preModifier) {
             case AFTER:
                 return 2;
-            case BEFORE:
+            case BEFORE1:
+            case BEFORE2:
                 return 0;
             default:
                 throw new IllegalArgumentException();

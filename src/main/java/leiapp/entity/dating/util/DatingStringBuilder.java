@@ -340,9 +340,11 @@ public class DatingStringBuilder {
 
         switch (preModifier) {
             case AFTER:
-                return "dopo " + datingString;
-            case BEFORE:
+                return "dopo il " + datingString;
+            case BEFORE1:
                 return "ante " + datingString;
+            case BEFORE2:
+                return "prima del " + datingString;
             default:
                 return datingString;
         }
@@ -391,9 +393,11 @@ public class DatingStringBuilder {
 
         switch (preModifier1) {
             case AFTER:
-                return "dopo " + datingString;
-            case BEFORE:
+                return "dopo il " + datingString;
+            case BEFORE1:
                 return "ante " + datingString;
+            case BEFORE2:
+                return "prima del " + datingString;
             default:
                 return datingString;
         }
@@ -434,9 +438,11 @@ public class DatingStringBuilder {
 
         switch (preModifier1) {
             case AFTER:
-                return "dopo " + datingString;
-            case BEFORE:
+                return "dopo il " + datingString;
+            case BEFORE1:
                 return "ante " + datingString;
+            case BEFORE2:
+                return "prima del " + datingString;
             default:
                 return datingString;
         }
@@ -471,9 +477,11 @@ public class DatingStringBuilder {
 
         switch (preModifier1) {
             case AFTER:
-                return "dopo " + datingString;
-            case BEFORE:
+                return "dopo il " + datingString;
+            case BEFORE1:
                 return "ante " + datingString;
+            case BEFORE2:
+                return "prima del " + datingString;
             default:
                 return datingString;
         }
