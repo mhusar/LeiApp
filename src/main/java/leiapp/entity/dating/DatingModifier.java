@@ -1,23 +1,30 @@
 package leiapp.entity.dating;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * A class representing modifiers of datings.
  */
 public class DatingModifier {
     /**
-     * A list representing the sequence of dating modifiers.
+     * A list representing the ordered sequence of dating modifiers.
      */
     private final static List<String> modifiers = new ArrayList<>();
+
+    /**
+     * A list of modifiers ordered for humans.
+     */
+    public final static List<Modifier> modifiersOrdered = new ArrayList<>();
 
     /**
      * A map with a number of years for each modifier (start year + number = end year).
      */
     private final static Map<String, Integer> modifierYears = new HashMap<>();
+
+    /**
+     * A list of pre-modifiers ordered for humans.
+     */
+    public final static List<PreModifier> preModifiersOrdered = new ArrayList<>();
 
     /**
      * [secondo fonte].
@@ -115,6 +122,14 @@ public class DatingModifier {
     public static final String YEAR_SINCE = "YEAR_SINCE";
 
     static {
+        modifiersOrdered.addAll(Arrays.asList(Modifier.YEAR_EXACT, Modifier.YEAR_CIRCA, Modifier.YEAR_SINCE,
+                Modifier.YEAR_AND_FOLLOWING, Modifier.CENTURY_EXACT, Modifier.CENTURY_NOT_BEFORE,
+                Modifier.CENTURY_DOUBLE, Modifier.CENTURY_START, Modifier.CENTURY_FIRST_DECADES,
+                Modifier.CENTURY_MIDDLE, Modifier.CENTURY_END, Modifier.CENTURY_LAST_DECADES, Modifier.CENTURY_DECADE,
+                Modifier.CENTURY_DOUBLE_DECADE, Modifier.CENTURY_QUARTER, Modifier.CENTURY_HALF, Modifier.NO_DATING,
+                Modifier.NOT_CLEAR, Modifier.ACCORDING_TO_SOURCE));
+        preModifiersOrdered.addAll(Arrays.asList(PreModifier.BEFORE1, PreModifier.BEFORE2, PreModifier.AFTER));
+
         modifiers.add(CENTURY_MIDDLE); // the middle of a century is on the edge between 50 and 51
         modifiers.add(YEAR_EXACT);
         modifiers.add(YEAR_CIRCA);
