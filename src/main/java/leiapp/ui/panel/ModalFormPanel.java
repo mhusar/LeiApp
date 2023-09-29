@@ -31,7 +31,7 @@ public abstract class ModalFormPanel<T> extends Panel {
     /**
      * ID of the modal window.
      */
-    private final String modalWindowId;
+    protected final String modalWindowId;
 
     /**
      * The body of the modal window.
