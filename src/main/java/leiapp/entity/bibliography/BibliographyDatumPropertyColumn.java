@@ -69,7 +69,7 @@ public class BibliographyDatumPropertyColumn extends PropertyColumn<Atom, String
                     new BibliographyDatumAutoCompleteTextField("bibliographyDatum", propertyModel);
             AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink(rowModel);
 
-            add(bibliographyTextField);
+            add(bibliographyTextField.setEnabled(false));
             add(bibliographySearchLink);
         }
     }
