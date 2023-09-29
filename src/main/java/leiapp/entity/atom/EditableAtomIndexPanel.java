@@ -7,6 +7,8 @@ import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel2;
 import leiapp.entity.dating.Dating;
+import leiapp.entity.dating.DatingEditPanel;
+import leiapp.entity.dating.DatingEditPropertyColumn;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
@@ -83,11 +85,13 @@ public class EditableAtomIndexPanel extends Panel {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Atom> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
         AtomEditPanel atomEditPanel = new AtomEditPanel(dataTable, container);
+        DatingEditPanel datingEditPanel = new DatingEditPanel(dataTable, container);
         BibliographySearchPanel bibliographySearchPanel = new BibliographySearchPanel(atomEditPanel);
         BibliographySearchPanel2 bibliographySearchPanel2 = new BibliographySearchPanel2(dataTable, container);
 
         add(new AtomDeleteConfirmPanel(dataTable, container));
         add(atomEditPanel);
+        add(datingEditPanel);
         add(bibliographySearchPanel);
         add(bibliographySearchPanel2);
         add(new FilterPropertyChoicePanel<>(dataTable, container));
@@ -126,8 +130,10 @@ public class EditableAtomIndexPanel extends Panel {
                 "bibliographyDatum.bibliography.siglum", "bibliographyDatum"));
         columns.add(new LangGeoPropertyColumn(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
                 "langGeo"));
-        columns.add(new DatingPropertyColumn(new ResourceModel("Bibliography.dating"), "dating.orderString",
+        columns.add(new DatingPropertyColumn(new ResourceModel("Atom.dating"), "dating.orderString",
                 "dating"));
+        columns.add(new DatingEditPropertyColumn(new ResourceModel("Atom.dating2"),
+                "alternativeDating.orderString", "alternativeDating.datingString"));
         columns.add(new AtomActionPanelColumn(Model.of("")));
 
         return columns;

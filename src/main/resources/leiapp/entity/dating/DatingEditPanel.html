@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="modal" wicket:id="modalWindow" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
+          <button type="button" wicket:id="closeButton" class="btn-close" aria-label="Close"></button>
+        </div>
+        <div wicket:id="modalBody" class="modal-body">
+          <form wicket:id="form">
+            <div class="container">
+              <fieldset>
+                <legend>
+                  <wicket:message key="DatingEditPanel.from"/>
+                </legend>
+                <div class="row mb-3">
+                  <div class="col">
+                    <div class="input-group">
+                      <select wicket:id="start1.preModifier" class="form-select"></select>
+                      <select wicket:id="start1.modifier" class="form-select"></select>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="input-group">
+                      <input type="number" wicket:id="start1.param1" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param1"/>
+                      <input type="number" wicket:id="start1.param2" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param2"/>
+                      <input type="number" wicket:id="start1.param3" id="start1.param3" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param3"/>
+                    </div>
+                  </div>
+                  <label for="start1.param3" class="col-auto col-form-label">/</label>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <div class="input-group">
+                      <select wicket:id="start2.preModifier" class="form-select"></select>
+                      <select wicket:id="start2.modifier" class="form-select"></select>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="input-group">
+                      <input type="number" wicket:id="start2.param1" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param1"/>
+                      <input type="number" wicket:id="start2.param2" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param2"/>
+                      <input type="number" wicket:id="start2.param3" id="start2.param3" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param3"/>
+                    </div>
+                  </div>
+                  <label for="start2.param3" class="col-auto col-form-label invisible">/</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>
+                  <wicket:message key="DatingEditPanel.to"/>
+                </legend>
+                <div class="row mb-3">
+                  <div class="col">
+                    <div class="input-group">
+                      <select wicket:id="end1.preModifier" class="form-select"></select>
+                      <select wicket:id="end1.modifier" class="form-select"></select>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="input-group">
+                      <input type="number" wicket:id="end1.param1" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param1"/>
+                      <input type="number" wicket:id="end1.param2" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param2"/>
+                      <input type="number" wicket:id="end1.param3" id="end1.param3" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param3"/>
+                    </div>
+                  </div>
+                  <label for="end1.param3" class="col-auto col-form-label">/</label>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <div class="input-group">
+                      <select wicket:id="end2.preModifier" class="form-select"></select>
+                      <select wicket:id="end2.modifier" class="form-select"></select>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="input-group">
+                      <input type="number" wicket:id="end2.param1" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param1"/>
+                      <input type="number" wicket:id="end2.param2" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param2"/>
+                      <input type="number" wicket:id="end2.param3" id="end2.param3" class="form-control"
+                             wicket:message="placeholder:DatingEditPanel.param3"/>
+                    </div>
+                  </div>
+                  <label for="end2.param3" class="col-auto col-form-label invisible">/</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <div class="row">
+                  <div class="col">
+                    <div class="form-check mb-1">
+                      <label for="isUncertain" class="form-check-label">
+                        <wicket:message key="DatingEditPanel.isUncertain"/>
+                      </label>
+                      <input type="checkbox" wicket:id="isUncertain" id="isUncertain" class="form-check-input"/>
+                    </div>
+                    <div class="form-check">
+                      <label for="specificationRequired" class="form-check-label">
+                        <wicket:message key="DatingEditPanel.specificationRequired"/>
+                      </label>
+                      <input type="checkbox" wicket:id="specificationRequired" id="specificationRequired"
+                             class="form-check-input"/>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" wicket:id="cancelButton" class="btn btn-light float-end">
+            <wicket:message key="Action.cancel"/>
+          </button>
+          <button type="submit" wicket:id="confirmButton" class="btn btn-primary float-end ms-2">
+            <span wicket:id="modalConfirm">
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
