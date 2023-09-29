@@ -118,6 +118,13 @@ public class Atom extends DatedEntity implements Serializable {
     private String textPassageFootnote;
 
     /**
+     * Alternative dating of an atom.
+     */
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "alternative_dating_id")
+    private Dating alternativeDating;
+
+    /**
      * The article an atom belongs to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
@@ -448,6 +455,24 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the alternative dating of an atom.
+     *
+     * @return A dating object.
+     */
+    public Dating getAlternativeDating() {
+        return alternativeDating;
+    }
+
+    /**
+     * Sets the alternative dating of an atom.
+     *
+     * @param alternativeDating a dating object
+     */
+    public void setAlternativeDating(Dating alternativeDating) {
+        this.alternativeDating = alternativeDating;
+    }
+
+    /**
      * Returns the article an atom belongs to.
      *
      * @return An article.
@@ -623,6 +648,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("siglumFootnote='" + siglumFootnote + "'")
                 .add("textPassage='" + textPassage + "'")
                 .add("textPassageFootnote='" + textPassageFootnote + "'")
+                .add("alternativeDating=" + alternativeDating)
                 .add("article=" + article)
                 .add("bibliography=" + bibliographyDatum)
                 .add("dating=" + dating)
