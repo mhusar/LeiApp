@@ -13,7 +13,7 @@ public class FeedbackPanel extends org.apache.wicket.markup.html.panel.FeedbackP
      */
     public FeedbackPanel() {
         super("feedbackPanel");
-        setMarkupId(getId());
+        setOutputMarkupId(true);
     }
 
     /**
