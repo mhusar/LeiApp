@@ -154,6 +154,11 @@
     <entry key="DatingEditPanel.specificationRequired">Specification required</entry>
     <entry key="DatingEditPanel.title">Edit dating</entry>
     <entry key="DatingEditPanel.to">To</entry>
+    <entry key="DatingFormValidator.noParamsNeeded">Line {0}: No parameters needed.</entry>
+    <entry key="DatingFormValidator.param1IsMissing">Line {0}: Parameter 1 is missing.</entry>
+    <entry key="DatingFormValidator.param2IsNotNeeded">Line {0}: Parameter 2 is not needed.</entry>
+    <entry key="DatingFormValidator.param2IsMissing">Line {0}: Parameter 2 is missing.</entry>
+    <entry key="DatingFormValidator.param3IsNotNeeded">Line {0}: Parameter 3 is not needed.</entry>
     <entry key="DatingModifier.ACCORDING_TO_SOURCE">[secondo fonte]</entry>
     <entry key="DatingModifier.AFTER">dopo il</entry>
     <entry key="DatingModifier.BEFORE1">ante</entry>
