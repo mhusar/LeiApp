@@ -48,7 +48,6 @@ public class UserEditPage extends BasePage {
         add(new UserEditPanel(model));
         add(new UserListViewPanel(model));
         add(new AddUserButton());
-        feedbackPanel.setOutputMarkupId(true);
     }
 
     /**
