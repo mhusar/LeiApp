@@ -63,7 +63,7 @@ public class Article extends DatedEntity implements Serializable {
     /**
      * Etymons of an article.
      */
-    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "article")
     private final List<Etymon> etymons = new ArrayList<>();
 
     /**
