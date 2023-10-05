@@ -2,7 +2,6 @@ package leiapp.entity.card;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.entity.etymon.Etymon;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -54,13 +53,6 @@ public class Card extends DatedEntity implements Serializable {
      * Item path inside a IIIF collection.
      */
     private String path;
-
-    /**
-     * Etymon objects a card belongs to.
-     */
-    @ManyToMany(mappedBy = "cards", fetch = FetchType.LAZY)
-    @OrderBy("name")
-    private final List<Etymon> etymons = new ArrayList<>();
 
     /**
      * Creates an instance of a card.
@@ -179,15 +171,6 @@ public class Card extends DatedEntity implements Serializable {
      */
     public void setPath(String path) {
         this.path = path;
-    }
-
-    /**
-     * Returns the etymons a card belongs to.
-     *
-     * @return A list of etymon objects.
-     */
-    public List<Etymon> getEtymons() {
-        return etymons;
     }
 
     /**
