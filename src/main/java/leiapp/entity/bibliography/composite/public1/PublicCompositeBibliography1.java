@@ -147,7 +147,7 @@ LEFT JOIN dating d ON bd__d.dating_id = d.id
 LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
 LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
 JOIN supplement su ON b.supplement_id = su.id
-WHERE su.type = 'CARD' GROUP BY su.id HAVING COUNT(DISTINCT d.dating_string) > 1 AND COUNT(lg.id) > 1)
+WHERE su.type = 'CARD' GROUP BY su.id HAVING COUNT(DISTINCT d.dating_string) > 1 OR COUNT(lg.id) > 1)
 
 UNION ALL
 
