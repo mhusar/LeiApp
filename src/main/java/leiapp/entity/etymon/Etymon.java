@@ -3,6 +3,7 @@ package leiapp.entity.etymon;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.sector.Sector;
 import org.hibernate.annotations.NaturalId;
@@ -43,16 +44,28 @@ public class Etymon extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * Collection or letter and etymon comes from.
+     */
+    @Column(name = "collection", nullable = false)
+    private String collection;
+
+    /**
+     * Definition of an etymon.
+     */
+    @Column(name = "definition", length = 1000)
+    private String definition;
+
+    /**
      * Name of an etymon.
      */
     @Column(name = "name", nullable = false)
     private String name;
 
     /**
-     * Definition of an etymon.
+     * Determines if an etymon is reconstructed.
      */
-    @Column(name = "definition", length = 1000, nullable = false)
-    private String definition;
+    @Column(name = "reconstructed", nullable = false)
+    private Boolean reconstructed;
 
     /**
      * The article an etymon belongs to.
@@ -65,8 +78,15 @@ public class Etymon extends DatedEntity implements Serializable {
      * Grammatical category of an etymon.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "gramm_cat_id", nullable = false)
+    @JoinColumn(name = "gramm_cat_id")
     private GrammCat grammCat;
+
+    /**
+     * Language geography entity of an etymon.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "lang_geo_id")
+    private LangGeo langGeo;
 
     /**
      * Sector of an etymon.
@@ -141,21 +161,21 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the name of an etymon.
+     * Returns the collection or letter and etymon comes from.
      *
-     * @return An etymon name.
+     * @return An etymon collection.
      */
-    public String getName() {
-        return name;
+    public String getCollection() {
+        return collection;
     }
 
     /**
-     * Sets the name of an etymon.
+     * Sets the collection or letter and etymon comes from.
      *
-     * @param name an etymon name
+     * @param collection an etymon collection
      */
-    public void setName(String name) {
-        this.name = name;
+    public void setCollection(String collection) {
+        this.collection = collection;
     }
 
     /**
@@ -174,6 +194,42 @@ public class Etymon extends DatedEntity implements Serializable {
      */
     public void setDefinition(String definition) {
         this.definition = definition;
+    }
+
+    /**
+     * Returns the name of an etymon.
+     *
+     * @return An etymon name.
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Sets the name of an etymon.
+     *
+     * @param name an etymon name
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    /**
+     * Returns the reconstructed status of an etymon.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getReconstructed() {
+        return reconstructed;
+    }
+
+    /**
+     * Sets the reconstructed status of an etymon.
+     *
+     * @param reconstructed a boolean value
+     */
+    public void setReconstructed(Boolean reconstructed) {
+        this.reconstructed = reconstructed;
     }
 
     /**
@@ -210,6 +266,24 @@ public class Etymon extends DatedEntity implements Serializable {
      */
     public void setGrammCat(GrammCat grammCat) {
         this.grammCat = grammCat;
+    }
+
+    /**
+     * Returns the language geography entity of an etymon.
+     *
+     * @return A language geography entity.
+     */
+    public LangGeo getLangGeo() {
+        return langGeo;
+    }
+
+    /**
+     * Sets the language geography entity of an etymon.
+     *
+     * @param langGeo a language geography entity
+     */
+    public void setLangGeo(LangGeo langGeo) {
+        this.langGeo = langGeo;
     }
 
     /**
@@ -268,10 +342,13 @@ public class Etymon extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("name='" + name + "'")
+                .add("collection='" + collection + "'")
                 .add("definition='" + definition + "'")
+                .add("name='" + name + "'")
+                .add("reconstructed=" + reconstructed)
                 .add("article=" + article)
                 .add("grammCat=" + grammCat)
+                .add("langGeo=" + langGeo)
                 .add("sector=" + sector)
                 .toString();
     }

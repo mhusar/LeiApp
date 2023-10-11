@@ -8,7 +8,9 @@ import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
 import leiapp.entity.author.AuthorService;
 import leiapp.entity.author.authorname.AuthorName;
-import leiapp.entity.bibliography.*;
+import leiapp.entity.bibliography.Bibliography;
+import leiapp.entity.bibliography.BibliographyDatum;
+import leiapp.entity.bibliography.BibliographyService;
 import leiapp.entity.bibliography.supplement.Supplement;
 import leiapp.entity.bibliography.supplement.SupplementService;
 import leiapp.entity.dating.Dating;
@@ -16,6 +18,8 @@ import leiapp.entity.dating.DatingService;
 import leiapp.entity.dating.util.DatingUtil;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
+import leiapp.entity.etymon.Etymon;
+import leiapp.entity.etymon.EtymonService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoService;
 import leiapp.entity.geography.wikidata.WikidataEntity;
@@ -50,7 +54,10 @@ import javax.persistence.EntityTransaction;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
 
 /**
  * An import form for JSON files.
@@ -60,8 +67,8 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
-            Diaphasia.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class, Sector.class,
-            Stamp.class, Supplement.class};
+            Diaphasia.class, Etymon.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class,
+            Sector.class, Stamp.class, Supplement.class};
 
     /**
      * A dropdown choice for entity types.
@@ -376,6 +383,44 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Imports a file of etymons.
+     *
+     * @param fileItem file item
+     */
+    protected void importEtymons(FileItem fileItem) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonReader jsonReader = Json.createReader(fileItem.getInputStream());
+        JsonArray jsonArray = jsonReader.readArray();
+        List<Etymon> etymons = new ArrayList<>();
+
+        for (JsonValue value : jsonArray) {
+            if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
+                JsonObject jsonObject = value.asJsonObject();
+                String langGeoString = jsonObject.getString("langGeo");
+                String sectorString = jsonObject.getString("sector");
+
+                jsonObject = Json.createObjectBuilder(jsonObject).remove("langGeo").remove("sector").build();
+                Etymon etymon = mapper.readValue(jsonObject.toString(), Etymon.class);
+
+                System.err.println("Sector: " + sectorString);
+                Sector sector = new SectorService().findByAbbreviation(sectorString);
+
+                etymon.setSector(sector);
+
+                System.err.println("LangGeo: " + langGeoString);
+                if (!langGeoString.isEmpty()) {
+                    LangGeo langGeo = new LangGeoService().findByLangGeoString(langGeoString);
+                    etymon.setLangGeo(langGeo);
+                }
+
+                etymons.add(etymon);
+            }
+        }
+
+        new EtymonService().batchPersist(etymons);
+    }
+
+    /**
      * Imports a file.
      *
      * @param fileItem   file item
@@ -395,10 +440,10 @@ public class JsonImportForm extends Form<Void> {
      */
     protected void importMolecules(FileItem fileItem) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
-        ArticleService articleService = new ArticleService();
         JsonReader jsonReader = Json.createReader(fileItem.getInputStream());
         JsonArray jsonArray = jsonReader.readArray();
         List<Molecule> molecules = new ArrayList<>();
+        ArticleService articleService = new ArticleService();
 
         for (JsonValue value : jsonArray) {
             if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
@@ -500,7 +545,9 @@ public class JsonImportForm extends Form<Void> {
                     entityType = (Class<?>) entityChoice.getDefaultModelObject();
 
                     if (fileItems != null && fileItems.size() > 0) {
-                        if (entityType.equals(Molecule.class)) {
+                        if (entityType.equals(Etymon.class)) {
+                            importEtymons(fileItems.get(0));
+                        } else if (entityType.equals(Molecule.class)) {
                             importMolecules(fileItems.get(0));
                         } else {
                             importFile(fileItems.get(0), entityType);
