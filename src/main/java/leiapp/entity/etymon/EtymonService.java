@@ -23,7 +23,7 @@ public class EtymonService extends GenericService<Etymon> {
      * Finds an etymon by a name string.
      *
      * @param nameString a name string
-     * @return An objects.
+     * @return An object.
      */
     public Etymon findByName(String nameString) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
