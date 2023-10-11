@@ -58,6 +58,39 @@ public class SectorService extends GenericService<Sector> {
     }
 
     /**
+     * Finds a sector by a abbreviation string.
+     *
+     * @param abbreviationString a abbreviation string
+     * @return An object.
+     */
+    public Sector findByAbbreviation(String abbreviationString) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM Sector WHERE abbreviation = :abbreviation";
+            TypedQuery<Sector> query = getEntityManager().createQuery(queryString, Sector.class);
+            Sector result = query.setParameter("abbreviation", abbreviationString).getSingleResult();
+            transaction.commit();
+
+            return result;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Returns the child sectors of the parent sector.
      *
      * @param parent parent sector
