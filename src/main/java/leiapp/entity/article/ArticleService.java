@@ -61,6 +61,39 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
+     * Finds an article by identifier.
+     *
+     * @param identifier identifier
+     * @return A list of Article objects.
+     */
+    public List<Article> findByIdentifier(String identifier) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<Article> query = getEntityManager()
+                    .createQuery("FROM Article WHERE identifier = :identifier ORDER BY identifier", Article.class);
+            List<Article> resultList = query.setParameter("identifier", identifier).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Returns the default molecule of an article.
      *
      * @param article an article
@@ -80,39 +113,6 @@ public class ArticleService extends GenericService<Article> {
             transaction.commit();
 
             return molecule;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Finds an article by identifier.
-     *
-     * @param identifier identifier
-     * @return A list of Article objects.
-     */
-    public List<Article> findByIdentifier(String identifier) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            TypedQuery<Article> query = getEntityManager()
-                    .createQuery("FROM Article WHERE identifier = :identifier ORDER BY identifier", Article.class);
-            List<Article> resultList = query.setParameter("identifier", identifier).getResultList();
-            transaction.commit();
-
-            return resultList;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
