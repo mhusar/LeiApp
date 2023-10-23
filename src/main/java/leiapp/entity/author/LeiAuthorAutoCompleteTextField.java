@@ -22,6 +22,7 @@ public class LeiAuthorAutoCompleteTextField extends AutoCompleteTextField<Author
      * Creates a text field for author objects.
      *
      * @param id ID of the text field
+     * @param model author model
      */
     public LeiAuthorAutoCompleteTextField(String id, IModel<Author> model) {
         super(id, model, Author.class, new AuthorChoiceRenderer(), new AutoCompleteSettings());

@@ -20,7 +20,7 @@ public class AuthorIndexTab extends AbstractTab {
     /**
      * Creates an author tab.
      *
-     * @param model model of an author
+     * @param model model of an article
      * @param title title of the tab
      */
     public AuthorIndexTab(IModel<Article> model, IModel<String> title) {
