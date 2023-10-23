@@ -1,11 +1,17 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
+import leiapp.entity.article.Article;
+import leiapp.entity.article.ArticleService;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
+import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
+import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
+import leiapp.entity.etymon.Etymon;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.panel.FeedbackPanel;
@@ -17,9 +23,10 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
-import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.ResourceModel;
+import org.apache.wicket.model.*;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -42,6 +49,12 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
      */
     private final FeedbackPanel feedbackPanel;
 
+    private final DropDownChoice<Dating> datingDropChoice;
+    private final DropDownChoice<Diaphasia> diaphasiaDropChoice;
+    private final DropDownChoice<Etymon> etymonDropChoice;
+    private final DropDownChoice<GrammCat> grammCatDropChoice;
+    private final DropDownChoice<LangGeo> langGeoDropChoice;
+
     /**
      * Creates a panel.
      *
@@ -57,8 +70,10 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> formTextField = new RequiredTextField<>("form");
         TextField<String> orderForm1TextField = new TextField<>("orderForm1");
         TextField<String> orderForm2TextField = new TextField<>("orderForm2");
-        DropDownChoice<Diaphasia> diaphasiaDropChoice = DiaphasiaChoiceBuilder.build();
-        DropDownChoice<GrammCat> grammCatDropChoice = GrammCatChoiceBuilder.build();
+        datingDropChoice = new DatingChoiceBuilder().build();
+        diaphasiaDropChoice = new DiaphasiaChoiceBuilder().build();
+        grammCatDropChoice = new GrammCatChoiceBuilder().build();
+        langGeoDropChoice = new LangGeoChoiceBuilder().build();
         BibliographyDatumAutoCompleteTextField bibliographyTextField =
                 new BibliographyDatumAutoCompleteTextField("bibliographyDatum");
         AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
@@ -71,24 +86,41 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextArea<String> siglumFootnoteTextarea = new TextArea<>("siglumFootnote");
         TextArea<String> textPassageFootnoteTextarea = new TextArea<>("textPassageFootnote");
         TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
+        etymonDropChoice = new EtymonChoiceBuilder().build();
 
         getForm().add(feedbackPanel);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
         getForm().add(orderForm1TextField);
         getForm().add(orderForm2TextField);
-        getForm().add(diaphasiaDropChoice);
-        getForm().add(grammCatDropChoice.setRequired(true));
+        getForm().add(diaphasiaDropChoice.setOutputMarkupId(true));
+        getForm().add(grammCatDropChoice.setRequired(true).setOutputMarkupId(true));
+        getForm().add(langGeoDropChoice.setOutputMarkupId(true));
+        getForm().add(datingDropChoice.setOutputMarkupId(true));
         getForm().add(bibliographyTextField.setEnabled(false));
         getForm().add(bibliographySearchLink);
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
+        getForm().add(etymonDropChoice.setOutputMarkupId(true));
         getForm().add(langGeoFootnoteTextarea);
         getForm().add(formFootnoteTextarea);
         getForm().add(grammCatFootnoteTextarea);
         getForm().add(siglumFootnoteTextarea);
         getForm().add(textPassageFootnoteTextarea);
         getForm().add(atomFootnoteTextarea);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void show(AjaxRequestTarget target, CompoundPropertyModel<Atom> model) {
+        super.show(target, model);
+        datingDropChoice.setModel(new PropertyModel<>(model, "dating"));
+        diaphasiaDropChoice.setModel(new PropertyModel<>(model, "diaphasia"));
+        etymonDropChoice.setModel(new PropertyModel<>(model, "etymon"));
+        grammCatDropChoice.setModel(new PropertyModel<>(model, "grammCat"));
+        langGeoDropChoice.setModel(new PropertyModel<>(model, "langGeo"));
     }
 
     /**
@@ -192,15 +224,61 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     }
 
     /**
-     * A builder class for dropdown choices of diaphasia.
+     * A builder class for dropdown choices of dating objects.
      */
-    private static class DiaphasiaChoiceBuilder {
+    private class DatingChoiceBuilder implements Serializable {
         /**
          * Returns a list of choices.
          *
          * @return List of choices.
          */
-        private static List<Diaphasia> getChoices() {
+        private List<Dating> getChoices() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            if (atom != null && atom.getBibliographyDatum() != null) {
+                return new BibliographyDatumService().getDatings(atom.getBibliographyDatum());
+            } else {
+                return new ArrayList<>();
+            }
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        private IChoiceRenderer<Dating> getRenderer() {
+            return Dating::getDatingString;
+        }
+
+        /**
+         * Builds a dropdown choice for grammatical categories.
+         *
+         * @return A DropDownChoice component.
+         */
+        public DropDownChoice<Dating> build() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            return new DropDownChoice<>("dating", new PropertyModel<>(atom, "dating"),
+                    new LoadableDetachableModel<>() {
+                        @Override
+                        protected List<Dating> load() {
+                            return getChoices();
+                        }
+                    }, getRenderer());
+        }
+    }
+
+    /**
+     * A builder class for dropdown choices of diaphasia.
+     */
+    private class DiaphasiaChoiceBuilder implements Serializable {
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        private List<Diaphasia> getChoices() {
             return new DiaphasiaService().getAll();
         }
 
@@ -209,7 +287,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          *
          * @return A renderer.
          */
-        private static IChoiceRenderer<Diaphasia> getRenderer() {
+        private IChoiceRenderer<Diaphasia> getRenderer() {
             return Diaphasia::getAbbreviation;
         }
 
@@ -218,21 +296,77 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          *
          * @return A DropDownChoice component.
          */
-        public static DropDownChoice<Diaphasia> build() {
-            return new DropDownChoice<>("diaphasia", getChoices(), getRenderer());
+        public DropDownChoice<Diaphasia> build() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            return new DropDownChoice<>("diaphasia", new PropertyModel<>(atom, "diaphasia"),
+                    new LoadableDetachableModel<>() {
+                        @Override
+                        protected List<Diaphasia> load() {
+                            return getChoices();
+                        }
+                    }, getRenderer());
+        }
+    }
+
+    /**
+     * A builder class for dropdown choices of etymons.
+     */
+    private class EtymonChoiceBuilder implements Serializable {
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        private List<Etymon> getChoices() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            if (atom != null) {
+                Article article = atom.getArticle();
+
+                return new ArticleService().getEtymons(article);
+            } else {
+                return new ArrayList<>();
+            }
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        private IChoiceRenderer<Etymon> getRenderer() {
+            return Etymon::getName;
+        }
+
+        /**
+         * Builds a dropdown choice for etymon.
+         *
+         * @return A DropDownChoice component.
+         */
+        public DropDownChoice<Etymon> build() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            return new DropDownChoice<>("etymon", new PropertyModel<>(atom, "etymon"),
+                    new LoadableDetachableModel<>() {
+                        @Override
+                        protected List<Etymon> load() {
+                            return getChoices();
+                        }
+                    }, getRenderer());
         }
     }
 
     /**
      * A builder class for dropdown choices of grammatical categories.
      */
-    private static class GrammCatChoiceBuilder {
+    private class GrammCatChoiceBuilder implements Serializable {
         /**
          * Returns a list of choices.
          *
          * @return List of choices.
          */
-        private static List<GrammCat> getChoices() {
+        private List<GrammCat> getChoices() {
             return new GrammCatService().getAll();
         }
 
@@ -241,7 +375,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          *
          * @return A renderer.
          */
-        private static IChoiceRenderer<GrammCat> getRenderer() {
+        private IChoiceRenderer<GrammCat> getRenderer() {
             return GrammCat::getAbbreviation;
         }
 
@@ -250,8 +384,62 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          *
          * @return A DropDownChoice component.
          */
-        public static DropDownChoice<GrammCat> build() {
-            return new DropDownChoice<>("grammCat", getChoices(), getRenderer());
+        public DropDownChoice<GrammCat> build() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            return new DropDownChoice<>("grammCat", new PropertyModel<>(atom, "grammCat"),
+                    new LoadableDetachableModel<>() {
+                        @Override
+                        protected List<GrammCat> load() {
+                            return getChoices();
+                        }
+                    }, getRenderer());
+        }
+    }
+
+    /**
+     * A builder class for dropdown choices of language geography objects.
+     */
+    private class LangGeoChoiceBuilder implements Serializable {
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        private List<LangGeo> getChoices() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            if (atom != null && atom.getBibliographyDatum() != null) {
+                return new BibliographyDatumService().getLangGeos(atom.getBibliographyDatum());
+            } else {
+                return new ArrayList<>();
+            }
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        private IChoiceRenderer<LangGeo> getRenderer() {
+            return LangGeo::getLangGeoString;
+        }
+
+        /**
+         * Builds a dropdown choice for grammatical categories.
+         *
+         * @return A DropDownChoice component.
+         */
+        public DropDownChoice<LangGeo> build() {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            return new DropDownChoice<>("langGeo", new PropertyModel<>(atom, "langGeo"),
+                    new LoadableDetachableModel<>() {
+                        @Override
+                        protected List<LangGeo> load() {
+                            return getChoices();
+                        }
+                    }, getRenderer());
         }
     }
 }

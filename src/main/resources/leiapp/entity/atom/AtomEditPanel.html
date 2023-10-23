@@ -79,6 +79,20 @@
                         </div>
                       </div>
                       <div class="row mb-3">
+                        <div class="col">
+                          <label for="langGeo" class="form-label">
+                            <wicket:message key="Atom.langGeo"/>
+                          </label>
+                          <select wicket:id="langGeo" id="langGeo" class="form-select"></select>
+                        </div>
+                        <div class="col">
+                          <label for="dating" class="form-label">
+                            <wicket:message key="Atom.dating"/>
+                          </label>
+                          <select wicket:id="dating" id="dating" class="form-select"></select>
+                        </div>
+                      </div>
+                      <div class="row mb-3">
                         <div class="col-8">
                           <label for="bibliographyDatum" class="form-label">
                             <wicket:message key="Atom.siglum"/>
@@ -104,6 +118,21 @@
                           </label>
                           <textarea wicket:id="definition" id="definition" class="form-control"
                                     maxlength="800"></textarea>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="col">
+                    <fieldset>
+                      <legend>
+                        <wicket:message key="AtomEditPanel.card"/>
+                      </legend>
+                      <div class="row mb-3">
+                        <div class="col">
+                          <label for="etymon" class="form-label">
+                            <wicket:message key="Atom.etymon"/>
+                          </label>
+                          <select wicket:id="etymon" id="etymon" class="form-select"></select>
                         </div>
                       </div>
                     </fieldset>

@@ -6,6 +6,7 @@ import leiapp.entity.article.Article;
 import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
+import leiapp.entity.etymon.Etymon;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
@@ -151,6 +152,13 @@ public class Atom extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "diaphasia_id")
     private Diaphasia diaphasia;
+
+    /**
+     * Etymon of an atom.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "etymon_id")
+    private Etymon etymon;
 
     /**
      * Grammatical category of an atom.
@@ -545,6 +553,24 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the etymon of an atom.
+     *
+     * @return An etymon.
+     */
+    public Etymon getEtymon() {
+        return etymon;
+    }
+
+    /**
+     * Sets the etymon of an atom.
+     *
+     * @param etymon an etymon
+     */
+    public void setEtymon(Etymon etymon) {
+        this.etymon = etymon;
+    }
+
+    /**
      * Returns the grammatical category of an atom.
      *
      * @return A grammatical category.
@@ -653,6 +679,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("bibliography=" + bibliographyDatum)
                 .add("dating=" + dating)
                 .add("diaphasia=" + diaphasia)
+                .add("etymon=" + etymon)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)
