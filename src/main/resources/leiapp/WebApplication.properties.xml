@@ -192,6 +192,10 @@
     <entry key="DiaphasiaIndexPage.create">Create Diaphasia</entry>
     <entry key="EditableAuthorIndexPage.create">Create author</entry>
     <entry key="EditableAuthorIndexPage.header">Authors</entry>
+    <entry key="Etymon.name">Name</entry>
+    <entry key="EtymonIndexPanel.addEtymon">Add etymon</entry>
+    <entry key="EtymonIndexPanel.removeEtymons">Remove etymon</entry>
+    <entry key="EtymonIndexTab.title">Etymons</entry>
     <entry key="ExceptionErrorPage.message">An exception occurred inside the persistence layer.</entry>
     <entry key="ExceptionErrorPage.header">Action not possible</entry>
     <entry key="ExceptionErrorPage.toHomepage">Got to Dashboard</entry>

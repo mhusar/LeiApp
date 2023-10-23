@@ -68,6 +68,12 @@ public class Etymon extends DatedEntity implements Serializable {
     private Boolean reconstructed;
 
     /**
+     * A field used to mark authors as selected.
+     */
+    @Transient
+    private boolean selected;
+
+    /**
      * The article an etymon belongs to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
@@ -230,6 +236,24 @@ public class Etymon extends DatedEntity implements Serializable {
      */
     public void setReconstructed(Boolean reconstructed) {
         this.reconstructed = reconstructed;
+    }
+
+    /**
+     * Returns the selected state.
+     *
+     * @return True or false.
+     */
+    public boolean getSelected() {
+        return selected;
+    }
+
+    /**
+     * Sets the selected state.
+     *
+     * @param selected selected state
+     */
+    public void setSelected(boolean selected) {
+        this.selected = selected;
     }
 
     /**

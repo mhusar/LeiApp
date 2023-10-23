@@ -1,10 +1,12 @@
 package leiapp.entity.etymon;
 
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AbstractAutoCompleteTextRenderer;
+import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteSettings;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTextField;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.DefaultCssAutoCompleteTextField;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
@@ -20,9 +22,10 @@ public class EtymonAutoCompleteTextField extends AutoCompleteTextField<Etymon> {
      * Creates a text field for etymon objects.
      *
      * @param id ID of the text field
+     * @param model model etymon model
      */
-    public EtymonAutoCompleteTextField(String id) {
-        super(id, Etymon.class, new EtymonChoiceRenderer());
+    public EtymonAutoCompleteTextField(String id, IModel<Etymon> model) {
+        super(id, model, Etymon.class, new EtymonChoiceRenderer(), new AutoCompleteSettings());
     }
 
     /**

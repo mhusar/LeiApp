@@ -2,6 +2,7 @@ package leiapp.entity.etymon;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
+import leiapp.entity.article.Article;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -88,6 +89,40 @@ public class EtymonService extends GenericService<Etymon> {
     }
 
     /**
+     * Finds etymons of an article.
+     *
+     * @param article an article object
+     * @return A list of etymons.
+     */
+    public List<Etymon> getEtymonsOfArticle(Article article) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.etymons e WHERE a.id = :id "
+                    + "ORDER BY e.name";
+            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            Article result = query.setParameter("id", article.getId()).getSingleResult();
+            transaction.commit();
+
+            return result.getEtymons();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -100,5 +135,44 @@ public class EtymonService extends GenericService<Etymon> {
      */
     public Boolean isTransient(Etymon etymon) {
         return etymon.getId() == null;
+    }
+
+    /**
+     * Finds etymons of an article.
+     *
+     * @param articleId ID of an article
+     * @param etymons etymons of article
+     */
+    public void setEtymonsOfArticle(Integer articleId, List<Etymon> etymons) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.etymons e WHERE a.id = :id";
+            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            Article article = query.setParameter("id", articleId).getSingleResult();
+
+            article.getEtymons().clear();
+            Article mergedArticle = entityManager.merge(article);
+            entityManager.flush();
+            mergedArticle.getEtymons().addAll(etymons);
+            entityManager.merge(mergedArticle);
+
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 }
