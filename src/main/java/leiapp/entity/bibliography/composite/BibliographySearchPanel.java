@@ -56,6 +56,8 @@ public class BibliographySearchPanel extends BaseBibliographySearchPanel {
     protected void onSelect(AjaxRequestTarget target, IModel<CompositeBibliography> model) {
         IModel<Atom> atomModel = (IModel<Atom>) atomEditPanel.getForm().getDefaultModel();
         Component bibliographyTextField = atomEditPanel.getForm().get("bibliographyDatum");
+        Component datingDropChoice = atomEditPanel.getForm().get("dating");
+        Component langGeoDropChoice = atomEditPanel.getForm().get("langGeo");
         Integer bibliographyDatumId = model.getObject().getBibliographyDatumId();
         Integer datingId = model.getObject().getDatingId();
         Integer langGeoId = model.getObject().getLangGeoId();
@@ -77,6 +79,8 @@ public class BibliographySearchPanel extends BaseBibliographySearchPanel {
 
         hide(target);
         target.add(bibliographyTextField);
+        target.add(datingDropChoice);
+        target.add(langGeoDropChoice);
         atomEditPanel.show(target);
     }
 }
