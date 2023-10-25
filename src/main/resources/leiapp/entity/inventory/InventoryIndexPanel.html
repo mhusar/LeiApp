@@ -14,14 +14,14 @@
         <tr>
           <th>#</th>
           <th>
-            <wicket:message key="Etymon.name"/>
+            <wicket:message key="Inventory.name"/>
           </th>
           <th class="column-0">
           </th>
         </tr>
         </thead>
-        <tbody wicket:id="etymonDataViewContainer">
-        <tr wicket:id="etymonDataView">
+        <tbody wicket:id="inventoryDataViewContainer">
+        <tr wicket:id="inventoryDataView">
           <td><input type="text" wicket:id="index" class="form-control form-control-sm" style="width: 40px"/></td>
           <td><span wicket:id="name"></span></td>
           <td class="column-0"><input type="checkbox" wicket:id="selected"/></td>
@@ -34,15 +34,15 @@
     <div class="row gx-3">
       <div class="col">
         <div class="input-group mb-3">
-          <input type="text" wicket:id="etymon" class="form-control"/>
-          <button type="button" wicket:id="addEtymonButton" class="btn btn-primary">
-            <wicket:message key="EtymonIndexPanel.addEtymon"/>
+          <input type="text" wicket:id="inventory" class="form-control"/>
+          <button type="button" wicket:id="addInventoryButton" class="btn btn-primary">
+            <wicket:message key="InventoryIndexPanel.addInventory"/>
           </button>
         </div>
       </div>
       <div class="col-auto">
-        <button type="button" wicket:id="removeEtymonsButton" class="btn btn-danger float-end">
-          <wicket:message key="EtymonIndexPanel.removeEtymons"/>
+        <button type="button" wicket:id="removeInventoriesButton" class="btn btn-danger float-end">
+          <wicket:message key="InventoryIndexPanel.removeInventories"/>
         </button>
       </div>
     </div>

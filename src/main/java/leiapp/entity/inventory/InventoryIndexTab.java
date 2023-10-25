@@ -1,4 +1,4 @@
-package leiapp.entity.etymon;
+package leiapp.entity.inventory;
 
 import leiapp.entity.article.Article;
 import org.apache.wicket.authorization.Action;
@@ -8,10 +8,10 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.model.IModel;
 
 /**
- * A tab for listing etymons of an article.
+ * A tab for listing inventories of an article.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class EtymonIndexTab extends AbstractTab {
+public class InventoryIndexTab extends AbstractTab {
     /**
      * Model of an article.
      */
@@ -23,7 +23,7 @@ public class EtymonIndexTab extends AbstractTab {
      * @param model model of an article
      * @param title title of the tab
      */
-    public EtymonIndexTab(IModel<Article> model, IModel<String> title) {
+    public InventoryIndexTab(IModel<Article> model, IModel<String> title) {
         super(title);
         this.model = model;
     }
@@ -36,6 +36,6 @@ public class EtymonIndexTab extends AbstractTab {
      */
     @Override
     public WebMarkupContainer getPanel(String id) {
-        return new EtymonIndexPanel(id, model);
+        return new InventoryIndexPanel(id, model);
     }
 }

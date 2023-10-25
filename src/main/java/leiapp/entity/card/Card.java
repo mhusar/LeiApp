@@ -11,7 +11,7 @@ import java.io.Serializable;
 import java.util.*;
 
 /**
- * A card with information belonging to an etymon.
+ * A card with information belonging to an inventory.
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)

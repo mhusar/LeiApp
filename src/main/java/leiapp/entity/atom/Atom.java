@@ -6,7 +6,7 @@ import leiapp.entity.article.Article;
 import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
-import leiapp.entity.etymon.Etymon;
+import leiapp.entity.inventory.Inventory;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
@@ -154,11 +154,11 @@ public class Atom extends DatedEntity implements Serializable {
     private Diaphasia diaphasia;
 
     /**
-     * Etymon of an atom.
+     * Inventory of an atom.
      */
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "etymon_id")
-    private Etymon etymon;
+    @JoinColumn(name = "inventory_id")
+    private Inventory inventory;
 
     /**
      * Grammatical category of an atom.
@@ -553,21 +553,21 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the etymon of an atom.
+     * Returns the inventory of an atom.
      *
-     * @return An etymon.
+     * @return An inventory.
      */
-    public Etymon getEtymon() {
-        return etymon;
+    public Inventory getInventory() {
+        return inventory;
     }
 
     /**
-     * Sets the etymon of an atom.
+     * Sets the inventory of an atom.
      *
-     * @param etymon an etymon
+     * @param inventory an inventory
      */
-    public void setEtymon(Etymon etymon) {
-        this.etymon = etymon;
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
     }
 
     /**
@@ -679,7 +679,7 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("bibliography=" + bibliographyDatum)
                 .add("dating=" + dating)
                 .add("diaphasia=" + diaphasia)
-                .add("etymon=" + etymon)
+                .add("inventory=" + inventory)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)

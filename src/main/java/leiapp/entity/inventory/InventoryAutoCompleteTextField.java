@@ -1,4 +1,4 @@
-package leiapp.entity.etymon;
+package leiapp.entity.inventory;
 
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AbstractAutoCompleteTextRenderer;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteSettings;
@@ -15,17 +15,17 @@ import java.util.Iterator;
 import java.util.Locale;
 
 /**
- * A text field for etymon objects displaying the siglum.
+ * A text field for inventory objects displaying the siglum.
  */
-public class EtymonAutoCompleteTextField extends AutoCompleteTextField<Etymon> {
+public class InventoryAutoCompleteTextField extends AutoCompleteTextField<Inventory> {
     /**
-     * Creates a text field for etymon objects.
+     * Creates a text field for inventory objects.
      *
      * @param id ID of the text field
-     * @param model model etymon model
+     * @param model model inventory model
      */
-    public EtymonAutoCompleteTextField(String id, IModel<Etymon> model) {
-        super(id, model, Etymon.class, new EtymonChoiceRenderer(), new AutoCompleteSettings());
+    public InventoryAutoCompleteTextField(String id, IModel<Inventory> model) {
+        super(id, model, Inventory.class, new InventoryChoiceRenderer(), new AutoCompleteSettings());
     }
 
     /**
@@ -46,15 +46,15 @@ public class EtymonAutoCompleteTextField extends AutoCompleteTextField<Etymon> {
      * Returns choices for an input string.
      *
      * @param input input string
-     * @return An iterator over matching etymon objects.
+     * @return An iterator over matching inventory objects.
      */
     @Override
-    protected Iterator<Etymon> getChoices(String input) {
-        return new EtymonService().findByNameStart(input, 10).iterator();
+    protected Iterator<Inventory> getChoices(String input) {
+        return new InventoryService().findByNameStart(input, 10).iterator();
     }
 
     /**
-     * Returns a converter for etymon objects.
+     * Returns a converter for inventory objects.
      *
      * @param type class type
      * @param <C>  entity type
@@ -63,52 +63,52 @@ public class EtymonAutoCompleteTextField extends AutoCompleteTextField<Etymon> {
     @Override
     @SuppressWarnings("unchecked")
     public <C> IConverter<C> getConverter(Class<C> type) {
-        return (IConverter<C>) new EtymonConverter();
+        return (IConverter<C>) new InventoryConverter();
     }
 
     /**
-     * A choice renderer for etymon objects.
+     * A choice renderer for inventory objects.
      */
-    private static class EtymonChoiceRenderer extends AbstractAutoCompleteTextRenderer<Etymon> {
+    private static class InventoryChoiceRenderer extends AbstractAutoCompleteTextRenderer<Inventory> {
         /**
-         * Returns a text representation on an etymon object.
+         * Returns a text representation on an inventory object.
          *
-         * @param etymon an etymon object
+         * @param inventory an inventory object
          * @return A string.
          */
         @Override
-        protected String getTextValue(Etymon etymon) {
-            return etymon.getName();
+        protected String getTextValue(Inventory inventory) {
+            return inventory.getName();
         }
     }
 
     /**
-     * A converter renderer for etymon objects.
+     * A converter renderer for inventory objects.
      */
-    public static class EtymonConverter implements IConverter<Etymon> {
+    public static class InventoryConverter implements IConverter<Inventory> {
         /**
          * Converts a string to an object.
          *
          * @param value  a string value
          * @param locale a locale
-         * @return An etymon object or null.
+         * @return An inventory object or null.
          * @throws ConversionException thrown when conversion fails
          */
         @Override
-        public Etymon convertToObject(String value, Locale locale) throws ConversionException {
-            return new EtymonService().findByName(value);
+        public Inventory convertToObject(String value, Locale locale) throws ConversionException {
+            return new InventoryService().findByName(value);
         }
 
         /**
          * Converts an object to a string.
          *
-         * @param etymon an etymon object
+         * @param inventory an inventory object
          * @param locale  a locale
          * @return A string.
          */
         @Override
-        public String convertToString(Etymon etymon, Locale locale) {
-            return etymon.getName();
+        public String convertToString(Inventory inventory, Locale locale) {
+            return inventory.getName();
         }
     }
 }

@@ -29,7 +29,7 @@
     <entry key="Atom.dating2">Dating 2</entry>
     <entry key="Atom.definition">Definition</entry>
     <entry key="Atom.diaphasia">Diaphasia</entry>
-    <entry key="Atom.etymon">Etymon</entry>
+    <entry key="Atom.inventory">Inventory</entry>
     <entry key="Atom.form">Form</entry>
     <entry key="Atom.formFootnote">Form footnote</entry>
     <entry key="Atom.grammCat">Gramm.</entry>
@@ -46,8 +46,8 @@
     <entry key="AtomDeleteConfirmPanel.title">Delete atom</entry>
     <entry key="AtomEditPanel.atom">Atom</entry>
     <entry key="AtomEditPanel.card">Card</entry>
-    <entry key="AtomEditPanel.definitionOfAtom">definition of atom</entry>
-    <entry key="AtomEditPanel.etymonOfCard">etymon of card</entry>
+    <entry key="AtomEditPanel.definitionOfAtom">Definition of atom</entry>
+    <entry key="AtomEditPanel.inventoryOfCard">Inventory of card</entry>
     <entry key="AtomEditPanel.footnotes">Footnotes</entry>
     <entry key="AtomEditPanel.formOfAtom">form of atom</entry>
     <entry key="AtomEditPanel.lang-geo-is-not-allowed-to-be-null">For each atom a language has to be specified.</entry>
@@ -135,7 +135,7 @@
     <entry key="BibliographyInformationMessagePanel.title">Information</entry>
     <entry key="BibliographySearchPanel.title">Search siglum</entry>
     <entry key="Card.context">Context</entry>
-    <entry key="Card.etymon">Etymon</entry>
+    <entry key="Card.inventory">Inventory</entry>
     <entry key="Card.source">Source</entry>
     <entry key="Card.url">Url</entry>
     <entry key="Class.ADMINISTRATIVE_DIVISION_OF_ITALY">Administrative division of Italy</entry>
@@ -194,10 +194,10 @@
     <entry key="DiaphasiaIndexPage.create">Create Diaphasia</entry>
     <entry key="EditableAuthorIndexPage.create">Create author</entry>
     <entry key="EditableAuthorIndexPage.header">Authors</entry>
-    <entry key="Etymon.name">Name</entry>
-    <entry key="EtymonIndexPanel.addEtymon">Add etymon</entry>
-    <entry key="EtymonIndexPanel.removeEtymons">Remove etymon</entry>
-    <entry key="EtymonIndexTab.title">Etymons</entry>
+    <entry key="Inventory.name">Name</entry>
+    <entry key="InventoryIndexPanel.addInventory">Add inventory</entry>
+    <entry key="InventoryIndexPanel.removeInventories">Remove inventory</entry>
+    <entry key="InventoryIndexTab.title">Inventories</entry>
     <entry key="ExceptionErrorPage.message">An exception occurred inside the persistence layer.</entry>
     <entry key="ExceptionErrorPage.header">Action not possible</entry>
     <entry key="ExceptionErrorPage.toHomepage">Got to Dashboard</entry>

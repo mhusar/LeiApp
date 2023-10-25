@@ -3,7 +3,7 @@ package leiapp.entity.article;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.author.Author;
-import leiapp.entity.etymon.Etymon;
+import leiapp.entity.inventory.Inventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
 
@@ -68,30 +68,30 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
-     * Adds an etymon to an article.
+     * Adds an inventory to an article.
      *
      * @param article an article
-     * @param etymon  an etymon
+     * @param inventory  an inventory
      * @return The merged article.
      */
-    public Article addEtymon(Article article, Etymon etymon) throws RuntimeException {
+    public Article addInventory(Article article, Inventory inventory) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.etymons e WHERE a = :article";
+            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
             Article fetchedArticle = entityManager.createQuery(queryString, Article.class)
                     .setParameter("article", article).getSingleResult();
-            List<Etymon> articleEtymons = fetchedArticle.getEtymons();
+            List<Inventory> articleInventories = fetchedArticle.getInventories();
 
-            if (articleEtymons.contains(etymon)) { // if etymon is already added return just the fetched article
+            if (articleInventories.contains(inventory)) { // if inventory is already added return just the fetched article
                 transaction.commit();
                 return fetchedArticle;
             } else {
-                fetchedArticle.getEtymons().add(etymon);
-                etymon.setArticle(article);
+                fetchedArticle.getInventories().add(inventory);
+                inventory.setArticle(article);
                 Article mergedArticle = entityManager.merge(fetchedArticle);
 
                 transaction.commit();
@@ -179,24 +179,24 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
-     * Returns the etymons of an article.
+     * Returns the inventories of an article.
      *
      * @param article an article
-     * @return Etymons of an article.
+     * @return Inventories of an article.
      */
-    public List<Etymon> getEtymons(Article article) throws RuntimeException {
+    public List<Inventory> getInventories(Article article) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.etymons e WHERE a = :article";
+            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
             article = entityManager.createQuery(queryString, Article.class).setParameter("article", article)
                     .getSingleResult();
             transaction.commit();
 
-            return article.getEtymons();
+            return article.getInventories();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -315,27 +315,27 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
-     * Removes etymons from an article.
+     * Removes inventories from an article.
      *
      * @param article an article
-     * @param etymons a list of etymons to remove
+     * @param inventories a list of inventories to remove
      * @return The merged article.
      */
-    public Article removeEtymons(Article article, List<Etymon> etymons) throws RuntimeException {
+    public Article removeInventories(Article article, List<Inventory> inventories) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.etymons e WHERE a = :article";
+            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
             TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
             Article fetchedArticle = query.setParameter("article", article).getSingleResult();
-            List<Etymon> articleEtymons = fetchedArticle.getEtymons();
+            List<Inventory> articleInventories = fetchedArticle.getInventories();
 
-            for (Etymon articleEtymon : articleEtymons) {
-                fetchedArticle.getEtymons().remove(articleEtymon);
-                articleEtymon.setArticle(null);
+            for (Inventory articleInventory : articleInventories) {
+                fetchedArticle.getInventories().remove(articleInventory);
+                articleInventory.setArticle(null);
             }
 
             Article mergedArticle = entityManager.merge(fetchedArticle);
@@ -357,25 +357,25 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
-     * Removes an etymon from an article.
+     * Removes an inventory from an article.
      *
      * @param article an article
-     * @param etymon  an etymon
+     * @param inventory  an inventory
      * @return The merged article.
      */
-    public Article removeEtymon(Article article, Etymon etymon) throws RuntimeException {
+    public Article removeInventory(Article article, Inventory inventory) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.etymons e WHERE a = :article";
+            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
             article = entityManager.createQuery(queryString, Article.class).setParameter("article", article)
                     .getSingleResult();
-            etymon.setArticle(null);
-            article.getEtymons().remove(etymon);
-            entityManager.merge(etymon);
+            inventory.setArticle(null);
+            article.getInventories().remove(inventory);
+            entityManager.merge(inventory);
             Article mergedArticle = entityManager.merge(article);
             transaction.commit();
 

@@ -18,8 +18,8 @@ import leiapp.entity.dating.DatingService;
 import leiapp.entity.dating.util.DatingUtil;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
-import leiapp.entity.etymon.Etymon;
-import leiapp.entity.etymon.EtymonService;
+import leiapp.entity.inventory.Inventory;
+import leiapp.entity.inventory.InventoryService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoService;
 import leiapp.entity.geography.wikidata.WikidataEntity;
@@ -67,7 +67,7 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
-            Diaphasia.class, Etymon.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class,
+            Diaphasia.class, Inventory.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class,
             Sector.class, Stamp.class, Supplement.class};
 
     /**
@@ -383,15 +383,15 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
-     * Imports a file of etymons.
+     * Imports a file of inventories.
      *
      * @param fileItem file item
      */
-    protected void importEtymons(FileItem fileItem) throws IOException {
+    protected void importInventories(FileItem fileItem) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JsonReader jsonReader = Json.createReader(fileItem.getInputStream());
         JsonArray jsonArray = jsonReader.readArray();
-        List<Etymon> etymons = new ArrayList<>();
+        List<Inventory> inventories = new ArrayList<>();
 
         for (JsonValue value : jsonArray) {
             if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
@@ -400,24 +400,24 @@ public class JsonImportForm extends Form<Void> {
                 String sectorString = jsonObject.getString("sector");
 
                 jsonObject = Json.createObjectBuilder(jsonObject).remove("langGeo").remove("sector").build();
-                Etymon etymon = mapper.readValue(jsonObject.toString(), Etymon.class);
+                Inventory inventory = mapper.readValue(jsonObject.toString(), Inventory.class);
 
                 System.err.println("Sector: " + sectorString);
                 Sector sector = new SectorService().findByAbbreviation(sectorString);
 
-                etymon.setSector(sector);
+                inventory.setSector(sector);
 
                 System.err.println("LangGeo: " + langGeoString);
                 if (!langGeoString.isEmpty()) {
                     LangGeo langGeo = new LangGeoService().findByLangGeoString(langGeoString);
-                    etymon.setLangGeo(langGeo);
+                    inventory.setLangGeo(langGeo);
                 }
 
-                etymons.add(etymon);
+                inventories.add(inventory);
             }
         }
 
-        new EtymonService().batchPersist(etymons);
+        new InventoryService().batchPersist(inventories);
     }
 
     /**
@@ -545,8 +545,8 @@ public class JsonImportForm extends Form<Void> {
                     entityType = (Class<?>) entityChoice.getDefaultModelObject();
 
                     if (fileItems != null && fileItems.size() > 0) {
-                        if (entityType.equals(Etymon.class)) {
-                            importEtymons(fileItems.get(0));
+                        if (entityType.equals(Inventory.class)) {
+                            importInventories(fileItems.get(0));
                         } else if (entityType.equals(Molecule.class)) {
                             importMolecules(fileItems.get(0));
                         } else {

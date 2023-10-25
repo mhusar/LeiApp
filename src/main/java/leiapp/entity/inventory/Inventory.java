@@ -1,4 +1,4 @@
-package leiapp.entity.etymon;
+package leiapp.entity.inventory;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
@@ -15,21 +15,21 @@ import java.io.Serializable;
 import java.util.*;
 
 /**
- * Represents an etymon.
+ * Represents an inventory.
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "etymon")
-public class Etymon extends DatedEntity implements Serializable {
+@Table(name = "inventory")
+public class Inventory extends DatedEntity implements Serializable {
     /**
-     * ID associated with an etymon.
+     * ID associated with an inventory.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     /**
-     * A UUID used to distinguish etymons.
+     * A UUID used to distinguish inventories.
      */
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
@@ -44,25 +44,25 @@ public class Etymon extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Collection or letter and etymon comes from.
+     * Collection or letter and inventory comes from.
      */
     @Column(name = "collection", nullable = false)
     private String collection;
 
     /**
-     * Definition of an etymon.
+     * Definition of an inventory.
      */
     @Column(name = "definition", length = 1000)
     private String definition;
 
     /**
-     * Name of an etymon.
+     * Name of an inventory.
      */
     @Column(name = "name", nullable = false)
     private String name;
 
     /**
-     * Determines if an etymon is reconstructed.
+     * Determines if an inventory is reconstructed.
      */
     @Column(name = "reconstructed", nullable = false)
     private Boolean reconstructed;
@@ -74,53 +74,53 @@ public class Etymon extends DatedEntity implements Serializable {
     private boolean selected;
 
     /**
-     * The article an etymon belongs to.
+     * The article an inventory belongs to.
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "article_id")
     private Article article;
 
     /**
-     * Grammatical category of an etymon.
+     * Grammatical category of an inventory.
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "gramm_cat_id")
     private GrammCat grammCat;
 
     /**
-     * Language geography entity of an etymon.
+     * Language geography entity of an inventory.
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "lang_geo_id")
     private LangGeo langGeo;
 
     /**
-     * Sector of an etymon.
+     * Sector of an inventory.
      */
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "sector_id", nullable = false)
     private Sector sector;
 
     /**
-     * Creates an etymon.
+     * Creates an inventory.
      */
-    public Etymon() {
+    public Inventory() {
         uuid = UUID.randomUUID().toString();
     }
 
     /**
-     * Returns the ID associated with an etymon.
+     * Returns the ID associated with an inventory.
      *
-     * @return Primary key of an etymon.
+     * @return Primary key of an inventory.
      */
     public Integer getId() {
         return id;
     }
 
     /**
-     * Sets the ID of an etymon.
+     * Sets the ID of an inventory.
      *
-     * @param id ID of an etymon
+     * @param id ID of an inventory
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setId(Integer id) {
@@ -128,18 +128,18 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the UUID of an etymon.
+     * Returns the UUID of an inventory.
      *
-     * @return UUID of an etymon.
+     * @return UUID of an inventory.
      */
     public String getUuid() {
         return uuid;
     }
 
     /**
-     * Sets the UUID of an etymon.
+     * Sets the UUID of an inventory.
      *
-     * @param uuid the UUID of an etymon
+     * @param uuid the UUID of an inventory
      */
     @SuppressWarnings("unused")
     public void setUuid(String uuid) {
@@ -147,9 +147,9 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the version of an etymon.
+     * Returns the version of an inventory.
      *
-     * @return Version number of an etymon.
+     * @return Version number of an inventory.
      */
     @SuppressWarnings("unused")
     Long getVersion() {
@@ -157,9 +157,9 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the version number of an etymon.
+     * Sets the version number of an inventory.
      *
-     * @param version version number of an etymon
+     * @param version version number of an inventory
      */
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
@@ -167,25 +167,25 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the collection or letter and etymon comes from.
+     * Returns the collection or letter and inventory comes from.
      *
-     * @return An etymon collection.
+     * @return An inventory collection.
      */
     public String getCollection() {
         return collection;
     }
 
     /**
-     * Sets the collection or letter and etymon comes from.
+     * Sets the collection or letter and inventory comes from.
      *
-     * @param collection an etymon collection
+     * @param collection an inventory collection
      */
     public void setCollection(String collection) {
         this.collection = collection;
     }
 
     /**
-     * Returns the definition of an etymon.
+     * Returns the definition of an inventory.
      *
      * @return A definition string.
      */
@@ -194,7 +194,7 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the definition of an etymon.
+     * Sets the definition of an inventory.
      *
      * @param definition a definition string
      */
@@ -203,25 +203,25 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the name of an etymon.
+     * Returns the name of an inventory.
      *
-     * @return An etymon name.
+     * @return An inventory name.
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Sets the name of an etymon.
+     * Sets the name of an inventory.
      *
-     * @param name an etymon name
+     * @param name an inventory name
      */
     public void setName(String name) {
         this.name = name;
     }
 
     /**
-     * Returns the reconstructed status of an etymon.
+     * Returns the reconstructed status of an inventory.
      *
      * @return A boolean value.
      */
@@ -230,7 +230,7 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the reconstructed status of an etymon.
+     * Sets the reconstructed status of an inventory.
      *
      * @param reconstructed a boolean value
      */
@@ -257,7 +257,7 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the article an etymon belongs to.
+     * Returns the article an inventory belongs to.
      *
      * @return An article.
      */
@@ -266,7 +266,7 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the article an etymon belongs to.
+     * Sets the article an inventory belongs to.
      *
      * @param article an article
      */
@@ -275,25 +275,25 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the grammatical category of an etymon.
+     * Returns the grammatical category of an inventory.
      *
-     * @return Grammatical category of an etymon.
+     * @return Grammatical category of an inventory.
      */
     public GrammCat getGrammCat() {
         return grammCat;
     }
 
     /**
-     * Sets the grammatical category of an etymon.
+     * Sets the grammatical category of an inventory.
      *
-     * @param grammCat grammatical category of an etymon
+     * @param grammCat grammatical category of an inventory
      */
     public void setGrammCat(GrammCat grammCat) {
         this.grammCat = grammCat;
     }
 
     /**
-     * Returns the language geography entity of an etymon.
+     * Returns the language geography entity of an inventory.
      *
      * @return A language geography entity.
      */
@@ -302,7 +302,7 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Sets the language geography entity of an etymon.
+     * Sets the language geography entity of an inventory.
      *
      * @param langGeo a language geography entity
      */
@@ -311,18 +311,18 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the sector of an etymon.
+     * Returns the sector of an inventory.
      *
-     * @return An etymon sector.
+     * @return An inventory sector.
      */
     public Sector getSector() {
         return sector;
     }
 
     /**
-     * Sets the sector of an etymon.
+     * Sets the sector of an inventory.
      *
-     * @param sector an etymon sector
+     * @param sector an inventory sector
      */
     public void setSector(Sector sector) {
         this.sector = sector;
@@ -338,17 +338,17 @@ public class Etymon extends DatedEntity implements Serializable {
     public final boolean equals(Object object) {
         if (this == object)
             return true;
-        if (!(object instanceof Etymon))
+        if (!(object instanceof Inventory))
             return false;
 
-        Etymon etymon = (Etymon) object;
-        return Objects.equals(uuid, etymon.getUuid());
+        Inventory inventory = (Inventory) object;
+        return Objects.equals(uuid, inventory.getUuid());
     }
 
     /**
-     * Returns a hash code value for an etymon.
+     * Returns a hash code value for an inventory.
      *
-     * @return A hash code value for an etymon.
+     * @return A hash code value for an inventory.
      */
     @Override
     public final int hashCode() {
@@ -356,13 +356,13 @@ public class Etymon extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns a string representation of an etymon object.
+     * Returns a string representation of an inventory object.
      *
-     * @return A string value for an etymon.
+     * @return A string value for an inventory.
      */
     @Override
     public String toString() {
-        return new StringJoiner(", ", Etymon.class.getSimpleName() + "[", "]")
+        return new StringJoiner(", ", Inventory.class.getSimpleName() + "[", "]")
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)

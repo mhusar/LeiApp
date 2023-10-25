@@ -1,4 +1,4 @@
-package leiapp.entity.etymon;
+package leiapp.entity.inventory;
 
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
@@ -27,68 +27,68 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * An index panel that lists etymons of an article in a data table.
+ * An index panel that lists inventories of an article in a data table.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class EtymonIndexPanel extends Panel {
+public class InventoryIndexPanel extends Panel {
     /**
      * Model of the parent article.
      */
     IModel<Article> model;
 
     /**
-     * A data provider for article etymons.
+     * A data provider for article inventories.
      */
-    IDataProvider<Etymon> dataProvider;
+    IDataProvider<Inventory> dataProvider;
 
     /**
-     * An etymon auto-complete textfield used to select users.
+     * An inventory auto-complete textfield used to select users.
      */
-    private final EtymonAutoCompleteTextField etymonTextField;
+    private final InventoryAutoCompleteTextField inventoryTextField;
 
     /**
-     * A data view of etymons of an article.
+     * A data view of inventories of an article.
      */
-    private final DataView<Etymon> etymonDataView;
+    private final DataView<Inventory> inventoryDataView;
 
     /**
-     * The container of the data view for etymons.
+     * The container of the data view for inventories.
      */
-    private final WebMarkupContainer etymonDataViewContainer;
+    private final WebMarkupContainer inventoryDataViewContainer;
 
     /**
-     * Creates an etymon index panel.
+     * Creates an inventory index panel.
      *
      * @param id ID of the panel
      * @param model model of an article
      */
-    public EtymonIndexPanel(String id, IModel<Article> model) {
+    public InventoryIndexPanel(String id, IModel<Article> model) {
         super(id);
 
         this.model = model;
-        dataProvider = new ArticleEtymonDataProvider(model);
-        etymonTextField = new EtymonAutoCompleteTextField("etymon", new Model<>(null));
-        etymonDataView = new EtymonDataView(dataProvider);
-        etymonDataViewContainer = new WebMarkupContainer("etymonDataViewContainer");
-        Form<Etymon> form = new Form<>("form");
+        dataProvider = new ArticleInventoryDataProvider(model);
+        inventoryTextField = new InventoryAutoCompleteTextField("inventory", new Model<>(null));
+        inventoryDataView = new InventoryDataView(dataProvider);
+        inventoryDataViewContainer = new WebMarkupContainer("inventoryDataViewContainer");
+        Form<Inventory> form = new Form<>("form");
 
-        form.add(etymonTextField);
-        form.add(new AddEtymonButton());
-        form.add(new RemoveEtymonsButton());
-        etymonDataViewContainer.add(etymonDataView);
-        add(etymonDataViewContainer.setOutputMarkupId(true));
+        form.add(inventoryTextField);
+        form.add(new AddInventoryButton());
+        form.add(new RemoveInventoriesButton());
+        inventoryDataViewContainer.add(inventoryDataView);
+        add(inventoryDataViewContainer.setOutputMarkupId(true));
         add(form);
     }
 
     /**
-     * A button which adds an etymon to etymons of an article.
+     * A button which adds an inventory to inventories of an article.
      */
-    private final class AddEtymonButton extends AjaxButton {
+    private final class AddInventoryButton extends AjaxButton {
         /**
-         * Creates an add etymon button.
+         * Creates an add inventory button.
          */
-        public AddEtymonButton() {
-            super("addEtymonButton");
+        public AddInventoryButton() {
+            super("addInventoryButton");
         }
 
         /**
@@ -98,27 +98,27 @@ public class EtymonIndexPanel extends Panel {
          */
         @Override
         protected void onSubmit(AjaxRequestTarget target) {
-            Etymon etymon = etymonTextField.getModelObject();
+            Inventory inventory = inventoryTextField.getModelObject();
 
-            if (etymon != null) {
+            if (inventory != null) {
                 modelChanging();
-                model = Model.of(new ArticleService().addEtymon(model.getObject(), etymon));
+                model = Model.of(new ArticleService().addInventory(model.getObject(), inventory));
                 modelChanged();
             }
 
-            target.add(etymonDataViewContainer);
+            target.add(inventoryDataViewContainer);
         }
     }
 
     /**
-     * A button which removes an etymons from an article.
+     * A button which removes an inventories from an article.
      */
-    private final class RemoveEtymonsButton extends AjaxButton {
+    private final class RemoveInventoriesButton extends AjaxButton {
         /**
-         * Creates a remove etymons button.
+         * Creates a remove inventories button.
          */
-        public RemoveEtymonsButton() {
-            super("removeEtymonsButton");
+        public RemoveInventoriesButton() {
+            super("removeInventoriesButton");
         }
 
         /**
@@ -128,31 +128,31 @@ public class EtymonIndexPanel extends Panel {
          */
         @Override
         protected void onSubmit(AjaxRequestTarget target) {
-            Iterator<Item<Etymon>> items = etymonDataView.getItems();
-            List<Etymon> etymonsToRemove = new ArrayList<>();
+            Iterator<Item<Inventory>> items = inventoryDataView.getItems();
+            List<Inventory> inventoriesToRemove = new ArrayList<>();
 
             while (items.hasNext()) {
-                Item<Etymon> item = items.next();
+                Item<Inventory> item = items.next();
 
                 if (item.getModelObject().getSelected()) {
-                    etymonsToRemove.add(item.getModelObject());
+                    inventoriesToRemove.add(item.getModelObject());
                 }
             }
 
-            if (etymonsToRemove.size() > 0) {
+            if (inventoriesToRemove.size() > 0) {
                 modelChanging();
-                model = Model.of(new ArticleService().removeEtymons(model.getObject(), etymonsToRemove));
+                model = Model.of(new ArticleService().removeInventories(model.getObject(), inventoriesToRemove));
                 modelChanged();
             }
 
-            target.add(etymonDataViewContainer);
+            target.add(inventoryDataViewContainer);
         }
     }
 
     /**
-     * A data provider for article etymons.
+     * A data provider for article inventories.
      */
-    private static class ArticleEtymonDataProvider extends ListDataProvider<Etymon> {
+    private static class ArticleInventoryDataProvider extends ListDataProvider<Inventory> {
         /**
          * Model of the parent article.
          */
@@ -163,32 +163,32 @@ public class EtymonIndexPanel extends Panel {
          *
          * @param model model of parent article
          */
-        public ArticleEtymonDataProvider(IModel<Article> model) {
+        public ArticleInventoryDataProvider(IModel<Article> model) {
             this.model = model;
         }
 
         /**
          * Lazy loads data for data provider.
          *
-         * @return A list of etymons.
+         * @return A list of inventories.
          */
         @Override
-        protected List<Etymon> getData() {
-            return new EtymonService().getEtymonsOfArticle(model.getObject());
+        protected List<Inventory> getData() {
+            return new InventoryService().getInventoriesOfArticle(model.getObject());
         }
     }
 
     /**
-     * A data view for etymons.
+     * A data view for inventories.
      */
-    private class EtymonDataView extends DataView<Etymon> {
+    private class InventoryDataView extends DataView<Inventory> {
         /**
-         * Creates a data view for etymons.
+         * Creates a data view for inventories.
          *
          * @param dataProvider a data provider
          */
-        protected EtymonDataView(IDataProvider<Etymon> dataProvider) {
-            super("etymonDataView", dataProvider);
+        protected InventoryDataView(IDataProvider<Inventory> dataProvider) {
+            super("inventoryDataView", dataProvider);
             add(new RowSelectBehavior());
         }
 
@@ -198,7 +198,7 @@ public class EtymonIndexPanel extends Panel {
          * @param item a data view item
          */
         @Override
-        protected void populateItem(Item<Etymon> item) {
+        protected void populateItem(Item<Inventory> item) {
             IndexChangeBehavior behavior = new IndexChangeBehavior(item.getModelObject(), item.getIndex());
 
             item.add(new TextField<>("index", Model.of(item.getIndex())).add(behavior));
@@ -216,23 +216,23 @@ public class EtymonIndexPanel extends Panel {
      */
     private class IndexChangeBehavior extends AjaxFormComponentUpdatingBehavior {
         /**
-         * An etymon model.
+         * An inventory model.
          */
-        private final Etymon etymon;
+        private final Inventory inventory;
 
         /**
-         * Index in the list of etymons.
+         * Index in the list of inventories.
          */
         private final int index;
 
         /**
          * Creates a behavior.
          *
-         * @param etymon an etymon object
+         * @param inventory an inventory object
          */
-        public IndexChangeBehavior(Etymon etymon, int index) {
+        public IndexChangeBehavior(Inventory inventory, int index) {
             super("change");
-            this.etymon = etymon;
+            this.inventory = inventory;
             this.index = index;
         }
 
@@ -244,21 +244,21 @@ public class EtymonIndexPanel extends Panel {
         @Override
         protected void onUpdate(AjaxRequestTarget target) {
             String input = getFormComponent().getInput();
-            EtymonService etymonService = new EtymonService();
-            List<Etymon> articleEtymons = etymonService.getEtymonsOfArticle(model.getObject());
+            InventoryService inventoryService = new InventoryService();
+            List<Inventory> articleInventories = inventoryService.getInventoriesOfArticle(model.getObject());
 
             try {
                 int newIndex = Integer.parseInt(input);
 
                 if (newIndex >= 0 && index != newIndex && newIndex < dataProvider.size()) {
-                    articleEtymons.remove(etymon);
-                    articleEtymons.add(newIndex, etymon);
+                    articleInventories.remove(inventory);
+                    articleInventories.add(newIndex, inventory);
 
-                    etymonService.setEtymonsOfArticle(model.getObject().getId(), articleEtymons);
+                    inventoryService.setInventoriesOfArticle(model.getObject().getId(), articleInventories);
                 }
             } catch (NumberFormatException ignored) {
             } finally {
-                target.add(etymonDataViewContainer);
+                target.add(inventoryDataViewContainer);
             }
         }
     }

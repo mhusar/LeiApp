@@ -1,4 +1,4 @@
-package leiapp.entity.etymon;
+package leiapp.entity.inventory;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
@@ -10,32 +10,32 @@ import javax.persistence.TypedQuery;
 import java.util.List;
 
 /**
- * An etymon service for data access.
+ * An inventory service for data access.
  */
-public class EtymonService extends GenericService<Etymon> {
+public class InventoryService extends GenericService<Inventory> {
     /**
-     * Creates an etymon service.
+     * Creates an inventory service.
      */
-    public EtymonService() {
-        super(Etymon.class);
+    public InventoryService() {
+        super(Inventory.class);
     }
 
     /**
-     * Finds an etymon by a name string.
+     * Finds an inventory by a name string.
      *
      * @param nameString a name string
      * @return An object.
      */
-    public Etymon findByName(String nameString) throws RuntimeException {
+    public Inventory findByName(String nameString) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Etymon WHERE name = :name";
-            TypedQuery<Etymon> query = getEntityManager().createQuery(queryString, Etymon.class);
-            Etymon result = query.setParameter("name", nameString).getSingleResult();
+            String queryString = "FROM Inventory WHERE name = :name";
+            TypedQuery<Inventory> query = getEntityManager().createQuery(queryString, Inventory.class);
+            Inventory result = query.setParameter("name", nameString).getSingleResult();
             transaction.commit();
 
             return result;
@@ -54,22 +54,22 @@ public class EtymonService extends GenericService<Etymon> {
     }
 
     /**
-     * Finds an etymon by a string its name starts with.
+     * Finds an inventory by a string its name starts with.
      *
      * @param nameStart  a name string
      * @param maxResults maximum number of results
-     * @return A list of etymon objects.
+     * @return A list of inventory objects.
      */
-    public List<Etymon> findByNameStart(String nameStart, int maxResults) throws RuntimeException {
+    public List<Inventory> findByNameStart(String nameStart, int maxResults) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Etymon WHERE name LIKE :name ORDER BY name";
-            TypedQuery<Etymon> query = getEntityManager().createQuery(queryString, Etymon.class);
-            List<Etymon> resultList = query.setParameter("name", nameStart + "%").setMaxResults(maxResults)
+            String queryString = "FROM Inventory WHERE name LIKE :name ORDER BY name";
+            TypedQuery<Inventory> query = getEntityManager().createQuery(queryString, Inventory.class);
+            List<Inventory> resultList = query.setParameter("name", nameStart + "%").setMaxResults(maxResults)
                     .getResultList();
             transaction.commit();
 
@@ -89,25 +89,25 @@ public class EtymonService extends GenericService<Etymon> {
     }
 
     /**
-     * Finds etymons of an article.
+     * Finds inventories of an article.
      *
      * @param article an article object
-     * @return A list of etymons.
+     * @return A list of inventories.
      */
-    public List<Etymon> getEtymonsOfArticle(Article article) {
+    public List<Inventory> getInventoriesOfArticle(Article article) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.etymons e WHERE a.id = :id "
+            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.inventories e WHERE a.id = :id "
                     + "ORDER BY e.name";
             TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
             Article result = query.setParameter("id", article.getId()).getSingleResult();
             transaction.commit();
 
-            return result.getEtymons();
+            return result.getInventories();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -126,24 +126,24 @@ public class EtymonService extends GenericService<Etymon> {
      * {@inheritDoc}
      */
     @Override
-    public Boolean isRemoved(EntityManager entityManager, Etymon etymon) {
-        return etymon.getId() != null && entityManager.find(Etymon.class, etymon.getId()) == null;
+    public Boolean isRemoved(EntityManager entityManager, Inventory inventory) {
+        return inventory.getId() != null && entityManager.find(Inventory.class, inventory.getId()) == null;
     }
 
     /**
      * {@inheritDoc}
      */
-    public Boolean isTransient(Etymon etymon) {
-        return etymon.getId() == null;
+    public Boolean isTransient(Inventory inventory) {
+        return inventory.getId() == null;
     }
 
     /**
-     * Finds etymons of an article.
+     * Finds inventories of an article.
      *
      * @param articleId ID of an article
-     * @param etymons etymons of article
+     * @param inventories inventories of article
      */
-    public void setEtymonsOfArticle(Integer articleId, List<Etymon> etymons) {
+    public void setInventoriesOfArticle(Integer articleId, List<Inventory> inventories) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -151,14 +151,14 @@ public class EtymonService extends GenericService<Etymon> {
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.etymons e WHERE a.id = :id";
+            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.inventories e WHERE a.id = :id";
             TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
             Article article = query.setParameter("id", articleId).getSingleResult();
 
-            article.getEtymons().clear();
+            article.getInventories().clear();
             Article mergedArticle = entityManager.merge(article);
             entityManager.flush();
-            mergedArticle.getEtymons().addAll(etymons);
+            mergedArticle.getInventories().addAll(inventories);
             entityManager.merge(mergedArticle);
 
             transaction.commit();
