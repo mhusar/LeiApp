@@ -4,9 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
 import leiapp.entity.bibliography.BibliographyDatum;
+import leiapp.entity.card.Card;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
-import leiapp.entity.inventory.Inventory;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
@@ -140,6 +140,13 @@ public class Atom extends DatedEntity implements Serializable {
     private BibliographyDatum bibliographyDatum;
 
     /**
+     * Card of an atom.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "card_id")
+    private Card card;
+
+    /**
      * Dating of an atom.
      */
     @ManyToOne(fetch = FetchType.EAGER)
@@ -152,13 +159,6 @@ public class Atom extends DatedEntity implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "diaphasia_id")
     private Diaphasia diaphasia;
-
-    /**
-     * Inventory of an atom.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "inventory_id")
-    private Inventory inventory;
 
     /**
      * Grammatical category of an atom.
@@ -553,21 +553,21 @@ public class Atom extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the inventory of an atom.
+     * Returns the card of an atom.
      *
-     * @return An inventory.
+     * @return A card.
      */
-    public Inventory getInventory() {
-        return inventory;
+    public Card getCard() {
+        return card;
     }
 
     /**
-     * Sets the inventory of an atom.
+     * Sets the card of an atom.
      *
-     * @param inventory an inventory
+     * @param card a card
      */
-    public void setInventory(Inventory inventory) {
-        this.inventory = inventory;
+    public void setInventory(Card card) {
+        this.card = card;
     }
 
     /**
@@ -677,9 +677,9 @@ public class Atom extends DatedEntity implements Serializable {
                 .add("alternativeDating=" + alternativeDating)
                 .add("article=" + article)
                 .add("bibliography=" + bibliographyDatum)
+                .add("card=" + card)
                 .add("dating=" + dating)
                 .add("diaphasia=" + diaphasia)
-                .add("inventory=" + inventory)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)
