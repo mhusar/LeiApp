@@ -2,7 +2,6 @@ package leiapp.entity.inventory;
 
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
-import leiapp.entity.article.Article;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -89,40 +88,6 @@ public class InventoryService extends GenericService<Inventory> {
     }
 
     /**
-     * Finds inventories of an article.
-     *
-     * @param article an article object
-     * @return A list of inventories.
-     */
-    public List<Inventory> getInventoriesOfArticle(Article article) {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.inventories e WHERE a.id = :id "
-                    + "ORDER BY e.name";
-            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
-            Article result = query.setParameter("id", article.getId()).getSingleResult();
-            transaction.commit();
-
-            return result.getInventories();
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override
@@ -135,44 +100,5 @@ public class InventoryService extends GenericService<Inventory> {
      */
     public Boolean isTransient(Inventory inventory) {
         return inventory.getId() == null;
-    }
-
-    /**
-     * Finds inventories of an article.
-     *
-     * @param articleId ID of an article
-     * @param inventories inventories of article
-     */
-    public void setInventoriesOfArticle(Integer articleId, List<Inventory> inventories) {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-
-            String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.inventories e WHERE a.id = :id";
-            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
-            Article article = query.setParameter("id", articleId).getSingleResult();
-
-            article.getInventories().clear();
-            Article mergedArticle = entityManager.merge(article);
-            entityManager.flush();
-            mergedArticle.getInventories().addAll(inventories);
-            entityManager.merge(mergedArticle);
-
-            transaction.commit();
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
     }
 }
