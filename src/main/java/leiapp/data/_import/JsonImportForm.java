@@ -3,6 +3,7 @@ package leiapp.data._import;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import leiapp.data.EntityManagerListener;
+import leiapp.data.ExceptionHandler;
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
 import leiapp.entity.author.Author;
@@ -13,18 +14,18 @@ import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyService;
 import leiapp.entity.bibliography.supplement.Supplement;
 import leiapp.entity.bibliography.supplement.SupplementService;
+import leiapp.entity.card.IiifCard;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingService;
 import leiapp.entity.dating.util.DatingUtil;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
-import leiapp.entity.inventory.Inventory;
-import leiapp.entity.inventory.InventoryService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.geography.LangGeoService;
 import leiapp.entity.geography.wikidata.WikidataEntity;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
+import leiapp.entity.inventory.IiifInventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.MoleculeService;
 import leiapp.entity.molecule.classifier.MoleculeClassifier;
@@ -67,7 +68,7 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
-            Diaphasia.class, Inventory.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class,
+            Diaphasia.class, IiifInventory.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class,
             Sector.class, Stamp.class, Supplement.class};
 
     /**
@@ -383,41 +384,79 @@ public class JsonImportForm extends Form<Void> {
     }
 
     /**
+     * Adds cards to a IIIF inventory.
+     *
+     * @param inventory an inventory
+     */
+    protected void addIiifCards(IiifInventory inventory) {
+        String collection = inventory.getCollection();
+        Integer numberOfImages = inventory.getNumberOfImages();
+        String path = inventory.getPath();
+
+        for (int i = 1; i < numberOfImages + 1; i++) {
+            IiifCard card = new IiifCard();
+
+            card.setCollection(collection);
+            card.setInventory(inventory);
+            card.setPath(path);
+            card.setNumber(i);
+            inventory.getCards().add(card);
+        }
+    }
+
+    /**
      * Imports a file of inventories.
      *
      * @param fileItem file item
      */
-    protected void importInventories(FileItem fileItem) throws IOException {
+    protected void importIiifInventories(FileItem fileItem) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JsonReader jsonReader = Json.createReader(fileItem.getInputStream());
         JsonArray jsonArray = jsonReader.readArray();
-        List<Inventory> inventories = new ArrayList<>();
+        EntityManager entityManager = EntityManagerListener.createEntityManager();
+        EntityTransaction transaction = null;
 
-        for (JsonValue value : jsonArray) {
-            if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
-                JsonObject jsonObject = value.asJsonObject();
-                String langGeoString = jsonObject.getString("langGeo");
-                String sectorString = jsonObject.getString("sector");
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
 
-                jsonObject = Json.createObjectBuilder(jsonObject).remove("langGeo").remove("sector").build();
-                Inventory inventory = mapper.readValue(jsonObject.toString(), Inventory.class);
+            for (JsonValue value : jsonArray) {
+                if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
+                    JsonObject jsonObject = value.asJsonObject();
+                    String langGeoString = jsonObject.getString("langGeo");
+                    String sectorString = jsonObject.getString("sector");
 
-                System.err.println("Sector: " + sectorString);
-                Sector sector = new SectorService().findByAbbreviation(sectorString);
+                    jsonObject = Json.createObjectBuilder(jsonObject).remove("langGeo").remove("sector").build();
+                    IiifInventory inventory = mapper.readValue(jsonObject.toString(), IiifInventory.class);
+                    Sector sector = new SectorService().findByAbbreviation(sectorString);
 
-                inventory.setSector(sector);
+                    inventory.setSector(sector);
 
-                System.err.println("LangGeo: " + langGeoString);
-                if (!langGeoString.isEmpty()) {
-                    LangGeo langGeo = new LangGeoService().findByLangGeoString(langGeoString);
-                    inventory.setLangGeo(langGeo);
+                    if (!langGeoString.isEmpty()) {
+                        LangGeo langGeo = new LangGeoService().findByLangGeoString(langGeoString);
+                        inventory.setLangGeo(langGeo);
+                    }
+
+                    addIiifCards(inventory);
+                    entityManager.persist(inventory);
+                    entityManager.flush();
+                    entityManager.clear();
                 }
-
-                inventories.add(inventory);
             }
-        }
 
-        new InventoryService().batchPersist(inventories);
+            entityManager.getTransaction().commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
     }
 
     /**
@@ -545,8 +584,8 @@ public class JsonImportForm extends Form<Void> {
                     entityType = (Class<?>) entityChoice.getDefaultModelObject();
 
                     if (fileItems != null && fileItems.size() > 0) {
-                        if (entityType.equals(Inventory.class)) {
-                            importInventories(fileItems.get(0));
+                        if (entityType.equals(IiifInventory.class)) {
+                            importIiifInventories(fileItems.get(0));
                         } else if (entityType.equals(Molecule.class)) {
                             importMolecules(fileItems.get(0));
                         } else {
