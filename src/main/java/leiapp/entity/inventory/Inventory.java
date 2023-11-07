@@ -2,31 +2,29 @@ package leiapp.entity.inventory;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.entity.article.Article;
-import leiapp.entity.geography.LangGeo;
-import leiapp.entity.grammcat.GrammCat;
-import leiapp.entity.sector.Sector;
+import leiapp.entity.card.Card;
 import org.hibernate.annotations.NaturalId;
-import org.hibernate.annotations.OptimisticLockType;
-import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Represents an inventory.
  */
 @Entity
-@OptimisticLocking(type = OptimisticLockType.VERSION)
+@Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "inventory")
-public class Inventory extends DatedEntity implements Serializable {
+public abstract class Inventory extends DatedEntity implements Serializable {
     /**
      * ID associated with an inventory.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    protected Integer id;
 
     /**
      * A UUID used to distinguish inventories.
@@ -34,72 +32,21 @@ public class Inventory extends DatedEntity implements Serializable {
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
     @JsonIgnore
-    private String uuid;
+    protected String uuid;
 
     /**
      * Version number field used for optimistic locking.
      */
     @Column(name = "version")
     @Version
-    private Long version;
+    protected Long version;
 
     /**
-     * Collection or letter and inventory comes from.
+     * Cards of an inventory.
      */
-    @Column(name = "collection", nullable = false)
-    private String collection;
-
-    /**
-     * Definition of an inventory.
-     */
-    @Column(name = "definition", length = 1000)
-    private String definition;
-
-    /**
-     * Name of an inventory.
-     */
-    @Column(name = "name", nullable = false)
-    private String name;
-
-    /**
-     * Determines if an inventory is reconstructed.
-     */
-    @Column(name = "reconstructed", nullable = false)
-    private Boolean reconstructed;
-
-    /**
-     * A field used to mark authors as selected.
-     */
-    @Transient
-    private boolean selected;
-
-    /**
-     * The article an inventory belongs to.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "article_id")
-    private Article article;
-
-    /**
-     * Grammatical category of an inventory.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "gramm_cat_id")
-    private GrammCat grammCat;
-
-    /**
-     * Language geography entity of an inventory.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "lang_geo_id")
-    private LangGeo langGeo;
-
-    /**
-     * Sector of an inventory.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "sector_id", nullable = false)
-    private Sector sector;
+    @JsonIgnore
+    @OneToMany(cascade = { CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "inventory")
+    private final List<Card> cards = new ArrayList<>();
 
     /**
      * Creates an inventory.
@@ -167,165 +114,12 @@ public class Inventory extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the collection or letter and inventory comes from.
+     * Returns the list of cards of an inventory.
      *
-     * @return An inventory collection.
+     * @return A list of cards.
      */
-    public String getCollection() {
-        return collection;
-    }
-
-    /**
-     * Sets the collection or letter and inventory comes from.
-     *
-     * @param collection an inventory collection
-     */
-    public void setCollection(String collection) {
-        this.collection = collection;
-    }
-
-    /**
-     * Returns the definition of an inventory.
-     *
-     * @return A definition string.
-     */
-    public String getDefinition() {
-        return definition;
-    }
-
-    /**
-     * Sets the definition of an inventory.
-     *
-     * @param definition a definition string
-     */
-    public void setDefinition(String definition) {
-        this.definition = definition;
-    }
-
-    /**
-     * Returns the name of an inventory.
-     *
-     * @return An inventory name.
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Sets the name of an inventory.
-     *
-     * @param name an inventory name
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * Returns the reconstructed status of an inventory.
-     *
-     * @return A boolean value.
-     */
-    public Boolean getReconstructed() {
-        return reconstructed;
-    }
-
-    /**
-     * Sets the reconstructed status of an inventory.
-     *
-     * @param reconstructed a boolean value
-     */
-    public void setReconstructed(Boolean reconstructed) {
-        this.reconstructed = reconstructed;
-    }
-
-    /**
-     * Returns the selected state.
-     *
-     * @return True or false.
-     */
-    public boolean getSelected() {
-        return selected;
-    }
-
-    /**
-     * Sets the selected state.
-     *
-     * @param selected selected state
-     */
-    public void setSelected(boolean selected) {
-        this.selected = selected;
-    }
-
-    /**
-     * Returns the article an inventory belongs to.
-     *
-     * @return An article.
-     */
-    public Article getArticle() {
-        return article;
-    }
-
-    /**
-     * Sets the article an inventory belongs to.
-     *
-     * @param article an article
-     */
-    public void setArticle(Article article) {
-        this.article = article;
-    }
-
-    /**
-     * Returns the grammatical category of an inventory.
-     *
-     * @return Grammatical category of an inventory.
-     */
-    public GrammCat getGrammCat() {
-        return grammCat;
-    }
-
-    /**
-     * Sets the grammatical category of an inventory.
-     *
-     * @param grammCat grammatical category of an inventory
-     */
-    public void setGrammCat(GrammCat grammCat) {
-        this.grammCat = grammCat;
-    }
-
-    /**
-     * Returns the language geography entity of an inventory.
-     *
-     * @return A language geography entity.
-     */
-    public LangGeo getLangGeo() {
-        return langGeo;
-    }
-
-    /**
-     * Sets the language geography entity of an inventory.
-     *
-     * @param langGeo a language geography entity
-     */
-    public void setLangGeo(LangGeo langGeo) {
-        this.langGeo = langGeo;
-    }
-
-    /**
-     * Returns the sector of an inventory.
-     *
-     * @return An inventory sector.
-     */
-    public Sector getSector() {
-        return sector;
-    }
-
-    /**
-     * Sets the sector of an inventory.
-     *
-     * @param sector an inventory sector
-     */
-    public void setSector(Sector sector) {
-        this.sector = sector;
+    public List<Card> getCards() {
+        return cards;
     }
 
     /**
@@ -338,10 +132,10 @@ public class Inventory extends DatedEntity implements Serializable {
     public final boolean equals(Object object) {
         if (this == object)
             return true;
-        if (!(object instanceof Inventory))
+        if (!(object instanceof IiifInventory))
             return false;
 
-        Inventory inventory = (Inventory) object;
+        IiifInventory inventory = (IiifInventory) object;
         return Objects.equals(uuid, inventory.getUuid());
     }
 
@@ -353,27 +147,5 @@ public class Inventory extends DatedEntity implements Serializable {
     @Override
     public final int hashCode() {
         return uuid.hashCode();
-    }
-
-    /**
-     * Returns a string representation of an inventory object.
-     *
-     * @return A string value for an inventory.
-     */
-    @Override
-    public String toString() {
-        return new StringJoiner(", ", Inventory.class.getSimpleName() + "[", "]")
-                .add("id=" + id)
-                .add("uuid='" + uuid + "'")
-                .add("version=" + version)
-                .add("collection='" + collection + "'")
-                .add("definition='" + definition + "'")
-                .add("name='" + name + "'")
-                .add("reconstructed=" + reconstructed)
-                .add("article=" + article)
-                .add("grammCat=" + grammCat)
-                .add("langGeo=" + langGeo)
-                .add("sector=" + sector)
-                .toString();
     }
 }

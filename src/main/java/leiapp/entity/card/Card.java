@@ -1,28 +1,24 @@
 package leiapp.entity.card;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import leiapp.data.DatedEntity;
+import leiapp.entity.article.Article;
+import leiapp.entity.inventory.Inventory;
 import org.hibernate.annotations.NaturalId;
-import org.hibernate.annotations.OptimisticLockType;
-import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
-import java.io.Serializable;
-import java.util.*;
+import java.util.Objects;
+import java.util.UUID;
 
-/**
- * A card with information belonging to an inventory.
- */
 @Entity
-@OptimisticLocking(type = OptimisticLockType.VERSION)
+@Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "card")
-public class Card extends DatedEntity implements Serializable {
+public abstract class Card {
     /**
      * ID associated with a card.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    protected Integer id;
 
     /**
      * A UUID used to distinguish cards.
@@ -30,29 +26,28 @@ public class Card extends DatedEntity implements Serializable {
     @NaturalId
     @Column(name = "uuid", nullable = false, unique = true)
     @JsonIgnore
-    private String uuid;
+    protected String uuid;
 
     /**
      * Version number field used for optimistic locking.
      */
     @Column(name = "version")
     @Version
-    private Long version;
+    protected Long version;
 
     /**
-     * A collection of a IIIF service.
+     * The article a card belongs to.
      */
-    private String collection;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "article_id")
+    protected Article article;
 
     /**
-     * Image or item number in IIIF manifest.
+     * The inventory a card is attached to.
      */
-    private Integer number;
-
-    /**
-     * Item path inside a IIIF collection.
-     */
-    private String path;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "inventory_id", nullable = false)
+    protected Inventory inventory;
 
     /**
      * Creates an instance of a card.
@@ -120,58 +115,41 @@ public class Card extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns a collection of a IIIF service.
+     * Returns the article a card belongs to.
      *
-     * @return A collection.
+     * @return An article.
      */
-    public String getCollection() {
-        return collection;
+    public Article getArticle() {
+        return article;
     }
 
     /**
-     * Sets a collection of a IIIF service.
+     * Sets the article a card belongs to.
      *
-     * @param collection a collection.
+     * @param article an article
      */
-    public void setCollection(String collection) {
-        this.collection = collection;
+    public void setArticle(Article article) {
+        this.article = article;
     }
 
     /**
-     * Returns the image or item number in IIIF manifest.
+     * Returns the inventory a card is attached to.
      *
-     * @return Number of image.
+     * @return An inventory.
      */
-    public Integer getNumber() {
-        return number;
+    public Inventory getInventory() {
+        return inventory;
     }
 
     /**
-     * Sets the image or item number in IIIF manifest.
+     * Sets the inventory a card is attached to.
      *
-     * @param number number of image.
+     * @param inventory an inventory
      */
-    public void setNumber(Integer number) {
-        this.number = number;
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
     }
 
-    /**
-     * Returns the item path inside a IIIF collection.
-     *
-     * @return An item path.
-     */
-    public String getPath() {
-        return path;
-    }
-
-    /**
-     * Sets the item path inside a IIIF collection.
-     *
-     * @param path item path
-     */
-    public void setPath(String path) {
-        this.path = path;
-    }
 
     /**
      * Indicates if some other object is equal to this one.
@@ -183,10 +161,10 @@ public class Card extends DatedEntity implements Serializable {
     public final boolean equals(Object object) {
         if (this == object)
             return true;
-        if (!(object instanceof Card))
+        if (!(object instanceof IiifCard))
             return false;
 
-        Card card = (Card) object;
+        IiifCard card = (IiifCard) object;
         return Objects.equals(uuid, card.getUuid());
     }
 
@@ -198,22 +176,5 @@ public class Card extends DatedEntity implements Serializable {
     @Override
     public final int hashCode() {
         return uuid.hashCode();
-    }
-
-    /**
-     * Returns a string representation of a card object.
-     *
-     * @return A string value for a card.
-     */
-    @Override
-    public String toString() {
-        return new StringJoiner(", ", Card.class.getSimpleName() + "[", "]")
-                .add("id=" + id)
-                .add("uuid='" + uuid + "'")
-                .add("version=" + version)
-                .add("collection='" + collection + "'")
-                .add("number=" + number)
-                .add("path='" + path + "'")
-                .toString();
     }
 }
