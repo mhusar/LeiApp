@@ -68,8 +68,8 @@ public class JsonImportForm extends Form<Void> {
      * Array of allowed entities.
      */
     private static final Class<?>[] allowedEntities = new Class<?>[]{Author.class, Bibliography.class, Dating.class,
-            Diaphasia.class, IiifInventory.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class, Molecule.class,
-            Sector.class, Stamp.class, Supplement.class};
+            Diaphasia.class, IiifInventory.class, GrammCat.class, LangGeo.class, MoleculeClassifier.class,
+            Molecule.class, Sector.class, Stamp.class, Supplement.class};
 
     /**
      * A dropdown choice for entity types.
