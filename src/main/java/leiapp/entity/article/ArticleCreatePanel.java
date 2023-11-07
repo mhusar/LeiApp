@@ -47,12 +47,12 @@ public class ArticleCreatePanel extends ModalFormPanel<Article> {
         super("articleCreatePanel");
         this.dataTable = dataTable;
         this.container = container;
-        TextField<String> identifierTextField = new RequiredTextField<>("identifier");
+        TextField<String> articleStringTextField = new RequiredTextField<>("articleString");
         feedbackPanel = new FeedbackPanel();
 
         getForm().add(feedbackPanel);
-        getForm().add(identifierTextField);
-        identifierTextField.add(new IdentifierValidator());
+        getForm().add(articleStringTextField);
+        articleStringTextField.add(new ArticleStringValidator());
     }
 
     /**
@@ -113,9 +113,9 @@ public class ArticleCreatePanel extends ModalFormPanel<Article> {
     }
 
     /**
-     * Validates if an article identifier is unique.
+     * Validates if an article string is unique.
      */
-    private static class IdentifierValidator implements IValidator<String> {
+    private static class ArticleStringValidator implements IValidator<String> {
         /**
          * Validates a validatable form component.
          *
@@ -123,14 +123,14 @@ public class ArticleCreatePanel extends ModalFormPanel<Article> {
          */
         @Override
         public void validate(IValidatable<String> validatable) {
-            String identifier = validatable.getValue();
+            String articleString = validatable.getValue();
             ArticleService articleService = new ArticleService();
-            List<Article> articles = articleService.findByIdentifier(identifier);
+            List<Article> articles = articleService.findByArticleString(articleString);
 
             if (articles.size() > 0) {
                 ValidationError error = new ValidationError();
 
-                error.addKey("ArticleCreatePanel.identifier-is-non-unique");
+                error.addKey("ArticleCreatePanel.article-string-is-non-unique");
                 validatable.error(error);
             }
         }

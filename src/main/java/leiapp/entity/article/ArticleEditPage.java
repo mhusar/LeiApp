@@ -53,9 +53,9 @@ public class ArticleEditPage extends EmptyBasePage {
     @Override
     protected void onInitialize() {
         super.onInitialize();
-        add(new TitleLabel(new PropertyModel<>(getDefaultModel(), "identifier")).setOutputMarkupId(true));
+        add(new TitleLabel(new PropertyModel<>(getDefaultModel(), "articleString")).setOutputMarkupId(true));
         add(new HeaderPanel(getPage().getClass(), false));
-        add(new Label("header", new PropertyModel<>(getDefaultModel(), "identifier"))
+        add(new Label("header", new PropertyModel<>(getDefaultModel(), "articleString"))
                 .setOutputMarkupId(true));
 
         // add development utilities

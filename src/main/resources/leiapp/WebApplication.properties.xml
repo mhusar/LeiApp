@@ -14,13 +14,13 @@
     <entry key="Action.ok">OK</entry>
     <entry key="Action.remove">Remove</entry>
     <entry key="Action.save">Save</entry>
-    <entry key="Article.identifier">Identifier</entry>
+    <entry key="Article.articleString">Name</entry>
     <entry key="ArticleCreatePanel.createTitle">Create article</entry>
-    <entry key="ArticleCreatePanel.identifier-is-non-unique">An article with this identifier already exists.</entry>
+    <entry key="ArticleCreatePanel.articleString-is-non-unique">An article with this article string already exists.</entry>
     <entry key="ArticleDeleteConfirmPanel.title">Delete article</entry>
     <entry key="ArticleDeleteConfirmPanel.message">Are you sure you want to delete the article “{0}”?</entry>
     <entry key="ArticleEditPage.header">Article: {0}</entry>
-    <entry key="ArticleEditPanel.identifier-is-non-unique">An article with this identifier already exists.</entry>
+    <entry key="ArticleEditPanel.article-string-is-non-unique">An article with this article string already exists.</entry>
     <entry key="ArticleEditTab.title">Article</entry>
     <entry key="ArticleIndexPage.create">Create article</entry>
     <entry key="ArticleIndexPage.header">Articles</entry>

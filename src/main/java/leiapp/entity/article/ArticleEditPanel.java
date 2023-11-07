@@ -34,10 +34,10 @@ public class ArticleEditPanel extends Panel {
     public ArticleEditPanel(String id, IModel<Article> model) {
         super(id);
         Form<Article> form = new Form<>("form", new CompoundPropertyModel<>(model));
-        TextField<String> identifierTextField = new RequiredTextField<>("identifier");
+        TextField<String> articleStringTextField = new RequiredTextField<>("articleString");
 
-        identifierTextField.add(new IdentifierValidator(form));
-        form.add(identifierTextField);
+        articleStringTextField.add(new ArticleStringValidator(form));
+        form.add(articleStringTextField);
         form.add(new FeedbackPanel());
         add(new SubmitButton(form));
         add(form);
@@ -91,11 +91,11 @@ public class ArticleEditPanel extends Panel {
             articleEditPage.modelChanged();
 
             headerLabel.modelChanging();
-            headerLabel.setDefaultModel(new PropertyModel<>(mergedModel, "identifier"));
+            headerLabel.setDefaultModel(new PropertyModel<>(mergedModel, "articleString"));
             headerLabel.modelChanged();
 
             titleLabel.modelChanging();
-            titleLabel.setDefaultModel(new PropertyModel<>(mergedModel, "identifier"));
+            titleLabel.setDefaultModel(new PropertyModel<>(mergedModel, "articleString"));
             titleLabel.modelChanged();
 
             target.add(feedbackPanel);
@@ -105,20 +105,20 @@ public class ArticleEditPanel extends Panel {
     }
 
     /**
-     * Validates if an article identifier is unique.
+     * Validates if an article string is unique.
      */
-    private static class IdentifierValidator implements IValidator<String> {
+    private static class ArticleStringValidator implements IValidator<String> {
         /**
          * The form of the validated text field.
          */
         private final Form<Article> form;
 
         /**
-         * Creates an identifier validator.
+         * Creates an article string validator.
          *
          * @param form form
          */
-        public IdentifierValidator(Form<Article> form) {
+        public ArticleStringValidator(Form<Article> form) {
             this.form = form;
         }
 
@@ -129,16 +129,16 @@ public class ArticleEditPanel extends Panel {
          */
         @Override
         public void validate(IValidatable<String> validatable) {
-            String identifier = validatable.getValue();
+            String articleString = validatable.getValue();
             ArticleService articleService = new ArticleService();
             Article article = (Article) form.getDefaultModelObject();
-            List<Article> foundArticles = articleService.findByIdentifier(identifier);
+            List<Article> foundArticles = articleService.findByArticleString(articleString);
 
             for (Article foundArticle : foundArticles) {
                 if (foundArticle != null && !article.equals(foundArticle)) {
                     ValidationError error = new ValidationError();
 
-                    error.addKey("ArticleEditPanel.identifier-is-non-unique");
+                    error.addKey("ArticleEditPanel.article-string-is-non-unique");
                     validatable.error(error);
                     break;
                 }

@@ -9,17 +9,17 @@ import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.IModel;
 
 /**
- * A property column for article identifiers.
+ * A property column for article strings.
  */
-public class IdentifierPropertyColumn extends PropertyColumn<Article, String> {
+public class ArticleStringPropertyColumn extends PropertyColumn<Article, String> {
     /**
-     * Creates a property column for article identifiers.
+     * Creates a property column for article strings.
      *
      * @param displayModel       display model
      * @param sortProperty       sort property
      * @param propertyExpression property expression
      */
-    public IdentifierPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression) {
+    public ArticleStringPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression) {
         super(displayModel, sortProperty, propertyExpression);
     }
 
@@ -55,7 +55,7 @@ public class IdentifierPropertyColumn extends PropertyColumn<Article, String> {
                 }
             };
 
-            link.add(new Label("identifier", model.getObject().getIdentifier()).setRenderBodyOnly(true));
+            link.add(new Label("articleString", model.getObject().getArticleString()).setRenderBodyOnly(true));
             add(link);
         }
     }

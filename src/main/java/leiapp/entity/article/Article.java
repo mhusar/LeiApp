@@ -44,10 +44,10 @@ public class Article extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * An identifier string used to identify an article.
+     * The concatenated name of an article.
      */
-    @Column(name = "identifier", nullable = false)
-    private String identifier;
+    @Column(name = "article_string", nullable = false)
+    private String articleString;
 
     /**
      * Authors of an article.
@@ -139,21 +139,21 @@ public class Article extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the identifier string used to identify real molecules.
+     * Returns the concatenated string of an article.
      *
-     * @return Identifier string.
+     * @return Article string.
      */
-    public String getIdentifier() {
-        return identifier;
+    public String getArticleString() {
+        return articleString;
     }
 
     /**
-     * Sets the identifier string used to identify real molecules.
+     * Sets the concatenated string of an article.
      *
-     * @param identifier identifier string
+     * @param articleString an article string
      */
-    public void setIdentifier(String identifier) {
-        this.identifier = identifier;
+    public void setArticleString(String articleString) {
+        this.articleString = articleString;
     }
 
     /**
@@ -230,7 +230,7 @@ public class Article extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("identifier='" + identifier + "'")
+                .add("articleString='" + articleString + "'")
                 .toString();
     }
 }

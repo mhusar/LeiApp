@@ -51,7 +51,7 @@ public class ArticleDeleteConfirmPanel extends ModalMessagePanel {
         Article article = (Article) getDefaultModelObject();
 
         return new StringResourceModel("ArticleDeleteConfirmPanel.message", this, getDefaultModel())
-                .setParameters(String.format("<b>%s</b>", article.getIdentifier()));
+                .setParameters(String.format("<b>%s</b>", article.getArticleString()));
     }
 
     /**

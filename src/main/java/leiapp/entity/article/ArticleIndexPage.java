@@ -29,7 +29,7 @@ public class ArticleIndexPage extends BasePage {
      */
     public ArticleIndexPage() {
         SortableDataProvider<Article> dataProvider = new SortableDataProvider<>(Article.class,
-                new SortParam<>("identifier", true));
+                new SortParam<>("articleString", true));
         GenericDataTable<Article> dataTable = new GenericDataTable<>("articleDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
@@ -66,7 +66,8 @@ public class ArticleIndexPage extends BasePage {
     private List<IColumn<Article, String>> getColumns() {
         List<IColumn<Article, String>> columns = new ArrayList<>();
 
-        columns.add(new IdentifierPropertyColumn(new ResourceModel("Article.identifier"), "identifier", "identifier"));
+        columns.add(new ArticleStringPropertyColumn(new ResourceModel("Article.articleString"), "articleString",
+                "articleString"));
         columns.add(new ArticleActionPanelColumn(Model.of("")));
 
         return columns;

@@ -3,7 +3,6 @@ package leiapp.entity.article;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.author.Author;
-import leiapp.entity.inventory.IiifInventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
 
@@ -68,12 +67,12 @@ public class ArticleService extends GenericService<Article> {
     }
 
     /**
-     * Finds an article by identifier.
+     * Finds an article by article string.
      *
-     * @param identifier identifier
+     * @param articleString article string
      * @return A list of Article objects.
      */
-    public List<Article> findByIdentifier(String identifier) throws RuntimeException {
+    public List<Article> findByArticleString(String articleString) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -81,8 +80,9 @@ public class ArticleService extends GenericService<Article> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             TypedQuery<Article> query = getEntityManager()
-                    .createQuery("FROM Article WHERE identifier = :identifier ORDER BY identifier", Article.class);
-            List<Article> resultList = query.setParameter("identifier", identifier).getResultList();
+                    .createQuery("FROM Article WHERE articleString = :articleString ORDER BY articleString",
+                            Article.class);
+            List<Article> resultList = query.setParameter("articleString", articleString).getResultList();
             transaction.commit();
 
             return resultList;

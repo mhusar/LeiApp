@@ -487,14 +487,14 @@ public class JsonImportForm extends Form<Void> {
         for (JsonValue value : jsonArray) {
             if (value.getValueType().equals(JsonValue.ValueType.OBJECT)) {
                 JsonObject jsonObject = value.asJsonObject();
-                String articleIdentifier = jsonObject.getString("article");
-                List<Article> articles = articleService.findByIdentifier(articleIdentifier);
+                String articleString = jsonObject.getString("article");
+                List<Article> articles = articleService.findByArticleString(articleString);
                 Article article;
 
                 if (articles.isEmpty()) {
                     article = new Article();
 
-                    article.setIdentifier(articleIdentifier);
+                    article.setArticleString(articleString);
                     articleService.persist(article);
                 } else {
                     article = articles.get(0);
