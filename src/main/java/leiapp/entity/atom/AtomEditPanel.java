@@ -1,8 +1,6 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
-import leiapp.entity.article.Article;
-import leiapp.entity.article.ArticleService;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
@@ -10,7 +8,6 @@ import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
-import leiapp.entity.inventory.Inventory;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
@@ -51,7 +48,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
     private final DropDownChoice<Dating> datingDropChoice;
     private final DropDownChoice<Diaphasia> diaphasiaDropChoice;
-    private final DropDownChoice<Inventory> inventoryDropChoice;
     private final DropDownChoice<GrammCat> grammCatDropChoice;
     private final DropDownChoice<LangGeo> langGeoDropChoice;
 
@@ -86,7 +82,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextArea<String> siglumFootnoteTextarea = new TextArea<>("siglumFootnote");
         TextArea<String> textPassageFootnoteTextarea = new TextArea<>("textPassageFootnote");
         TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
-        inventoryDropChoice = new InventoryChoiceBuilder().build();
 
         getForm().add(feedbackPanel);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
@@ -101,7 +96,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
-        getForm().add(inventoryDropChoice.setOutputMarkupId(true));
         getForm().add(langGeoFootnoteTextarea);
         getForm().add(formFootnoteTextarea);
         getForm().add(grammCatFootnoteTextarea);
@@ -118,7 +112,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         super.show(target, model);
         datingDropChoice.setModel(new PropertyModel<>(model, "dating"));
         diaphasiaDropChoice.setModel(new PropertyModel<>(model, "diaphasia"));
-        inventoryDropChoice.setModel(new PropertyModel<>(model, "inventory"));
         grammCatDropChoice.setModel(new PropertyModel<>(model, "grammCat"));
         langGeoDropChoice.setModel(new PropertyModel<>(model, "langGeo"));
     }
@@ -303,54 +296,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
                     new LoadableDetachableModel<>() {
                         @Override
                         protected List<Diaphasia> load() {
-                            return getChoices();
-                        }
-                    }, getRenderer());
-        }
-    }
-
-    /**
-     * A builder class for dropdown choices of inventories.
-     */
-    private class InventoryChoiceBuilder implements Serializable {
-        /**
-         * Returns a list of choices.
-         *
-         * @return List of choices.
-         */
-        private List<Inventory> getChoices() {
-            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
-
-            if (atom != null) {
-                Article article = atom.getArticle();
-
-                return new ArticleService().getInventories(article);
-            } else {
-                return new ArrayList<>();
-            }
-        }
-
-        /**
-         * Returns a renderer for choices.
-         *
-         * @return A renderer.
-         */
-        private IChoiceRenderer<Inventory> getRenderer() {
-            return Inventory::getName;
-        }
-
-        /**
-         * Builds a dropdown choice for inventory.
-         *
-         * @return A DropDownChoice component.
-         */
-        public DropDownChoice<Inventory> build() {
-            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
-
-            return new DropDownChoice<>("inventory", new PropertyModel<>(atom, "inventory"),
-                    new LoadableDetachableModel<>() {
-                        @Override
-                        protected List<Inventory> load() {
                             return getChoices();
                         }
                     }, getRenderer());
