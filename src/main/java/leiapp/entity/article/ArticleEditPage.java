@@ -3,7 +3,6 @@ package leiapp.entity.article;
 import leiapp.HomePage;
 import leiapp.entity.atom.AtomIndexTab;
 import leiapp.entity.author.AuthorIndexTab;
-import leiapp.entity.inventory.InventoryIndexTab;
 import leiapp.entity.molecule.MoleculeIndexTab;
 import leiapp.entity.molecule.MoleculeMappingTab;
 import leiapp.entity.molecule.node.MoleculeNodeMappingTab;
@@ -78,7 +77,6 @@ public class ArticleEditPage extends EmptyBasePage {
         IModel<Article> model = (IModel<Article>) getDefaultModel();
 
         tabs.add(new ArticleEditTab(model, new ResourceModel("ArticleEditTab.title")));
-        tabs.add(new InventoryIndexTab(model, new ResourceModel("InventoryIndexTab.title")));
         tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title")));
         tabs.add(new MoleculeMappingTab(model, new ResourceModel("MoleculeMappingTab.title")));
         tabs.add(new MoleculeIndexTab(model, new ResourceModel("MoleculeIndexTab.title")));

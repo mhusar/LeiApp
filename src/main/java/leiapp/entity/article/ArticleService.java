@@ -3,7 +3,7 @@ package leiapp.entity.article;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.author.Author;
-import leiapp.entity.inventory.Inventory;
+import leiapp.entity.inventory.IiifInventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
 
@@ -48,50 +48,6 @@ public class ArticleService extends GenericService<Article> {
             } else {
                 articleAuthors.add(author);
                 fetchedArticle.setAuthors(articleAuthors);
-                Article mergedArticle = entityManager.merge(fetchedArticle);
-
-                transaction.commit();
-                return mergedArticle;
-            }
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Adds an inventory to an article.
-     *
-     * @param article an article
-     * @param inventory  an inventory
-     * @return The merged article.
-     */
-    public Article addInventory(Article article, Inventory inventory) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
-            Article fetchedArticle = entityManager.createQuery(queryString, Article.class)
-                    .setParameter("article", article).getSingleResult();
-            List<Inventory> articleInventories = fetchedArticle.getInventories();
-
-            if (articleInventories.contains(inventory)) { // if inventory is already added return just the fetched article
-                transaction.commit();
-                return fetchedArticle;
-            } else {
-                fetchedArticle.getInventories().add(inventory);
-                inventory.setArticle(article);
                 Article mergedArticle = entityManager.merge(fetchedArticle);
 
                 transaction.commit();
@@ -164,39 +120,6 @@ public class ArticleService extends GenericService<Article> {
             transaction.commit();
 
             return molecule;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Returns the inventories of an article.
-     *
-     * @param article an article
-     * @return Inventories of an article.
-     */
-    public List<Inventory> getInventories(Article article) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
-            article = entityManager.createQuery(queryString, Article.class).setParameter("article", article)
-                    .getSingleResult();
-            transaction.commit();
-
-            return article.getInventories();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -297,86 +220,6 @@ public class ArticleService extends GenericService<Article> {
             articleAuthors.removeAll(authors);
             fetchedArticle.setAuthors(articleAuthors);
             Article mergedArticle = entityManager.merge(fetchedArticle);
-            transaction.commit();
-
-            return mergedArticle;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Removes inventories from an article.
-     *
-     * @param article an article
-     * @param inventories a list of inventories to remove
-     * @return The merged article.
-     */
-    public Article removeInventories(Article article, List<Inventory> inventories) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
-            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
-            Article fetchedArticle = query.setParameter("article", article).getSingleResult();
-            List<Inventory> articleInventories = fetchedArticle.getInventories();
-
-            for (Inventory articleInventory : articleInventories) {
-                fetchedArticle.getInventories().remove(articleInventory);
-                articleInventory.setArticle(null);
-            }
-
-            Article mergedArticle = entityManager.merge(fetchedArticle);
-            transaction.commit();
-
-            return mergedArticle;
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
-    }
-
-    /**
-     * Removes an inventory from an article.
-     *
-     * @param article an article
-     * @param inventory  an inventory
-     * @return The merged article.
-     */
-    public Article removeInventory(Article article, Inventory inventory) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
-
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            String queryString = "FROM Article a LEFT JOIN FETCH a.inventories e WHERE a = :article";
-            article = entityManager.createQuery(queryString, Article.class).setParameter("article", article)
-                    .getSingleResult();
-            inventory.setArticle(null);
-            article.getInventories().remove(inventory);
-            entityManager.merge(inventory);
-            Article mergedArticle = entityManager.merge(article);
             transaction.commit();
 
             return mergedArticle;

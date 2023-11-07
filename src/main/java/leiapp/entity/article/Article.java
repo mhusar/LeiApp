@@ -3,7 +3,6 @@ package leiapp.entity.article;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.author.Author;
-import leiapp.entity.inventory.Inventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
 import org.hibernate.annotations.*;
@@ -59,12 +58,6 @@ public class Article extends DatedEntity implements Serializable {
             inverseJoinColumns = {@JoinColumn(name = "author_id")})
     @OrderColumn(name = "index")
     private List<Author> authors = new ArrayList<>();
-
-    /**
-     * Inventories of an article.
-     */
-    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "article")
-    private final List<Inventory> inventories = new ArrayList<>();
 
     /**
      * Molecules attached to an article.
@@ -179,15 +172,6 @@ public class Article extends DatedEntity implements Serializable {
      */
     public void setAuthors(List<Author> authors) {
         this.authors = authors;
-    }
-
-    /**
-     * Returns the inventories of an article.
-     *
-     * @return A list of inventories.
-     */
-    public List<Inventory> getInventories() {
-        return inventories;
     }
 
     /**
