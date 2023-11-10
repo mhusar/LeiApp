@@ -9,6 +9,7 @@ import leiapp.entity.bibliography.composite.BibliographyIndexPage;
 import leiapp.entity.diaphasia.DiaphasiaIndexPage;
 import leiapp.entity.geography.LangGeoIndexPage;
 import leiapp.entity.grammcat.GrammCatIndexPage;
+import leiapp.entity.inventory.IiifInventoryIndexPage;
 import leiapp.entity.molecule.classifier.MoleculeClassifierIndexPage;
 import leiapp.entity.sector.SectorMappingPage;
 import leiapp.ui.html.AdminTag;
@@ -44,6 +45,8 @@ public class HomePage extends BasePage {
                 EditableAuthorIndexPage.class);
         AdminLink diaphasiaIndexPageLink = new AdminLink("diaphasiaIndexPageLink", DiaphasiaIndexPage.class);
         AdminLink grammCatIndexPageLink = new AdminLink("grammCatIndexPageLink", GrammCatIndexPage.class);
+        AdminLink iiifInventoryIndexPageLink = new AdminLink("iiifInventoryIndexPageLink",
+                IiifInventoryIndexPage.class);
         AdminLink langGeoIndexPageLink = new AdminLink("langGeoIndexPageLink", LangGeoIndexPage.class);
         AdminLink sectorMappingPageLink = new AdminLink("sectorMappingPageLink", SectorMappingPage.class);
 
@@ -68,6 +71,7 @@ public class HomePage extends BasePage {
         add(diaphasiaIndexPageLink);
         add(editableAuthorIndexPageLink);
         add(grammCatIndexPageLink);
+        add(iiifInventoryIndexPageLink);
         add(importPageLink);
         add(langGeoIndexPageLink);
         add(moleculeClassifierIndexPageLink);
