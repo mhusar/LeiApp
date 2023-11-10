@@ -235,6 +235,7 @@
     <entry key="HomePage.supplements">Bibliography supplements</entry>
     <entry key="IiifInventory.name">Name</entry>
     <entry key="IiifInventory.langGeo">Language</entry>
+    <entry key="IiifInventory.numberOfImages">Images</entry>
     <entry key="IiifInventory.path">Path</entry>
     <entry key="IiifInventory.sector">Sector</entry>
     <entry key="IiifInventoryIndexPage.header">Inventories</entry>

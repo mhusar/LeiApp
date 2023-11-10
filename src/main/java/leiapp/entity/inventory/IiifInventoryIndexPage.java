@@ -67,6 +67,8 @@ public class IiifInventoryIndexPage extends BasePage {
         columns.add(new PropertyColumn<>(new ResourceModel("IiifInventory.langGeo"), "langGeo.langGeoString",
                 "langGeo.langGeoString"));
         columns.add(new IiifInventoryNamePropertyColumn());
+        columns.add(new PropertyColumn<>(new ResourceModel("IiifInventory.numberOfImages"), "numberOfImages",
+                "numberOfImages"));
         columns.add(new IiifInventoryPathPropertyColumn());
         columns.add(new IiifInventoryActionPanelColumn(Model.of("")));
 
