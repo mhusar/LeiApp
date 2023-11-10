@@ -14,14 +14,8 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "iiif_inventory", uniqueConstraints = {@UniqueConstraint(columnNames = {"collection", "path"})})
+@Table(name = "iiif_inventory", uniqueConstraints = {@UniqueConstraint(columnNames = {"path"})})
 public class IiifInventory extends Inventory implements Serializable {
-    /**
-     * A collection of a IIIF service.
-     */
-    @Column(name = "collection", nullable = false)
-    private String collection;
-
     /**
      * Name of an inventory.
      */
@@ -35,7 +29,13 @@ public class IiifInventory extends Inventory implements Serializable {
     private Integer numberOfImages;
 
     /**
-     * Item path inside a IIIF collection.
+     * The path of the original PDF.
+     */
+    @Column(name = "original_path", nullable = false)
+    private String originalPath;
+
+    /**
+     * Manifest path in IIIF service.
      */
     @Column(name = "path", nullable = false)
     private String path;
@@ -71,24 +71,6 @@ public class IiifInventory extends Inventory implements Serializable {
      */
     public IiifInventory() {
         super();
-    }
-
-    /**
-     * Returns a collection of a IIIF service.
-     *
-     * @return A collection.
-     */
-    public String getCollection() {
-        return collection;
-    }
-
-    /**
-     * Sets a collection of a IIIF service.
-     *
-     * @param collection a collection.
-     */
-    public void setCollection(String collection) {
-        this.collection = collection;
     }
 
     /**
@@ -128,7 +110,25 @@ public class IiifInventory extends Inventory implements Serializable {
     }
 
     /**
-     * Returns the item path inside a IIIF collection.
+     * Returns the path of the original PDF.
+     *
+     * @return The original path.
+     */
+    public String getOriginalPath() {
+        return originalPath;
+    }
+
+    /**
+     * Sets the path of the original PDF.
+     *
+     * @param originalPath original path
+     */
+    public void setOriginalPath(String originalPath) {
+        this.originalPath = originalPath;
+    }
+
+    /**
+     * Returns the manifest path in IIIF service.
      *
      * @return An item path.
      */
@@ -137,7 +137,7 @@ public class IiifInventory extends Inventory implements Serializable {
     }
 
     /**
-     * Sets the item path inside a IIIF collection.
+     * Sets the manifest path in IIIF service.
      *
      * @param path item path
      */
@@ -228,9 +228,9 @@ public class IiifInventory extends Inventory implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("collection='" + collection + "'")
                 .add("name='" + name + "'")
                 .add("numberOfImages=" + numberOfImages)
+                .add("originalPath='" + originalPath + "'")
                 .add("path='" + path + "'")
                 .add("reconstructed=" + reconstructed)
                 .add("selected=" + selected)

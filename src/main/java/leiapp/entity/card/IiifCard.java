@@ -16,17 +16,12 @@ import java.util.*;
 @Table(name = "iiif_card")
 public class IiifCard extends Card implements Serializable {
     /**
-     * A collection of a IIIF service.
-     */
-    private String collection;
-
-    /**
      * Image or item number in IIIF manifest.
      */
     private Integer number;
 
     /**
-     * Item path inside a IIIF collection.
+     * Manifest path in IIIF service.
      */
     private String path;
 
@@ -53,24 +48,6 @@ public class IiifCard extends Card implements Serializable {
     }
 
     /**
-     * Returns a collection of a IIIF service.
-     *
-     * @return A collection.
-     */
-    public String getCollection() {
-        return collection;
-    }
-
-    /**
-     * Sets a collection of a IIIF service.
-     *
-     * @param collection a collection.
-     */
-    public void setCollection(String collection) {
-        this.collection = collection;
-    }
-
-    /**
      * Returns the image or item number in IIIF manifest.
      *
      * @return Number of image.
@@ -89,7 +66,7 @@ public class IiifCard extends Card implements Serializable {
     }
 
     /**
-     * Returns the item path inside a IIIF collection.
+     * Returns the manifest path in IIIF service.
      *
      * @return An item path.
      */
@@ -98,7 +75,7 @@ public class IiifCard extends Card implements Serializable {
     }
 
     /**
-     * Sets the item path inside a IIIF collection.
+     * Sets the manifest path in IIIF service.
      *
      * @param path item path
      */
@@ -144,7 +121,6 @@ public class IiifCard extends Card implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("collection='" + collection + "'")
                 .add("number=" + number)
                 .add("path='" + path + "'")
                 .add("article=" + article)

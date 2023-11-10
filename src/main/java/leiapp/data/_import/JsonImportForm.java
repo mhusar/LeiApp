@@ -389,14 +389,12 @@ public class JsonImportForm extends Form<Void> {
      * @param inventory an inventory
      */
     protected void addIiifCards(IiifInventory inventory) {
-        String collection = inventory.getCollection();
         Integer numberOfImages = inventory.getNumberOfImages();
         String path = inventory.getPath();
 
         for (int i = 1; i < numberOfImages + 1; i++) {
             IiifCard card = new IiifCard();
 
-            card.setCollection(collection);
             card.setInventory(inventory);
             card.setPath(path);
             card.setNumber(i);

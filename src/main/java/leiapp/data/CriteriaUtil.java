@@ -2,6 +2,8 @@ package leiapp.data;
 
 import leiapp.entity.atom.Atom;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
+import leiapp.entity.card.IiifCard;
+import leiapp.entity.inventory.IiifInventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.stamp.Stamp;
 
@@ -118,6 +120,12 @@ final class CriteriaUtil {
             joins.put("dating", root.join("dating", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+        } else if (typeClass.equals(IiifCard.class)) {
+            joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+            joins.put("sector", root.join("sector", JoinType.INNER));
+        } else if (typeClass.equals(IiifInventory.class)) {
+            joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+            joins.put("sector", root.join("sector", JoinType.INNER));
         } else if (typeClass.equals(Molecule.class)) {
             Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);
 
