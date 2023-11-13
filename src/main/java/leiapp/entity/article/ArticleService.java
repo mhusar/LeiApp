@@ -202,9 +202,9 @@ public class ArticleService extends GenericService<Article> {
         defaultMolecule.setType(Molecule.Type.DEFAULT);
 
         entityManager.persist(article);
-        entityManager.persist(defaultNode);
-        rootNode.getChildren().add(defaultNode);
         entityManager.persist(rootNode);
+        defaultNode.setParent(rootNode);
+        entityManager.persist(defaultNode);
         entityManager.persist(defaultMolecule);
     }
 
