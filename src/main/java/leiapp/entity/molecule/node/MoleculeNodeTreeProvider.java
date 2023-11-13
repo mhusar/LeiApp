@@ -62,8 +62,6 @@ public class MoleculeNodeTreeProvider implements ISelectableTreeProvider<Molecul
     @Override
     public Iterator<? extends MoleculeNode> getRoots() throws IllegalStateException {
         if (model != null && model.getObject() != null) {
-            new MoleculeNodeService().getRoots(model.getObject());
-
             return new MoleculeNodeService().getRoots(model.getObject()).iterator();
         }
 
