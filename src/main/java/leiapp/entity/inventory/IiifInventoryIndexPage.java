@@ -5,12 +5,15 @@ import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.*;
+import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
+import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxButton;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 
@@ -35,7 +38,10 @@ public class IiifInventoryIndexPage extends BasePage {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<IiifInventory> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable,
                 container);
+        Form<Void> synchronizationForm = new Form<>("synchronizationForm");
 
+        synchronizationForm.add(new SynchronizationButton(synchronizationForm));
+        add(synchronizationForm);
         add(new FilterPropertyChoicePanel<>(dataTable, container));
         add(new FeedbackPanel());
         container.add(navigatorFormPanel);
@@ -73,5 +79,30 @@ public class IiifInventoryIndexPage extends BasePage {
         columns.add(new IiifInventoryActionPanelColumn(Model.of("")));
 
         return columns;
+    }
+
+    /**
+     * Synchronizes unsynced inventories automatically.
+     */
+    private static class SynchronizationButton extends IndicatingAjaxButton {
+        /**
+         * Creates a synchronization button.
+         *
+         * @param form a form
+         */
+        public SynchronizationButton(Form<?> form) {
+            super("synchronizationButton", form);
+        }
+
+        /**
+         * Submits a form.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        protected void onSubmit(AjaxRequestTarget target) {
+            super.onSubmit(target);
+            new IiifInventoryService().synchronizeInventories();
+        }
     }
 }

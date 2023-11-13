@@ -239,6 +239,7 @@
     <entry key="IiifInventory.path">Path</entry>
     <entry key="IiifInventory.sector">Sector</entry>
     <entry key="IiifInventoryIndexPage.header">Inventories</entry>
+    <entry key="IiifInventoryIndexPage.synchronize">Synchronize</entry>
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
     <entry key="InformationOffCanvasPanel.title">Information</entry>
