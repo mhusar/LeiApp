@@ -159,6 +159,33 @@ public class ArticleService extends GenericService<Article> {
     public void persist(Article article) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            persistArticle(article, entityManager);
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, article);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, article);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Persists and initializes an article without a transaction.
+     *
+     * @param article an article
+     * @param entityManager an entity manager
+     */
+    public void persistArticle(Article article, EntityManager entityManager) {
         Molecule defaultMolecule = new Molecule();
         MoleculeNode defaultNode = new MoleculeNode();
         MoleculeNode rootNode = new MoleculeNode();
@@ -174,28 +201,11 @@ public class ArticleService extends GenericService<Article> {
         defaultMolecule.setNode(defaultNode);
         defaultMolecule.setType(Molecule.Type.DEFAULT);
 
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-            entityManager.persist(article);
-            entityManager.persist(defaultNode);
-            rootNode.getChildren().add(defaultNode);
-            entityManager.persist(rootNode);
-            entityManager.persist(defaultMolecule);
-
-            transaction.commit();
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e, article);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e, article);
-            throw e;
-        } finally {
-            entityManager.close();
-        }
+        entityManager.persist(article);
+        entityManager.persist(defaultNode);
+        rootNode.getChildren().add(defaultNode);
+        entityManager.persist(rootNode);
+        entityManager.persist(defaultMolecule);
     }
 
     /**

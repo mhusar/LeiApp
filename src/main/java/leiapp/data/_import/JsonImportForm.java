@@ -428,6 +428,7 @@ public class JsonImportForm extends Form<Void> {
                     IiifInventory inventory = mapper.readValue(jsonObject.toString(), IiifInventory.class);
                     Sector sector = new SectorService().findByAbbreviation(sectorString);
 
+                    inventory.setSynced(false);
                     inventory.setSector(sector);
 
                     if (!langGeoString.isEmpty()) {
@@ -442,7 +443,7 @@ public class JsonImportForm extends Form<Void> {
                 }
             }
 
-            entityManager.getTransaction().commit();
+            transaction.commit();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 

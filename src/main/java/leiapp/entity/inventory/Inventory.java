@@ -42,6 +42,12 @@ public abstract class Inventory extends DatedEntity implements Serializable {
     protected Long version;
 
     /**
+     * Determines if all cards of an inventory are linked to articles.
+     */
+    @Column(name = "synced", nullable = false)
+    protected Boolean synced;
+
+    /**
      * Cards of an inventory.
      */
     @JsonIgnore
@@ -111,6 +117,24 @@ public abstract class Inventory extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Determines if all cards of an inventory are linked to articles.
+     *
+     * @return A boolean value.
+     */
+    public Boolean getSynced() {
+        return synced;
+    }
+
+    /**
+     * Sets that all cards of an inventory are linked to articles.
+     *
+     * @param synced a boolean value
+     */
+    public void setSynced(Boolean synced) {
+        this.synced = synced;
     }
 
     /**

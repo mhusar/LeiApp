@@ -225,9 +225,6 @@ public class IiifInventory extends Inventory implements Serializable {
     @Override
     public String toString() {
         return new StringJoiner(", ", IiifInventory.class.getSimpleName() + "[", "]")
-                .add("id=" + id)
-                .add("uuid='" + uuid + "'")
-                .add("version=" + version)
                 .add("name='" + name + "'")
                 .add("numberOfImages=" + numberOfImages)
                 .add("originalPath='" + originalPath + "'")
@@ -236,6 +233,10 @@ public class IiifInventory extends Inventory implements Serializable {
                 .add("selected=" + selected)
                 .add("langGeo=" + langGeo)
                 .add("sector=" + sector)
+                .add("id=" + id)
+                .add("uuid='" + uuid + "'")
+                .add("version=" + version)
+                .add("synced=" + synced)
                 .toString();
     }
 }
