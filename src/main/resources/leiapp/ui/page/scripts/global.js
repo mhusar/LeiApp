@@ -430,6 +430,33 @@ jQuery(document).ready(function() {
     jQuery(document).on('longKeydown', SpecialCharactersState.onLongKeyDown);
 });
 
+const initLeafletIiif = function(id, path, pages) {
+    const map = L.map(id,
+        {
+            center: [0, 0],
+            crs: L.CRS.Simple,
+            zoom: 0
+        });
+    let layers = {};
+
+    if (pages.length > 0) {
+        const page = pages[0];
+        const image = `https://dev.lei.uni-mannheim.de/iiif/3/${path}:${page.toString().padStart(4, '0')}/info.json`;
+        const layer = L.tileLayer.iiif(image).addTo(map);
+        layers[`Page ${page}`] = layer;
+    }
+
+    if (pages.length > 1) {
+        pages.slice(1).forEach((page) => {
+            const image = `https://dev.lei.uni-mannheim.de/iiif/3/${path}:${page.toString().padStart(4, '0')}/info.json`;
+            const layer = L.tileLayer.iiif(image);
+            layers[`Page ${page}`] = layer;
+        });
+    }
+
+    L.control.layers(layers).addTo(map);
+};
+
 const initXmlEditor = function(id) {
     const textarea = document.getElementById(id);
     const editor = CodeMirror.fromTextArea(textarea, {

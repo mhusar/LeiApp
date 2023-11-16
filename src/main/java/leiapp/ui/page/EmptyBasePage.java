@@ -97,12 +97,21 @@ public class EmptyBasePage extends WebPage {
                 .forUrl("/webjars/codemirror/5.65.6/lib/codemirror.js");
         JavaScriptHeaderItem codeMirrorXmlModelScriptItem = JavaScriptHeaderItem
                 .forUrl("/webjars/codemirror/5.65.6/mode/xml/xml.js");
+        HeaderItem leafletStyleItem = CssUrlReferenceHeaderItem
+                .forUrl("/webjars/leaflet/1.9.4/dist/leaflet.css");
+        JavaScriptHeaderItem leafletScriptItem = JavaScriptHeaderItem
+                .forUrl("/webjars/leaflet/1.9.4/dist/leaflet.js");
+        JavaScriptHeaderItem leafletIiifScriptItem = JavaScriptHeaderItem
+                .forUrl("/webjars/leaflet-iiif/3.0.0/leaflet-iiif.js");
 
         response.render(bootstrapStyleItem);
         response.render(bootStrapIconItem);
         response.render(codeMirrorStyleItem);
         response.render(codeMirrorScriptItem);
         response.render(codeMirrorXmlModelScriptItem);
+        response.render(leafletStyleItem);
+        response.render(leafletScriptItem);
+        response.render(leafletIiifScriptItem);
         response.render(globalStyleItem);
         response.render(bootstrapScriptItem);
         response.render(globalScriptItem);
