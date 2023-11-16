@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+<wicket:panel>
+  <div wicket:id="container" class="container">
+    <div class="row g-3 mb-3">
+      <div class="col-md-auto me-auto"></div>
+      <div class="col-md-auto align-self-end">
+        <div wicket:id="navigatorLabel"></div>
+        <div wicket:id="pagingNavigator"></div>
+      </div>
+    </div>
+  </div>
+  <div class="container overflow-y-auto fill-available">
+    <div wicket:id="cards" class="row g-3 mb-3 overflow-y-auto">
+      <div wicket:id="cols" class="col">
+        <div wicket:id="viewer" class="ratio ratio-4x3"></div>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
