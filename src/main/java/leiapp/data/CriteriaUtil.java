@@ -120,9 +120,6 @@ final class CriteriaUtil {
             joins.put("dating", root.join("dating", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
-        } else if (typeClass.equals(IiifCard.class)) {
-            joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
-            joins.put("sector", root.join("sector", JoinType.INNER));
         } else if (typeClass.equals(IiifInventory.class)) {
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
             joins.put("sector", root.join("sector", JoinType.INNER));
