@@ -5,12 +5,11 @@ import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
 import leiapp.entity.card.Card;
-import leiapp.entity.card.IiifCard;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
-import java.util.List;
+import java.util.*;
 
 /**
  * An inventory service for data access.
@@ -49,19 +48,29 @@ public class IiifInventoryService extends GenericService<IiifInventory> {
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String inventoryQueryString = "FROM IiifInventory WHERE synced IS FALSE";
+            String inventoryQueryString = "FROM IiifInventory WHERE synced IS FALSE ORDER BY sector, langGeo," +
+                    "reconstructed, name";
             TypedQuery<IiifInventory> inventoryQuery = getEntityManager().createQuery(inventoryQueryString,
                     IiifInventory.class);
             List<IiifInventory> inventories = inventoryQuery.getResultList();
+            Map<String, List<IiifInventory>> groupedInventories = new HashMap<>();
 
             for (IiifInventory inventory : inventories) {
                 String sectorString = inventory.getSector().getAbbreviation();
-
                 String langGeoString = (inventory.getLangGeo() != null) ?
                         " " + inventory.getLangGeo().getLangGeoString() : "";
                 String reconstructedString = (inventory.getReconstructed()) ? "*" : "";
                 String articleString = String.format("%s%s %s%s", sectorString, langGeoString, reconstructedString,
                         inventory.getName());
+
+                if (groupedInventories.containsKey(articleString)) {
+                    groupedInventories.get(articleString).add(inventory);
+                } else {
+                    groupedInventories.put(articleString, new ArrayList<>(List.of(inventory)));
+                }
+            }
+
+            for (String articleString : groupedInventories.keySet()) {
                 String articleQueryString = "FROM Article WHERE articleString = :articleString";
                 TypedQuery<Article> articleQuery = getEntityManager().createQuery(articleQueryString, Article.class);
                 List<Article> articles = articleQuery.setParameter("articleString", articleString).getResultList();
@@ -76,13 +85,16 @@ public class IiifInventoryService extends GenericService<IiifInventory> {
                     article = articles.get(0);
                 }
 
-                for (Card card : inventory.getCards()) {
-                    card.setArticle(article);
-                    entityManager.merge(card);
+                for (Inventory inventory : groupedInventories.get(articleString)) {
+                    for (Card card : inventory.getCards()) {
+                        card.setArticle(article);
+                        entityManager.merge(card);
+                    }
+
+                    inventory.setSynced(true);
+                    entityManager.merge(inventory);
                 }
 
-                inventory.setSynced(true);
-                entityManager.merge(inventory);
                 entityManager.flush();
                 entityManager.clear();
             }
