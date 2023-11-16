@@ -13,14 +13,14 @@ public class UnicodeFilter implements Filter {
      * The doFilter method of the Filter is called by the container each time a request/response pair is passed
      * through the chain due to a client request for a resource at the end of the chain.
      *
-     * @param request     servlet request
-     * @param response    servlet response
-     * @param filterChain filter chain
+     * @param servletRequest  servlet request
+     * @param servletResponse servlet response
+     * @param filterChain     filter chain
      */
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain filterChain)
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
             throws IOException, ServletException {
-        request.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        filterChain.doFilter(request, response);
+        servletRequest.setCharacterEncoding(StandardCharsets.UTF_8.name());
+        servletResponse.setCharacterEncoding(StandardCharsets.UTF_8.name());
+        filterChain.doFilter(servletRequest, servletResponse);
     }
 }
