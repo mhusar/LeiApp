@@ -30,12 +30,12 @@ public class IiifViewer extends WebMarkupContainer {
     public void renderHead(IHeaderResponse response) {
         IiifCard card = (IiifCard) getDefaultModelObject();
         String markupId = getMarkupId();
-        String path = card.getPath().replace("/", ":");
+        String manifestUrl = String.format("https://dev.lei.uni-mannheim.de/manifests/%s/manifest.json",
+                card.getPath());
         String pages = String.format("[%d]", card.getNumber());
-        String javaScript = String.format("initLeafletIiif('%s', '%s', %s);", markupId, path, pages);
+        String javaScript = String.format("initTify('%s', '%s', %s);", markupId, manifestUrl, pages);
         OnDomReadyHeaderItem javaScriptHeaderItem = new OnDomReadyHeaderItem(javaScript);
 
         response.render(javaScriptHeaderItem);
-
     }
 }
