@@ -423,7 +423,6 @@ public class JsonImportForm extends Form<Void> {
                     JsonObject jsonObject = value.asJsonObject();
                     String langGeoString = jsonObject.getString("langGeo");
                     String sectorString = jsonObject.getString("sector");
-
                     jsonObject = Json.createObjectBuilder(jsonObject).remove("langGeo").remove("sector").build();
                     IiifInventory inventory = mapper.readValue(jsonObject.toString(), IiifInventory.class);
                     Sector sector = new SectorService().findByAbbreviation(sectorString);
