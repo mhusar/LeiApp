@@ -566,6 +566,15 @@ public class Atom extends DatedEntity implements Serializable {
      *
      * @param card a card
      */
+    public void setCard(Card card) {
+        this.card = card;
+    }
+
+    /**
+     * Sets the card of an atom.
+     *
+     * @param card a card
+     */
     public void setInventory(Card card) {
         this.card = card;
     }
