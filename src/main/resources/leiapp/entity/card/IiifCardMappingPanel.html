@@ -6,6 +6,8 @@
 </head>
 <body>
 <wicket:panel>
+  <div wicket:id="atomEditPanel"></div>
+  <div wicket:id="bibliographySearchPanel"></div>
   <div wicket:id="container" class="container">
     <div class="row g-3 mb-3">
       <div class="col-md-auto me-auto"></div>
@@ -19,6 +21,21 @@
     <div wicket:id="cards" class="row g-3 mb-3 overflow-y-auto">
       <div wicket:id="cols" class="col">
         <div wicket:id="viewer" class="ratio ratio-4x3"></div>
+        <nav wicket:id="navbar" class="navbar navbar-dark bg-primary">
+          <div class="container-fluid">
+            <div class="d-flex me-auto">
+              <a wicket:id="createAtomButton" class="btn btn-outline-light">
+                <i class="bi-plus"></i>
+                <wicket:message key="IiifCardMappingPanel.createAtom"/>
+              </a>
+            </div>
+            <div class="d-flex">
+              <div wicket:id="dragToCardButton" class="btn btn-outline-info">
+                <i class="bi-grip-vertical"></i>
+              </div>
+            </div>
+          </div>
+        </nav>
       </div>
     </div>
   </div>

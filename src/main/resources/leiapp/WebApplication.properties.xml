@@ -233,6 +233,7 @@
     <entry key="HomePage.publicBibliography2">Bibliography supplement 2</entry>
     <entry key="HomePage.sectors">Sectors</entry>
     <entry key="HomePage.supplements">Bibliography supplements</entry>
+    <entry key="IiifCardMappingPanel.createAtom">Atom</entry>
     <entry key="IiifCardMappingTab.title">IIIF cards</entry>
     <entry key="IiifInventory.name">Name</entry>
     <entry key="IiifInventory.langGeo">Language</entry>
