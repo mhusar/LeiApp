@@ -5,6 +5,7 @@ import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
+import leiapp.entity.card.IiifCard;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
@@ -20,6 +21,7 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.markup.repeater.data.GridView;
 import org.apache.wicket.model.*;
 
 import java.io.Serializable;
@@ -34,7 +36,12 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     /**
      * A data table.
      */
-    private final DataTable<Atom, String> dataTable;
+    private DataTable<Atom, String> dataTable = null;
+
+    /**
+     * A grid view.
+     */
+    private GridView<IiifCard> gridView = null;
 
     /**
      * A container with data table controls.
@@ -44,12 +51,27 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     /**
      * A feedback panel.
      */
-    private final FeedbackPanel feedbackPanel;
+    private FeedbackPanel feedbackPanel;
 
-    private final DropDownChoice<Dating> datingDropChoice;
-    private final DropDownChoice<Diaphasia> diaphasiaDropChoice;
-    private final DropDownChoice<GrammCat> grammCatDropChoice;
-    private final DropDownChoice<LangGeo> langGeoDropChoice;
+    /**
+     * A dating drop-down choice.
+     */
+    private DropDownChoice<Dating> datingDropChoice;
+
+    /**
+     * A diaphasia drop-down choice.
+     */
+    private DropDownChoice<Diaphasia> diaphasiaDropChoice;
+
+    /**
+     * A grammatical category drop-down choice.
+     */
+    private DropDownChoice<GrammCat> grammCatDropChoice;
+
+    /**
+     * A language geography drop-down choice.
+     */
+    private DropDownChoice<LangGeo> langGeoDropChoice;
 
     /**
      * Creates a panel.
@@ -61,6 +83,26 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         super("atomEditPanel");
         this.dataTable = dataTable;
         this.container = container;
+    }
+
+    /**
+     * Creates a panel.
+     *
+     * @param gridView grid view that is refreshed
+     * @param container a container with grid view controls.
+     */
+    public AtomEditPanel(GridView<IiifCard> gridView, WebMarkupContainer container) {
+        super("atomEditPanel");
+        this.gridView = gridView;
+        this.container = container;
+    }
+
+    /**
+     * Called on initialize.
+     */
+    @Override
+    protected void onInitialize() {
+        super.onInitialize();
         this.feedbackPanel = new FeedbackPanel();
 
         TextField<String> formTextField = new RequiredTextField<>("form");
@@ -173,6 +215,10 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
         if (dataTable != null) {
             target.add(dataTable);
+        }
+
+        if (gridView != null) {
+            target.add(gridView);
         }
 
         if (container != null) {
