@@ -20,6 +20,9 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
 
+/**
+ * A class for atoms.
+ */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "atom")
