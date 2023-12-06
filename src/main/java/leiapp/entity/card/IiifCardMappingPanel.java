@@ -36,7 +36,7 @@ public class IiifCardMappingPanel extends Panel {
      * @param model model of an article
      */
     public IiifCardMappingPanel(String id, IModel<Article> model) {
-        super(id);
+        super(id, model);
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("path", true));
         sortParams.add(new SortParam<>("number", true));
@@ -85,7 +85,7 @@ public class IiifCardMappingPanel extends Panel {
         add(atomEditPanel);
         add(bibliographySearchPanel);
         add(container);
-        add(gridView);
+        add(gridView.setOutputMarkupId(true));
     }
 
     /**
