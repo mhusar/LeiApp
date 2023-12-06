@@ -430,16 +430,33 @@ jQuery(document).ready(function() {
     jQuery(document).on('longKeydown', SpecialCharactersState.onLongKeyDown);
 });
 
-const initTify = function(id, manifestUrl, pages) {
+let tifyInstances = {};
+
+const destroyTify = function(id) {
+    if (tifyInstances.hasOwnProperty(id)) {
+        jQuery('#' + id).off('click');
+        tifyInstances[id].destroy();
+        delete tifyInstances[id];
+    }
+};
+
+const initTify = function(id, subId, manifestUrl, pages) {
+    destroyTify(id);
+
+    // property urlQueryKey has to be unique for each instance of Tify
+    // subId has to be different each time
     const tify = new Tify({
         container: '#' + id,
         manifestUrl: manifestUrl,
         pageLabelFormat: 'L',
         pages: pages,
-        urlQueryKey: 'tify-' + id,
-        viewer: {
-            immediateRender: false
-        }
+        urlQueryKey: 'tify-' + id + '-' + subId,
+    });
+    tifyInstances[id] = tify;
+
+    jQuery('#' + id).on('click', function(event) {
+        event.preventDefault();
+        event.stopPropagation();
     });
 };
 
