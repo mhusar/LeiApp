@@ -116,11 +116,22 @@
                           <label for="definition" class="form-label">
                             <wicket:message key="Atom.definition"/>
                           </label>
-                          <textarea wicket:id="definition" id="definition" class="form-control"
-                                    maxlength="800"></textarea>
+                          <textarea wicket:id="definition" id="definition" class="form-control" maxlength="800">
+                          </textarea>
                         </div>
                       </div>
                     </fieldset>
+                  </div>
+                  <div wicket:id="cardColumn" class="col">
+                    <legend>
+                      <wicket:message key="AtomEditPanel.card"/>
+                    </legend>
+                    <div class="row">
+                      <div class="col">
+                        <label class="form-label">&#8199;</label>
+                        <div wicket:id="card" class="ratio ratio-4x3"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

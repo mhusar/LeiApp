@@ -3,8 +3,8 @@ package leiapp.entity.atom;
 import leiapp.auth.WebSession;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.bibliography.BibliographyDatumService;
-import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
+import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.card.IiifCard;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.diaphasia.Diaphasia;
@@ -12,17 +12,23 @@ import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
+import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
+import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.markup.repeater.data.GridView;
-import org.apache.wicket.model.*;
+import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.LoadableDetachableModel;
+import org.apache.wicket.model.PropertyModel;
+import org.apache.wicket.model.ResourceModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -42,6 +48,11 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
      * A grid view.
      */
     private GridView<IiifCard> gridView = null;
+
+    /**
+     * A column displaying a card.
+     */
+    private WebMarkupContainer cardColumn;
 
     /**
      * A container with data table controls.
@@ -88,7 +99,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     /**
      * Creates a panel.
      *
-     * @param gridView grid view that is refreshed
+     * @param gridView  grid view that is refreshed
      * @param container a container with grid view controls.
      */
     public AtomEditPanel(GridView<IiifCard> gridView, WebMarkupContainer container) {
@@ -117,13 +128,13 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
-
         TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
         TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
         TextArea<String> grammCatFootnoteTextarea = new TextArea<>("grammCatFootnote");
         TextArea<String> siglumFootnoteTextarea = new TextArea<>("siglumFootnote");
         TextArea<String> textPassageFootnoteTextarea = new TextArea<>("textPassageFootnote");
         TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
+        cardColumn = new WebMarkupContainer("cardColumn");
 
         getForm().add(feedbackPanel);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
@@ -138,6 +149,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
+        cardColumn.add(new Label("card"));
+        getForm().add(cardColumn.setOutputMarkupId(true));
         getForm().add(langGeoFootnoteTextarea);
         getForm().add(formFootnoteTextarea);
         getForm().add(grammCatFootnoteTextarea);
@@ -152,10 +165,24 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     @Override
     public void show(AjaxRequestTarget target, CompoundPropertyModel<Atom> model) {
         super.show(target, model);
+        Component viewer = getForm().get("cardColumn:card");
+
         datingDropChoice.setModel(new PropertyModel<>(model, "dating"));
         diaphasiaDropChoice.setModel(new PropertyModel<>(model, "diaphasia"));
         grammCatDropChoice.setModel(new PropertyModel<>(model, "grammCat"));
         langGeoDropChoice.setModel(new PropertyModel<>(model, "langGeo"));
+
+        if (model != null && model.getObject().getCard() instanceof IiifCard) {
+            viewer.replaceWith(new IiifViewer("card", new PropertyModel<>(model, "card")));
+            cardColumn.setVisible(true);
+        } else if (!(viewer instanceof Label)) {
+            viewer.replaceWith(new Label("card"));
+            cardColumn.setVisible(false);
+        } else {
+            cardColumn.setVisible(false);
+        }
+
+        target.add(cardColumn);
     }
 
     /**
@@ -192,6 +219,12 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
      */
     @Override
     public void onCancel(AjaxRequestTarget target) {
+        Component viewer = getForm().get("viewer");
+
+        if (viewer instanceof IiifViewer) {
+            ((IiifViewer) viewer).destroy(target);
+        }
+
         WebSession.get().clearFeedbackMessages();
         target.add(feedbackPanel);
     }
@@ -206,6 +239,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     public void onConfirm(AjaxRequestTarget target, Form<?> form) {
         AtomService atomService = new AtomService();
         Atom atom = (Atom) getForm().getDefaultModelObject();
+        Component viewer = getForm().get("viewer");
 
         if (atomService.isTransient(atom)) {
             atomService.persist(atom);
@@ -218,11 +252,15 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         }
 
         if (gridView != null) {
-            target.add(gridView);
+            target.add(gridView.getParent());
         }
 
         if (container != null) {
             target.add(container);
+        }
+
+        if (viewer instanceof IiifViewer) {
+            ((IiifViewer) viewer).destroy(target);
         }
 
         target.add(feedbackPanel);
