@@ -3,6 +3,7 @@ package leiapp.ui.page;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.WicketAjaxJQueryResourceReference;
 import org.apache.wicket.ajax.attributes.AjaxCallListener;
 import org.apache.wicket.ajax.attributes.AjaxRequestAttributes;
 import org.apache.wicket.ajax.attributes.IAjaxCallListener;
@@ -102,6 +103,10 @@ public class EmptyBasePage extends WebPage {
         JavaScriptHeaderItem tifyScriptItem = JavaScriptHeaderItem
                 .forUrl("/webjars/tify/0.28.1/dist/tify.js");
 
+        // to enforce the order of script items, add a jQuery header item
+        JavaScriptHeaderItem jQueryHeaderItem = JavaScriptHeaderItem
+                .forReference(WicketAjaxJQueryResourceReference.get());
+
         response.render(bootstrapStyleItem);
         response.render(bootStrapIconItem);
         response.render(codeMirrorStyleItem);
@@ -111,6 +116,7 @@ public class EmptyBasePage extends WebPage {
         response.render(tifyScriptItem);
         response.render(globalStyleItem);
         response.render(bootstrapScriptItem);
+        response.render(jQueryHeaderItem);
         response.render(globalScriptItem);
     }
 
