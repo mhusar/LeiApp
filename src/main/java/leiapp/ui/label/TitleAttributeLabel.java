@@ -5,6 +5,7 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.IModel;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * A label class with a title attribute.
@@ -58,6 +59,7 @@ public class TitleAttributeLabel extends Label {
     @Override
     protected void onComponentTag(ComponentTag tag) {
         super.onComponentTag(tag);
-        tag.put("title", titleString);
+        // make sure that the title attribute has an actual value
+        tag.put("title", Objects.requireNonNullElse(titleString, ""));
     }
 }
