@@ -84,8 +84,9 @@ public class IiifCardMappingPanel extends Panel {
 
         add(atomEditPanel);
         add(bibliographySearchPanel);
-        add(container);
-        add(gridView.setOutputMarkupId(true));
+        add(container.setOutputMarkupId(true));
+        add(gridView);
+        setOutputMarkupId(true);
     }
 
     /**
