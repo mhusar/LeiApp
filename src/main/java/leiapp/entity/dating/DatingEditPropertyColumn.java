@@ -97,7 +97,7 @@ public class DatingEditPropertyColumn extends PropertyColumn<Atom, String> {
         @Override
         public void onClick(AjaxRequestTarget target) {
             getPage().visitChildren(EditableAtomIndexPanel.class, (component, iVisit) -> {
-                DatingEditPanel datingEditPanel = (DatingEditPanel) component.get("datingEditPanel");
+                DatingEditPanel datingEditPanel = (DatingEditPanel) component.get("datingEditPanel2");
 
                 datingEditPanel.setAtomModel(rowModel);
                 datingEditPanel.show(target, new CompoundPropertyModel<>(rowModel.getObject().getAlternativeDating()));

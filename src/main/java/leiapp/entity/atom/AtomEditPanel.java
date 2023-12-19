@@ -7,6 +7,7 @@ import leiapp.entity.bibliography.composite.BibliographySearchPanel;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
 import leiapp.entity.card.IiifCard;
 import leiapp.entity.dating.Dating;
+import leiapp.entity.dating.DatingEditPanel;
 import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
@@ -25,10 +26,7 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.markup.repeater.data.GridView;
-import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.LoadableDetachableModel;
-import org.apache.wicket.model.PropertyModel;
-import org.apache.wicket.model.ResourceModel;
+import org.apache.wicket.model.*;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -126,6 +124,9 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         BibliographyDatumAutoCompleteTextField bibliographyTextField =
                 new BibliographyDatumAutoCompleteTextField("bibliographyDatum");
         AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
+        TextField<String> dating2TextField = new TextField<>("alternativeDating.datingString");
+        AjaxLink<Void> dating2EditLink = new DatingEditLink();
+        DatingEditPanel dating2EditPanel = new DatingEditPanel(this);
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
         TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
@@ -146,6 +147,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(datingDropChoice.setOutputMarkupId(true));
         getForm().add(bibliographyTextField.setEnabled(false));
         getForm().add(bibliographySearchLink);
+        getForm().add(dating2TextField.setEnabled(false));
+        getForm().add(dating2EditLink);
         getForm().add(textPassageTextField);
         getForm().add(definitionTextarea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
@@ -157,6 +160,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(siglumFootnoteTextarea);
         getForm().add(textPassageFootnoteTextarea);
         getForm().add(atomFootnoteTextarea);
+        add(dating2EditPanel);
     }
 
     /**
@@ -343,6 +347,34 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
                             return getChoices();
                         }
                     }, getRenderer());
+        }
+    }
+
+    /**
+     * Creates a link which opens a DatingEditPanel.
+     */
+    private class DatingEditLink extends AjaxLink<Void> {
+        /**
+         * Creates a link.
+         */
+        public DatingEditLink() {
+            super("alternativeDatingEditLink");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+            DatingEditPanel datingEditPanel = (DatingEditPanel) AtomEditPanel.this.get("datingEditPanel1");
+
+            AtomEditPanel.this.hide(target);
+            datingEditPanel.setAtomModel(Model.of(atom));
+            datingEditPanel.show(target, new CompoundPropertyModel<>(atom.getAlternativeDating()));
         }
     }
 

@@ -1,6 +1,7 @@
 package leiapp.entity.dating;
 
 import leiapp.entity.atom.Atom;
+import leiapp.entity.atom.AtomEditPanel;
 import leiapp.entity.atom.AtomService;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
@@ -18,22 +19,48 @@ public class DatingEditPanel extends BaseDatingEditPanel {
     private IModel<Atom> atomModel;
 
     /**
+     * A edit panel for atoms.
+     */
+    private AtomEditPanel atomEditPanel;
+
+    /**
      * A data table.
      */
-    private final DataTable<Atom, String> dataTable;
+    private DataTable<Atom, String> dataTable;
 
     /**
      * A container with data table controls.
      */
-    private final WebMarkupContainer container;
+    private WebMarkupContainer container;
+
+    /**
+     * Creates a modal window with a form.
+     */
+    public DatingEditPanel(AtomEditPanel atomEditPanel) {
+        super("datingEditPanel1");
+        this.atomEditPanel = atomEditPanel;
+    }
 
     /**
      * Creates a modal window with a form.
      */
     public DatingEditPanel(DataTable<Atom, String> dataTable, WebMarkupContainer container) {
-        super("datingEditPanel");
+        super("datingEditPanel2");
         this.dataTable = dataTable;
         this.container = container;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void onCancel(AjaxRequestTarget target) {
+        super.onCancel(target);
+
+        if (atomEditPanel != null) {
+            atomEditPanel.show(target);
+            target.add(atomEditPanel);
+        }
     }
 
     /**
@@ -55,6 +82,11 @@ public class DatingEditPanel extends BaseDatingEditPanel {
             }
 
             new AtomService().merge(atomModel.getObject());
+        }
+
+        if (atomEditPanel != null) {
+            atomEditPanel.show(target);
+            target.add(atomEditPanel);
         }
 
         if (dataTable != null) {
