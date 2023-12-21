@@ -41,6 +41,20 @@ jQuery(document).on('drop', '[data-droppable="true"]', function () {
     jQuery(this).removeClass('drag-over');
 });
 
+// https://stackoverflow.com/a/63338946
+// make sure only one backdrop is rendered
+
+jQuery(document).on('show.bs.modal', '.modal', function () {
+    if (jQuery('.modal-backdrop').length > 1) {
+        jQuery('.modal-backdrop').not(':first').remove();
+    }
+});
+jQuery(document).on('hide.bs.modal', '.modal', function () {
+    if (jQuery('.modal-backdrop').length > 1) {
+        jQuery('.modal-backdrop').remove();
+    }
+});
+
 // auto-shrink tables
 
 function autoShrinkTable(table) {
@@ -170,7 +184,7 @@ const SpecialCharactersPanel = (function() {
         if (panel !== null) {
             jQuery(panel).hide();
             jQuery(panel).empty();
-            jQuery("body").css('user-select', 'auto');
+            jQuery('body').css('user-select', 'auto');
         }
     };
 
@@ -279,7 +293,7 @@ const SpecialCharactersPanel = (function() {
 
         if (panel !== null) {
             jQuery(panel).show();
-            jQuery("body").css('user-select', 'none');
+            jQuery('body').css('user-select', 'none');
         }
     };
 
