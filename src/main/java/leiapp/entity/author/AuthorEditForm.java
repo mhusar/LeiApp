@@ -143,6 +143,9 @@ class AuthorEditForm extends Form<Author> {
      * Validates that an author has either a first name or a last name.
      */
     private static class FirstNameLastNameValidator extends AbstractFormValidator {
+        /**
+         * Form components.
+         */
         private final FormComponent<?>[] components;
 
         /**
