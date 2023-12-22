@@ -268,6 +268,8 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         }
 
         target.add(feedbackPanel);
+        // make sure to remove all backdrops
+        target.appendJavaScript("jQuery('.modal-backdrop').remove();");
     }
 
     /**
