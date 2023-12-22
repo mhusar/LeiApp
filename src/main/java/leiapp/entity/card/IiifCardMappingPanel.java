@@ -50,7 +50,19 @@ public class IiifCardMappingPanel extends Panel {
              */
             @Override
             protected void populateItem(Item<IiifCard> item) {
-                WebMarkupContainer navbar = new WebMarkupContainer("navbar");
+                WebMarkupContainer navbar = new WebMarkupContainer("navbar") {
+                    @Override
+                    protected void onComponentTag(ComponentTag tag) {
+                        super.onComponentTag(tag);
+                        List<Atom> atoms = new CardService().getAtomsOfCard(item.getModelObject());
+
+                        if (atoms.isEmpty()) {
+                            tag.append("class", "bg-primary", " ");
+                        } else {
+                            tag.append("class", "bg-success", " ");
+                        }
+                    }
+                };
 
                 item.add(new IiifViewer("viewer", item.getModel()));
                 navbar.add(new CreateAtomButton(item.getModel()));

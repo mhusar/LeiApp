@@ -2,10 +2,12 @@ package leiapp.entity.card;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.entity.article.Article;
+import leiapp.entity.atom.Atom;
 import leiapp.entity.inventory.Inventory;
 import org.hibernate.annotations.NaturalId;
 
 import javax.persistence.*;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -48,6 +50,12 @@ public abstract class Card {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "inventory_id", nullable = false)
     protected Inventory inventory;
+
+    /**
+     * Atoms of a card.
+     */
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "card")
+    private List<Atom> atoms;
 
     /**
      * Creates an instance of a card.
@@ -150,6 +158,14 @@ public abstract class Card {
         this.inventory = inventory;
     }
 
+    /**
+     * Returns the atoms of a card.
+     *
+     * @return A list of atoms.
+     */
+    public List<Atom> getAtoms() {
+        return atoms;
+    }
 
     /**
      * Indicates if some other object is equal to this one.
