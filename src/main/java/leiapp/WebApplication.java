@@ -62,6 +62,7 @@ public class WebApplication extends AuthenticatedWebApplication {
             getExceptionSettings().setUnexpectedExceptionDisplay(ExceptionSettings.SHOW_NO_EXCEPTION_PAGE);
         } else {
             getDebugSettings().setComponentPathAttributeName("data-wicket-path");
+            getMarkupSettings().setStripWicketTags(true);
         }
 
         getResourceSettings().setDefaultCacheDuration(Duration.ZERO);
