@@ -32,8 +32,8 @@ public class AtomService extends GenericService<Atom> {
      * {@inheritDoc}
      */
     @Override
-    public Boolean isTransient(Atom molecule) {
-        return molecule.getId() == null;
+    public Boolean isTransient(Atom atom) {
+        return atom.getId() == null;
     }
 
     /**
