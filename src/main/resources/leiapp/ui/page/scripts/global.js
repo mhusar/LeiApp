@@ -465,6 +465,7 @@ const initTify = function(id, subId, manifestUrl, pages) {
         pageLabelFormat: 'L',
         pages: pages,
         urlQueryKey: 'tify-' + id + '-' + subId,
+        urlQueryParams: []
     });
     tifyInstances[id] = tify;
 
