@@ -124,7 +124,7 @@ public class Atom extends DatedEntity implements Serializable {
     /**
      * Alternative dating of an atom.
      */
-    @OneToOne(fetch = FetchType.EAGER)
+    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.EAGER)
     @JoinColumn(name = "alternative_dating_id")
     private Dating alternativeDating;
 
