@@ -59,7 +59,6 @@ public class DatingEditPanel extends BaseDatingEditPanel {
 
         if (atomEditPanel != null) {
             atomEditPanel.show(target);
-            target.add(atomEditPanel);
         }
     }
 
@@ -90,7 +89,6 @@ public class DatingEditPanel extends BaseDatingEditPanel {
 
         if (atomEditPanel != null) {
             atomEditPanel.show(target);
-            target.add(atomEditPanel);
         }
 
         if (dataTable != null) {
