@@ -154,6 +154,7 @@ public abstract class ModalFormPanel<T> extends Panel {
      * @param target target that produces an Ajax response
      */
     public void show(AjaxRequestTarget target) {
+        target.appendJavaScript("jQuery('#" + modalWindowId + "').modal({backdrop: 'static'});");
         target.appendJavaScript("jQuery('#" + modalWindowId + "').modal('show');");
     }
 
