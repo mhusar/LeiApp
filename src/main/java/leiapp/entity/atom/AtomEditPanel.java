@@ -1,6 +1,7 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
+import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
@@ -25,8 +26,14 @@ import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.*;
+import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
+import org.apache.wicket.markup.html.form.validation.IFormValidator;
 import org.apache.wicket.markup.repeater.data.GridView;
 import org.apache.wicket.model.*;
+import org.apache.wicket.validation.INullAcceptingValidator;
+import org.apache.wicket.validation.IValidatable;
+import org.apache.wicket.validation.IValidator;
+import org.apache.wicket.validation.ValidationError;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -161,6 +168,9 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(textPassageFootnoteTextarea);
         getForm().add(atomFootnoteTextarea);
         add(dating2EditPanel);
+
+        // check if bibliographyDatum is null
+        form.add(new BibliographyValidator(bibliographyTextField));
     }
 
     /**
@@ -239,7 +249,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
      * @param target target that produces an Ajax response
      */
     @Override
-    @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target, Form<?> form) {
         AtomService atomService = new AtomService();
         Atom atom = (Atom) getForm().getDefaultModelObject();
@@ -278,6 +287,51 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
     @Override
     protected void onError(AjaxRequestTarget target, Form<?> form) {
         target.add(feedbackPanel);
+    }
+
+    /**
+     * Validates if the bibliography datum of an atom is null.
+     *
+     * To use just setRequired(true) does not work. Maybe because the field is disabled.
+     */
+    private static class BibliographyValidator extends AbstractFormValidator {
+        /**
+         * Form components.
+         */
+        private final FormComponent<?>[] components;
+
+        /**
+         * Creates a bibliography validator
+         *
+         * @param textField bibliography text field
+         */
+        public BibliographyValidator(BibliographyDatumAutoCompleteTextField textField) {
+            components = new FormComponent<?>[]{textField};
+        }
+
+        /**
+         * Returns an array of dependent form components.
+         *
+         * @return Form components.
+         */
+        @Override
+        public FormComponent<?>[] getDependentFormComponents() {
+            return components;
+        }
+
+        /**
+         * Validates the form.
+         *
+         * @param form a form
+         */
+        @Override
+        public void validate(Form<?> form) {
+            final FormComponent<?> formComponent0 = components[0];
+
+            if (formComponent0.getValue().equals("")) {
+                form.error(form.getString("AtomEditPanel.bibliography-datum-is-null"));
+            }
+        }
     }
 
     /**
@@ -370,7 +424,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-
             Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
             DatingEditPanel datingEditPanel = (DatingEditPanel) AtomEditPanel.this.get("datingEditPanel1");
 

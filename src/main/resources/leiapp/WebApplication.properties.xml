@@ -45,6 +45,7 @@
     <entry key="AtomDeleteConfirmPanel.message">Are you sure you want to delete the atom “{0}”?</entry>
     <entry key="AtomDeleteConfirmPanel.title">Delete atom</entry>
     <entry key="AtomEditPanel.atom">Atom</entry>
+    <entry key="AtomEditPanel.bibliography-datum-is-null">Please select a bibliography siglum.</entry>
     <entry key="AtomEditPanel.card">Card</entry>
     <entry key="AtomEditPanel.definitionOfAtom">Definition of atom</entry>
     <entry key="AtomEditPanel.inventoryOfCard">Inventory of card</entry>
