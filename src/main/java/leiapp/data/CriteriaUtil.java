@@ -1,8 +1,6 @@
 package leiapp.data;
 
 import leiapp.entity.atom.Atom;
-import leiapp.entity.bibliography.composite.CompositeBibliography;
-import leiapp.entity.card.IiifCard;
 import leiapp.entity.inventory.IiifInventory;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.stamp.Stamp;
