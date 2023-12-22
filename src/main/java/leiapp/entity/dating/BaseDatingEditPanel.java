@@ -172,7 +172,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         end2Param3TextField = new NumberTextField<>("end2.param3", Integer.class);
 
         CheckBox isUncertainCheckBox = new CheckBox("isUncertain");
-        CheckBox specificationRequiredCheckBox = new CheckBox("specificationRequired");
 
         getForm().add(feedbackPanel);
         getForm().add(start1PreModifierChoice);
@@ -196,7 +195,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         getForm().add(end2Param2TextField);
         getForm().add(end2Param3TextField);
         getForm().add(isUncertainCheckBox);
-        getForm().add(specificationRequiredCheckBox);
         getForm().add(new FormValidator());
     }
 
@@ -265,7 +263,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         if (model.getObject() == null) {
             model.setObject(new Dating());
             model.getObject().setIsUncertain(false);
-            model.getObject().setSpecificationRequired(false);
         }
 
         if (model.getObject().getStart1() == null) {
