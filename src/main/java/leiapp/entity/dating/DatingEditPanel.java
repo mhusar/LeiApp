@@ -73,15 +73,19 @@ public class DatingEditPanel extends BaseDatingEditPanel {
         Dating alternativeDating = (Dating) form.getDefaultModelObject();
         DatingService datingService = new DatingService();
 
-        if (alternativeDating != null) {
-            if (datingService.isTransient(alternativeDating)) {
-                datingService.persist(alternativeDating);
-                atomModel.getObject().setAlternativeDating(alternativeDating);
-            } else {
-                atomModel.getObject().setAlternativeDating(datingService.merge(alternativeDating));
-            }
+        if (atomEditPanel != null) { // the AtomEditPanel will save the Atom object
+            atomModel.getObject().setAlternativeDating(alternativeDating);
+        } else { // the Atom object will be saved directly
+            if (alternativeDating != null) {
+                if (datingService.isTransient(alternativeDating)) {
+                    datingService.persist(alternativeDating);
+                    atomModel.getObject().setAlternativeDating(alternativeDating);
+                } else {
+                    atomModel.getObject().setAlternativeDating(datingService.merge(alternativeDating));
+                }
 
-            new AtomService().merge(atomModel.getObject());
+                new AtomService().merge(atomModel.getObject());
+            }
         }
 
         if (atomEditPanel != null) {
