@@ -47,11 +47,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
     private final NumberTextField<Integer> start1Param2TextField;
 
     /**
-     * Parameter 3 of single date start1.
-     */
-    private final NumberTextField<Integer> start1Param3TextField;
-
-    /**
      * Pre-modifier choice of single date start2.
      */
     private final DatingPreModifierDropDownChoice start2PreModifierChoice;
@@ -70,11 +65,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
      * Parameter 2 of single date start2.
      */
     private final NumberTextField<Integer> start2Param2TextField;
-
-    /**
-     * Parameter 3 of single date start2.
-     */
-    private final NumberTextField<Integer> start2Param3TextField;
 
     /**
      * Pre-modifier choice of single date end1.
@@ -97,11 +87,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
     private final NumberTextField<Integer> end1Param2TextField;
 
     /**
-     * Parameter 3 of single date end1.
-     */
-    private final NumberTextField<Integer> end1Param3TextField;
-
-    /**
      * Pre-modifier choice of single date end2.
      */
     private final DatingPreModifierDropDownChoice end2PreModifierChoice;
@@ -122,11 +107,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
     private final NumberTextField<Integer> end2Param2TextField;
 
     /**
-     * Parameter 3 of single date end2.
-     */
-    private final NumberTextField<Integer> end2Param3TextField;
-
-    /**
      * Creates a modal window with a form.
      *
      * @param id ID of the panel
@@ -142,7 +122,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
                 getModifierRenderer());
         start1Param1TextField = new NumberTextField<>("start1.param1", Integer.class);
         start1Param2TextField = new NumberTextField<>("start1.param2", Integer.class);
-        start1Param3TextField = new NumberTextField<>("start1.param3", Integer.class);
 
         // start 2
         start2PreModifierChoice = new DatingPreModifierDropDownChoice("start2.preModifier", getPreModifierChoices(),
@@ -151,7 +130,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
                 getModifierRenderer());
         start2Param1TextField = new NumberTextField<>("start2.param1", Integer.class);
         start2Param2TextField = new NumberTextField<>("start2.param2", Integer.class);
-        start2Param3TextField = new NumberTextField<>("start2.param3", Integer.class);
 
         // end 1
         end1PreModifierChoice = new DatingPreModifierDropDownChoice("end1.preModifier", getPreModifierChoices(),
@@ -160,7 +138,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
                 getModifierRenderer());
         end1Param1TextField = new NumberTextField<>("end1.param1", Integer.class);
         end1Param2TextField = new NumberTextField<>("end1.param2", Integer.class);
-        end1Param3TextField = new NumberTextField<>("end1.param3", Integer.class);
 
         // end 2
         end2PreModifierChoice = new DatingPreModifierDropDownChoice("end2.preModifier", getPreModifierChoices(),
@@ -169,7 +146,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
                 getModifierRenderer());
         end2Param1TextField = new NumberTextField<>("end2.param1", Integer.class);
         end2Param2TextField = new NumberTextField<>("end2.param2", Integer.class);
-        end2Param3TextField = new NumberTextField<>("end2.param3", Integer.class);
 
         CheckBox isUncertainCheckBox = new CheckBox("isUncertain");
 
@@ -178,22 +154,18 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         getForm().add(start1ModifierChoice);
         getForm().add(start1Param1TextField);
         getForm().add(start1Param2TextField);
-        getForm().add(start1Param3TextField);
         getForm().add(start2PreModifierChoice);
         getForm().add(start2ModifierChoice);
         getForm().add(start2Param1TextField);
         getForm().add(start2Param2TextField);
-        getForm().add(start2Param3TextField);
         getForm().add(end1PreModifierChoice);
         getForm().add(end1ModifierChoice);
         getForm().add(end1Param1TextField);
         getForm().add(end1Param2TextField);
-        getForm().add(end1Param3TextField);
         getForm().add(end2PreModifierChoice);
         getForm().add(end2ModifierChoice);
         getForm().add(end2Param1TextField);
         getForm().add(end2Param2TextField);
-        getForm().add(end2Param3TextField);
         getForm().add(isUncertainCheckBox);
         getForm().add(new FormValidator());
     }
@@ -402,13 +374,13 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         @SuppressWarnings("unchecked")
         public void validate(Form<?> form) {
             DatingFormValidator.validateSingleDating((Form<Dating>) form, 1, start1PreModifierChoice,
-                    start1ModifierChoice, start1Param1TextField, start1Param2TextField, start1Param3TextField);
+                    start1ModifierChoice, start1Param1TextField, start1Param2TextField);
             DatingFormValidator.validateSingleDating((Form<Dating>) form, 2, start2PreModifierChoice,
-                    start2ModifierChoice, start2Param1TextField, start2Param2TextField, start2Param3TextField);
+                    start2ModifierChoice, start2Param1TextField, start2Param2TextField);
             DatingFormValidator.validateSingleDating((Form<Dating>) form, 3, end1PreModifierChoice,
-                    end1ModifierChoice, end1Param1TextField, end1Param2TextField, end1Param3TextField);
+                    end1ModifierChoice, end1Param1TextField, end1Param2TextField);
             DatingFormValidator.validateSingleDating((Form<Dating>) form, 4, end2PreModifierChoice,
-                    end2ModifierChoice, end2Param1TextField, end2Param2TextField, end2Param3TextField);
+                    end2ModifierChoice, end2Param1TextField, end2Param2TextField);
         }
     }
 }

@@ -42,13 +42,12 @@ public class DatingFormValidator {
      * @param numberOfParams allowed number of params
      * @param param1             a parameter value
      * @param param2             a parameter value
-     * @param param3             a parameter value
      * @return True if the number of parameters is valid.
      */
     private static boolean isNumberOfParametersValid(Form<Dating> form, int singleDatingNumber, int numberOfParams,
-                                                     Integer param1, Integer param2, Integer param3) {
+                                                     Integer param1, Integer param2) {
         if (numberOfParams == 0) {
-            if (param1 != null || param2 != null || param3 != null) {
+            if (param1 != null || param2 != null) {
                 form.error(new StringResourceModel("DatingFormValidator.noParamsNeeded")
                         .setParameters(singleDatingNumber).getString());
                 return Boolean.FALSE;
@@ -62,10 +61,6 @@ public class DatingFormValidator {
                 form.error(new StringResourceModel("DatingFormValidator.param2IsNotNeeded")
                         .setParameters(singleDatingNumber).getString());
                 return Boolean.FALSE;
-            } else if (param3 != null) {
-                form.error(new StringResourceModel("DatingFormValidator.param3IsNotNeeded")
-                        .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
             }
         } else if (numberOfParams == 2) {
             if (param1 == null) {
@@ -74,10 +69,6 @@ public class DatingFormValidator {
                 return Boolean.FALSE;
             } else if (param2 == null) {
                 form.error(new StringResourceModel("DatingFormValidator.param2IsMissing")
-                        .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
-            } else if (param3 != null) {
-                form.error(new StringResourceModel("DatingFormValidator.param3IsNotNeeded")
                         .setParameters(singleDatingNumber).getString());
                 return Boolean.FALSE;
             }
@@ -95,21 +86,18 @@ public class DatingFormValidator {
      * @param modifierChoice     a drop-down choice for modifiers
      * @param param1TextField    a text-field for parameter 1
      * @param param2TextField    a text-field for parameter 2
-     * @param param3TextField    a text-field for parameter 3
      */
     public static void validateSingleDating(Form<Dating> form, int singleDatingNumber,
                                             BaseDatingEditPanel.DatingPreModifierDropDownChoice preModifierChoice,
                                             BaseDatingEditPanel.DatingModifierDropDownChoice modifierChoice,
                                             NumberTextField<Integer> param1TextField,
-                                            NumberTextField<Integer> param2TextField,
-                                            NumberTextField<Integer> param3TextField) {
+                                            NumberTextField<Integer> param2TextField) {
         DatingModifier.PreModifier preModifier = preModifierChoice.getConvertedInput();
         DatingModifier.Modifier modifier = modifierChoice.getConvertedInput();
         Integer param1 = param1TextField.getConvertedInput();
         Integer param2 = param2TextField.getConvertedInput();
-        Integer param3 = param3TextField.getConvertedInput();
 
-        validateSingleDating(form, singleDatingNumber, preModifier, modifier, param1, param2, param3);
+        validateSingleDating(form, singleDatingNumber, preModifier, modifier, param1, param2);
     }
 
     /**
@@ -121,30 +109,29 @@ public class DatingFormValidator {
      * @param modifier           a modifier value
      * @param param1             a parameter value
      * @param param2             a parameter value
-     * @param param3             a parameter value
      */
     public static void validateSingleDating(Form<Dating> form, int singleDatingNumber,
                                             DatingModifier.PreModifier preModifier, DatingModifier.Modifier modifier,
-                                            Integer param1, Integer param2, Integer param3) {
+                                            Integer param1, Integer param2) {
         if (modifier == null) {
             return;
         }
 
         switch (numberOfParams.get(modifier)) {
             case 0:
-                if (isNumberOfParametersValid(form, singleDatingNumber, 0, param1, param2, param3)) {
+                if (isNumberOfParametersValid(form, singleDatingNumber, 0, param1, param2)) {
                     return;
                 }
 
                 break;
             case 1:
-                if (isNumberOfParametersValid(form, singleDatingNumber, 1, param1, param2, param3)) {
+                if (isNumberOfParametersValid(form, singleDatingNumber, 1, param1, param2)) {
                     return;
                 }
 
                 break;
             case 2:
-                if (isNumberOfParametersValid(form, singleDatingNumber, 2, param1, param2, param3)) {
+                if (isNumberOfParametersValid(form, singleDatingNumber, 2, param1, param2)) {
                     return;
                 }
 
