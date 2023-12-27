@@ -150,10 +150,9 @@
     <entry key="Class.SOVEREIGN_STATE">Sovereign state</entry>
     <entry key="Class.UNIONE_TERRITORIALE_INTERCOMUNALE">Unione Territoriale Intercomunale</entry>
     <entry key="DatingEditPanel.from">From</entry>
-    <entry key="DatingEditPanel.isUncertain">Is uncertain</entry>
+    <entry key="DatingEditPanel.isUncertain">Uncertain</entry>
     <entry key="DatingEditPanel.param1">Param. 1</entry>
     <entry key="DatingEditPanel.param2">Param. 2</entry>
-    <entry key="DatingEditPanel.param3">Param. 3</entry>
     <entry key="DatingEditPanel.title">Edit dating</entry>
     <entry key="DatingEditPanel.to">To</entry>
     <entry key="DatingFormValidator.noParamsNeeded">Line {0}: No parameters needed.</entry>
