@@ -329,7 +329,7 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
      * @return A list of modifiers.
      */
     IModel<? extends List<? extends DatingModifier.Modifier>> getModifierChoices() {
-        return new ListModel<>(DatingModifier.modifiersOrdered);
+        return new ListModel<>(DatingModifier.allowedModifiers);
     }
 
     /**

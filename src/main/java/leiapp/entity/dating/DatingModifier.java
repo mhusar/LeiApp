@@ -12,9 +12,9 @@ public class DatingModifier {
     private final static List<String> modifiers = new ArrayList<>();
 
     /**
-     * A list of modifiers ordered for humans.
+     * A list of modifiers allowed. Ordered for humans.
      */
-    public final static List<Modifier> modifiersOrdered = new ArrayList<>();
+    public final static List<Modifier> allowedModifiers = new ArrayList<>();
 
     /**
      * A map with a number of years for each modifier (start year + number = end year).
@@ -122,12 +122,13 @@ public class DatingModifier {
     public static final String YEAR_SINCE = "YEAR_SINCE";
 
     static {
-        modifiersOrdered.addAll(Arrays.asList(Modifier.YEAR_EXACT, Modifier.YEAR_CIRCA, Modifier.YEAR_SINCE,
+        allowedModifiers.addAll(Arrays.asList(Modifier.YEAR_EXACT, Modifier.YEAR_CIRCA, Modifier.YEAR_SINCE,
                 Modifier.YEAR_AND_FOLLOWING, Modifier.CENTURY_EXACT, Modifier.CENTURY_NOT_BEFORE,
                 Modifier.CENTURY_DOUBLE, Modifier.CENTURY_START, Modifier.CENTURY_FIRST_DECADES,
                 Modifier.CENTURY_MIDDLE, Modifier.CENTURY_END, Modifier.CENTURY_LAST_DECADES, Modifier.CENTURY_DECADE,
-                Modifier.CENTURY_DOUBLE_DECADE, Modifier.CENTURY_QUARTER, Modifier.CENTURY_HALF, Modifier.NO_DATING));
+                Modifier.CENTURY_DOUBLE_DECADE, Modifier.CENTURY_QUARTER, Modifier.CENTURY_HALF));
         // these modifiers are removed from the list:
+        // Modifier.NO_DATING
         // Modifier.NOT_CLEAR
         // Modifier.ACCORDING_TO_SOURCE
 
