@@ -1,7 +1,6 @@
 package leiapp.entity.atom;
 
 import leiapp.auth.WebSession;
-import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyDatumAutoCompleteTextField;
 import leiapp.entity.bibliography.BibliographyDatumService;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel;
@@ -27,13 +26,8 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
-import org.apache.wicket.markup.html.form.validation.IFormValidator;
 import org.apache.wicket.markup.repeater.data.GridView;
 import org.apache.wicket.model.*;
-import org.apache.wicket.validation.INullAcceptingValidator;
-import org.apache.wicket.validation.IValidatable;
-import org.apache.wicket.validation.IValidator;
-import org.apache.wicket.validation.ValidationError;
 
 import java.io.Serializable;
 import java.util.ArrayList;
