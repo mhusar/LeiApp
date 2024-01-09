@@ -149,6 +149,7 @@
     <entry key="Class.REGION_OF_ITALY">Region of Italy</entry>
     <entry key="Class.SOVEREIGN_STATE">Sovereign state</entry>
     <entry key="Class.UNIONE_TERRITORIALE_INTERCOMUNALE">Unione Territoriale Intercomunale</entry>
+    <entry key="DatingEditPanel.advancedMode">Advanced mode</entry>
     <entry key="DatingEditPanel.from">From</entry>
     <entry key="DatingEditPanel.isUncertain">Uncertain</entry>
     <entry key="DatingEditPanel.param1">Param. 1</entry>

@@ -23,10 +23,10 @@
     <entry key="BibliographyIndexPage.header">Bibliografia</entry>
     <entry key="BibliographyInformationMessagePanel.title">Meta</entry>
     <entry key="BibliographySearchPanel.title">Trova la sigla LEI</entry>
-    <entry key="DatingEditPanel.from">Dalle</entry>
+    <entry key="DatingEditPanel.from">Da</entry>
     <entry key="DatingEditPanel.isUncertain">Incerto</entry>
     <entry key="DatingEditPanel.title">Modifica datazione</entry>
-    <entry key="DatingEditPanel.to">Alle</entry>
+    <entry key="DatingEditPanel.to">A</entry>
     <entry key="HomePage.authors">Autori</entry>
     <entry key="HomePage.bibliography">Bibliografia</entry>
     <entry key="HomePage.dataImport">Data import</entry>

@@ -17,7 +17,15 @@
           <form wicket:id="form">
             <div wicket:id="feedbackPanel"></div>
             <div class="container">
-              <fieldset>
+              <div class="form-check form-switch position-absolute" style="right: var(--bs-modal-padding); top: var(--bs-modal-padding);">
+                <label class="form-check-label float-end ms-2" for="advanced-mode-switch">
+                  <wicket:message key="DatingEditPanel.advancedMode"/>
+                </label>
+                <input class="form-check-input float-end" type="checkbox" role="switch" id="advanced-mode-switch"
+                       data-bs-toggle="collapse" data-bs-target=".dating-edit-panel-collapse" aria-expanded="false"
+                       aria-controls="dating-edit-panel-collapse">
+              </div>
+              <fieldset class="w-100">
                 <legend>
                   <wicket:message key="DatingEditPanel.from"/>
                 </legend>
@@ -56,7 +64,7 @@
                   <label for="start2.param2" class="col-auto col-form-label invisible">/</label>
                 </div>
               </fieldset>
-              <fieldset>
+              <fieldset class="collapse dating-edit-panel-collapse">
                 <legend>
                   <wicket:message key="DatingEditPanel.to"/>
                 </legend>
