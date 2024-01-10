@@ -8,6 +8,7 @@ import leiapp.entity.molecule.Molecule;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
+import java.util.List;
 
 /**
  * An atom service for data access.
@@ -65,6 +66,43 @@ public class AtomService extends GenericService<Atom> {
             }
 
             ExceptionHandler.handleException(e, atom);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns the definitions of atoms in an article.
+     *
+     * @param article         an article
+     * @param definitionStart a definition sub-string
+     * @return A list of definition strings
+     */
+    List<String> getAtomDefinitionsOfArticle(Article article, String definitionStart) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "SELECT definition FROM Atom WHERE definition LIKE :definition AND article = :article "
+                    + "ORDER BY definition";
+            TypedQuery<String> moleculeQuery = getEntityManager().createQuery(queryString, String.class);
+            List<String> definitions = moleculeQuery.setParameter("definition", definitionStart + "%")
+                    .setParameter("article", article).getResultList();
+
+            transaction.commit();
+            return definitions;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
             throw e;
         } finally {
             entityManager.close();
