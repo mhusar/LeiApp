@@ -18,7 +18,7 @@ import java.util.UUID;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "dating")
-public class Dating extends DatedEntity implements Serializable {
+public class Dating extends DatedEntity implements Cloneable, Serializable {
     /**
      * ID associated with a dating.
      */
@@ -98,6 +98,31 @@ public class Dating extends DatedEntity implements Serializable {
      */
     public Dating() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Clones a dating.
+     *
+     * @return A clone of a dating.
+     */
+    @Override
+    public Dating clone() {
+        try {
+            Dating clone = (Dating) super.clone();
+
+            clone.setId(null);
+            clone.setUuid(UUID.randomUUID().toString());
+            clone.setVersion(null);
+
+            if (getStart1() != null) clone.setStart1(getStart1().clone());
+            if (getStart2() != null) clone.setStart2(getStart2().clone());
+            if (getEnd1() != null) clone.setEnd1(getEnd1().clone());
+            if (getEnd2() != null) clone.setEnd2(getEnd2().clone());
+
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
     }
 
     /**

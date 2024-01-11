@@ -26,7 +26,7 @@ import java.util.UUID;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "atom")
-public class Atom extends DatedEntity implements Serializable {
+public class Atom extends DatedEntity implements Cloneable, Serializable {
     /**
      * ID associated with an atom.
      */
@@ -189,6 +189,30 @@ public class Atom extends DatedEntity implements Serializable {
      */
     public Atom() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Clones an atom.
+     *
+     * @return A clone of an atom.
+     */
+    @Override
+    public Atom clone() {
+        try {
+            Atom clone = (Atom) super.clone();
+
+            clone.setId(null);
+            clone.setUuid(UUID.randomUUID().toString());
+            clone.setVersion(null);
+
+            if (getAlternativeDating() != null) {
+                clone.setAlternativeDating(getAlternativeDating().clone());
+            }
+
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
     }
 
     /**
