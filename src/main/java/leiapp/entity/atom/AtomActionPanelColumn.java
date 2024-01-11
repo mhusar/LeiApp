@@ -59,6 +59,15 @@ public class AtomActionPanelColumn extends AbstractColumn<Atom, String> {
         public ActionPanel(String id, final IModel<Atom> model) {
             super(id, model);
 
+            add(new AjaxLink<Void>("cloneLink") {
+                @Override
+                public void onClick(AjaxRequestTarget target) {
+                    getPage().visitChildren(AtomEditPanel.class, (component, iVisit) -> {
+                        ModalFormPanel<Atom> panel = (AtomEditPanel) component;
+                        panel.show(target, new CompoundPropertyModel<>(model.getObject().clone()));
+                    });
+                }
+            });
             add(new AjaxLink<Void>("editLink") {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
