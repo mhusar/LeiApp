@@ -102,7 +102,7 @@
                             <button wicket:id="alternativeDatingEditLink" class="btn btn-outline-secondary"
                                     type="button">
                               <i class="bi bi-pencil"></i>
-                          </button>
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -112,7 +112,8 @@
                             <wicket:message key="Atom.siglum"/>
                           </label>
                           <div class="input-group">
-                            <input type="text" wicket:id="bibliographyDatum" id="bibliographyDatum" class="form-control"/>
+                            <input type="text" wicket:id="bibliographyDatum" id="bibliographyDatum"
+                                   class="form-control"/>
                             <button wicket:id="bibliographySearchLink" class="btn btn-outline-secondary" type="button">
                               <i class="bi bi-search"></i>
                             </button>
@@ -209,12 +210,17 @@
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" wicket:id="cancelButton" class="btn btn-light float-end">
+          <button type="button" wicket:id="cancelButton" class="btn btn-light">
             <wicket:message key="Action.cancel"/>
           </button>
-          <button type="submit" wicket:id="confirmButton" class="btn btn-primary float-end ms-2">
-            <span wicket:id="modalConfirm"></span>
-          </button>
+          <div class="btn-group" role="group">
+            <button type="submit" wicket:id="confirmButton" class="btn btn-primary">
+              <span wicket:id="modalConfirm"></span>
+            </button>
+            <button type="button" wicket:id="cloneButton" class="btn btn-primary">
+              <wicket:message key="Action.clone"/>
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -19,6 +19,7 @@ import leiapp.ui.panel.ModalFormPanel;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
@@ -137,6 +138,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextArea<String> textPassageFootnoteTextarea = new TextArea<>("textPassageFootnote");
         TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
         cardColumn = new WebMarkupContainer("cardColumn");
+        WebMarkupContainer modalWindow = (WebMarkupContainer) get("modalWindow");
 
         getForm().add(feedbackPanel);
         getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
@@ -165,6 +167,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
         // check if bibliographyDatum is null
         form.add(new BibliographyValidator(bibliographyTextField));
+        modalWindow.add(new CloneButton(form));
     }
 
     /**
@@ -351,6 +354,43 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
 
             AtomEditPanel.this.hide(target);
             bibliographySearchPanel.show(target, new CompoundPropertyModel<>(new CompositeBibliography()));
+        }
+    }
+
+    /**
+     * Clones and saves an Atom when clicked.
+     */
+    private class CloneButton extends AjaxButton {
+        /**
+         * Creates a button.
+         */
+        public CloneButton(Form<?> form) {
+            super("cloneButton", form);
+        }
+
+        /**
+         * Called on error
+         *
+         * @param target request target
+         */
+        @Override
+        protected void onError(AjaxRequestTarget target) {
+            AtomEditPanel.this.onError(target, getForm());
+        }
+
+        /**
+         * Called when the button is clicked.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onSubmit(AjaxRequestTarget target) {
+            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
+
+            AtomEditPanel.this.onConfirm(target, getForm());
+            getForm().setDefaultModel(null);
+            getForm().clearInput();
+            getForm().setDefaultModel(new CompoundPropertyModel<>(atom.clone()));
         }
     }
 
