@@ -29,7 +29,7 @@ public class AtomDefinitionAutoCompleteBehavior extends AutoCompleteBehavior<Str
      * Returns choices for an input string.
      *
      * @param input input string
-     * @return An iterator over matching language geography objects.
+     * @return An iterator over matching atom definitions.
      */
     @Override
     protected Iterator<String> getChoices(String input) {
@@ -43,7 +43,7 @@ public class AtomDefinitionAutoCompleteBehavior extends AutoCompleteBehavior<Str
      */
     private static class AtomDefinitionRenderer extends AbstractAutoCompleteTextRenderer<String> {
         /**
-         * Returns a text representation on a language geography object.
+         * Returns a text representation of an atom definition.
          *
          * @param definition a definition string
          * @return A string.
