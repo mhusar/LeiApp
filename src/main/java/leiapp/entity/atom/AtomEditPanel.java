@@ -130,7 +130,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         AjaxLink<Void> dating2EditLink = new DatingEditLink();
         DatingEditPanel dating2EditPanel = new DatingEditPanel(this);
         TextField<String> textPassageTextField = new TextField<>("textPassage");
-        TextArea<String> definitionTextarea = new AtomDefinitionAutoCompleteTextArea(getForm());
+        TextArea<AtomDefinition> definitionTextarea = new AtomDefinitionAutoCompleteTextArea(getForm());
         TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
         TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
         TextArea<String> grammCatFootnoteTextarea = new TextArea<>("grammCatFootnote");

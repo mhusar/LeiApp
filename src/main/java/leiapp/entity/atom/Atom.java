@@ -56,12 +56,6 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     private String atomFootnote;
 
     /**
-     * Definition of word form.
-     */
-    @Column(name = "definition", length = 1000, nullable = false)
-    private String definition;
-
-    /**
      * Word form of atom.
      */
     @Column(name = "form", nullable = false)
@@ -155,6 +149,14 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "dating_id")
     private Dating dating;
+
+    /**
+     * Definition of word form.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    //@JoinColumn(name = "definition_id", nullable = false)
+    @JoinColumn(name = "definition_id")
+    private AtomDefinition definition;
 
     /**
      * Diaphasia of an atom.
@@ -289,24 +291,6 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
      */
     public void setAtomFootnote(String atomFootnote) {
         this.atomFootnote = atomFootnote;
-    }
-
-    /**
-     * Returns the definition of the word form.
-     *
-     * @return A definition string.
-     */
-    public String getDefinition() {
-        return definition;
-    }
-
-    /**
-     * Sets the definition of the word form.
-     *
-     * @param definition a definition string
-     */
-    public void setDefinition(String definition) {
-        this.definition = definition;
     }
 
     /**
@@ -562,6 +546,24 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
+     * Returns the definition of the word form.
+     *
+     * @return A definition object.
+     */
+    public AtomDefinition getDefinition() {
+        return definition;
+    }
+
+    /**
+     * Sets the definition of the word form.
+     *
+     * @param definition a definition object
+     */
+    public void setDefinition(AtomDefinition definition) {
+        this.definition = definition;
+    }
+
+    /**
      * Returns the diaphasia of an atom.
      *
      * @return A diaphasia object.
@@ -699,7 +701,6 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("atomFootnote='" + atomFootnote + "'")
-                .add("definition='" + definition + "'")
                 .add("form='" + form + "'")
                 .add("formFootnote='" + formFootnote + "'")
                 .add("grammCatFootnote='" + grammCatFootnote + "'")
@@ -715,6 +716,7 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
                 .add("bibliography=" + bibliographyDatum)
                 .add("card=" + card)
                 .add("dating=" + dating)
+                .add("definition=" + definition)
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
