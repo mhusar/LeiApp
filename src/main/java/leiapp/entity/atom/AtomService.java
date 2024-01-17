@@ -8,7 +8,6 @@ import leiapp.entity.molecule.Molecule;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
-import java.util.List;
 
 /**
  * An atom service for data access.
@@ -40,24 +39,32 @@ public class AtomService extends GenericService<Atom> {
     /**
      * {@inheritDoc}
      */
-    @Override
-    public void persist(Atom atom) throws RuntimeException {
+    public Atom merge(Atom atom) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
+
+        if (isTransient(atom)) {
+            throw new IllegalArgumentException("Merging a transient entity is not allowed.");
+        }
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            Article article = atom.getArticle();
-            String moleculeQueryString = "FROM Molecule WHERE article = :article AND type = :type";
-            TypedQuery<Molecule> moleculeQuery = getEntityManager().createQuery(moleculeQueryString, Molecule.class);
-            Molecule defaultMolecule = moleculeQuery.setParameter("article", article)
-                    .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
+            if (isRemoved(entityManager, atom)) {
+                throw new IllegalArgumentException("Merging a removed entity is not allowed.");
+            }
 
-            atom.setMolecule(defaultMolecule);
-            entityManager.persist(atom);
+            AtomDefinition definition = atom.getDefinition();
+
+            // persist atom definition
+            if (definition != null && definition.getId() == null) {
+                entityManager.persist(definition);
+            }
+
+            Atom mergedAtom = entityManager.merge(atom);
             transaction.commit();
+            return mergedAtom;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e, atom);
 
@@ -73,13 +80,10 @@ public class AtomService extends GenericService<Atom> {
     }
 
     /**
-     * Returns the definitions of atoms in an article.
-     *
-     * @param article         an article
-     * @param definitionStart a definition sub-string
-     * @return A list of definition strings
+     * {@inheritDoc}
      */
-    List<String> getAtomDefinitionsOfArticle(Article article, String definitionStart) {
+    @Override
+    public void persist(Atom atom) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -87,22 +91,30 @@ public class AtomService extends GenericService<Atom> {
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            String queryString = "SELECT definition FROM Atom WHERE definition LIKE :definition AND article = :article "
-                    + "ORDER BY definition";
-            TypedQuery<String> moleculeQuery = getEntityManager().createQuery(queryString, String.class);
-            List<String> definitions = moleculeQuery.setParameter("definition", definitionStart + "%")
-                    .setParameter("article", article).getResultList();
+            Article article = atom.getArticle();
+            String moleculeQueryString = "FROM Molecule WHERE article = :article AND type = :type";
+            TypedQuery<Molecule> moleculeQuery = getEntityManager().createQuery(moleculeQueryString, Molecule.class);
+            Molecule defaultMolecule = moleculeQuery.setParameter("article", article)
+                    .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
+            AtomDefinition definition = atom.getDefinition();
 
+            atom.setMolecule(defaultMolecule);
+
+            // persist atom definition
+            if (definition != null && definition.getId() == null) {
+                entityManager.persist(definition);
+            }
+
+            entityManager.persist(atom);
             transaction.commit();
-            return definitions;
         } catch (RuntimeException e) {
-            ExceptionHandler.logException(e);
+            ExceptionHandler.logException(e, atom);
 
             if (transaction != null && transaction.isActive()) {
                 transaction.rollback();
             }
 
-            ExceptionHandler.handleException(e);
+            ExceptionHandler.handleException(e, atom);
             throw e;
         } finally {
             entityManager.close();
