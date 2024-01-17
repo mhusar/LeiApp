@@ -9,7 +9,7 @@ import java.util.Iterator;
 /**
  * An auto-complete behavior for definitions of atoms in an article.
  */
-public class AtomDefinitionAutoCompleteBehavior extends AutoCompleteBehavior<String> {
+public class AtomDefinitionAutoCompleteBehavior extends AutoCompleteBehavior<AtomDefinition> {
     /**
      * The parent form.
      */
@@ -32,16 +32,16 @@ public class AtomDefinitionAutoCompleteBehavior extends AutoCompleteBehavior<Str
      * @return An iterator over matching atom definitions.
      */
     @Override
-    protected Iterator<String> getChoices(String input) {
+    protected Iterator<AtomDefinition> getChoices(String input) {
         Atom atom = (Atom) form.getDefaultModelObject();
 
-        return new AtomService().getAtomDefinitionsOfArticle(atom.getArticle(), input).iterator();
+        return new AtomDefinitionService().getAtomDefinitionsOfArticle(atom.getArticle(), input).iterator();
     }
 
     /**
      * A text renderer for definitions of atoms.
      */
-    private static class AtomDefinitionRenderer extends AbstractAutoCompleteTextRenderer<String> {
+    private static class AtomDefinitionRenderer extends AbstractAutoCompleteTextRenderer<AtomDefinition> {
         /**
          * Returns a text representation of an atom definition.
          *
@@ -49,8 +49,8 @@ public class AtomDefinitionAutoCompleteBehavior extends AutoCompleteBehavior<Str
          * @return A string.
          */
         @Override
-        protected String getTextValue(String definition) {
-            return definition;
+        protected String getTextValue(AtomDefinition definition) {
+            return definition.getDefinition();
         }
     }
 }
