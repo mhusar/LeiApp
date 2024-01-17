@@ -7,6 +7,7 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>leiapp.entity.article.Article</class>
         <class>leiapp.entity.atom.Atom</class>
+        <class>leiapp.entity.atom.AtomDefinition</class>
         <class>leiapp.entity.author.Author</class>
         <class>leiapp.entity.author.authorname.AuthorName</class>
         <class>leiapp.entity.bibliography.Bibliography</class>
