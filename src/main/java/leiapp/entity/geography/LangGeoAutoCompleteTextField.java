@@ -80,7 +80,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
     }
 
     /**
-     * A converter renderer for language geography objects.
+     * A converter for language geography objects.
      */
     public static class LangGeoConverter implements IConverter<LangGeo> {
         /**
