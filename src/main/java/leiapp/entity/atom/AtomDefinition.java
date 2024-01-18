@@ -204,7 +204,7 @@ public class AtomDefinition extends DatedEntity implements Cloneable, Serializab
     }
 
     /**
-     * Returns a string representation of at atom definition object.
+     * Returns a string representation of an atom definition object.
      *
      * @return A string value for an atom definition.
      */
