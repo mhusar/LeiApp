@@ -123,8 +123,8 @@ public class MoleculeMappingPanel extends Panel {
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat.abbreviation"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "definition", "definition",
-                "shrinkable"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "sense.shortDefinition",
+                "sense.shortDefinition", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
                 "langGeo.code"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating.orderString",
