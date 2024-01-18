@@ -31,6 +31,7 @@
         <class>leiapp.entity.molecule.Molecule</class>
         <class>leiapp.entity.molecule.node.MoleculeNode</class>
         <class>leiapp.entity.sector.Sector</class>
+        <class>leiapp.entity.sense.Sense</class>
         <class>leiapp.entity.stamp.Stamp</class>
         <class>leiapp.user.User</class>
         <class>leiapp.user.UserSettings</class>
