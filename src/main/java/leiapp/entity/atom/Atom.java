@@ -10,6 +10,7 @@ import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
+import leiapp.entity.sense.Sense;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -151,14 +152,6 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     private Dating dating;
 
     /**
-     * Definition of word form.
-     */
-    @ManyToOne(fetch = FetchType.EAGER)
-    //@JoinColumn(name = "definition_id", nullable = false)
-    @JoinColumn(name = "definition_id")
-    private AtomDefinition definition;
-
-    /**
      * Diaphasia of an atom.
      */
     @ManyToOne(fetch = FetchType.EAGER)
@@ -185,6 +178,13 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "molecule_id", nullable = false)
     private Molecule molecule;
+
+    /**
+     * Sense of an atom.
+     */
+    @ManyToOne(cascade = { CascadeType.MERGE}, fetch = FetchType.EAGER)
+    @JoinColumn(name = "sense_id")
+    private Sense sense;
 
     /**
      * Creates an instance of an atom.
@@ -546,21 +546,21 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the definition of the word form.
+     * Returns the sense of an atom.
      *
-     * @return A definition object.
+     * @return A sense object.
      */
-    public AtomDefinition getDefinition() {
-        return definition;
+    public Sense getSense() {
+        return sense;
     }
 
     /**
-     * Sets the definition of the word form.
+     * Sets the sense of an atom.
      *
-     * @param definition a definition object
+     * @param sense a sense object
      */
-    public void setDefinition(AtomDefinition definition) {
-        this.definition = definition;
+    public void setSense(Sense sense) {
+        this.sense = sense;
     }
 
     /**
@@ -716,11 +716,11 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
                 .add("bibliography=" + bibliographyDatum)
                 .add("card=" + card)
                 .add("dating=" + dating)
-                .add("definition=" + definition)
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
                 .add("molecule=" + molecule)
+                .add("sense=" + sense)
                 .toString();
     }
 }

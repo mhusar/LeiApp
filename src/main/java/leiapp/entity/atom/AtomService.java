@@ -4,6 +4,7 @@ import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
 import leiapp.entity.molecule.Molecule;
+import leiapp.entity.sense.Sense;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -55,11 +56,11 @@ public class AtomService extends GenericService<Atom> {
                 throw new IllegalArgumentException("Merging a removed entity is not allowed.");
             }
 
-            AtomDefinition definition = atom.getDefinition();
+            Sense sense = atom.getSense();
 
-            // persist atom definition
-            if (definition != null && definition.getId() == null) {
-                entityManager.persist(definition);
+            // persist atom sense
+            if (sense != null && sense.getId() == null) {
+                entityManager.persist(sense);
             }
 
             Atom mergedAtom = entityManager.merge(atom);
@@ -96,13 +97,13 @@ public class AtomService extends GenericService<Atom> {
             TypedQuery<Molecule> moleculeQuery = getEntityManager().createQuery(moleculeQueryString, Molecule.class);
             Molecule defaultMolecule = moleculeQuery.setParameter("article", article)
                     .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
-            AtomDefinition definition = atom.getDefinition();
+            Sense sense = atom.getSense();
 
             atom.setMolecule(defaultMolecule);
 
-            // persist atom definition
-            if (definition != null && definition.getId() == null) {
-                entityManager.persist(definition);
+            // persist atom sense
+            if (sense != null && sense.getId() == null) {
+                entityManager.persist(sense);
             }
 
             entityManager.persist(atom);
