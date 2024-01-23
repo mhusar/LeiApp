@@ -37,7 +37,7 @@ public class MoleculeService extends GenericService<Molecule> {
             transaction.begin();
 
             String queryString = "FROM Atom WHERE molecule = :molecule ORDER BY form, langGeo.code, "
-             + "bibliography.dating.orderString";
+                    + "bibliography.dating.orderString";
             TypedQuery<Atom> query = getEntityManager().createQuery(queryString, Atom.class);
             List<Atom> atoms = query.setParameter("molecule", molecule).getResultList();
             transaction.commit();
