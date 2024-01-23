@@ -65,7 +65,7 @@ public class EditableAtomIndexPanel extends Panel {
     /**
      * Creates an atom index panel.
      *
-     * @param id ID of the panel
+     * @param id    ID of the panel
      * @param model model of an article
      */
     public EditableAtomIndexPanel(String id, IModel<Article> model) {
@@ -125,8 +125,8 @@ public class EditableAtomIndexPanel extends Panel {
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new GrammCatPropertyColumn(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat"));
-        columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.definition"), "sense.shortDefinition",
-                "sense.shortDefinition"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.definition"),
+                "molecule.shortDefinition", "molecule.shortDefinition"));
         columns.add(new BibliographyDatumPropertyColumn(new ResourceModel("Atom.siglum"),
                 "bibliographyDatum.bibliography.siglum", "bibliographyDatum"));
         columns.add(new LangGeoPropertyColumn(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
