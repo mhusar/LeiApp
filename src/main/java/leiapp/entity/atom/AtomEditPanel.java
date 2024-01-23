@@ -13,8 +13,8 @@ import leiapp.entity.diaphasia.DiaphasiaService;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
-import leiapp.entity.sense.Sense;
-import leiapp.entity.sense.SenseAutoCompleteTextArea;
+import leiapp.entity.molecule.Molecule;
+import leiapp.entity.molecule.MoleculeShortDefinitionAutoCompleteTextArea;
 import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
@@ -132,7 +132,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         AjaxLink<Void> dating2EditLink = new DatingEditLink();
         DatingEditPanel dating2EditPanel = new DatingEditPanel(this);
         TextField<String> textPassageTextField = new TextField<>("textPassage");
-        TextArea<Sense> senseTextArea = new SenseAutoCompleteTextArea(getForm());
+        TextArea<Molecule> definitionTextArea = new MoleculeShortDefinitionAutoCompleteTextArea(getForm());
         TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
         TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
         TextArea<String> grammCatFootnoteTextarea = new TextArea<>("grammCatFootnote");
@@ -155,7 +155,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         getForm().add(dating2TextField.setEnabled(false));
         getForm().add(dating2EditLink);
         getForm().add(textPassageTextField);
-        getForm().add(senseTextArea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
+        getForm().add(definitionTextArea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
         cardColumn.add(new Label("card"));
         getForm().add(cardColumn.setOutputMarkupId(true));
