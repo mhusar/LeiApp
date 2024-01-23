@@ -5,6 +5,7 @@ import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
 import leiapp.entity.atom.Atom;
 import leiapp.entity.molecule.node.MoleculeNode;
+import leiapp.entity.molecule.node.MoleculeNodeService;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -62,6 +63,102 @@ public class MoleculeService extends GenericService<Molecule> {
     }
 
     /**
+     * Finds a molecule of an article by a definition string.
+     *
+     * @param article          an article
+     * @param definitionString a definition string
+     * @return A sense object or null.
+     */
+    public Molecule findMoleculeByShortDefinition(Article article, String definitionString) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "FROM Molecule WHERE type = 'NORMAL' AND shortDefinition = :shortDefinition "
+                    + "AND article = :article ORDER BY shortDefinition";
+            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            List<Molecule> molecules = query.setParameter("shortDefinition", definitionString)
+                    .setParameter("article", article).getResultList();
+
+            transaction.commit();
+
+            if (molecules.isEmpty()) {
+                return null;
+            } else if (molecules.size() == 1) {
+                return molecules.get(0);
+            } else {
+                throw new IllegalStateException();
+            }
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a molecule of an article by a definition sub-string.
+     *
+     * @param article         an article
+     * @param definitionStart a definition sub-string
+     * @return A list of definition strings
+     */
+    public List<Molecule> findMoleculesByShortDefinitionStart(Article article, String definitionStart) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String queryString = "FROM Molecule WHERE type = 'NORMAL' AND shortDefinition LIKE :shortDefinition "
+                    + "AND article = :article ORDER BY shortDefinition";
+            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            List<Molecule> molecules = query.setParameter("shortDefinition", definitionStart + "%")
+                    .setParameter("article", article).getResultList();
+
+            transaction.commit();
+            return molecules;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns the default molecule of an article.
+     *
+     * @param entityManager an entity manager instance
+     * @param article       an article
+     * @return A molecule.
+     */
+    public static Molecule getDefaultMoleculeOfArticle(EntityManager entityManager, Article article) {
+        String moleculeQueryString = "FROM Molecule WHERE article = :article AND type = :type";
+        TypedQuery<Molecule> moleculeQuery = entityManager.createQuery(moleculeQueryString, Molecule.class);
+
+        return moleculeQuery.setParameter("article", article).setParameter("type", Molecule.Type.DEFAULT)
+                .getSingleResult();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -89,10 +186,7 @@ public class MoleculeService extends GenericService<Molecule> {
             transaction.begin();
 
             Article article = molecule.getArticle();
-            String queryString = "FROM MoleculeNode WHERE article = :article AND type = :type";
-            TypedQuery<MoleculeNode> query = getEntityManager().createQuery(queryString, MoleculeNode.class);
-            MoleculeNode defaultNode = query.setParameter("article", article)
-                    .setParameter("type", MoleculeNode.Type.DEFAULT).getSingleResult();
+            MoleculeNode defaultNode = MoleculeNodeService.getDefaultMoleculeNodeOfArticle(entityManager, article);
 
             molecule.setNode(defaultNode);
             entityManager.persist(molecule);
@@ -130,6 +224,8 @@ public class MoleculeService extends GenericService<Molecule> {
             if (isRemoved(entityManager, molecule)) {
                 throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
             }
+
+            Article article = molecule.getArticle();
 
             // fetch atoms
             String queryString = "SELECT m FROM Molecule m LEFT JOIN FETCH m.atoms WHERE m.id = :id";
