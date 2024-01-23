@@ -45,9 +45,11 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     private void computeDestinationMoleculeBaseAtom(Molecule destinationMolecule) {
         MoleculeService moleculeService = new MoleculeService();
 
+        // don’t allow a molecule to be moved to the default molecule
         if (destinationMolecule.getType().equals(Molecule.Type.NORMAL)) {
             Atom newBaseAtom = moleculeService.computeBaseAtom(destinationMolecule);
 
+            // if there is a different new base atom
             if (!newBaseAtom.equals(destinationMolecule.getBaseAtom())) {
                 destinationMolecule.setBaseAtom(newBaseAtom);
                 moleculeService.merge(destinationMolecule);
@@ -66,12 +68,12 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
         if (sourceMolecule.getType().equals(Molecule.Type.NORMAL)) {
             Atom newBaseAtom = moleculeService.computeBaseAtom(sourceMolecule);
 
-            if (newBaseAtom != null) {
+            if (newBaseAtom != null) { // if there is still a molecule
                 if (!newBaseAtom.equals(sourceMolecule.getBaseAtom())) {
                     sourceMolecule.setBaseAtom(newBaseAtom);
                     moleculeService.merge(sourceMolecule);
                 }
-            } else {
+            } else { // if there is at least one molecule
                 sourceMolecule.setBaseAtom(null);
                 moleculeService.merge(sourceMolecule);
             }
@@ -103,7 +105,6 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     @SuppressWarnings("unchecked")
     protected void onAtomMoveEvent(AjaxRequestTarget target) {
         AtomService atomService = new AtomService();
-        MoleculeService moleculeService = new MoleculeService();
 
         List<Item<Atom>> rowItems = atomDataTable.getRowItems();
         Molecule destination = null;
