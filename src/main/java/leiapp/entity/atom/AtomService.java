@@ -4,11 +4,12 @@ import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
 import leiapp.entity.molecule.Molecule;
-import leiapp.entity.sense.Sense;
+import leiapp.entity.molecule.MoleculeService;
+import leiapp.entity.molecule.node.MoleculeNode;
+import leiapp.entity.molecule.node.MoleculeNodeService;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
-import javax.persistence.TypedQuery;
 
 /**
  * An atom service for data access.
@@ -56,11 +57,18 @@ public class AtomService extends GenericService<Atom> {
                 throw new IllegalArgumentException("Merging a removed entity is not allowed.");
             }
 
-            Sense sense = atom.getSense();
+            Article article = atom.getArticle();
+            Molecule defaultMolecule = MoleculeService.getDefaultMoleculeOfArticle(entityManager, article);
+            MoleculeNode defaultMoleculeNode = MoleculeNodeService
+                    .getDefaultMoleculeNodeOfArticle(entityManager, article);
+            Molecule molecule = atom.getMolecule();
 
-            // persist atom sense
-            if (sense != null && sense.getId() == null) {
-                entityManager.persist(sense);
+            // persist molecule or set default molecule
+            if (molecule != null && molecule.getId() == null) {
+                molecule.setNode(defaultMoleculeNode);
+                entityManager.persist(molecule);
+            } else {
+                atom.setMolecule(defaultMolecule);
             }
 
             Atom mergedAtom = entityManager.merge(atom);
@@ -93,17 +101,17 @@ public class AtomService extends GenericService<Atom> {
             transaction.begin();
 
             Article article = atom.getArticle();
-            String moleculeQueryString = "FROM Molecule WHERE article = :article AND type = :type";
-            TypedQuery<Molecule> moleculeQuery = getEntityManager().createQuery(moleculeQueryString, Molecule.class);
-            Molecule defaultMolecule = moleculeQuery.setParameter("article", article)
-                    .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
-            Sense sense = atom.getSense();
+            Molecule defaultMolecule = MoleculeService.getDefaultMoleculeOfArticle(entityManager, article);
+            MoleculeNode defaultMoleculeNode = MoleculeNodeService
+                    .getDefaultMoleculeNodeOfArticle(entityManager, article);
+            Molecule molecule = atom.getMolecule();
 
-            atom.setMolecule(defaultMolecule);
-
-            // persist atom sense
-            if (sense != null && sense.getId() == null) {
-                entityManager.persist(sense);
+            // persist molecule or set default molecule
+            if (molecule != null && molecule.getId() == null) {
+                molecule.setNode(defaultMoleculeNode);
+                entityManager.persist(molecule);
+            } else {
+                atom.setMolecule(defaultMolecule);
             }
 
             entityManager.persist(atom);
