@@ -69,6 +69,12 @@ public class Molecule extends DatedEntity implements Serializable {
     private boolean selected;
 
     /**
+     * A short definition string.
+     */
+    @Column(name = "short_definition", length = 1000, nullable = false)
+    private String shortDefinition;
+
+    /**
      * Type of molecule.
      */
     @Enumerated(EnumType.STRING)
@@ -223,6 +229,24 @@ public class Molecule extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the short definition string.
+     *
+     * @return A short definition string.
+     */
+    public String getShortDefinition() {
+        return shortDefinition;
+    }
+
+    /**
+     * Sets the short definition string.
+     *
+     * @param shortDefinition a short definition string
+     */
+    public void setShortDefinition(String shortDefinition) {
+        this.shortDefinition = shortDefinition;
+    }
+
+    /**
      * Returns the molecule type.
      *
      * @return A molecule type.
@@ -342,6 +366,7 @@ public class Molecule extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("definition='" + definition + "'")
+                .add("shortDefinition='" + shortDefinition + "'")
                 .add("type=" + type)
                 .toString();
     }
