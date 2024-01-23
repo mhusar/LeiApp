@@ -43,13 +43,13 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     private Long version;
 
     /**
-     * Definition of a word form.
+     * A definition string.
      */
     @Column(name = "definition", length = 1000, nullable = false)
     private String definition;
 
     /**
-     * Short definition of word form.
+     * A short definition string.
      */
     @Column(name = "short_definition", length = 1000, nullable = false)
     private String shortDefinition;
@@ -147,7 +147,7 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the definition of the word form.
+     * Returns the definition string.
      *
      * @return A definition string.
      */
@@ -156,7 +156,7 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
-     * Sets the definition of the word form.
+     * Sets the definition string.
      *
      * @param definition a definition string
      */
@@ -165,7 +165,7 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the short definition of the word form.
+     * Returns the short definition string.
      *
      * @return A short definition string.
      */
@@ -174,7 +174,7 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
-     * Sets the short definition of the word form.
+     * Sets the short definition string.
      *
      * @param shortDefinition a short definition string
      */
