@@ -93,6 +93,21 @@ public class MoleculeNodeService extends GenericService<MoleculeNode> {
     }
 
     /**
+     * Returns the default molecule node of an article.
+     *
+     * @param entityManager an entity manager instance
+     * @param article       an article
+     * @return A molecule node.
+     */
+    public static MoleculeNode getDefaultMoleculeNodeOfArticle(EntityManager entityManager, Article article) {
+        String queryString = "FROM MoleculeNode WHERE article = :article AND type = :type";
+        TypedQuery<MoleculeNode> query = entityManager.createQuery(queryString, MoleculeNode.class);
+
+        return query.setParameter("article", article).setParameter("type", MoleculeNode.Type.DEFAULT)
+                .getSingleResult();
+    }
+
+    /**
      * Returns the parent node of a node.
      *
      * @param node a node
