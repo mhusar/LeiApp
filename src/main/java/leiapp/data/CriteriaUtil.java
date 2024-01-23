@@ -122,7 +122,8 @@ final class CriteriaUtil {
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
             joins.put("sector", root.join("sector", JoinType.INNER));
         } else if (typeClass.equals(Molecule.class)) {
-            Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.INNER);
+            // allow molecules to have no base atom or atom at all
+            Join<Object, Object> baseAtomJoin = root.join("baseAtom", JoinType.LEFT);
 
             joins.put("baseAtom", baseAtomJoin);
             joins.put("baseAtom.bibliographyDatum", baseAtomJoin.join("bibliographyDatum", JoinType.LEFT));
