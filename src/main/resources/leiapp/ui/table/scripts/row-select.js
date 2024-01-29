@@ -12,7 +12,7 @@ jQuery(document).keydown(function(event) {
     }
 });
 
-jQuery(document).keyup(function() {
+jQuery(document).keyup(function(event) {
     if (event.which == 16) {
         shiftPressed = false;
     }
