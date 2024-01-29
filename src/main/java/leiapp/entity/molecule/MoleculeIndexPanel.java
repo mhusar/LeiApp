@@ -45,7 +45,7 @@ public class MoleculeIndexPanel extends Panel {
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("baseAtom.form", true));
         sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
-        sortParams.add(new SortParam<>("baseAtom.bibliography.dating.orderString", true));
+        sortParams.add(new SortParam<>("baseAtom.dating.orderString", true));
         sortParams.add(new SortParam<>("definition", true));
 
         MoleculeDataProviderForArticles dataProvider = new MoleculeDataProviderForArticles(model, sortParams);
@@ -94,9 +94,9 @@ public class MoleculeIndexPanel extends Panel {
         columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition", "definition",
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "baseAtom.langGeo.code",
-                "baseAtom.langGeo.code"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "baseAtom.bibliography.dating.orderString",
-                "baseAtom.bibliography.dating.datingString"));
+                "baseAtom.langGeo.langGeoString"));
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "baseAtom.dating.orderString",
+                "baseAtom.dating.datingString"));
         columns.add(new MoleculeActionPanelColumn(Model.of("")));
 
         return columns;

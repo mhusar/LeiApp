@@ -126,7 +126,7 @@ public class MoleculeMappingPanel extends Panel {
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "molecule.shortDefinition",
                 "molecule.shortDefinition", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
-                "langGeo.code"));
+                "langGeo.langGeoString"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating.orderString",
                 "dating.datingString"));
         columns.add(new SelectedStatePropertyColumn());
