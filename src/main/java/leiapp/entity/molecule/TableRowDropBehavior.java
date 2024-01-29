@@ -1,5 +1,6 @@
 package leiapp.entity.molecule;
 
+import leiapp.data.ExceptionHandler;
 import leiapp.entity.atom.Atom;
 import leiapp.entity.atom.AtomDataTable;
 import leiapp.entity.atom.AtomService;
@@ -10,6 +11,8 @@ import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.request.Request;
 
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
 import java.util.List;
 
 /**
@@ -38,49 +41,6 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     }
 
     /**
-     * Computes the base atom for the destination molecule.
-     *
-     * @param destinationMolecule the destination molecule
-     */
-    private void computeDestinationMoleculeBaseAtom(Molecule destinationMolecule) {
-        MoleculeService moleculeService = new MoleculeService();
-
-        // don’t allow a molecule to be moved to the default molecule
-        if (destinationMolecule.getType().equals(Molecule.Type.NORMAL)) {
-            Atom newBaseAtom = moleculeService.computeBaseAtom(destinationMolecule);
-
-            // if there is a different new base atom
-            if (!newBaseAtom.equals(destinationMolecule.getBaseAtom())) {
-                destinationMolecule.setBaseAtom(newBaseAtom);
-                moleculeService.merge(destinationMolecule);
-            }
-        }
-    }
-
-    /**
-     * Computes the base atom for the source molecule.
-     *
-     * @param sourceMolecule the source molecule
-     */
-    private void computeSourceMoleculeBaseAtom(Molecule sourceMolecule) {
-        MoleculeService moleculeService = new MoleculeService();
-
-        if (sourceMolecule.getType().equals(Molecule.Type.NORMAL)) {
-            Atom newBaseAtom = moleculeService.computeBaseAtom(sourceMolecule);
-
-            if (newBaseAtom != null) { // if there is still a molecule
-                if (!newBaseAtom.equals(sourceMolecule.getBaseAtom())) {
-                    sourceMolecule.setBaseAtom(newBaseAtom);
-                    moleculeService.merge(sourceMolecule);
-                }
-            } else { // if there is at least one molecule
-                sourceMolecule.setBaseAtom(null);
-                moleculeService.merge(sourceMolecule);
-            }
-        }
-    }
-
-    /**
      * Called when an event occurs.
      *
      * @param target target that produces an Ajax response
@@ -104,8 +64,6 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
      */
     @SuppressWarnings("unchecked")
     protected void onAtomMoveEvent(AjaxRequestTarget target) {
-        AtomService atomService = new AtomService();
-
         List<Item<Atom>> rowItems = atomDataTable.getRowItems();
         Molecule destination = null;
         Molecule sourceMolecule;
@@ -125,18 +83,45 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
                 return;
             }
 
-            for (Item<Atom> rowItem : rowItems) {
-                Atom atom = rowItem.getModelObject();
+            EntityManager entityManager = new AtomService().getEntityManager();
+            EntityTransaction transaction = null;
+            boolean anyAtomsSelected = false;
 
-                if (atom.getSelected()) {
-                    atom.setMolecule(destination);
-                    atom.setSelected(false);
-                    atomService.merge(atom);
+            try {
+                transaction = entityManager.getTransaction();
+                transaction.begin();
+
+                for (Item<Atom> rowItem : rowItems) {
+                    Atom atom = rowItem.getModelObject();
+
+                    if (atom.getSelected()) {
+                        anyAtomsSelected = true;
+
+                        atom.setMolecule(destination);
+                        atom.setSelected(false);
+                        AtomService.merge(entityManager, atom);
+                    }
                 }
+
+                if (anyAtomsSelected) {
+                    MoleculeService.setBaseAtom(entityManager, sourceMolecule);
+                    MoleculeService.setBaseAtom(entityManager, destination);
+                }
+
+                transaction.commit();
+            } catch (RuntimeException e) {
+                ExceptionHandler.logException(e);
+
+                if (transaction != null && transaction.isActive()) {
+                    transaction.rollback();
+                }
+
+                ExceptionHandler.handleException(e);
+                throw e;
+            } finally {
+                entityManager.close();
             }
 
-            computeDestinationMoleculeBaseAtom(destination);
-            computeSourceMoleculeBaseAtom(sourceMolecule);
             target.add(atomDataTable);
             target.add(container);
         }
@@ -195,18 +180,38 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
      * @return True if it worked, false otherwise.
      */
     private boolean addAtomToMolecule(Atom source, Molecule destination) {
+        Molecule sourceMolecule = source.getMolecule();
+
         if (source.getMolecule().equals(destination)) {
             return false;
         }
 
-        Molecule sourceMolecule = source.getMolecule();
+        EntityManager entityManager = new AtomService().getEntityManager();
+        EntityTransaction transaction = null;
 
-        source.setMolecule(destination);
-        source.setSelected(false);
-        new AtomService().merge(source);
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
 
-        computeDestinationMoleculeBaseAtom(destination);
-        computeSourceMoleculeBaseAtom(sourceMolecule);
+            source.setMolecule(destination);
+            source.setSelected(false);
+            AtomService.merge(entityManager, source);
+            MoleculeService.setBaseAtom(entityManager, sourceMolecule);
+            MoleculeService.setBaseAtom(entityManager, destination);
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+
         return true;
     }
 }

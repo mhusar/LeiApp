@@ -29,36 +29,16 @@ public class MoleculeService extends GenericService<Molecule> {
      * @param molecule a molecule
      * @return A base atom or null.
      */
-    public Atom computeBaseAtom(Molecule molecule) throws RuntimeException {
-        EntityManager entityManager = getEntityManager();
-        EntityTransaction transaction = null;
+    private static Atom computeBaseAtom(EntityManager entityManager, Molecule molecule) throws RuntimeException {
+        String queryString = "FROM Atom WHERE molecule = :molecule ORDER BY form, langGeo.code, "
+                + "dating.orderString";
+        TypedQuery<Atom> query = entityManager.createQuery(queryString, Atom.class);
+        List<Atom> atoms = query.setParameter("molecule", molecule).getResultList();
 
-        try {
-            transaction = entityManager.getTransaction();
-            transaction.begin();
-
-            String queryString = "FROM Atom WHERE molecule = :molecule ORDER BY form, langGeo.code, "
-                    + "bibliography.dating.orderString";
-            TypedQuery<Atom> query = getEntityManager().createQuery(queryString, Atom.class);
-            List<Atom> atoms = query.setParameter("molecule", molecule).getResultList();
-            transaction.commit();
-
-            if (atoms.size() > 0) {
-                return atoms.get(0);
-            } else {
-                return null;
-            }
-        } catch (RuntimeException e) {
-            ExceptionHandler.logException(e, molecule);
-
-            if (transaction != null && transaction.isActive()) {
-                transaction.rollback();
-            }
-
-            ExceptionHandler.handleException(e, molecule);
-            throw e;
-        } finally {
-            entityManager.close();
+        if (atoms.size() > 0) {
+            return atoms.get(0);
+        } else {
+            return null;
         }
     }
 
@@ -256,6 +236,29 @@ public class MoleculeService extends GenericService<Molecule> {
             throw e;
         } finally {
             entityManager.close();
+        }
+    }
+
+    /**
+     * Sets the base atom of a molecule.
+     *
+     * @param molecule a molecule
+     */
+    public static void setBaseAtom(EntityManager entityManager, Molecule molecule) {
+        // don’t allow a molecule to be moved to the default molecule
+        if (molecule.getType().equals(Molecule.Type.NORMAL)) {
+            Atom newBaseAtom = computeBaseAtom(entityManager, molecule);
+
+            if (newBaseAtom != null) { // if there is still a molecule
+                // if old and new base atom are unequal
+                if (!newBaseAtom.equals(molecule.getBaseAtom())) {
+                    molecule.setBaseAtom(newBaseAtom);
+                    entityManager.merge(molecule);
+                }
+            } else { // if there is no molecule
+                molecule.setBaseAtom(null);
+                entityManager.merge(molecule);
+            }
         }
     }
 }
