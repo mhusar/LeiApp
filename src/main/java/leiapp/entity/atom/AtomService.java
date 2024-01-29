@@ -89,6 +89,17 @@ public class AtomService extends GenericService<Atom> {
     }
 
     /**
+     * Merges an atom inside a transaction somewhere else.
+     *
+     * @param entityManager an entity manager
+     * @param atom          an atom
+     * @return A merged atom.
+     */
+    public static Atom merge(EntityManager entityManager, Atom atom) {
+        return entityManager.merge(atom);
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
