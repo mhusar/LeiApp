@@ -127,6 +127,7 @@ final class CriteriaUtil {
 
             joins.put("baseAtom", baseAtomJoin);
             joins.put("baseAtom.bibliographyDatum", baseAtomJoin.join("bibliographyDatum", JoinType.LEFT));
+            joins.put("baseAtom.dating", baseAtomJoin.join("dating", JoinType.LEFT));
             joins.put("baseAtom.grammCat", baseAtomJoin.join("grammCat", JoinType.LEFT));
             joins.put("baseAtom.langGeo", baseAtomJoin.join("langGeo", JoinType.LEFT));
         } else if (typeClass.equals(Stamp.class)) {
