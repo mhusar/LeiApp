@@ -80,6 +80,12 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     private String langGeoFootnote;
 
     /**
+     * Notes of an atom.
+     */
+    @Column(name = "notes", length = 1000)
+    private String notes;
+
+    /**
      * Normalized word form of an atom used for ordering.
      */
     @Column(name = "order_form_1")
@@ -355,6 +361,24 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
      */
     public void setLangGeoFootnote(String langGeoFootnote) {
         this.langGeoFootnote = langGeoFootnote;
+    }
+
+    /**
+     * Returns the notes of an atom.
+     *
+     * @return A notes string.
+     */
+    public String getNotes() {
+        return notes;
+    }
+
+    /**
+     * Sets the notes of an atom.
+     *
+     * @param notes a notes string
+     */
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 
     /**
@@ -679,6 +703,7 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
                 .add("formFootnote='" + formFootnote + "'")
                 .add("grammCatFootnote='" + grammCatFootnote + "'")
                 .add("langGeoFootnote='" + langGeoFootnote + "'")
+                .add("notes='" + notes + "'")
                 .add("orderForm1='" + orderForm1 + "'")
                 .add("orderForm2='" + orderForm2 + "'")
                 .add("selected=" + selected)

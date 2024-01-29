@@ -133,6 +133,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         DatingEditPanel dating2EditPanel = new DatingEditPanel(this);
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<Molecule> definitionTextArea = new MoleculeShortDefinitionAutoCompleteTextArea(getForm());
+        TextArea<String> notesTextArea = new TextArea<>("notes");
         TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
         TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
         TextArea<String> grammCatFootnoteTextarea = new TextArea<>("grammCatFootnote");
@@ -159,6 +160,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
                 .setRequired(true));
         cardColumn.add(new Label("card"));
         getForm().add(cardColumn.setOutputMarkupId(true));
+        getForm().add(notesTextArea);
         getForm().add(langGeoFootnoteTextarea);
         getForm().add(formFootnoteTextarea);
         getForm().add(grammCatFootnoteTextarea);

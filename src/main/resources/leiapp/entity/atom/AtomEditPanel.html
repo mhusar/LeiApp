@@ -31,6 +31,12 @@
                   <wicket:message key="AtomEditPanel.footnotes"/>
                 </button>
               </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes-tab-pane"
+                        type="button" role="tab" aria-controls="notes-tab-pane" aria-selected="true">
+                  <wicket:message key="AtomEditPanel.notes"/>
+                </button>
+              </li>
             </ul>
             <div class="tab-content">
               <div class="tab-pane fade show active mt-3" id="atom-tab-pane" role="tabpanel" aria-labelledby="atom-tab"
@@ -203,6 +209,18 @@
                                   maxlength="800"></textarea>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade show mt-3" id="notes-tab-pane" role="tabpanel"
+                   aria-labelledby="notes-tab"
+                   tabindex="2">
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="notes" class="form-label">
+                      <wicket:message key="Atom.notes"/>
+                    </label>
+                    <textarea wicket:id="notes" id="notes" class="form-control" maxlength="800" rows="10"></textarea>
                   </div>
                 </div>
               </div>
