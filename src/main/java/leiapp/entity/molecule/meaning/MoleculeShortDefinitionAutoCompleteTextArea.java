@@ -1,7 +1,9 @@
-package leiapp.entity.molecule;
+package leiapp.entity.molecule.meaning;
 
 import leiapp.entity.article.Article;
 import leiapp.entity.atom.Atom;
+import leiapp.entity.molecule.Molecule;
+import leiapp.entity.molecule.MoleculeService;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.DefaultCssAutoCompleteTextField;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;

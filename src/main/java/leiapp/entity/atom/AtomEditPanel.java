@@ -14,7 +14,7 @@ import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.entity.molecule.Molecule;
-import leiapp.entity.molecule.MoleculeShortDefinitionAutoCompleteTextArea;
+import leiapp.entity.molecule.meaning.MoleculeShortDefinitionAutoCompleteTextArea;
 import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
