@@ -41,9 +41,11 @@ public class MoleculeEditPanel extends ModalFormPanel<Molecule> {
         this.repeater = repeater;
         this.container = container;
         this.feedbackPanel = new FeedbackPanel();
+        TextArea<String> shortDefinitionTextarea = new TextArea<>("shortDefinition");
         TextArea<String> definitionTextarea = new TextArea<>("definition");
 
         getForm().add(feedbackPanel);
+        getForm().add(shortDefinitionTextarea.setRequired(true));
         getForm().add(definitionTextarea.setRequired(true));
     }
 

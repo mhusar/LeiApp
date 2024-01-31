@@ -279,7 +279,7 @@ public class MoleculeMappingPanel extends Panel {
          */
         @Override
         protected void populateItem(Item<Molecule> item) {
-            item.add(new Label("definition", item.getModelObject().getDefinition()));
+            item.add(new Label("shortDefinition", item.getModelObject().getShortDefinition()));
             item.add(new AjaxCheckBox("selected", new PropertyModel<>(item.getModel(), "selected")) {
                 @Override
                 protected void onUpdate(AjaxRequestTarget target) {
