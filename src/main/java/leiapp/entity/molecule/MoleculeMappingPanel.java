@@ -62,6 +62,11 @@ public class MoleculeMappingPanel extends Panel {
     private final WebMarkupContainer atomContainer;
 
     /**
+     * A container for a molecule data view.
+     */
+    private final WebMarkupContainer moleculeDataViewContainer;
+
+    /**
      * Creates a molecule node mapping panel.
      *
      * @param id    ID of the panel
@@ -77,7 +82,7 @@ public class MoleculeMappingPanel extends Panel {
         MoleculeDataProviderForArticles moleculeDataProvider = new MoleculeDataProviderForArticles(model,
                 moleculeSortParams);
         moleculeDataView = new MoleculeDataView(moleculeDataProvider);
-        WebMarkupContainer moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
+        this.moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
         Form<Molecule> moleculeForm = new Form<>("moleculeForm");
         moleculeEditPanel = new MoleculeEditPanel(moleculeDataViewContainer, null);
 
@@ -194,7 +199,7 @@ public class MoleculeMappingPanel extends Panel {
                     }
                 }
             });
-            add(new TableRowDropBehavior(atomDataTable, atomContainer));
+            add(new TableRowDropBehavior(moleculeDataViewContainer, atomDataTable, atomContainer));
         }
 
         /**
@@ -297,7 +302,7 @@ public class MoleculeMappingPanel extends Panel {
                 }
             });
 
-            item.add(new TableRowDropBehavior(atomDataTable, atomContainer));
+            item.add(new TableRowDropBehavior(moleculeDataViewContainer, atomDataTable, atomContainer));
         }
     }
 

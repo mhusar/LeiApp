@@ -30,12 +30,21 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
     private final WebMarkupContainer container;
 
     /**
+     * A container for a molecule data view.
+     */
+    private final WebMarkupContainer moleculeDataViewContainer;
+
+    /**
      * Creates a behavior.
      *
-     * @param atomDataTable a data table for atoms
+     * @param moleculeDataViewContainer a container for a molecule data view
+     * @param atomDataTable             a data table for atoms
+     * @param container                 container of data table for atoms
      */
-    public TableRowDropBehavior(AtomDataTable atomDataTable, WebMarkupContainer container) {
+    public TableRowDropBehavior(WebMarkupContainer moleculeDataViewContainer, AtomDataTable atomDataTable,
+                                WebMarkupContainer container) {
         super("drop");
+        this.moleculeDataViewContainer = moleculeDataViewContainer;
         this.atomDataTable = atomDataTable;
         this.container = container;
     }
@@ -122,6 +131,7 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
                 entityManager.close();
             }
 
+            target.add(moleculeDataViewContainer);
             target.add(atomDataTable);
             target.add(container);
         }
@@ -151,6 +161,7 @@ public class TableRowDropBehavior extends AjaxEventBehavior {
             Atom source = new AtomService().find(sourceId);
 
             if (addAtomToMolecule(source, destination)) {
+                target.add(moleculeDataViewContainer);
                 target.add(atomDataTable);
                 target.add(container);
             }
