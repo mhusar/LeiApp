@@ -99,6 +99,10 @@ body {
     padding: 0 2px 0 0;
 }
 
+.dropdown-menu {
+    width: 200px;
+}
+
 .feedbackPanel {
     list-style: none;
     padding-left: 0;
@@ -237,6 +241,11 @@ body {
 
 table td * {
     user-select: text; /* make text in label selectable */
+}
+
+table td.hidden,
+table th.hidden {
+    display: none;
 }
 
 .table > thead > tr > th {

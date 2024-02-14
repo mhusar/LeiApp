@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-layout-three-columns"></i>
+        </button>
+        <ul class="dropdown-menu">
+            <div class="px-4 py-3">
+                <div wicket:id="propertyView" class="form-check">
+                    <label wicket:id="label" class="form-check-label"></label>
+                    <input wicket:id="checkbox" type="checkbox" class="form-check-input"/>
+                </div>
+            </div>
+        </ul>
+    </div>
+</wicket:panel>
+</body>
+</html>
