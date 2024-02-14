@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 <properties>
+    <entry key="ArticleEditTab.title">Titolo</entry>
     <entry key="Atom.dating">Datazione</entry>
     <entry key="Atom.dating2">Datazione 2</entry>
     <entry key="Atom.textPassage">Pagina o simili</entry>
+    <entry key="AtomIndexTab.title">Atomi</entry>
+    <entry key="AuthorIndexTab.title">Autore</entry>
     <entry key="Bibliography.bibliography">Biblio</entry>
     <entry key="Bibliography.dating">Datazione</entry>
     <entry key="Bibliography.description">Indicazione bibliografica</entry>
@@ -34,6 +37,8 @@
     <entry key="HomePage.grammCats">Morpfosigle</entry>
     <entry key="HomePage.langGeos">Geosigle</entry>
     <entry key="HomePage.publicBibliography">Supplemento bibliografico</entry>
+    <entry key="IiifCardMappingTab.title">Schede</entry>
+    <entry key="MoleculeNodeMappingTab.title">Struttura</entry>
     <entry key="NavigatorLabel">Mostra risultati da ${from} a ${to} di ${of}</entry>
     <entry key="PagingNavigator.firstItem">Primo</entry>
     <entry key="PagingNavigator.nextItem">Prossimo</entry>

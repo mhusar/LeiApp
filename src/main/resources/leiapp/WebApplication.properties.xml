@@ -22,7 +22,7 @@
     <entry key="ArticleDeleteConfirmPanel.message">Are you sure you want to delete the article “{0}”?</entry>
     <entry key="ArticleEditPage.header">Article: {0}</entry>
     <entry key="ArticleEditPanel.article-string-is-non-unique">An article with this article string already exists.</entry>
-    <entry key="ArticleEditTab.title">Article</entry>
+    <entry key="ArticleEditTab.title">Title</entry>
     <entry key="ArticleIndexPage.create">Create article</entry>
     <entry key="ArticleIndexPage.header">Articles</entry>
     <entry key="Atom.atomFootnote">Atom footnote</entry>
@@ -237,7 +237,7 @@
     <entry key="HomePage.sectors">Sectors</entry>
     <entry key="HomePage.supplements">Bibliography supplements</entry>
     <entry key="IiifCardMappingPanel.createAtom">Atom</entry>
-    <entry key="IiifCardMappingTab.title">IIIF cards</entry>
+    <entry key="IiifCardMappingTab.title">Cards</entry>
     <entry key="IiifInventory.name">Name</entry>
     <entry key="IiifInventory.langGeo">Language</entry>
     <entry key="IiifInventory.numberOfImages">Images</entry>
@@ -310,7 +310,7 @@
     <entry key="MoleculeNodeMappingPanel.create">Create node</entry>
     <entry key="MoleculeNodeMappingPanel.createNodes">Create nodes from classifiers</entry>
     <entry key="MoleculeNodeMappingPanel.edit">Edit node</entry>
-    <entry key="MoleculeNodeMappingTab.title">Molecule structure</entry>
+    <entry key="MoleculeNodeMappingTab.title">Structure</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
     <entry key="PagingNavigator.prevItem">Previous</entry>
     <entry key="PagingNavigator.nextItem">Next</entry>
