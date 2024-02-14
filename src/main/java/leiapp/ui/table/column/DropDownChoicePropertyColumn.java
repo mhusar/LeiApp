@@ -3,7 +3,6 @@ package leiapp.ui.table.column;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.IChoiceRenderer;
 import org.apache.wicket.markup.html.panel.Panel;
@@ -19,7 +18,7 @@ import java.util.List;
  * @param <T> object type
  * @param <Y> property object type
  */
-public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<T, String> {
+public abstract class DropDownChoicePropertyColumn<T, Y> extends HideAblePropertyColumn<T, String> {
     /**
      * Model of the row.
      */
@@ -37,13 +36,30 @@ public abstract class DropDownChoicePropertyColumn<T, Y> extends PropertyColumn<
     }
 
     /**
+     * Creates a DropDownChoicePropertyColumn.
+     *
+     * @param displayModel       display model
+     * @param sortProperty       sort property
+     * @param propertyExpression property expression
+     * @param visibility         visibility of column
+     */
+    public DropDownChoicePropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression,
+                                        Boolean visibility) {
+        super(displayModel, sortProperty, propertyExpression, visibility);
+    }
+
+    /**
      * Returns the CSS class of the column.
      *
      * @return A CSS class.
      */
     @Override
     public String getCssClass() {
-        return "drop-down-choice-column";
+        if (getVisibility()) {
+            return "drop-down-choice-column";
+        } else {
+            return "drop-down-choice-column hidden";
+        }
     }
 
     /**

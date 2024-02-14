@@ -3,7 +3,6 @@ package leiapp.ui.table.column;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
@@ -15,7 +14,7 @@ import org.apache.wicket.model.PropertyModel;
  *
  * @param <T> object type
  */
-public abstract class TextFieldPropertyColumn<T> extends PropertyColumn<T, String> {
+public abstract class TextFieldPropertyColumn<T> extends HideAblePropertyColumn<T, String> {
     /**
      * Creates a TextFieldPropertyColumn.
      *
@@ -28,13 +27,30 @@ public abstract class TextFieldPropertyColumn<T> extends PropertyColumn<T, Strin
     }
 
     /**
+     * Creates a TextFieldPropertyColumn.
+     *
+     * @param displayModel       display model
+     * @param sortProperty       sort property
+     * @param propertyExpression property expression
+     * @param visibility         visibility of column
+     */
+    public TextFieldPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression,
+                                   Boolean visibility) {
+        super(displayModel, sortProperty, propertyExpression, visibility);
+    }
+
+    /**
      * Returns the CSS class of the column.
      *
      * @return A CSS class.
      */
     @Override
     public String getCssClass() {
-        return "text-field-column";
+        if (getVisibility()) {
+            return "text-field-column";
+        } else {
+            return "text-field-column hidden";
+        }
     }
 
     /**

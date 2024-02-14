@@ -2,10 +2,10 @@ package leiapp.entity.dating;
 
 import leiapp.entity.atom.Atom;
 import leiapp.entity.atom.EditableAtomIndexPanel;
+import leiapp.ui.table.column.HideAblePropertyColumn;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
@@ -16,7 +16,7 @@ import org.apache.wicket.model.PropertyModel;
 /**
  * A property column with a text field for datings.
  */
-public class DatingEditPropertyColumn extends PropertyColumn<Atom, String> {
+public class DatingEditPropertyColumn extends HideAblePropertyColumn<Atom, String> {
     /**
      * Creates a TextFieldPropertyColumn for datings.
      *
@@ -29,13 +29,30 @@ public class DatingEditPropertyColumn extends PropertyColumn<Atom, String> {
     }
 
     /**
+     * Creates a TextFieldPropertyColumn for datings.
+     *
+     * @param displayModel       display model
+     * @param sortProperty       sort property
+     * @param propertyExpression property expression
+     * @param visibility         visibility of column
+     */
+    public DatingEditPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression,
+                                    Boolean visibility) {
+        super(displayModel, sortProperty, propertyExpression, visibility);
+    }
+
+    /**
      * Returns the CSS class of the column.
      *
      * @return A CSS class.
      */
     @Override
     public String getCssClass() {
-        return "dating-text-field-column";
+        if (getVisibility()) {
+            return "dating-text-field-column";
+        } else {
+            return "dating-text-field-column hidden";
+        }
     }
 
     /**

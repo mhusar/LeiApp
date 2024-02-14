@@ -4,10 +4,10 @@ import leiapp.entity.atom.Atom;
 import leiapp.entity.atom.EditableAtomIndexPanel;
 import leiapp.entity.bibliography.composite.BibliographySearchPanel2;
 import leiapp.entity.bibliography.composite.CompositeBibliography;
+import leiapp.ui.table.column.HideAblePropertyColumn;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
-import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
 import org.apache.wicket.markup.html.panel.Panel;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.model.CompoundPropertyModel;
@@ -17,7 +17,7 @@ import org.apache.wicket.model.PropertyModel;
 /**
  * A property column with a bibliography datum auto-complete text field.
  */
-public class BibliographyDatumPropertyColumn extends PropertyColumn<Atom, String> {
+public class BibliographyDatumPropertyColumn extends HideAblePropertyColumn<Atom, String> {
     /**
      * Creates a column.
      *
@@ -30,13 +30,30 @@ public class BibliographyDatumPropertyColumn extends PropertyColumn<Atom, String
     }
 
     /**
+     * Creates a column.
+     *
+     * @param displayModel       display model
+     * @param sortProperty       sort property
+     * @param propertyExpression property expression
+     * @param visibility         visibility of column
+     */
+    public BibliographyDatumPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression,
+                                           Boolean visibility) {
+        super(displayModel, sortProperty, propertyExpression, visibility);
+    }
+
+    /**
      * Returns the CSS class of the column.
      *
      * @return A CSS class.
      */
     @Override
     public String getCssClass() {
-        return "bibliography-datum-column";
+        if (getVisibility()) {
+            return "bibliography-datum-column";
+        } else {
+            return "bibliography-datum-column hidden";
+        }
     }
 
     /**
