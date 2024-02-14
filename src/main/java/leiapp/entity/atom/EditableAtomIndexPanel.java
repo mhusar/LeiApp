@@ -12,10 +12,7 @@ import leiapp.entity.dating.DatingEditPropertyColumn;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
-import leiapp.ui.table.ControlsContainer;
-import leiapp.ui.table.FilterPropertyChoicePanel;
-import leiapp.ui.table.PagingNavigator;
-import leiapp.ui.table.PagingNavigatorFormPanel;
+import leiapp.ui.table.*;
 import leiapp.ui.table.column.DropDownChoicePropertyColumn;
 import leiapp.ui.table.multisort.MultiSortableDataTable;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -34,8 +31,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * An index panel that lists atoms of an article in a data table.
@@ -81,6 +77,8 @@ public class EditableAtomIndexPanel extends Panel {
         atomService = new AtomService();
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
+        PropertyVisibilityChoicePanel<Atom> propertyVisibilityChoicePanel = new PropertyVisibilityChoicePanel<>(
+                dataTable, container);
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataTable);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataTable, container);
         PagingNavigatorFormPanel<Atom> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
@@ -99,6 +97,7 @@ public class EditableAtomIndexPanel extends Panel {
         container.add(navigatorFormPanel);
         container.add(navigatorLabel);
         container.add(pagingNavigator);
+        add(propertyVisibilityChoicePanel);
         add(container.setOutputMarkupId(true));
         add(dataTable.setOutputMarkupId(true));
     }
