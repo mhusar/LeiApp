@@ -41,8 +41,7 @@ public class ArticleEditPage extends EmptyBasePage {
     public ArticleEditPage(IModel<Article> model) {
         super(model);
 
-        Article article = model.getObject();
-        new ArticleService().refresh(article);
+        new ArticleService().refresh(model.getObject());
         TabbedPanel<ITab> tabbedPanel = new TabbedPanel<>("tabbedPanel", getTabs());
 
         add(tabbedPanel);
