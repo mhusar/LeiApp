@@ -103,17 +103,6 @@ public class EditableAtomIndexPanel extends Panel {
     }
 
     /**
-     * Called on component tag.
-     *
-     * @param tag component tag.
-     */
-    @Override
-    protected void onComponentTag(ComponentTag tag) {
-        super.onComponentTag(tag);
-        tag.put("class", "overflow-x-clip overflow-y-auto fill-available");
-    }
-
-    /**
      * Returns the list of columns of the data table.
      *
      * @return A list of columns.

@@ -219,10 +219,6 @@ body {
 	color: white;
 }
 
-.tab-panel {
-    overflow: hidden;
-}
-
 .table-multiline td p {
     text-align: justify;
     white-space: pre-wrap;

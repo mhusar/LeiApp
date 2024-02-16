@@ -44,35 +44,33 @@
       </div>
     </div>
     <div class="col-8">
-      <div class="overflow-x-clip overflow-y-auto fill-available">
-        <form wicket:id="form">
-          <div class="sticky-top bg-white">
-            <div class="row pb-3">
-              <div class="col align-self-end">
-                <div wicket:id="moleculeMoveDragHandle" id="moleculeMoveDragHandle" class="btn btn-info"
-                     draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'molecules')"
-                     onfocus="this.blur()">
-                  <i class="bi-grip-vertical"></i>
-                </div>
-                <button wicket:id="submitButton" class="btn btn-primary">
-                  <wicket:message key="MoleculeNodeMappingPanel.createNodes"/>
-                </button>
+      <form wicket:id="form">
+        <div class="sticky-top bg-white">
+          <div class="row pb-3">
+            <div class="col align-self-end">
+              <div wicket:id="moleculeMoveDragHandle" id="moleculeMoveDragHandle" class="btn btn-info"
+                   draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'molecules')"
+                   onfocus="this.blur()">
+                <i class="bi-grip-vertical"></i>
               </div>
-              <div wicket:id="container" class="col-md-auto align-self-end">
-                <div wicket:id="navigatorLabel"></div>
-                <div wicket:id="pagingNavigator"></div>
-              </div>
+              <button wicket:id="submitButton" class="btn btn-primary">
+                <wicket:message key="MoleculeNodeMappingPanel.createNodes"/>
+              </button>
+            </div>
+            <div wicket:id="container" class="col-md-auto align-self-end">
+              <div wicket:id="navigatorLabel"></div>
+              <div wicket:id="pagingNavigator"></div>
             </div>
           </div>
-          <div class="row mb-3">
-            <div class="col">
-              <table wicket:id="moleculeDataTable" id="moleculeDataTable"
-                     class="table table-hover table-striped table-sm table-selectable table-shrinkable">
-              </table>
-            </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col">
+            <table wicket:id="moleculeDataTable" id="moleculeDataTable"
+                   class="table table-hover table-striped table-sm table-selectable table-shrinkable">
+            </table>
           </div>
-        </form>
-      </div>
+        </div>
+      </form>
     </div>
   </div>
 </wicket:panel>
