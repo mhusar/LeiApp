@@ -3,6 +3,7 @@ package leiapp.entity.sense;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.article.Article;
+import leiapp.entity.atom.Atom;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -43,7 +44,7 @@ public class SenseService extends GenericService<Sense> {
      * @param definitionString a definition string
      * @return A sense object or null.
      */
-    public Sense findArticleSenseByShortDefinition(Article article, String definitionString) {
+    public Sense findSenseByShortDefinition(Article article, String definitionString) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -87,7 +88,7 @@ public class SenseService extends GenericService<Sense> {
      * @param definitionStart a definition sub-string
      * @return A list of definition strings
      */
-    List<Sense> findArticleSenseByShortDefinitionStart(Article article, String definitionStart) {
+    List<Sense> findSensesByShortDefinitionStart(Article article, String definitionStart) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -111,6 +112,58 @@ public class SenseService extends GenericService<Sense> {
             }
 
             ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void remove(Sense sense) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        if (isTransient(sense)) {
+            throw new IllegalArgumentException("Removing a transient entity is not allowed.");
+        }
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            if (isRemoved(entityManager, sense)) {
+                throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
+            }
+
+            // fetch atoms
+            String queryString = "SELECT m FROM Sense m LEFT JOIN FETCH m.atoms WHERE m.id = :id";
+            Sense joinedSense = entityManager.createQuery(queryString, Sense.class)
+                    .setParameter("id", sense.getId()).getSingleResult();
+
+            // find default sense
+            queryString = "FROM Sense WHERE article = :article AND type = :type";
+            TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
+            Sense defaultSense = query.setParameter("article", sense.getArticle())
+                    .setParameter("type", Sense.Type.DEFAULT).getSingleResult();
+
+            for (Atom atom : joinedSense.getAtoms()) {
+                atom.setSense(defaultSense);
+                entityManager.merge(atom);
+            }
+
+            entityManager.remove(entityManager.contains(sense) ? sense : entityManager.merge(sense));
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e, sense);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e, sense);
             throw e;
         } finally {
             entityManager.close();

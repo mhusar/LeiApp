@@ -332,6 +332,11 @@
     <entry key="SectorMappingPage.header">Sectors</entry>
     <entry key="SectorMappingPanel.create">Create sector</entry>
     <entry key="SectorMappingPanel.edit">Edit sector</entry>
+    <entry key="SenseEditPanel.createTitle">Create sense</entry>
+    <entry key="SenseEditPanel.editTitle">Edit sense</entry>
+    <entry key="SenseMappingPanel.create">Create sense</entry>
+    <entry key="SenseMappingPanel.edit">Edit sense</entry>
+    <entry key="SenseMappingTab.title">Senses</entry>
     <entry key="SignInPage.header">Please sign in</entry>
     <entry key="SignInPage.passwordWrongMessage">This password is wrong.</entry>
     <entry key="SignInPage.password">Password</entry>

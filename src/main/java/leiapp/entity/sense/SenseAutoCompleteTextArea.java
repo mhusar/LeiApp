@@ -97,7 +97,7 @@ public class SenseAutoCompleteTextArea extends TextArea<Sense> {
         public Sense convertToObject(String value, Locale locale) throws ConversionException {
             Atom atom = (Atom) form.getDefaultModelObject();
             Article article = atom.getArticle();
-            Sense sense = new SenseService().findArticleSenseByShortDefinition(article, value);
+            Sense sense = new SenseService().findSenseByShortDefinition(article, value);
 
             if (sense == null) {
                 sense = new Sense();

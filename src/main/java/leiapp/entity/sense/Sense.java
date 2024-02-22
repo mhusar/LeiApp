@@ -3,15 +3,14 @@ package leiapp.entity.sense;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.article.Article;
+import leiapp.entity.atom.Atom;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
 
 import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Objects;
-import java.util.StringJoiner;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * A class for senses.
@@ -20,6 +19,13 @@ import java.util.UUID;
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "sense")
 public class Sense extends DatedEntity implements Cloneable, Serializable {
+    /**
+     * Types of senses.
+     */
+    public enum Type {
+        NORMAL, DEFAULT
+    }
+
     /**
      * ID associated with a sense.
      */
@@ -49,10 +55,23 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     private String definition;
 
     /**
+     * A field used to mark senses as selected.
+     */
+    @Transient
+    private boolean selected;
+
+    /**
      * A short definition string.
      */
     @Column(name = "short_definition", length = 1000, nullable = false)
     private String shortDefinition;
+
+    /**
+     * Type of sense.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private Type type;
 
     /**
      * The article a sense belongs to.
@@ -60,6 +79,13 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "article_id", nullable = false)
     private Article article;
+
+    /**
+     * Atoms attached to a sense.
+     */
+    @JsonIgnore
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "sense")
+    private final List<Atom> atoms = new ArrayList<>();
 
     /**
      * Creates an instance of a sense.
@@ -165,6 +191,24 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
+     * Returns the selected state.
+     *
+     * @return True or false.
+     */
+    public boolean getSelected() {
+        return selected;
+    }
+
+    /**
+     * Sets the selected state.
+     *
+     * @param selected selected state
+     */
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    /**
      * Returns the short definition string.
      *
      * @return A short definition string.
@@ -183,6 +227,25 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
     }
 
     /**
+     * Returns the sense type.
+     *
+     * @return A sense type.
+     */
+    public Type getType() {
+        return type;
+    }
+
+    /**
+     * Sets a sense type.
+     *
+     * @param type a sense type
+     */
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+
+    /**
      * Returns the article a sense belongs to.
      *
      * @return An article.
@@ -198,6 +261,15 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
      */
     public void setArticle(Article article) {
         this.article = article;
+    }
+
+    /**
+     * Returns a list of atoms attached to a sense.
+     *
+     * @return A list of atoms.
+     */
+    public List<Atom> getAtoms() {
+        return atoms;
     }
 
     /**
@@ -240,6 +312,7 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
                 .add("version=" + version)
                 .add("definition='" + definition + "'")
                 .add("shortDefinition='" + shortDefinition + "'")
+                .add("type=" + type)
                 .add("article=" + article)
                 .toString();
     }

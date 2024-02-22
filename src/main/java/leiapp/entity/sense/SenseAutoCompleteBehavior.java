@@ -36,7 +36,7 @@ public class SenseAutoCompleteBehavior extends AutoCompleteBehavior<Sense> {
     protected Iterator<Sense> getChoices(String input) {
         Atom atom = (Atom) form.getDefaultModelObject();
 
-        return new SenseService().findArticleSenseByShortDefinitionStart(atom.getArticle(), input).iterator();
+        return new SenseService().findSensesByShortDefinitionStart(atom.getArticle(), input).iterator();
     }
 
     /**
