@@ -10,6 +10,7 @@ import leiapp.entity.diaphasia.Diaphasia;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.molecule.Molecule;
+import leiapp.entity.sense.Sense;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -183,6 +184,13 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "molecule_id", nullable = false)
     private Molecule molecule;
+
+    /**
+     * The sense an atom is attached to.
+     */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "sense_id", nullable = false)
+    private Sense sense;
 
     /**
      * Creates an instance of an atom.
@@ -658,6 +666,24 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
      */
     public void setMolecule(Molecule molecule) {
         this.molecule = molecule;
+    }
+
+    /**
+     * Returns the sense an atom is attached to.
+     *
+     * @return A sense.
+     */
+    public Sense getSense() {
+        return sense;
+    }
+
+    /**
+     * Sets the sense an atom is attached to.
+     *
+     * @param sense a sense
+     */
+    public void setSense(Sense sense) {
+        this.sense = sense;
     }
 
     /**

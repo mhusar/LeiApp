@@ -7,6 +7,7 @@ import leiapp.entity.card.IiifCardMappingTab;
 import leiapp.entity.molecule.MoleculeIndexTab;
 import leiapp.entity.molecule.MoleculeMappingTab;
 import leiapp.entity.molecule.node.MoleculeNodeMappingTab;
+import leiapp.entity.sense.SenseMappingTab;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.HeaderPanel;
@@ -79,6 +80,7 @@ public class ArticleEditPage extends EmptyBasePage {
         tabs.add(new ArticleEditTab(model, new ResourceModel("ArticleEditTab.title")));
         tabs.add(new IiifCardMappingTab(model, new ResourceModel("IiifCardMappingTab.title")));
         tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title")));
+        tabs.add(new SenseMappingTab(model, new ResourceModel("SenseMappingTab.title")));
         tabs.add(new MoleculeMappingTab(model, new ResourceModel("MoleculeMappingTab.title")));
         tabs.add(new MoleculeIndexTab(model, new ResourceModel("MoleculeIndexTab.title")));
         tabs.add(new MoleculeNodeMappingTab(model, new ResourceModel("MoleculeNodeMappingTab.title")));

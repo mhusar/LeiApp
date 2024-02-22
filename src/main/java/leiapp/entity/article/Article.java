@@ -5,6 +5,7 @@ import leiapp.data.DatedEntity;
 import leiapp.entity.author.Author;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
+import leiapp.entity.sense.Sense;
 import org.hibernate.annotations.*;
 
 import javax.persistence.*;
@@ -72,6 +73,13 @@ public class Article extends DatedEntity implements Serializable {
     @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "article")
     private final List<MoleculeNode> nodes = new ArrayList<>();
+
+    /**
+     * Senses attached to an article.
+     */
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "article")
+    private final List<Sense> senses = new ArrayList<>();
 
     /**
      * Creates an article.
@@ -190,6 +198,15 @@ public class Article extends DatedEntity implements Serializable {
      */
     public List<MoleculeNode> getNodes() {
         return nodes;
+    }
+
+    /**
+     * Returns the senses of an article.
+     *
+     * @return A list of senses.
+     */
+    public List<Sense> getSenses() {
+        return senses;
     }
 
     /**

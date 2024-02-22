@@ -5,6 +5,7 @@ import leiapp.data.GenericService;
 import leiapp.entity.author.Author;
 import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.node.MoleculeNode;
+import leiapp.entity.sense.Sense;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -120,6 +121,40 @@ public class ArticleService extends GenericService<Article> {
             transaction.commit();
 
             return molecule;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns the default sense of an article.
+     *
+     * @param article an article
+     * @return A sense.
+     */
+    public Sense getDefaultSense(Article article) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM Sense WHERE article = :article AND type = :type";
+            TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
+            Sense sense = query.setParameter("article", article).setParameter("type", Sense.Type.DEFAULT)
+                    .getSingleResult();
+            transaction.commit();
+
+            return sense;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
