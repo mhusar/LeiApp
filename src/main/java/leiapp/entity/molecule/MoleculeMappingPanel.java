@@ -82,7 +82,7 @@ public class MoleculeMappingPanel extends Panel {
         MoleculeDataProviderForArticles moleculeDataProvider = new MoleculeDataProviderForArticles(model,
                 moleculeSortParams);
         moleculeDataView = new MoleculeDataView(moleculeDataProvider);
-        this.moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
+        moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
         Form<Molecule> moleculeForm = new Form<>("moleculeForm");
         moleculeEditPanel = new MoleculeEditPanel(moleculeDataViewContainer, null);
 
