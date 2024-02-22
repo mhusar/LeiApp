@@ -205,8 +205,6 @@ public class MoleculeService extends GenericService<Molecule> {
                 throw new IllegalArgumentException("Removing an already removed entity is not allowed.");
             }
 
-            Article article = molecule.getArticle();
-
             // fetch atoms
             String queryString = "SELECT m FROM Molecule m LEFT JOIN FETCH m.atoms WHERE m.id = :id";
             Molecule joinedMolecule = entityManager.createQuery(queryString, Molecule.class)
