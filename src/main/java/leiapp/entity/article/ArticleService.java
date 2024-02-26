@@ -37,6 +37,7 @@ public class ArticleService extends GenericService<Article> {
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
             String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.authors au WHERE a.id = :id";
             TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
             Article fetchedArticle = query.setParameter("id", article.getId()).getSingleResult();
@@ -80,6 +81,7 @@ public class ArticleService extends GenericService<Article> {
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
             TypedQuery<Article> query = getEntityManager()
                     .createQuery("FROM Article WHERE articleString = :articleString ORDER BY articleString",
                             Article.class);
@@ -114,6 +116,7 @@ public class ArticleService extends GenericService<Article> {
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
             String queryString = "FROM Molecule WHERE article = :article AND type = :type";
             TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
             Molecule molecule = query.setParameter("article", article).setParameter("type", Molecule.Type.DEFAULT)
@@ -148,6 +151,7 @@ public class ArticleService extends GenericService<Article> {
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
             String queryString = "FROM Sense WHERE article = :article AND type = :type";
             TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
             Sense sense = query.setParameter("article", article).setParameter("type", Sense.Type.DEFAULT)
@@ -198,7 +202,9 @@ public class ArticleService extends GenericService<Article> {
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
             persistArticle(article, entityManager);
+
             transaction.commit();
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e, article);
@@ -224,6 +230,7 @@ public class ArticleService extends GenericService<Article> {
         Molecule defaultMolecule = new Molecule();
         MoleculeNode defaultNode = new MoleculeNode();
         MoleculeNode rootNode = new MoleculeNode();
+        Sense defaultSense = new Sense();
 
         defaultNode.setArticle(article);
         defaultNode.setType(MoleculeNode.Type.DEFAULT);
@@ -232,16 +239,20 @@ public class ArticleService extends GenericService<Article> {
         rootNode.setType(MoleculeNode.Type.ROOT);
 
         defaultMolecule.setArticle(article);
-        defaultMolecule.setDefinition("");
         defaultMolecule.setNode(defaultNode);
-        defaultMolecule.setShortDefinition("");
         defaultMolecule.setType(Molecule.Type.DEFAULT);
+
+        defaultSense.setShortDefinition("");
+        defaultSense.setDefinition("");
+        defaultSense.setArticle(article);
+        defaultSense.setType(Sense.Type.DEFAULT);
 
         entityManager.persist(article);
         entityManager.persist(rootNode);
         defaultNode.setParent(rootNode);
         entityManager.persist(defaultNode);
         entityManager.persist(defaultMolecule);
+        entityManager.persist(defaultSense);
     }
 
     /**
@@ -258,6 +269,7 @@ public class ArticleService extends GenericService<Article> {
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
+
             String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.authors au WHERE a.id = :id";
             TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
             Article fetchedArticle = query.setParameter("id", article.getId()).getSingleResult();
