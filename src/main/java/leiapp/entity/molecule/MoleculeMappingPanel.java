@@ -2,11 +2,11 @@ package leiapp.entity.molecule;
 
 import leiapp.entity.article.Article;
 import leiapp.entity.article.ArticleService;
-import leiapp.entity.atom.SelectedStatePropertyColumn;
 import leiapp.entity.atom.*;
 import leiapp.ui.table.ControlsContainer;
 import leiapp.ui.table.PagingNavigator;
 import leiapp.ui.table.column.CssPropertyColumn;
+import leiapp.ui.table.column.SelectedStatePropertyColumn;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
