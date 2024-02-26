@@ -311,9 +311,11 @@ public class Sense extends DatedEntity implements Cloneable, Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("definition='" + definition + "'")
+                .add("selected=" + selected)
                 .add("shortDefinition='" + shortDefinition + "'")
                 .add("type=" + type)
                 .add("article=" + article)
+                .add("atoms=" + atoms)
                 .toString();
     }
 }
