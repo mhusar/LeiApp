@@ -1,6 +1,7 @@
 package leiapp.ui.table;
 
 import leiapp.ui.table.column.HideAblePropertyColumn;
+import leiapp.ui.table.column.SelectedStatePropertyColumn;
 import org.apache.wicket.Component;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -87,6 +88,10 @@ public class PropertyVisibilityChoicePanel<T> extends Panel {
                     MarkupContainer item = new WebMarkupContainer(newChildId());
                     Label label = new Label("label", displayObject);
                     CheckBox checkBox;
+
+                    if (column instanceof SelectedStatePropertyColumn) {
+                        continue;
+                    }
 
                     if (column instanceof HideAblePropertyColumn) {
                         boolean visibility = ((HideAblePropertyColumn<?, ?>) column).getVisibility();

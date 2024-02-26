@@ -14,6 +14,7 @@ import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.ui.table.*;
 import leiapp.ui.table.column.DropDownChoicePropertyColumn;
+import leiapp.ui.table.column.SelectedStatePropertyColumn;
 import leiapp.ui.table.multisort.MultiSortableDataTable;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -22,7 +23,6 @@ import org.apache.wicket.authroles.authorization.strategies.role.annotations.Aut
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
-import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.form.IChoiceRenderer;
 import org.apache.wicket.markup.html.panel.Panel;
@@ -110,7 +110,12 @@ public class EditableAtomIndexPanel extends Panel {
     private List<IColumn<Atom, String>> getColumns() {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
+        columns.add(new SelectedStatePropertyColumn());
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.form"), "form", "form"));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.orderForm1"), "orderForm1", "orderForm1",
+                false));
+        columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.orderForm2"), "orderForm2", "orderForm2",
+                false));
         columns.add(new GrammCatPropertyColumn(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat"));
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.definition"),
@@ -122,38 +127,10 @@ public class EditableAtomIndexPanel extends Panel {
         columns.add(new DatingPropertyColumn(new ResourceModel("Atom.dating"), "dating.orderString",
                 "dating"));
         columns.add(new DatingEditPropertyColumn(new ResourceModel("Atom.dating2"),
-                "alternativeDating.orderString", "alternativeDating.datingString"));
+                "alternativeDating.orderString", "alternativeDating.datingString", false));
         columns.add(new AtomActionPanelColumn(Model.of("")));
 
         return columns;
-    }
-
-    /**
-     * A checkbox property column for atoms.
-     */
-    private static class CheckBoxPropertyColumn extends leiapp.ui.table.column.CheckBoxPropertyColumn<Atom> {
-        /**
-         * Creates a CheckBoxPropertyColumn.
-         *
-         * @param displayModel       display model
-         * @param sortProperty       sort property
-         * @param propertyExpression property expression
-         */
-        public CheckBoxPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression) {
-            super(displayModel, sortProperty, propertyExpression);
-        }
-
-        /**
-         * Called on update
-         *
-         * @param target   request target
-         * @param rowModel row model
-         */
-        @Override
-        protected void onUpdate(AjaxRequestTarget target, IModel<Atom> rowModel) {
-            atomService.merge(rowModel.getObject());
-            target.add(dataTable);
-        }
     }
 
     /**
@@ -309,6 +286,19 @@ public class EditableAtomIndexPanel extends Panel {
          */
         public TextFieldPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression) {
             super(displayModel, sortProperty, propertyExpression);
+        }
+
+        /**
+         * Creates a TextFieldPropertyColumn.
+         *
+         * @param displayModel       display model
+         * @param sortProperty       sort property
+         * @param propertyExpression property expression
+         * @param visibility         visibility of column
+         */
+        public TextFieldPropertyColumn(IModel<String> displayModel, String sortProperty, String propertyExpression,
+                                       Boolean visibility) {
+            super(displayModel, sortProperty, propertyExpression, visibility);
         }
 
         /**
