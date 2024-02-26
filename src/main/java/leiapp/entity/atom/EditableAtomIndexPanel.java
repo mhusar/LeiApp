@@ -87,6 +87,7 @@ public class EditableAtomIndexPanel extends Panel {
         BibliographySearchPanel bibliographySearchPanel = new BibliographySearchPanel(atomEditPanel);
         BibliographySearchPanel2 bibliographySearchPanel2 = new BibliographySearchPanel2(dataTable, container);
 
+        dataTable.add(new RowSelectBehavior());
         add(new AtomDeleteConfirmPanel(dataTable, container));
         add(atomEditPanel);
         add(datingEditPanel);
@@ -110,7 +111,7 @@ public class EditableAtomIndexPanel extends Panel {
     private List<IColumn<Atom, String>> getColumns() {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
-        columns.add(new SelectedStatePropertyColumn());
+        columns.add(new SelectedStatePropertyColumn<>());
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.orderForm1"), "orderForm1", "orderForm1",
                 false));
