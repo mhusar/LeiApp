@@ -60,15 +60,6 @@ public class MoleculeActionPanelColumn extends AbstractColumn<Molecule, String> 
         public ActionPanel(String id, final IModel<Molecule> model) {
             super(id, model);
 
-            add(new AjaxLink<Void>("editLink") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    getPage().visitChildren(MoleculeEditPanel.class, (component, iVisit) -> {
-                        ModalFormPanel<Molecule> panel = (MoleculeEditPanel) component;
-                        panel.show(target, new CompoundPropertyModel<>(model.getObject()));
-                    });
-                }
-            });
             add(new AjaxLink<Void>("deleteLink") {
                 @Override
                 public void onClick(AjaxRequestTarget target) {

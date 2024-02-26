@@ -51,12 +51,6 @@ public class Molecule extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * A definition string.
-     */
-    @Column(name = "definition", length = 1000, nullable = false)
-    private String definition;
-
-    /**
      * The classifier of a node a molecule will be attached to.
      */
     @Transient
@@ -67,12 +61,6 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     @Transient
     private boolean selected;
-
-    /**
-     * A short definition string.
-     */
-    @Column(name = "short_definition", length = 1000, nullable = false)
-    private String shortDefinition;
 
     /**
      * Type of molecule.
@@ -175,24 +163,6 @@ public class Molecule extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the definition string.
-     *
-     * @return A definition string.
-     */
-    public String getDefinition() {
-        return definition;
-    }
-
-    /**
-     * Sets the definition string.
-     *
-     * @param definition a definition string
-     */
-    public void setDefinition(String definition) {
-        this.definition = definition;
-    }
-
-    /**
      * Returns the classifier of the next node.
      *
      * @return A molecule classifier.
@@ -226,24 +196,6 @@ public class Molecule extends DatedEntity implements Serializable {
      */
     public void setSelected(boolean selected) {
         this.selected = selected;
-    }
-
-    /**
-     * Returns the short definition string.
-     *
-     * @return A short definition string.
-     */
-    public String getShortDefinition() {
-        return shortDefinition;
-    }
-
-    /**
-     * Sets the short definition string.
-     *
-     * @param shortDefinition a short definition string
-     */
-    public void setShortDefinition(String shortDefinition) {
-        this.shortDefinition = shortDefinition;
     }
 
     /**
@@ -365,9 +317,13 @@ public class Molecule extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("definition='" + definition + "'")
-                .add("shortDefinition='" + shortDefinition + "'")
+                .add("nextClassifier=" + nextClassifier)
+                .add("selected=" + selected)
                 .add("type=" + type)
+                .add("article=" + article)
+                .add("atoms=" + atoms)
+                .add("baseAtom=" + baseAtom)
+                .add("node=" + node)
                 .toString();
     }
 }

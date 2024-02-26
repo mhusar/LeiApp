@@ -29,11 +29,6 @@ import java.util.List;
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class MoleculeIndexPanel extends Panel {
     /**
-     * Model of an article.
-     */
-    private final IModel<Article> model;
-
-    /**
      * Creates a molecule index panel.
      *
      * @param id ID of the panel
@@ -41,12 +36,12 @@ public class MoleculeIndexPanel extends Panel {
      */
     public MoleculeIndexPanel(String id, IModel<Article> model) {
         super(id);
-        this.model = model;
+
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("baseAtom.form", true));
         sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
         sortParams.add(new SortParam<>("baseAtom.dating.orderString", true));
-        sortParams.add(new SortParam<>("definition", true));
+        sortParams.add(new SortParam<>("baseAtom.sense.definition", true));
 
         MoleculeDataProviderForArticles dataProvider = new MoleculeDataProviderForArticles(model, sortParams);
         MultiSortableDataTable<Molecule> dataTable = new MultiSortableDataTable<>("moleculeDataTable", getColumns(),
@@ -58,9 +53,7 @@ public class MoleculeIndexPanel extends Panel {
         PagingNavigatorFormPanel<Molecule> navigatorFormPanel = new PagingNavigatorFormPanel<>(dataTable, container);
 
         add(new MoleculeDeleteConfirmPanel(dataTable, container));
-        add(new MoleculeEditPanel(dataTable, container));
         add(new FilterPropertyChoicePanel<>(dataTable, container));
-        add(new NewButton());
         container.add(navigatorFormPanel);
         container.add(navigatorLabel);
         container.add(pagingNavigator);
@@ -80,8 +73,8 @@ public class MoleculeIndexPanel extends Panel {
                 "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "baseAtom.grammCat.abbreviation",
                 "baseAtom.grammCat.abbreviation"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Molecule.definition"), "definition", "definition",
-                "shrinkable"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "baseAtom.sense.definition",
+                "baseAtom.sense.definition", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "baseAtom.langGeo.code",
                 "baseAtom.langGeo.langGeoString"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "baseAtom.dating.orderString",
@@ -89,33 +82,5 @@ public class MoleculeIndexPanel extends Panel {
         columns.add(new MoleculeActionPanelColumn(Model.of("")));
 
         return columns;
-    }
-
-    /**
-     * A button which runs a molecule edit form to create a new molecule.
-     */
-    private class NewButton extends AjaxLink<Void> {
-        /**
-         * Creates a button.
-         */
-        public NewButton() {
-            super("new");
-        }
-
-        /**
-         * Called on button click.
-         *
-         * @param target target that produces an Ajax response
-         */
-        @Override
-        public void onClick(AjaxRequestTarget target) {
-            Molecule molecule = new Molecule();
-            molecule.setArticle(MoleculeIndexPanel.this.model.getObject());
-
-            CompoundPropertyModel<Molecule> model = new CompoundPropertyModel<>(molecule);
-            MoleculeEditPanel moleculeEditPanel = (MoleculeEditPanel) MoleculeIndexPanel.this.get("moleculeEditPanel");
-
-            moleculeEditPanel.show(target, model);
-        }
     }
 }

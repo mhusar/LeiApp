@@ -47,11 +47,6 @@ public class MoleculeMappingPanel extends Panel {
     private final MoleculeDataView moleculeDataView;
 
     /**
-     * An edit panel for molecules.
-     */
-    private final MoleculeEditPanel moleculeEditPanel;
-
-    /**
      * A data table for atoms of a molecule.
      */
     private final AtomDataTable atomDataTable;
@@ -78,14 +73,11 @@ public class MoleculeMappingPanel extends Panel {
 
         Molecule defaultMolecule = new ArticleService().getDefaultMolecule(model.getObject());
         List<SortParam<String>> moleculeSortParams = new ArrayList<>();
-        moleculeSortParams.add(new SortParam<>("definition", true));
         MoleculeDataProviderForArticles moleculeDataProvider = new MoleculeDataProviderForArticles(model,
                 moleculeSortParams);
         moleculeDataView = new MoleculeDataView(moleculeDataProvider);
         moleculeDataViewContainer = new WebMarkupContainer("moleculeDataViewContainer");
         Form<Molecule> moleculeForm = new Form<>("moleculeForm");
-        moleculeEditPanel = new MoleculeEditPanel(moleculeDataViewContainer, null);
-
         List<SortParam<String>> atomSortParams = new ArrayList<>();
         atomSortParams.add(new SortParam<>("form", true));
         atomSortParams.add(new SortParam<>("langGeo.code", true));
@@ -98,13 +90,10 @@ public class MoleculeMappingPanel extends Panel {
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", atomDataTable, atomContainer);
         Form<Atom> atomForm = new Form<>("atomForm");
 
-        add(moleculeEditPanel);
         moleculeDataViewContainer.add(new DefaultMoleculeRow(Model.of(defaultMolecule)));
         moleculeDataViewContainer.add(moleculeDataView);
         moleculeForm.add(moleculeDataViewContainer.setOutputMarkupId(true));
         add(moleculeForm);
-        add(new CreateButton());
-        add(new EditButton().setEnabled(false));
         add(new DeleteButton().setEnabled(false));
 
         atomContainer.add(navigatorLabel);
@@ -128,8 +117,8 @@ public class MoleculeMappingPanel extends Panel {
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.form"), "form", "form"));
         columns.add(new PropertyColumn<>(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat.abbreviation"));
-        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "molecule.shortDefinition",
-                "molecule.shortDefinition", "shrinkable"));
+        columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "sense.shortDefinition",
+                "sense.shortDefinition", "shrinkable"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
                 "langGeo.langGeoString"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating.orderString",
@@ -147,18 +136,8 @@ public class MoleculeMappingPanel extends Panel {
      */
     private void onSelect(Class<? extends Component> componentClass, AjaxRequestTarget target) {
         DeleteButton deleteButton = (DeleteButton) get("deleteButton");
-        EditButton editButton = (EditButton) get("editButton");
-
-        if (componentClass.equals(DefaultMoleculeRow.class)) {
-            deleteButton.setEnabled(false);
-            editButton.setEnabled(false);
-        } else if (componentClass.equals(MoleculeDataView.class)) {
-            deleteButton.setEnabled(true);
-            editButton.setEnabled(true);
-        }
 
         target.add(deleteButton);
-        target.add(editButton);
     }
 
     /**
@@ -284,7 +263,14 @@ public class MoleculeMappingPanel extends Panel {
          */
         @Override
         protected void populateItem(Item<Molecule> item) {
-            item.add(new Label("shortDefinition", item.getModelObject().getShortDefinition()));
+            Molecule molecule = item.getModelObject();
+            String labelString = "–";
+
+            if (molecule.getBaseAtom() != null) {
+                labelString = molecule.getBaseAtom().getSense().getShortDefinition();
+            }
+
+            item.add(new Label("label", labelString));
             item.add(new AjaxCheckBox("selected", new PropertyModel<>(item.getModel(), "selected")) {
                 @Override
                 protected void onUpdate(AjaxRequestTarget target) {
@@ -303,32 +289,6 @@ public class MoleculeMappingPanel extends Panel {
             });
 
             item.add(new TableRowDropBehavior(moleculeDataViewContainer, atomDataTable, atomContainer));
-        }
-    }
-
-    /**
-     * A button which runs a molecule edit form to create a new molecule.
-     */
-    private class CreateButton extends AjaxLink<Void> {
-        /**
-         * Creates a button.
-         */
-        public CreateButton() {
-            super("createButton");
-        }
-
-        /**
-         * Called on button click.
-         *
-         * @param target target that produces an Ajax response
-         */
-        @Override
-        public void onClick(AjaxRequestTarget target) {
-            Molecule molecule = new Molecule();
-
-            molecule.setArticle(model.getObject());
-            molecule.setType(Molecule.Type.NORMAL);
-            moleculeEditPanel.show(target, new CompoundPropertyModel<>(molecule));
         }
     }
 
@@ -366,28 +326,6 @@ public class MoleculeMappingPanel extends Panel {
                 target.add(atomDataTable);
                 target.add(moleculeDataView.getParent());
             }
-        }
-    }
-
-    /**
-     * A button which runs a molecule edit form to edit a molecule.
-     */
-    private class EditButton extends AjaxLink<Void> {
-        /**
-         * Creates a button.
-         */
-        public EditButton() {
-            super("editButton");
-        }
-
-        /**
-         * Called on button click.
-         *
-         * @param target target that produces an Ajax response
-         */
-        @Override
-        public void onClick(AjaxRequestTarget target) {
-            moleculeEditPanel.show(target, new CompoundPropertyModel<>(moleculeDataView.getSelectedModel()));
         }
     }
 }
