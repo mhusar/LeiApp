@@ -114,7 +114,7 @@ public class EditableAtomIndexPanel extends Panel {
         columns.add(new GrammCatPropertyColumn(new ResourceModel("Atom.grammCat"), "grammCat.abbreviation",
                 "grammCat"));
         columns.add(new TextFieldPropertyColumn(new ResourceModel("Atom.definition"),
-                "molecule.shortDefinition", "molecule.shortDefinition"));
+                "sense.shortDefinition", "sense.shortDefinition"));
         columns.add(new BibliographyDatumPropertyColumn(new ResourceModel("Atom.siglum"),
                 "bibliographyDatum.bibliography.siglum", "bibliographyDatum"));
         columns.add(new LangGeoPropertyColumn(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
