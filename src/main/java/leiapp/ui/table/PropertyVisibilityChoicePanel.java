@@ -1,5 +1,6 @@
 package leiapp.ui.table;
 
+import leiapp.ui.table.column.CheckBoxPropertyColumn;
 import leiapp.ui.table.column.HideAblePropertyColumn;
 import leiapp.ui.table.column.SelectedStatePropertyColumn;
 import org.apache.wicket.Component;
@@ -89,7 +90,8 @@ public class PropertyVisibilityChoicePanel<T> extends Panel {
                     Label label = new Label("label", displayObject);
                     CheckBox checkBox;
 
-                    if (column instanceof SelectedStatePropertyColumn) {
+                    // ignore certain column types
+                    if (column instanceof CheckBoxPropertyColumn || column instanceof SelectedStatePropertyColumn) {
                         continue;
                     }
 

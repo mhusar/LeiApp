@@ -1,6 +1,7 @@
 package leiapp.ui.table;
 
 import leiapp.ui.table.column.CheckBoxPropertyColumn;
+import leiapp.ui.table.column.SelectedStatePropertyColumn;
 import leiapp.util.Pair;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.IColumn;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.PropertyColumn;
@@ -64,7 +65,8 @@ public class FilterPropertyChoiceBuilder {
         List<IColumn<T, String>> filteredColumns = new ArrayList<>();
 
         for (IColumn<T, String> column : columns) {
-            if (!(column instanceof CheckBoxPropertyColumn)) {
+            // ignore certain column types
+            if (!(column instanceof CheckBoxPropertyColumn || column instanceof SelectedStatePropertyColumn)) {
                 filteredColumns.add(column);
             }
         }
