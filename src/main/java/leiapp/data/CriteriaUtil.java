@@ -118,6 +118,7 @@ final class CriteriaUtil {
             joins.put("dating", root.join("dating", JoinType.LEFT));
             joins.put("grammCat", root.join("grammCat", JoinType.LEFT));
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
+            joins.put("sense", root.join("sense", JoinType.INNER));
         } else if (typeClass.equals(IiifInventory.class)) {
             joins.put("langGeo", root.join("langGeo", JoinType.LEFT));
             joins.put("sector", root.join("sector", JoinType.INNER));
@@ -130,6 +131,7 @@ final class CriteriaUtil {
             joins.put("baseAtom.dating", baseAtomJoin.join("dating", JoinType.LEFT));
             joins.put("baseAtom.grammCat", baseAtomJoin.join("grammCat", JoinType.LEFT));
             joins.put("baseAtom.langGeo", baseAtomJoin.join("langGeo", JoinType.LEFT));
+            joins.put("baseAtom.sense", baseAtomJoin.join("sense", JoinType.INNER));
         } else if (typeClass.equals(Stamp.class)) {
             joins.put("supplements", root.joinList("supplements"));
         }
