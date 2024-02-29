@@ -16,10 +16,10 @@
     <entry key="Action.remove">Remove</entry>
     <entry key="Action.save">Save</entry>
     <entry key="Article.articleString">Name</entry>
-    <entry key="ArticleCreatePanel.createTitle">Create article</entry>
     <entry key="ArticleCreatePanel.articleString-is-non-unique">An article with this article string already exists.</entry>
-    <entry key="ArticleDeleteConfirmPanel.title">Delete article</entry>
+    <entry key="ArticleCreatePanel.createTitle">Create article</entry>
     <entry key="ArticleDeleteConfirmPanel.message">Are you sure you want to delete the article “{0}”?</entry>
+    <entry key="ArticleDeleteConfirmPanel.title">Delete article</entry>
     <entry key="ArticleEditPage.header">Article: {0}</entry>
     <entry key="ArticleEditPanel.article-string-is-non-unique">An article with this article string already exists.</entry>
     <entry key="ArticleEditTab.title">Title</entry>
@@ -30,11 +30,11 @@
     <entry key="Atom.dating2">Dating 2</entry>
     <entry key="Atom.definition">Definition</entry>
     <entry key="Atom.diaphasia">Diaphasia</entry>
-    <entry key="Atom.inventory">Inventory</entry>
     <entry key="Atom.form">Form</entry>
     <entry key="Atom.formFootnote">Form footnote</entry>
     <entry key="Atom.grammCat">Gramm.</entry>
     <entry key="Atom.grammCatFootnote">Grammatical category footnote</entry>
+    <entry key="Atom.inventory">Inventory</entry>
     <entry key="Atom.langGeo">Language</entry>
     <entry key="Atom.langGeoFootnote">Language geography footnote</entry>
     <entry key="Atom.notes">Notes</entry>
@@ -62,13 +62,12 @@
     <entry key="AtomEditPanel.notes">Notes</entry>
     <entry key="AtomIndexPanel.create">Create atom</entry>
     <entry key="AtomIndexTab.title">Atoms</entry>
-    <entry key="Author.firstName">First name</entry>
-    <entry key="Author.lastName">Last name</entry>
     <entry key="Author.byname1">First byname</entry>
     <entry key="Author.byname2">Second byname</entry>
     <entry key="Author.comment">Comment</entry>
     <entry key="Author.dateOfBirth">Date of birth</entry>
     <entry key="Author.dateOfDeath">Date of death</entry>
+    <entry key="Author.firstName">First name</entry>
     <entry key="Author.information">Information</entry>
     <entry key="Author.isAuthor">is author</entry>
     <entry key="Author.isDictionaryAuthor">is dictionary author</entry>
@@ -76,6 +75,7 @@
     <entry key="Author.isEditorOfRecords">is editor of records</entry>
     <entry key="Author.isLeiAuthor">is LEI author</entry>
     <entry key="Author.label">Label</entry>
+    <entry key="Author.lastName">Last name</entry>
     <entry key="Author.link">Link</entry>
     <entry key="Author.name">Name</entry>
     <entry key="Author.placeOfBirth">Place of birth</entry>
@@ -84,25 +84,22 @@
     <entry key="AuthorActionPanelColumn.editAuthorNames">Edit names</entry>
     <entry key="AuthorDeleteConfirmPanel.message">Are you sure you want to delete the author “{0}”?</entry>
     <entry key="AuthorDeleteConfirmPanel.title">Delete author</entry>
-    <entry key="AuthorEditForm.firstNameOrLastNameRequired">An author needs at least a first name or a last name.
-    </entry>
-    <entry key="AuthorEditPage.editHeader">Edit author</entry>
+    <entry key="AuthorEditForm.firstNameOrLastNameRequired">An author needs at least a first name or a last name.</entry>
     <entry key="AuthorEditPage.createHeader">Create author</entry>
-    <entry key="AuthorIndexPage.header">Authors</entry>
+    <entry key="AuthorEditPage.editHeader">Edit author</entry>
     <entry key="AuthorIndexPage.create">Create author</entry>
+    <entry key="AuthorIndexPage.header">Authors</entry>
     <entry key="AuthorIndexPanel.addAuthor">Add author</entry>
+    <entry key="AuthorIndexTab.title">Authors</entry>
     <entry key="AuthorName.firstName">First name</entry>
     <entry key="AuthorName.lastName">Last name</entry>
     <entry key="AuthorNameDeleteConfirmPanel.message">Are you sure you want to delete the author name “{0}”?</entry>
     <entry key="AuthorNameDeleteConfirmPanel.title">Delete author name</entry>
     <entry key="AuthorNameEditPage.create">Create author name</entry>
     <entry key="AuthorNameEditPage.header">Alternative names of {0}</entry>
-    <entry key="AuthorNameEditPanel.firstNameOrLastNameRequired">An author name needs at least a first name or a last
-        name.
-    </entry>
     <entry key="AuthorNameEditPanel.createTitle">Create author name</entry>
     <entry key="AuthorNameEditPanel.editTitle">Edit author name</entry>
-    <entry key="AuthorIndexTab.title">Authors</entry>
+    <entry key="AuthorNameEditPanel.firstNameOrLastNameRequired">An author name needs at least a first name or a last name.</entry>
     <entry key="Bibliography.bibliography">Biblio</entry>
     <entry key="Bibliography.dating">Dating</entry>
     <entry key="Bibliography.description">Description</entry>
@@ -111,8 +108,8 @@
     <entry key="Bibliography.information">Information</entry>
     <entry key="Bibliography.langGeoArea">Area</entry>
     <entry key="Bibliography.langGeoCode">Geo Code</entry>
-    <entry key="Bibliography.langGeoString">Localization</entry>
     <entry key="Bibliography.langGeoPoint">Point</entry>
+    <entry key="Bibliography.langGeoString">Localization</entry>
     <entry key="Bibliography.pageNumbers">Pages</entry>
     <entry key="Bibliography.rowId">Row ID</entry>
     <entry key="Bibliography.siglum">Siglum</entry>
@@ -161,60 +158,55 @@
     <entry key="DatingEditPanel.to">To</entry>
     <entry key="DatingFormValidator.noParamsNeeded">Line {0}: No parameters needed.</entry>
     <entry key="DatingFormValidator.param1IsMissing">Line {0}: Parameter 1 is missing.</entry>
-    <entry key="DatingFormValidator.param2IsNotNeeded">Line {0}: Parameter 2 is not needed.</entry>
     <entry key="DatingFormValidator.param2IsMissing">Line {0}: Parameter 2 is missing.</entry>
+    <entry key="DatingFormValidator.param2IsNotNeeded">Line {0}: Parameter 2 is not needed.</entry>
     <entry key="DatingFormValidator.param3IsNotNeeded">Line {0}: Parameter 3 is not needed.</entry>
     <entry key="DatingModifier.ACCORDING_TO_SOURCE">[secondo fonte]</entry>
     <entry key="DatingModifier.AFTER">dopo il</entry>
     <entry key="DatingModifier.BEFORE1">ante</entry>
     <entry key="DatingModifier.BEFORE2">prima del</entry>
-    <entry key="DatingModifier.CENTURY_DECADE">&lt;1&gt; decennio sec. &lt;2&gt;</entry>
-    <entry key="DatingModifier.CENTURY_DOUBLE">secc. &lt;1&gt; e &lt;2&gt;</entry>
-    <entry key="DatingModifier.CENTURY_DOUBLE_DECADE">&lt;1&gt; ventennio sec. &lt;2&gt;</entry>
-    <entry key="DatingModifier.CENTURY_END">fine sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.CENTURY_EXACT">sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.CENTURY_FIRST_DECADES">primi decenni sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.CENTURY_HALF">&lt;1&gt; metà sec. &lt;2&gt;</entry>
-    <entry key="DatingModifier.CENTURY_LAST_DECADES">ultimi decenni sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.CENTURY_MIDDLE">metà sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.CENTURY_NOT_BEFORE">non prima del sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.CENTURY_QUARTER">&lt;1&gt; quarto sec. &lt;2&gt;</entry>
-    <entry key="DatingModifier.CENTURY_START">inizio sec. &lt;1&gt;</entry>
-    <entry key="DatingModifier.NO_DATING">s.d.</entry>
+    <entry key="DatingModifier.CENTURY_DECADE">&amp;lt;1&amp;gt; decennio sec. &amp;lt;2&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_DOUBLE">secc. &amp;lt;1&amp;gt; e &amp;lt;2&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_DOUBLE_DECADE">&amp;lt;1&amp;gt; ventennio sec. &amp;lt;2&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_END">fine sec. &amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_EXACT">sec. &amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_FIRST_DECADES">primi decenni sec. &amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_HALF">&amp;lt;1&amp;gt; metà sec. &amp;lt;2&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_LAST_DECADES">ultimi decenni sec. &amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_MIDDLE">metà sec. &amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_NOT_BEFORE">non prima del sec. &amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_QUARTER">&amp;lt;1&amp;gt; quarto sec. &amp;lt;2&amp;gt;</entry>
+    <entry key="DatingModifier.CENTURY_START">inizio sec. &amp;lt;1&amp;gt;</entry>
     <entry key="DatingModifier.NOT_CLEAR">[non univoca]</entry>
-    <entry key="DatingModifier.YEAR_AND_FOLLOWING">&lt;1&gt; e segg.</entry>
-    <entry key="DatingModifier.YEAR_CIRCA">&lt;1&gt; ca.</entry>
-    <entry key="DatingModifier.YEAR_EXACT">&lt;1&gt;</entry>
-    <entry key="DatingModifier.YEAR_SINCE">dal &lt;1&gt;</entry>
+    <entry key="DatingModifier.NO_DATING">s.d.</entry>
+    <entry key="DatingModifier.YEAR_AND_FOLLOWING">&amp;lt;1&amp;gt; e segg.</entry>
+    <entry key="DatingModifier.YEAR_CIRCA">&amp;lt;1&amp;gt; ca.</entry>
+    <entry key="DatingModifier.YEAR_EXACT">&amp;lt;1&amp;gt;</entry>
+    <entry key="DatingModifier.YEAR_SINCE">dal &amp;lt;1&amp;gt;</entry>
     <entry key="DescriptionOffCanvasPanel.title">Description</entry>
     <entry key="Diaphasia.abbreviation">Abbreviation</entry>
     <entry key="Diaphasia.name">Name</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.message">Are you sure you want to delete Diaphasia “{0}”?</entry>
     <entry key="DiaphasiaDeleteConfirmPanel.title">Delete Diaphasia</entry>
-    <entry key="DiaphasiaEditPage.editHeader">Edit Diaphasia</entry>
     <entry key="DiaphasiaEditPage.createHeader">Create Diaphasia</entry>
-    <entry key="DiaphasiaIndexPage.header">Diaphasia</entry>
+    <entry key="DiaphasiaEditPage.editHeader">Edit Diaphasia</entry>
     <entry key="DiaphasiaIndexPage.create">Create Diaphasia</entry>
+    <entry key="DiaphasiaIndexPage.header">Diaphasia</entry>
     <entry key="EditableAuthorIndexPage.create">Create author</entry>
     <entry key="EditableAuthorIndexPage.header">Authors</entry>
-    <entry key="Inventory.name">Name</entry>
-    <entry key="InventoryIndexPanel.addInventory">Add inventory</entry>
-    <entry key="InventoryIndexPanel.removeInventories">Remove inventory</entry>
-    <entry key="InventoryIndexTab.title">Inventories</entry>
-    <entry key="ExceptionErrorPage.message">An exception occurred inside the persistence layer.</entry>
     <entry key="ExceptionErrorPage.header">Action not possible</entry>
+    <entry key="ExceptionErrorPage.message">An exception occurred inside the persistence layer.</entry>
     <entry key="ExceptionErrorPage.toHomepage">Got to Dashboard</entry>
     <entry key="FilterPanelColumn.clear">Clear</entry>
     <entry key="FilterPanelColumn.go">Go</entry>
     <entry key="GrammCat.abbreviation">Abbreviation</entry>
     <entry key="GrammCat.name">Name</entry>
-    <entry key="GrammCatDeleteConfirmPanel.message">Are you sure you want to delete the grammatical category “{0}”?
-    </entry>
+    <entry key="GrammCatDeleteConfirmPanel.message">Are you sure you want to delete the grammatical category “{0}”?</entry>
     <entry key="GrammCatDeleteConfirmPanel.title">Delete grammatical category</entry>
-    <entry key="GrammCatEditPage.editHeader">Edit grammatical category</entry>
     <entry key="GrammCatEditPage.createHeader">Create grammatical category</entry>
-    <entry key="GrammCatIndexPage.header">Grammatical categories</entry>
+    <entry key="GrammCatEditPage.editHeader">Edit grammatical category</entry>
     <entry key="GrammCatIndexPage.create">Create category</entry>
+    <entry key="GrammCatIndexPage.header">Grammatical categories</entry>
     <entry key="HeaderPanel.articles">Articles</entry>
     <entry key="HeaderPanel.logout">Logout</entry>
     <entry key="HeaderPanel.overview">Dashboard</entry>
@@ -238,8 +230,8 @@
     <entry key="HomePage.supplements">Bibliography supplements</entry>
     <entry key="IiifCardMappingPanel.createAtom">Atom</entry>
     <entry key="IiifCardMappingTab.title">Cards</entry>
-    <entry key="IiifInventory.name">Name</entry>
     <entry key="IiifInventory.langGeo">Language</entry>
+    <entry key="IiifInventory.name">Name</entry>
     <entry key="IiifInventory.numberOfImages">Images</entry>
     <entry key="IiifInventory.path">Path</entry>
     <entry key="IiifInventory.sector">Sector</entry>
@@ -248,6 +240,10 @@
     <entry key="ImportPage.exceptionStackTrace">Exception stack trace</entry>
     <entry key="ImportPage.header">Data import</entry>
     <entry key="InformationOffCanvasPanel.title">Information</entry>
+    <entry key="Inventory.name">Name</entry>
+    <entry key="InventoryIndexPanel.addInventory">Add inventory</entry>
+    <entry key="InventoryIndexPanel.removeInventories">Remove inventory</entry>
+    <entry key="InventoryIndexTab.title">Inventories</entry>
     <entry key="LangGeo.area">Area</entry>
     <entry key="LangGeo.bibliography">Bibliography</entry>
     <entry key="LangGeo.code">Code</entry>
@@ -262,9 +258,7 @@
     <entry key="LangGeo.point">Point</entry>
     <entry key="LangGeo.sources">Sources</entry>
     <entry key="LangGeoActionPanelColumn.editWikidataEntities">Edit Wikidata entities</entry>
-    <entry key="LangGeoDeleteConfirmPanel.message">Are you sure you want to delete the language geography entity
-        “{0}”?
-    </entry>
+    <entry key="LangGeoDeleteConfirmPanel.message">Are you sure you want to delete the language geography entity “{0}”?</entry>
     <entry key="LangGeoDeleteConfirmPanel.title">Delete language geography entity</entry>
     <entry key="LangGeoEditForm.area-is-non-unique">A language geography entity with this area already exists.</entry>
     <entry key="LangGeoEditForm.point-is-non-unique">A language geography entity with this point already exists.</entry>
@@ -274,26 +268,17 @@
     <entry key="LangGeoIndexPage.header">Language Geography</entry>
     <entry key="Molecule.definition">Definition</entry>
     <entry key="Molecule.shortDefinition">Short definition</entry>
-    <entry key="MoleculeClassifier.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.description">Description</entry>
+    <entry key="MoleculeClassifier.identifier">Identifier</entry>
     <entry key="MoleculeClassifier.shortDescription">Short description</entry>
-    <entry key="MoleculeClassifierDeleteConfirmPanel.message">Are you sure you want to delete the molecule classifier
-        “{0}”?
-    </entry>
+    <entry key="MoleculeClassifierDeleteConfirmPanel.message">Are you sure you want to delete the molecule classifier “{0}”?</entry>
     <entry key="MoleculeClassifierDeleteConfirmPanel.title">Delete molecule classifier</entry>
     <entry key="MoleculeClassifierEditPanel.createTitle">Create molecule classifier</entry>
-    <entry key="MoleculeClassifierEditPanel.description-is-non-unique">A molecule classifier with this description
-        already exists.
-    </entry>
+    <entry key="MoleculeClassifierEditPanel.description-is-non-unique">A molecule classifier with this description already exists.</entry>
     <entry key="MoleculeClassifierEditPanel.editTitle">Edit molecule classifier</entry>
-    <entry key="MoleculeClassifierEditPanel.identifier-is-non-unique">A molecule classifier with this identifier already
-        exists.
-    </entry>
+    <entry key="MoleculeClassifierEditPanel.identifier-is-non-unique">A molecule classifier with this identifier already exists.</entry>
     <entry key="MoleculeClassifierIndexPage.create">Create classifier</entry>
     <entry key="MoleculeClassifierIndexPage.header">Molecule classifiers</entry>
-    <entry key="MoleculeNode.classifier">Classifier</entry>
-    <entry key="MoleculeNode.differentiator">Differentiator</entry>
-    <entry key="MoleculeNode.numbering">Numbering</entry>
     <entry key="MoleculeDeleteConfirmPanel.message">Are you sure you want to delete the molecule “{0}”?</entry>
     <entry key="MoleculeDeleteConfirmPanel.title">Delete molecule</entry>
     <entry key="MoleculeEditPanel.createTitle">Create molecule</entry>
@@ -301,29 +286,32 @@
     <entry key="MoleculeIndexPage.header">Molecules</entry>
     <entry key="MoleculeIndexPanel.create">Create molecule</entry>
     <entry key="MoleculeIndexTab.title">Molecules</entry>
+    <entry key="MoleculeMappingPanel.create">Create molecule</entry>
+    <entry key="MoleculeMappingPanel.edit">Edit molecule</entry>
     <entry key="MoleculeMappingTab.title">Atom structure</entry>
+    <entry key="MoleculeNode.classifier">Classifier</entry>
+    <entry key="MoleculeNode.differentiator">Differentiator</entry>
+    <entry key="MoleculeNode.numbering">Numbering</entry>
     <entry key="MoleculeNodeEditPanel.createTitle">Create molecule node</entry>
     <entry key="MoleculeNodeEditPanel.editTitle">Edit molecule node</entry>
     <entry key="MoleculeNodeEditPanel.numberingOrIdentifierRequired">A node needs numbering or an identifier.</entry>
-    <entry key="MoleculeMappingPanel.create">Create molecule</entry>
-    <entry key="MoleculeMappingPanel.edit">Edit molecule</entry>
     <entry key="MoleculeNodeMappingPanel.create">Create node</entry>
     <entry key="MoleculeNodeMappingPanel.createNodes">Create nodes from classifiers</entry>
     <entry key="MoleculeNodeMappingPanel.edit">Edit node</entry>
     <entry key="MoleculeNodeMappingTab.title">Structure</entry>
+    <entry key="NavigatorLabel">Showing ${from} to ${to} of ${of}</entry>
     <entry key="PagingNavigator.firstItem">Start</entry>
-    <entry key="PagingNavigator.prevItem">Previous</entry>
-    <entry key="PagingNavigator.nextItem">Next</entry>
     <entry key="PagingNavigator.lastItem">End</entry>
+    <entry key="PagingNavigator.nextItem">Next</entry>
+    <entry key="PagingNavigator.prevItem">Previous</entry>
     <entry key="PagingNavigatorFormPanel.Page">Page</entry>
+    <entry key="PublicBibliographyIndexPage.header">Bibliography Supplement</entry>
     <entry key="PublicBibliographyIndexPage.headerAbbreviation">(SuBiLEI)</entry>
-    <entry key="PublicBibliographyIndexPage.lastModified">Last update: {0}.
-    </entry>
+    <entry key="PublicBibliographyIndexPage.lastModified">Last update: {0}.</entry>
     <entry key="Required">Field ${label} is required.</entry>
+    <entry key="Role.ADMIN">Administrator</entry>
     <entry key="Role.STUDENT">Student</entry>
     <entry key="Role.USER">User</entry>
-    <entry key="Role.ADMIN">Administrator</entry>
-    <entry key="PublicBibliographyIndexPage.header">Bibliography Supplement</entry>
     <entry key="Sector.abbreviation">Abbreviation</entry>
     <entry key="Sector.description">Description</entry>
     <entry key="Sector.name">Name</entry>
@@ -338,40 +326,16 @@
     <entry key="SenseMappingPanel.edit">Edit sense</entry>
     <entry key="SenseMappingTab.title">Senses</entry>
     <entry key="SignInPage.header">Please sign in</entry>
-    <entry key="SignInPage.passwordWrongMessage">This password is wrong.</entry>
     <entry key="SignInPage.password">Password</entry>
+    <entry key="SignInPage.passwordWrongMessage">This password is wrong.</entry>
     <entry key="SignInPage.signIn">Sign in</entry>
     <entry key="SignInPage.userNotEnabledMessage">This user is in-active.</entry>
-    <entry key="SignInPage.username">Username</entry>
     <entry key="SignInPage.userUnknownMessage">This user is unknown.</entry>
+    <entry key="SignInPage.username">Username</entry>
     <entry key="SourceSiglum.page">Page</entry>
     <entry key="SourceSiglum.stanza">Stanza</entry>
     <entry key="SourceSiglum.var">Variable</entry>
     <entry key="SourceSiglum.verse">Verse</entry>
-    <entry key="Supplement.description">Description</entry>
-    <entry key="Supplement.siglum">Siglum</entry>
-    <entry key="SupplementActionPanelColumn.editStamps">Edit stamps</entry>
-    <entry key="SupplementActionPanelColumn.supplement-has-bibliography-objects">A supplement with bibliography objects
-        cannot be deleted.
-    </entry>
-    <entry key="SupplementActionPanelColumn.supplement-has-stamp-objects">A supplement with stamp objects cannot be
-        deleted.
-    </entry>
-    <entry key="SupplementDeleteConfirmPanel.message">Are you sure you want to delete the supplement {0}?</entry>
-    <entry key="SupplementDeleteConfirmPanel.title">Delete supplement</entry>
-    <entry key="SupplementEditForm.siglum-and-description-are-required">Please fill out fields for siglum and
-        description.
-    </entry>
-    <entry key="SupplementEditForm.supplement-has-bibliography-objects">A supplement with bibliography objects cannot be
-        deleted.
-    </entry>
-    <entry key="SupplementEditForm.supplement-has-stamp-objects">A supplement with stamp objects cannot be deleted.
-    </entry>
-    <entry key="SupplementEditForm.supplement-is-non-unique">A supplement with this designation already exists.</entry>
-    <entry key="SupplementEditPage.createHeader">Create supplement</entry>
-    <entry key="SupplementEditPage.editHeader">Edit supplement</entry>
-    <entry key="SupplementIndexPage.create">Create supplement</entry>
-    <entry key="SupplementIndexPage.header">Bibliography supplements</entry>
     <entry key="Stamp.identifier">Identifier</entry>
     <entry key="Stamp.stamp">Stamp</entry>
     <entry key="Stamp.text">Text</entry>
@@ -381,6 +345,21 @@
     <entry key="StampEditPage.header">Edit stamps</entry>
     <entry key="StampEditPanel.createTitle">Create stamp</entry>
     <entry key="StampEditPanel.editTitle">Edit stamp</entry>
+    <entry key="Supplement.description">Description</entry>
+    <entry key="Supplement.siglum">Siglum</entry>
+    <entry key="SupplementActionPanelColumn.editStamps">Edit stamps</entry>
+    <entry key="SupplementActionPanelColumn.supplement-has-bibliography-objects">A supplement with bibliography objects cannot be deleted.</entry>
+    <entry key="SupplementActionPanelColumn.supplement-has-stamp-objects">A supplement with stamp objects cannot be deleted.</entry>
+    <entry key="SupplementDeleteConfirmPanel.message">Are you sure you want to delete the supplement {0}?</entry>
+    <entry key="SupplementDeleteConfirmPanel.title">Delete supplement</entry>
+    <entry key="SupplementEditForm.siglum-and-description-are-required">Please fill out fields for siglum and description.</entry>
+    <entry key="SupplementEditForm.supplement-has-bibliography-objects">A supplement with bibliography objects cannot be deleted.</entry>
+    <entry key="SupplementEditForm.supplement-has-stamp-objects">A supplement with stamp objects cannot be deleted.</entry>
+    <entry key="SupplementEditForm.supplement-is-non-unique">A supplement with this designation already exists.</entry>
+    <entry key="SupplementEditPage.createHeader">Create supplement</entry>
+    <entry key="SupplementEditPage.editHeader">Edit supplement</entry>
+    <entry key="SupplementIndexPage.create">Create supplement</entry>
+    <entry key="SupplementIndexPage.header">Bibliography supplements</entry>
     <entry key="TitleLabel.branding">- LeiApp</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
     <entry key="Type.ATLISOR">ATLiSOr</entry>
@@ -391,9 +370,9 @@
     <entry key="Type.DIVO">DiVo</entry>
     <entry key="Type.ITALART">ItalArt</entry>
     <entry key="Type.NONE">All</entry>
+    <entry key="Type.OVI">OVI</entry>
     <entry key="Type.PRE_BATTAGLIA">Pre Battaglia</entry>
     <entry key="Type.REMEDIA">ReMediA</entry>
-    <entry key="Type.OVI">OVI</entry>
     <entry key="Type.VEV">VEV</entry>
     <entry key="User.enabled">Activated</entry>
     <entry key="User.password">Password</entry>
@@ -405,14 +384,13 @@
     <entry key="UserEditForm.username-is-non-unique">A user with this username already exists.</entry>
     <entry key="UserEditPage.addUser">Add user</entry>
     <entry key="UserEditPage.header">User management</entry>
-    <entry key="UserEditPage.userSettings">User settings</entry>
     <entry key="UserEditPage.userDetails">User details</entry>
+    <entry key="UserEditPage.userSettings">User settings</entry>
     <entry key="UserSettings.rowsPerPage">Rows per page</entry>
     <entry key="WikidataEntity.label">Label</entry>
     <entry key="WikidataEntity.qid">QID</entry>
     <entry key="WikidataEntity.wikidataClass">Class</entry>
-    <entry key="WikidataEntityDeleteConfirmPanel.message">Are you sure you want to delete the Wikidata entity “{0}”?
-    </entry>
+    <entry key="WikidataEntityDeleteConfirmPanel.message">Are you sure you want to delete the Wikidata entity “{0}”?</entry>
     <entry key="WikidataEntityDeleteConfirmPanel.title">Delete Wikidata entity</entry>
     <entry key="WikidataEntityEditPage.create">Create entity</entry>
     <entry key="WikidataEntityEditPage.header">Wikidata entities of {0}</entry>

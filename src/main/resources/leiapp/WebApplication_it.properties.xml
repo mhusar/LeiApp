@@ -7,18 +7,15 @@
     <entry key="Atom.textPassage">Pagina o simili</entry>
     <entry key="AtomIndexTab.title">Atomi</entry>
     <entry key="AuthorIndexTab.title">Autore</entry>
-    <entry key="Bibliography.bibliography">Biblio</entry>
     <entry key="Bibliography.dating">Datazione</entry>
     <entry key="Bibliography.description">Indicazione bibliografica</entry>
     <entry key="Bibliography.endPage">Pagina finale</entry>
-    <entry key="Bibliography.hyperlink">Link</entry>
     <entry key="Bibliography.information">Meta</entry>
-    <entry key="Bibliography.langGeoArea">Area</entry>
     <entry key="Bibliography.langGeoCode">Codice geoling</entry>
-    <entry key="Bibliography.langGeoString">Geosigla</entry>
     <entry key="Bibliography.langGeoPoint">Punto</entry>
-    <entry key="Bibliography.siglum">Sigla LEI</entry>
+    <entry key="Bibliography.langGeoString">Geosigla</entry>
     <entry key="Bibliography.rowId">ID-BiG</entry>
+    <entry key="Bibliography.siglum">Sigla LEI</entry>
     <entry key="Bibliography.siglumOnPaper">Timbro</entry>
     <entry key="Bibliography.sourceSiglum">Sigla in fonte</entry>
     <entry key="Bibliography.startPage">Pagina iniziale</entry>
@@ -32,7 +29,6 @@
     <entry key="DatingEditPanel.to">A</entry>
     <entry key="HomePage.authors">Autori</entry>
     <entry key="HomePage.bibliography">Bibliografia</entry>
-    <entry key="HomePage.dataImport">Data import</entry>
     <entry key="HomePage.diaphasia">Marche d’uso</entry>
     <entry key="HomePage.grammCats">Morpfosigle</entry>
     <entry key="HomePage.langGeos">Geosigle</entry>
@@ -41,25 +37,13 @@
     <entry key="MoleculeNodeMappingTab.title">Struttura</entry>
     <entry key="NavigatorLabel">Mostra risultati da ${from} a ${to} di ${of}</entry>
     <entry key="PagingNavigator.firstItem">Primo</entry>
-    <entry key="PagingNavigator.nextItem">Prossimo</entry>
     <entry key="PagingNavigator.lastItem">Ultimo</entry>
+    <entry key="PagingNavigator.nextItem">Prossimo</entry>
     <entry key="PagingNavigator.prevItem">Precedente</entry>
     <entry key="PublicBibliographyIndexPage.header">Supplemento bibliografico</entry>
-    <entry key="PublicBibliographyIndexPage.lastModified">Ultimo aggiornamento: {0}.
-    </entry>
+    <entry key="PublicBibliographyIndexPage.lastModified">Ultimo aggiornamento: {0}.</entry>
     <entry key="Stamp.stamp">Timbro</entry>
-    <entry key="Type.ARTESIA">Artesia</entry>
-    <entry key="Type.ATLISOR">ATLiSOr</entry>
-    <entry key="Type.BATTAGLIA">Battaglia</entry>
     <entry key="Type.CARD">Schedario</entry>
-    <entry key="Type.CHVA">ChVa</entry>
-    <entry key="Type.DATINI">Datini</entry>
-    <entry key="Type.DIVO">DiVo</entry>
-    <entry key="Type.ITALART">ItalArt</entry>
     <entry key="Type.NONE">Tutti</entry>
-    <entry key="Type.PRE_BATTAGLIA">Pre Battaglia</entry>
-    <entry key="Type.REMEDIA">ReMediA</entry>
-    <entry key="Type.OVI">OVI</entry>
-    <entry key="Type.VEV">VEV</entry>
     <entry key="datatable.no-records-found">Nessun record trovato</entry>
 </properties>
