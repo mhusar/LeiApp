@@ -43,6 +43,7 @@
     <entry key="PagingNavigator.prevItem">Precedente</entry>
     <entry key="PublicBibliographyIndexPage.header">Supplemento bibliografico</entry>
     <entry key="PublicBibliographyIndexPage.lastModified">Ultimo aggiornamento: {0}.</entry>
+    <entry key="SenseMappingTab.title">Semantica</entry>
     <entry key="Stamp.stamp">Timbro</entry>
     <entry key="Type.CARD">Schedario</entry>
     <entry key="Type.NONE">Tutti</entry>
