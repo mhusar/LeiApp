@@ -747,7 +747,6 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
                 .add("diaphasia=" + diaphasia)
                 .add("grammCat=" + grammCat)
                 .add("langGeo=" + langGeo)
-                .add("molecule=" + molecule)
                 .toString();
     }
 }
