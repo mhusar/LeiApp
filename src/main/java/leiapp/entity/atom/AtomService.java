@@ -7,6 +7,7 @@ import leiapp.entity.molecule.Molecule;
 import leiapp.entity.molecule.MoleculeService;
 import leiapp.entity.molecule.node.MoleculeNode;
 import leiapp.entity.molecule.node.MoleculeNodeService;
+import leiapp.entity.sense.Sense;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
@@ -62,6 +63,7 @@ public class AtomService extends GenericService<Atom> {
             MoleculeNode defaultMoleculeNode = MoleculeNodeService
                     .getDefaultMoleculeNodeOfArticle(entityManager, article);
             Molecule molecule = atom.getMolecule();
+            Sense sense = atom.getSense();
 
             // persist molecule or set default molecule
             if (molecule != null && molecule.getId() == null) {
@@ -69,6 +71,11 @@ public class AtomService extends GenericService<Atom> {
                 entityManager.persist(molecule);
             } else {
                 atom.setMolecule(defaultMolecule);
+            }
+
+            // persist sense
+            if (sense != null && sense.getId() == null) {
+                entityManager.persist(sense);
             }
 
             Atom mergedAtom = entityManager.merge(atom);

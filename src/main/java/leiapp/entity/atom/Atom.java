@@ -21,6 +21,9 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
 
+import static javax.persistence.CascadeType.MERGE;
+import static javax.persistence.CascadeType.PERSIST;
+
 /**
  * A class for atoms.
  */
@@ -125,7 +128,7 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     /**
      * Alternative dating of an atom.
      */
-    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.EAGER)
+    @OneToOne(cascade = { MERGE, PERSIST }, fetch = FetchType.EAGER)
     @JoinColumn(name = "alternative_dating_id")
     private Dating alternativeDating;
 
@@ -188,7 +191,7 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     /**
      * The sense an atom is attached to.
      */
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(cascade = {PERSIST}, fetch = FetchType.EAGER)
     @JoinColumn(name = "sense_id", nullable = false)
     private Sense sense;
 
