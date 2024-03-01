@@ -23,7 +23,7 @@ public class SenseShortDefinitionAutoCompleteTextArea extends TextArea<Sense> {
     private final Form<?> form;
 
     /**
-     * Creates a auto-complete text area for short definition of senses.
+     * Creates an auto-complete text area for short definition of senses.
      *
      * @param form a form
      */
