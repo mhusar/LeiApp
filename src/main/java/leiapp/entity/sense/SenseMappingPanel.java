@@ -272,6 +272,7 @@ public class SenseMappingPanel extends Panel {
                     tag.put("data-droppable", "true");
                     tag.put("ondragover", "event.preventDefault()");
                     tag.put("ondrop", "event.preventDefault();");
+                    tag.put("title", model.getObject().getDefinition());
                 }
             };
         }
