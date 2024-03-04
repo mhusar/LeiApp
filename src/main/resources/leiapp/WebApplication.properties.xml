@@ -61,7 +61,8 @@
     <entry key="AtomEditPanel.lang-geo-is-not-allowed-to-be-null">For each atom a language has to be specified.</entry>
     <entry key="AtomEditPanel.notes">Notes</entry>
     <entry key="AtomIndexPanel.create">Create atom</entry>
-    <entry key="AtomIndexTab.title">Atoms</entry>
+    <entry key="AtomIndexTab.title">Cards</entry>
+    <entry key="AtomTabTab.title">Atoms</entry>
     <entry key="Author.byname1">First byname</entry>
     <entry key="Author.byname2">Second byname</entry>
     <entry key="Author.comment">Comment</entry>

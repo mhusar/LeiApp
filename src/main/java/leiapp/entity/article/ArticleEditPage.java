@@ -1,7 +1,7 @@
 package leiapp.entity.article;
 
 import leiapp.HomePage;
-import leiapp.entity.atom.AtomIndexTab;
+import leiapp.entity.atom.AtomTabTab;
 import leiapp.entity.author.AuthorIndexTab;
 import leiapp.entity.card.IiifCardMappingTab;
 import leiapp.entity.molecule.MoleculeIndexTab;
@@ -41,11 +41,8 @@ public class ArticleEditPage extends EmptyBasePage {
      */
     public ArticleEditPage(IModel<Article> model) {
         super(model);
-
         new ArticleService().refresh(model.getObject());
-        TabbedPanel<ITab> tabbedPanel = new TabbedPanel<>("tabbedPanel", getTabs());
-
-        add(tabbedPanel);
+        add(new TabbedPanel<>("tabbedPanel", getTabs()));
     }
 
     /**
@@ -79,7 +76,7 @@ public class ArticleEditPage extends EmptyBasePage {
 
         tabs.add(new ArticleEditTab(model, new ResourceModel("ArticleEditTab.title")));
         tabs.add(new IiifCardMappingTab(model, new ResourceModel("IiifCardMappingTab.title")));
-        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title")));
+        tabs.add(new AtomTabTab(model, new ResourceModel("AtomTabTab.title")));
         tabs.add(new SenseMappingTab(model, new ResourceModel("SenseMappingTab.title")));
         tabs.add(new MoleculeMappingTab(model, new ResourceModel("MoleculeMappingTab.title")));
         tabs.add(new MoleculeIndexTab(model, new ResourceModel("MoleculeIndexTab.title")));
