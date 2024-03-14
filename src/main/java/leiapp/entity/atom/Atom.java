@@ -90,6 +90,12 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
     private String notes;
 
     /**
+     * Obsolete state of an atom.
+     */
+    @Column(name = "obsolete", nullable = false, columnDefinition = "boolean default false")
+    private boolean obsolete;
+
+    /**
      * Normalized word form of an atom used for ordering.
      */
     @Column(name = "order_form_1")
@@ -390,6 +396,24 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
      */
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    /**
+     * Returns the obsolete state of an atom.
+     *
+     * @return Obsolete state.
+     */
+    public boolean getObsolete() {
+        return obsolete;
+    }
+
+    /**
+     * Sets the obsolete state of an atom.
+     *
+     * @param obsolete obsolete state
+     */
+    public void setObsolete(boolean obsolete) {
+        this.obsolete = obsolete;
     }
 
     /**
@@ -733,6 +757,7 @@ public class Atom extends DatedEntity implements Cloneable, Serializable {
                 .add("grammCatFootnote='" + grammCatFootnote + "'")
                 .add("langGeoFootnote='" + langGeoFootnote + "'")
                 .add("notes='" + notes + "'")
+                .add("obsolete=" + obsolete)
                 .add("orderForm1='" + orderForm1 + "'")
                 .add("orderForm2='" + orderForm2 + "'")
                 .add("selected=" + selected)
