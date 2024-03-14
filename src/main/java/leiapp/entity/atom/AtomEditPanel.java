@@ -18,6 +18,7 @@ import leiapp.entity.sense.SenseShortDefinitionAutoCompleteTextArea;
 import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalFormPanel;
+import leiapp.ui.xmleditor.XmlEditor;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -134,12 +135,18 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         TextField<String> textPassageTextField = new TextField<>("textPassage");
         TextArea<Sense> definitionTextArea = new SenseShortDefinitionAutoCompleteTextArea(getForm());
         TextArea<String> notesTextArea = new TextArea<>("notes");
-        TextArea<String> langGeoFootnoteTextarea = new TextArea<>("langGeoFootnote");
-        TextArea<String> formFootnoteTextarea = new TextArea<>("formFootnote");
-        TextArea<String> grammCatFootnoteTextarea = new TextArea<>("grammCatFootnote");
-        TextArea<String> siglumFootnoteTextarea = new TextArea<>("siglumFootnote");
-        TextArea<String> textPassageFootnoteTextarea = new TextArea<>("textPassageFootnote");
-        TextArea<String> atomFootnoteTextarea = new TextArea<>("atomFootnote");
+        XmlEditor langGeoXmlEditor = new XmlEditor("langGeoFootnote",
+                new PropertyModel<>(getForm().getDefaultModel(), "langGeoFootnote"));
+        XmlEditor formFootnoteXmlEditor = new XmlEditor("formFootnote", 
+                new PropertyModel<>(getForm().getDefaultModel(), "formFootnote"));
+        XmlEditor grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote", 
+                new PropertyModel<>(getForm().getDefaultModel(), "grammCatFootnote"));
+        XmlEditor siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote", 
+                new PropertyModel<>(getForm().getDefaultModel(), "siglumFootnote"));
+        XmlEditor textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote", 
+                new PropertyModel<>(getForm().getDefaultModel(), "textPassageFootnote"));
+        XmlEditor atomFootnoteXmlEditor = new XmlEditor("atomFootnote", 
+                new PropertyModel<>(getForm().getDefaultModel(), "atomFootnote"));
         cardColumn = new WebMarkupContainer("cardColumn");
         WebMarkupContainer modalWindow = (WebMarkupContainer) get("modalWindow");
 
@@ -161,12 +168,13 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         cardColumn.add(new Label("card"));
         getForm().add(cardColumn.setOutputMarkupId(true));
         getForm().add(notesTextArea);
-        getForm().add(langGeoFootnoteTextarea);
-        getForm().add(formFootnoteTextarea);
-        getForm().add(grammCatFootnoteTextarea);
-        getForm().add(siglumFootnoteTextarea);
-        getForm().add(textPassageFootnoteTextarea);
-        getForm().add(atomFootnoteTextarea);
+        //getForm().add(langGeoFootnoteTextarea);
+        getForm().add(langGeoXmlEditor);
+        getForm().add(formFootnoteXmlEditor);
+        getForm().add(grammCatFootnoteXmlEditor);
+        getForm().add(siglumFootnoteXmlEditor);
+        getForm().add(textPassageFootnoteXmlEditor);
+        getForm().add(atomFootnoteXmlEditor);
         add(dating2EditPanel);
 
         // check if bibliographyDatum is null
