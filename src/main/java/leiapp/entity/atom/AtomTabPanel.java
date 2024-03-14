@@ -35,7 +35,12 @@ public class AtomTabPanel extends Panel {
         List<ITab> tabs = new ArrayList<>();
         IModel<Article> model = (IModel<Article>) getDefaultModel();
 
-        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title")));
+        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title-all"), AtomType.Type.ALL));
+        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title-body"), AtomType.Type.BODY));
+        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title-commentary"),
+                AtomType.Type.COMMENTARY));
+        tabs.add(new AtomIndexTab(model, new ResourceModel("AtomIndexTab.title-obsolete"),
+                AtomType.Type.OBSOLETE));
 
         return tabs;
     }

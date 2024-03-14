@@ -31,7 +31,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * An index panel that lists atoms of an article in a data table.
@@ -63,8 +64,9 @@ public class EditableAtomIndexPanel extends Panel {
      *
      * @param id    ID of the panel
      * @param model model of an article
+     * @param type  atom type
      */
-    public EditableAtomIndexPanel(String id, IModel<Article> model) {
+    public EditableAtomIndexPanel(String id, IModel<Article> model, AtomType.Type type) {
         super(id);
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
@@ -72,7 +74,7 @@ public class EditableAtomIndexPanel extends Panel {
         sortParams.add(new SortParam<>("langGeo.code", true));
         sortParams.add(new SortParam<>("dating.orderString", true));
 
-        dataProvider = new AtomDataProviderForArticles(model, sortParams);
+        dataProvider = new AtomDataProviderForArticles(model, type, sortParams);
         dataTable = new MultiSortableDataTable<>("atomDataTable", getColumns(), dataProvider);
         atomService = new AtomService();
 

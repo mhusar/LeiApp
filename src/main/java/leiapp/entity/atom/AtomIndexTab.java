@@ -18,14 +18,20 @@ public class AtomIndexTab extends AbstractTab {
     IModel<Article> model;
 
     /**
+     * Type of atoms.
+     */
+    private final AtomType.Type type;
+
+    /**
      * Creates an atom tab.
      *
      * @param model model of an article
      * @param title title of the tab
      */
-    public AtomIndexTab(IModel<Article> model, IModel<String> title) {
+    public AtomIndexTab(IModel<Article> model, IModel<String> title, AtomType.Type type) {
         super(title);
         this.model = model;
+        this.type = type;
     }
 
     /**
@@ -36,6 +42,6 @@ public class AtomIndexTab extends AbstractTab {
      */
     @Override
     public WebMarkupContainer getPanel(String id) {
-        return new EditableAtomIndexPanel(id, model);
+        return new EditableAtomIndexPanel(id, model, type);
     }
 }
