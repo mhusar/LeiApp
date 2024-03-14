@@ -41,6 +41,13 @@ public class Bibliography extends DatedEntity implements Serializable {
     private Long version;
 
     /**
+     * Categories of cards.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "category")
+    private CardCategory.Category category;
+
+    /**
      * Description of a bibliography entity.
      */
     @Column(name = "description", length = 3000, nullable = false)
@@ -135,6 +142,24 @@ public class Bibliography extends DatedEntity implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Returns the card category.
+     *
+     * @return A category of cards or none.
+     */
+    public CardCategory.Category getCategory() {
+        return category;
+    }
+
+    /**
+     * Sets the category of cards.
+     *
+     * @param category a card category
+     */
+    public void setCategory(CardCategory.Category category) {
+        this.category = category;
     }
 
     /**
@@ -256,6 +281,7 @@ public class Bibliography extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("category=" + category)
                 .add("description='" + description + "'")
                 .add("siglum='" + siglum + "'")
                 .add("type=" + type)
