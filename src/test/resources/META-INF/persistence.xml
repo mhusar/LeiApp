@@ -30,6 +30,9 @@
         <class>leiapp.entity.sector.Sector</class>
         <class>leiapp.entity.sense.Sense</class>
         <class>leiapp.entity.stamp.Stamp</class>
+        <class>leiapp.entity.xml.attribute.Attribute</class>
+        <class>leiapp.entity.xml.document.Document</class>
+        <class>leiapp.entity.xml.tag.Tag</class>
         <class>leiapp.user.User</class>
         <class>leiapp.user.UserSettings</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
