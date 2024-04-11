@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="row mb-3">
+    <div class="col">
+      <a wicket:id="backButton" class="btn btn-secondary">
+        <i class="bi bi-chevron-left"></i>
+      </a>
+      <a wicket:id="attributesButton" class="btn btn-secondary">
+        <wicket:message key="TagEditPanel.editAttributes"/>
+      </a>
+    </div>
+  </div>
+  <form wicket:id="tagEditForm">
+    <div class="row mb-3">
+      <div class="col">
+        <label for="name" class="form-label">
+          <wicket:message key="Tag.name"/>
+        </label>
+        <input type="text" wicket:id="name" id="name" class="form-control" required="required" maxlength="200"/>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col">
+        <div class="form-check">
+          <input type="checkbox" wicket:id="selfClosing" id="selfClosing" class="form-check-input"/>
+          <label for="selfClosing" class="form-check-label">
+            <wicket:message key="Tag.selfClosing"/>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <button type="button" wicket:id="deleteButton" class="btn btn-danger">
+          <wicket:message key="Action.delete"/>
+        </button>
+        <button type="submit" class="btn btn-primary float-end ms-2">
+          <wicket:message key="Action.save"/>
+        </button>
+        <button type="button" wicket:id="cancelButton" class="btn btn-secondary float-end">
+          <wicket:message key="Action.cancel"/>
+        </button>
+      </div>
+    </div>
+  </form>
+</wicket:panel>
+</body>
+</html>

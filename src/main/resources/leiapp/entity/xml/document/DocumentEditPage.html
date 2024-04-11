@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div class="container mb-4">
+        <h1>
+            <wicket:message key="DocumentEditPage.header"/>
+        </h1>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div wicket:id="documentListViewPanel" class="mb-3"></div>
+            </div>
+            <div class="col-md-9">
+                <div wicket:id="feedbackPanel"></div>
+                <div wicket:id="documentEditPanel"></div>
+            </div>
+        </div>
+    </div>
+</wicket:extend>
+</body>
+</html>

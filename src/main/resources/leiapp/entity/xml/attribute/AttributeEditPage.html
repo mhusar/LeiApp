@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+    <title wicket:id="title"></title>
+    <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+    <div class="container mb-4">
+        <h1>
+            <wicket:message key="AttributeEditPage.header"/>
+        </h1>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div wicket:id="attributeListViewPanel" class="mb-3"></div>
+                <button wicket:id="addAttributeButton" class="btn btn-secondary">
+                    <wicket:message key="AttributeEditPage.addAttribute"/>
+                </button>
+            </div>
+            <div class="col-md-9">
+                <div wicket:id="feedbackPanel"></div>
+                <div wicket:id="attributeEditPanel"></div>
+            </div>
+        </div>
+    </div>
+</wicket:extend>
+</body>
+</html>

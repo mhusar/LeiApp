@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="row mb-3">
+    <div class="col">
+      <a wicket:id="tagsButton" class="btn btn-secondary">
+        <wicket:message key="DocumentEditPanel.editTags"/>
+      </a>
+    </div>
+  </div>
+  <form wicket:id="documentEditForm">
+    <div class="row mb-3">
+      <div class="col">
+        <label for="rootElement" class="form-label">
+          <wicket:message key="Document.rootElement"/>
+        </label>
+        <input type="text" wicket:id="rootElement" id="rootElement" class="form-control" required="required"
+               maxlength="200"/>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col">
+        <label for="schema" class="form-label">
+          <wicket:message key="Document.schema"/>
+        </label>
+        <textarea wicket:id="schema" id="schema" class="form-control" required="required" maxlength="5000" rows="10">
+        </textarea>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <button type="submit" class="btn btn-primary float-end ms-2">
+          <wicket:message key="Action.save"/>
+        </button>
+        <button type="button" wicket:id="cancelButton" class="btn btn-secondary float-end">
+          <wicket:message key="Action.cancel"/>
+        </button>
+      </div>
+    </div>
+  </form>
+</wicket:panel>
+</body>
+</html>
