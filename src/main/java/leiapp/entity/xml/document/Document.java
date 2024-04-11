@@ -68,6 +68,7 @@ public class Document implements Serializable {
      * Tags of a document.
      */
     @OneToMany(mappedBy = "document", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OrderBy("name")
     private final List<Tag> tags = new ArrayList<>();
 
     /**

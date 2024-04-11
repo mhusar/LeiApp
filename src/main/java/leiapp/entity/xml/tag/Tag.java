@@ -63,6 +63,7 @@ public class Tag implements Serializable {
      * A list of attributes.
      */
     @OneToMany(mappedBy = "tag", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OrderBy("name")
     private final List<Attribute> attributes = new ArrayList<>();
 
     /**
