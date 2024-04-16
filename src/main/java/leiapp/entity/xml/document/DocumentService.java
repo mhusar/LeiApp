@@ -68,7 +68,7 @@ public class DocumentService extends GenericService<Document> {
      * @param type type
      * @return A list of Document objects.
      */
-    public List<Document> findByType(String type) throws RuntimeException {
+    public List<Document> findByType(DocumentType.Type type) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
