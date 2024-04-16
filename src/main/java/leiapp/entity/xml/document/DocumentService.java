@@ -109,7 +109,7 @@ public class DocumentService extends GenericService<Document> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             TypedQuery<Document> query = getEntityManager()
-                    .createQuery("FROM Document WHERE name = :name ORDER BY type", Document.class);
+                    .createQuery("FROM Document WHERE name = :name ORDER BY name", Document.class);
             List<Document> resultList = query.setParameter("name", name).getResultList();
             transaction.commit();
 
