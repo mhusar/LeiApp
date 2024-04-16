@@ -78,7 +78,7 @@ public abstract class ListView<T> extends RefreshingView<T> {
         private final String linkClass;
 
         /**
-         * Creates a link
+         * Creates a link.
          *
          * @param model     link model
          * @param linkClass link class
