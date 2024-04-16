@@ -1,5 +1,6 @@
 package leiapp.ui.xmleditor;
 
+import leiapp.entity.xml.document.DocumentType;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
@@ -31,33 +32,52 @@ public class XmlEditor extends FormComponentPanel<String> {
     /**
      * Creates an XML editor.
      *
-     * @param id ID of the editor
+     * @param id    ID of the editor
      * @param model model of the property
      */
     public XmlEditor(String id, IModel<String> model) {
-        super(id, model);
-
-        height = Height.HEIGHT_75;
-        textArea = new TextArea<>("textarea", model);
-
-        textArea.setOutputMarkupId(true);
-        add(textArea);
+        this(id, model, Height.HEIGHT_75);
     }
 
     /**
      * Creates an XML editor.
      *
-     * @param id ID of the editor
-     * @param model model of the property
+     * @param id           ID of the editor
+     * @param model        model of the property
+     * @param documentType type of XML document
+     */
+    public XmlEditor(String id, IModel<String> model, DocumentType.Type documentType) {
+        this(id, model, documentType, Height.HEIGHT_75);
+    }
+
+    /**
+     * Creates an XML editor.
+     *
+     * @param id     ID of the editor
+     * @param model  model of the property
+     * @param height height of editor
      */
     public XmlEditor(String id, IModel<String> model, Height height) {
+        this(id, model, null, height);
+    }
+
+    /**
+     * Creates an XML editor.
+     *
+     * @param id           ID of the editor
+     * @param model        model of the property
+     * @param height       height of editor
+     * @param documentType type of XML document
+     */
+    public XmlEditor(String id, IModel<String> model, DocumentType.Type documentType, Height height) {
         super(id, model);
 
         this.height = height;
-        textArea = new TextArea<>("textarea", model);
+        this.textArea = new TextArea<>("textarea", model);
+        TagView tagView = new TagView(documentType);
 
-        textArea.setOutputMarkupId(true);
-        add(textArea);
+        add(textArea.setOutputMarkupId(true));
+        add(tagView);
     }
 
     /**
