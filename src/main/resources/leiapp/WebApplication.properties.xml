@@ -67,6 +67,7 @@
     <entry key="AtomIndexTab.title-obsolete">Obsolete</entry>
     <entry key="Attribute.name">Name</entry>
     <entry key="Attribute.required">Required</entry>
+    <entry key="AttributeEditForm.name-is-non-unique">An attribute with this name already exists.</entry>
     <entry key="AttributeEditPage.addAttribute">Add attribute</entry>
     <entry key="AttributeEditPage.header">Tag attributes</entry>
     <entry key="AtomTabTab.title">Atoms</entry>
@@ -375,6 +376,7 @@
     <entry key="SupplementIndexPage.header">Bibliography supplements</entry>
     <entry key="Tag.name">Name</entry>
     <entry key="Tag.selfClosing">Self-closing</entry>
+    <entry key="TagEditForm.name-is-non-unique">A tag with this name already exists.</entry>
     <entry key="TagEditPage.addTag">Add tag</entry>
     <entry key="TagEditPage.header">Document tags</entry>
     <entry key="TagEditPanel.editAttributes">Edit attributes</entry>

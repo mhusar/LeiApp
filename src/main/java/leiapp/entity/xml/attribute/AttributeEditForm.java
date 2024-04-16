@@ -8,6 +8,11 @@ import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.RequiredTextField;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.validation.IValidatable;
+import org.apache.wicket.validation.IValidator;
+import org.apache.wicket.validation.ValidationError;
+
+import java.util.List;
 
 /**
  * A form for editing attributes.
@@ -42,6 +47,8 @@ class AttributeEditForm extends Form<Attribute> {
         add(requiredCheckBox);
         add(new CancelButton());
         add(new DeleteButton(getModel()));
+
+        nameTextField.add(new UniqueNameValidator(getModel()));
     }
 
     /**
@@ -103,6 +110,54 @@ class AttributeEditForm extends Form<Attribute> {
         public void onClick(AjaxRequestTarget target) {
             new AttributeService(tagModel.getObject()).remove(getModelObject());
             setResponsePage(new AttributeEditPage(tagModel));
+        }
+    }
+
+    /**
+     * Validates an attribute’s name against other existent attributes.
+     */
+    private static class UniqueNameValidator implements IValidator<String> {
+        /**
+         * Attribute model that is edited.
+         */
+        private final IModel<Attribute> model;
+
+        /**
+         * Creates a name validator.
+         *
+         * @param model attribute model that is edited
+         */
+        public UniqueNameValidator(IModel<Attribute> model) {
+            this.model = model;
+        }
+
+        /**
+         * Validates the value of a form component.
+         *
+         * @param validatable IValidatable instance that is validated
+         */
+        @Override
+        public void validate(IValidatable<String> validatable) {
+            ValidationError error = new ValidationError();
+            AttributeService attributeService = new AttributeService(model.getObject().getTag());
+            List<Attribute> attributes = attributeService.findByName(validatable.getValue());
+
+            for (Attribute attribute : attributes) {
+                if (attributeService.isTransient(model.getObject())) {
+                    if (attribute != null) {
+                        error.addKey("AttributeEditForm.name-is-non-unique");
+                    }
+                } else if (attribute != null) {
+                    if (!(attribute.equals(model.getObject()))) {
+                        error.addKey("AttributeEditForm.name-is-non-unique");
+                    }
+                }
+
+                if (!(error.getKeys().isEmpty())) {
+                    validatable.error(error);
+                    break;
+                }
+            }
         }
     }
 }

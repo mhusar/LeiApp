@@ -43,6 +43,39 @@ public class TagService extends GenericService<Tag> {
     }
 
     /**
+     * Finds a tag by name.
+     *
+     * @param name name
+     * @return A list of Tag objects.
+     */
+    public List<Tag> findByName(String name) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            TypedQuery<Tag> query = getEntityManager()
+                    .createQuery("FROM Tag WHERE name = :name ORDER BY name", Tag.class);
+            List<Tag> resultList = query.setParameter("name", name).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Delivers a list with all tags.
      *
      * @return A list of tags.
