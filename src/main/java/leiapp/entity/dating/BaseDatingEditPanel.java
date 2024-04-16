@@ -114,6 +114,15 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
     public BaseDatingEditPanel(String id) {
         super(id, DialogType.CONFIRM_CANCEL);
         feedbackPanel = new FeedbackPanel();
+        // create a dating model
+        Dating dating = new Dating();
+
+        dating.setIsUncertain(false);
+        dating.setStart1(new SingleDating());
+        dating.setStart2(new SingleDating());
+        dating.setEnd1(new SingleDating());
+        dating.setEnd2(new SingleDating());
+        getForm().setDefaultModel(new CompoundPropertyModel<>(dating));
 
         // start 1
         start1PreModifierChoice = new DatingPreModifierDropDownChoice("start1.preModifier", getPreModifierChoices(),
@@ -313,7 +322,9 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         return new ChoiceRenderer<>() {
             @Override
             public Object getDisplayValue(DatingModifier.Modifier modifier) {
-                return getString(String.format("DatingModifier.%s", modifier.name()));
+                return getString(String.format("DatingModifier.%s", modifier.name()))
+                        .replace("&lt;", "<").replace("&gt;", ">")
+                        .replace("&amp;", "&");
             }
 
             @Override
@@ -354,6 +365,7 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
     /**
      * A validator for the dating form of the parent panel.
      */
+    // TODO: Make sure that a modifier is selected
     private class FormValidator extends AbstractFormValidator {
         /**
          * Returns the dependent form components.
