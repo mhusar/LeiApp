@@ -42,7 +42,6 @@ public class BibliographySearchPanel extends BaseBibliographySearchPanel {
     @Override
     protected void onCancel(AjaxRequestTarget target) {
         hide(target);
-        atomEditPanel.show(target);
     }
 
     /**
@@ -81,6 +80,5 @@ public class BibliographySearchPanel extends BaseBibliographySearchPanel {
         target.add(bibliographyTextField);
         target.add(datingDropChoice);
         target.add(langGeoDropChoice);
-        atomEditPanel.show(target);
     }
 }

@@ -127,7 +127,8 @@ public class IiifCardMappingPanel extends Panel {
             atom.setCard((Card) getDefaultModelObject());
 
             CompoundPropertyModel<Atom> model = new CompoundPropertyModel<>(atom);
-            AtomEditPanel atomEditPanel = (AtomEditPanel) IiifCardMappingPanel.this.get("atomEditPanel");
+            AtomEditPanel atomEditPanel = (AtomEditPanel) IiifCardMappingPanel.this
+                    .get("atomEditPanel");
 
             atomEditPanel.show(target, model);
         }

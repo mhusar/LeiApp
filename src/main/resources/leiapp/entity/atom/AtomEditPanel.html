@@ -7,234 +7,230 @@
 <body>
 <wicket:panel>
   <div wicket:id="datingEditPanel1"></div>
-  <div class="modal" wicket:id="modalWindow" tabindex="-1">
-    <div class="modal-dialog modal-dialog-scrollable modal-xl">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
-          <button type="button" wicket:id="closeButton" class="btn-close" data-bs-dismiss="modal"
-                  aria-label="Close"></button>
-        </div>
-        <div wicket:id="modalBody" class="modal-body">
-          <form wicket:id="form">
-            <div wicket:id="feedbackPanel"></div>
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="atom-tab" data-bs-toggle="tab" data-bs-target="#atom-tab-pane"
-                        type="button" role="tab" aria-controls="atom-tab-pane" aria-selected="true">
-                  <wicket:message key="AtomEditPanel.atom"/>
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="footnote-tab" data-bs-toggle="tab" data-bs-target="#footnote-tab-pane"
-                        type="button" role="tab" aria-controls="footnote-tab-pane" aria-selected="true">
-                  <wicket:message key="AtomEditPanel.footnotes"/>
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes-tab-pane"
-                        type="button" role="tab" aria-controls="notes-tab-pane" aria-selected="true">
-                  <wicket:message key="AtomEditPanel.notes"/>
-                </button>
-              </li>
-            </ul>
-            <div class="tab-content">
-              <div class="tab-pane fade show active mt-3" id="atom-tab-pane" role="tabpanel" aria-labelledby="atom-tab"
-                   tabindex="0">
-                <div class="row">
-                  <div class="col">
-                    <fieldset>
-                      <legend>
-                        <wicket:message key="AtomEditPanel.atom"/>
-                      </legend>
-                      <div class="row mb-3">
-                        <div class="col">
-                          <label for="form" class="form-label">
-                            <wicket:message key="Atom.form"/>
-                          </label>
-                          <input type="text" wicket:id="form" id="form" class="form-control" maxlength="200"/>
-                        </div>
+  <div class="offcanvas offcanvas-form" wicket:id="offCanvasPanel" tabindex="-1" aria-labelledby="offcanvasLabel">
+    <div class="offcanvas-header" wicket:id="header">
+      <h5 class="offcanvas-title" wicket:id="title"></h5>
+      <button type="button" wicket:id="closeButton" class="btn-close" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" wicket:id="body">
+      <form wicket:id="form">
+        <div wicket:id="feedbackPanel"></div>
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="atom-tab" data-bs-toggle="tab" data-bs-target="#atom-tab-pane"
+                    type="button" role="tab" aria-controls="atom-tab-pane" aria-selected="true">
+              <wicket:message key="AtomEditPanel.atom"/>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="footnote-tab" data-bs-toggle="tab" data-bs-target="#footnote-tab-pane"
+                    type="button" role="tab" aria-controls="footnote-tab-pane" aria-selected="true">
+              <wicket:message key="AtomEditPanel.footnotes"/>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes-tab-pane"
+                    type="button" role="tab" aria-controls="notes-tab-pane" aria-selected="true">
+              <wicket:message key="AtomEditPanel.notes"/>
+            </button>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active mt-3" id="atom-tab-pane" role="tabpanel" aria-labelledby="atom-tab"
+               tabindex="0">
+            <div class="row">
+              <div class="col">
+                <fieldset>
+                  <legend>
+                    <wicket:message key="AtomEditPanel.atom"/>
+                  </legend>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label for="form" class="form-label">
+                        <wicket:message key="Atom.form"/>
+                      </label>
+                      <input type="text" wicket:id="form" id="form" class="form-control" maxlength="200"/>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label for="orderForm1" class="form-label">
+                        <wicket:message key="Atom.orderForm1"/>
+                      </label>
+                      <input type="text" wicket:id="orderForm1" id="orderForm1" class="form-control"
+                             maxlength="200"/>
+                    </div>
+                    <div class="col">
+                      <label for="orderForm2" class="form-label">
+                        <wicket:message key="Atom.orderForm2"/>
+                      </label>
+                      <input type="text" wicket:id="orderForm2" id="orderForm2" class="form-control"
+                             maxlength="200"/>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label for="diaphasia" class="form-label">
+                        <wicket:message key="Atom.diaphasia"/>
+                      </label>
+                      <select wicket:id="diaphasia" id="diaphasia" class="form-select"></select>
+                    </div>
+                    <div class="col">
+                      <label for="grammCat" class="form-label">
+                        <wicket:message key="Atom.grammCat"/>
+                      </label>
+                      <select wicket:id="grammCat" id="grammCat" class="form-select"></select>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label for="langGeo" class="form-label">
+                        <wicket:message key="Atom.langGeo"/>
+                      </label>
+                      <select wicket:id="langGeo" id="langGeo" class="form-select"></select>
+                    </div>
+                    <div class="col">
+                      <label for="dating" class="form-label">
+                        <wicket:message key="Atom.dating"/>
+                      </label>
+                      <select wicket:id="dating" id="dating" class="form-select"></select>
+                    </div>
+                    <div class="col">
+                      <label for="dating2" class="form-label">
+                        <wicket:message key="Atom.dating2"/>
+                      </label>
+                      <div class="input-group">
+                        <input type="text" wicket:id="alternativeDating.datingString" id="dating2"
+                               class="form-control"/>
+                        <button wicket:id="alternativeDatingEditLink" class="btn btn-outline-secondary"
+                                type="button">
+                          <i class="bi bi-pencil"></i>
+                        </button>
                       </div>
-                      <div class="row mb-3">
-                        <div class="col">
-                          <label for="orderForm1" class="form-label">
-                            <wicket:message key="Atom.orderForm1"/>
-                          </label>
-                          <input type="text" wicket:id="orderForm1" id="orderForm1" class="form-control"
-                                 maxlength="200"/>
-                        </div>
-                        <div class="col">
-                          <label for="orderForm2" class="form-label">
-                            <wicket:message key="Atom.orderForm2"/>
-                          </label>
-                          <input type="text" wicket:id="orderForm2" id="orderForm2" class="form-control"
-                                 maxlength="200"/>
-                        </div>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-8">
+                      <label for="bibliographyDatum" class="form-label">
+                        <wicket:message key="Atom.siglum"/>
+                      </label>
+                      <div class="input-group">
+                        <input type="text" wicket:id="bibliographyDatum" id="bibliographyDatum"
+                               class="form-control"/>
+                        <button wicket:id="bibliographySearchLink" class="btn btn-outline-secondary" type="button">
+                          <i class="bi bi-search"></i>
+                        </button>
                       </div>
-                      <div class="row mb-3">
-                        <div class="col">
-                          <label for="diaphasia" class="form-label">
-                            <wicket:message key="Atom.diaphasia"/>
-                          </label>
-                          <select wicket:id="diaphasia" id="diaphasia" class="form-select"></select>
-                        </div>
-                        <div class="col">
-                          <label for="grammCat" class="form-label">
-                            <wicket:message key="Atom.grammCat"/>
-                          </label>
-                          <select wicket:id="grammCat" id="grammCat" class="form-select"></select>
-                        </div>
-                      </div>
-                      <div class="row mb-3">
-                        <div class="col">
-                          <label for="langGeo" class="form-label">
-                            <wicket:message key="Atom.langGeo"/>
-                          </label>
-                          <select wicket:id="langGeo" id="langGeo" class="form-select"></select>
-                        </div>
-                        <div class="col">
-                          <label for="dating" class="form-label">
-                            <wicket:message key="Atom.dating"/>
-                          </label>
-                          <select wicket:id="dating" id="dating" class="form-select"></select>
-                        </div>
-                        <div class="col">
-                          <label for="dating2" class="form-label">
-                            <wicket:message key="Atom.dating2"/>
-                          </label>
-                          <div class="input-group">
-                            <input type="text" wicket:id="alternativeDating.datingString" id="dating2"
-                                   class="form-control"/>
-                            <button wicket:id="alternativeDatingEditLink" class="btn btn-outline-secondary"
-                                    type="button">
-                              <i class="bi bi-pencil"></i>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="row mb-3">
-                        <div class="col-8">
-                          <label for="bibliographyDatum" class="form-label">
-                            <wicket:message key="Atom.siglum"/>
-                          </label>
-                          <div class="input-group">
-                            <input type="text" wicket:id="bibliographyDatum" id="bibliographyDatum"
-                                   class="form-control"/>
-                            <button wicket:id="bibliographySearchLink" class="btn btn-outline-secondary" type="button">
-                              <i class="bi bi-search"></i>
-                            </button>
-                          </div>
-                        </div>
-                        <div class="col-4">
-                          <label for="textPassage" class="form-label">
-                            <wicket:message key="Atom.textPassage"/>
-                          </label>
-                          <input type="text" wicket:id="textPassage" id="textPassage" class="form-control"/>
-                        </div>
-                      </div>
-                      <div class="row mb-3">
-                        <div class="col">
-                          <label for="sense" class="form-label">
-                            <wicket:message key="Atom.definition"/>
-                          </label>
-                          <textarea wicket:id="sense" id="sense" class="form-control" maxlength="800">
+                    </div>
+                    <div class="col-4">
+                      <label for="textPassage" class="form-label">
+                        <wicket:message key="Atom.textPassage"/>
+                      </label>
+                      <input type="text" wicket:id="textPassage" id="textPassage" class="form-control"/>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label for="sense" class="form-label">
+                        <wicket:message key="Atom.definition"/>
+                      </label>
+                      <textarea wicket:id="sense" id="sense" class="form-control" maxlength="800">
                           </textarea>
-                        </div>
-                      </div>
-                    </fieldset>
-                  </div>
-                  <div wicket:id="cardColumn" class="col">
-                    <legend>
-                      <wicket:message key="AtomEditPanel.card"/>
-                    </legend>
-                    <div class="row">
-                      <div class="col">
-                        <label class="form-label">&#8199;</label>
-                        <div wicket:id="card" class="ratio ratio-4x3"></div>
-                      </div>
                     </div>
                   </div>
-                </div>
+                </fieldset>
               </div>
-              <div class="tab-pane fade show mt-3" id="footnote-tab-pane" role="tabpanel"
-                   aria-labelledby="footnote-tab"
-                   tabindex="1">
+              <div wicket:id="cardColumn" class="col">
+                <legend>
+                  <wicket:message key="AtomEditPanel.card"/>
+                </legend>
                 <div class="row">
                   <div class="col">
-                    <div class="row mb-3">
-                      <div class="col">
-                        <label for="langGeoFootnote" class="form-label">
-                          <wicket:message key="Atom.langGeoFootnote"/>
-                        </label>
-                        <div wicket:id="langGeoFootnote" id="langGeoFootnote">
-                        </div>
-                      </div>
-                      <div class="col">
-                        <label for="formFootnote" class="form-label">
-                          <wicket:message key="Atom.formFootnote"/>
-                        </label>
-                        <div wicket:id="formFootnote" id="formFootnote"></div>
-                      </div>
-                    </div>
-                    <div class="row mb-3">
-                      <div class="col">
-                        <label for="grammCatFootnote" class="form-label">
-                          <wicket:message key="Atom.grammCatFootnote"/>
-                        </label>
-                        <div wicket:id="grammCatFootnote" id="grammCatFootnote"></div>
-                      </div>
-                      <div class="col">
-                        <label for="siglumFootnote" class="form-label">
-                          <wicket:message key="Atom.siglumFootnote"/>
-                        </label>
-                        <div wicket:id="siglumFootnote" id="siglumFootnote"></div>
-                      </div>
-                    </div>
-                    <div class="row mb-3">
-                      <div class="col">
-                        <label for="textPassageFootnote" class="form-label">
-                          <wicket:message key="Atom.textPassageFootnote"/>
-                        </label>
-                        <div wicket:id="textPassageFootnote" id="textPassageFootnote"></div>
-                      </div>
-                      <div class="col">
-                        <label for="atomFootnote" class="form-label">
-                          <wicket:message key="Atom.atomFootnote"/>
-                        </label>
-                        <div wicket:id="atomFootnote" id="atomFootnote"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tab-pane fade show mt-3" id="notes-tab-pane" role="tabpanel"
-                   aria-labelledby="notes-tab"
-                   tabindex="2">
-                <div class="row mb-3">
-                  <div class="col">
-                    <label for="notes" class="form-label">
-                      <wicket:message key="Atom.notes"/>
-                    </label>
-                    <textarea wicket:id="notes" id="notes" class="form-control" maxlength="800" rows="10"></textarea>
+                    <label class="form-label">&#8199;</label>
+                    <div wicket:id="card" class="ratio ratio-4x3"></div>
                   </div>
                 </div>
               </div>
             </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" wicket:id="cancelButton" class="btn btn-light">
-            <wicket:message key="Action.cancel"/>
-          </button>
-          <div class="btn-group" role="group">
-            <button type="submit" wicket:id="confirmButton" class="btn btn-primary">
-              <span wicket:id="modalConfirm"></span>
-            </button>
-            <button type="button" wicket:id="cloneButton" class="btn btn-primary">
-              <wicket:message key="Action.clone"/>
-            </button>
+          </div>
+          <div class="tab-pane fade show mt-3" id="footnote-tab-pane" role="tabpanel"
+               aria-labelledby="footnote-tab"
+               tabindex="1">
+            <div class="row">
+              <div class="col">
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="langGeoFootnote" class="form-label">
+                      <wicket:message key="Atom.langGeoFootnote"/>
+                    </label>
+                    <div wicket:id="langGeoFootnote" id="langGeoFootnote">
+                    </div>
+                  </div>
+                  <div class="col">
+                    <label for="formFootnote" class="form-label">
+                      <wicket:message key="Atom.formFootnote"/>
+                    </label>
+                    <div wicket:id="formFootnote" id="formFootnote"></div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="grammCatFootnote" class="form-label">
+                      <wicket:message key="Atom.grammCatFootnote"/>
+                    </label>
+                    <div wicket:id="grammCatFootnote" id="grammCatFootnote"></div>
+                  </div>
+                  <div class="col">
+                    <label for="siglumFootnote" class="form-label">
+                      <wicket:message key="Atom.siglumFootnote"/>
+                    </label>
+                    <div wicket:id="siglumFootnote" id="siglumFootnote"></div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col">
+                    <label for="textPassageFootnote" class="form-label">
+                      <wicket:message key="Atom.textPassageFootnote"/>
+                    </label>
+                    <div wicket:id="textPassageFootnote" id="textPassageFootnote"></div>
+                  </div>
+                  <div class="col">
+                    <label for="atomFootnote" class="form-label">
+                      <wicket:message key="Atom.atomFootnote"/>
+                    </label>
+                    <div wicket:id="atomFootnote" id="atomFootnote"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade show mt-3" id="notes-tab-pane" role="tabpanel"
+               aria-labelledby="notes-tab"
+               tabindex="2">
+            <div class="row mb-3">
+              <div class="col">
+                <label for="notes" class="form-label">
+                  <wicket:message key="Atom.notes"/>
+                </label>
+                <textarea wicket:id="notes" id="notes" class="form-control" maxlength="800" rows="10"></textarea>
+              </div>
+            </div>
           </div>
         </div>
+      </form>
+    </div>
+    <div class="offcanvas-footer px-3" wicket:id="footer">
+      <button type="button" wicket:id="cancelButton" class="btn btn-light">
+        <wicket:message key="Action.cancel"/>
+      </button>
+      <div class="btn-group float-end" role="group">
+        <button type="submit" wicket:id="confirmButton" class="btn btn-primary">
+          <span wicket:id="modalConfirm"></span>
+        </button>
+        <button type="button" wicket:id="cloneButton" class="btn btn-primary">
+          <wicket:message key="Action.clone"/>
+        </button>
       </div>
     </div>
   </div>

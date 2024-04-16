@@ -3,6 +3,7 @@ package leiapp.entity.dating;
 import leiapp.entity.atom.Atom;
 import leiapp.entity.atom.AtomEditPanel;
 import leiapp.entity.atom.AtomService;
+import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.DataTable;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -19,7 +20,7 @@ public class DatingEditPanel extends BaseDatingEditPanel {
     private IModel<Atom> atomModel;
 
     /**
-     * A edit panel for atoms.
+     * An edit panel for atoms.
      */
     private AtomEditPanel atomEditPanel;
 
@@ -54,18 +55,6 @@ public class DatingEditPanel extends BaseDatingEditPanel {
      * {@inheritDoc}
      */
     @Override
-    protected void onCancel(AjaxRequestTarget target) {
-        super.onCancel(target);
-
-        if (atomEditPanel != null) {
-            atomEditPanel.show(target);
-        }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     protected void onConfirm(AjaxRequestTarget target, Form<?> form) {
         super.onConfirm(target, form);
 
@@ -88,7 +77,8 @@ public class DatingEditPanel extends BaseDatingEditPanel {
         }
 
         if (atomEditPanel != null) {
-            atomEditPanel.show(target);
+            Component dating2TextField = atomEditPanel.getForm().get("alternativeDating.datingString");
+            target.add(dating2TextField);
         }
 
         if (dataTable != null) {

@@ -1,7 +1,7 @@
 package leiapp.entity.atom;
 
-import leiapp.ui.panel.ModalFormPanel;
 import leiapp.ui.panel.ModalMessagePanel;
+import leiapp.ui.panel.OffCanvasFormPanel;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.grid.ICellPopulator;
@@ -63,7 +63,7 @@ public class AtomActionPanelColumn extends AbstractColumn<Atom, String> {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
                     getPage().visitChildren(AtomEditPanel.class, (component, iVisit) -> {
-                        ModalFormPanel<Atom> panel = (AtomEditPanel) component;
+                        OffCanvasFormPanel<Atom> panel = (AtomEditPanel) component;
                         panel.show(target, new CompoundPropertyModel<>(model.getObject().clone()));
                     });
                 }
@@ -72,7 +72,7 @@ public class AtomActionPanelColumn extends AbstractColumn<Atom, String> {
                 @Override
                 public void onClick(AjaxRequestTarget target) {
                     getPage().visitChildren(AtomEditPanel.class, (component, iVisit) -> {
-                        ModalFormPanel<Atom> panel = (AtomEditPanel) component;
+                        OffCanvasFormPanel<Atom> panel = (AtomEditPanel) component;
                         panel.show(target, new CompoundPropertyModel<>(model.getObject()));
                     });
                 }

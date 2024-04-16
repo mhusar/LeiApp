@@ -15,9 +15,10 @@ import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.entity.sense.Sense;
 import leiapp.entity.sense.SenseShortDefinitionAutoCompleteTextArea;
+import leiapp.entity.xml.document.DocumentType;
 import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
-import leiapp.ui.panel.ModalFormPanel;
+import leiapp.ui.panel.OffCanvasFormPanel;
 import leiapp.ui.xmleditor.XmlEditor;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -38,10 +39,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A panel containing a modal window dialog to edit an atom.
+ * A panel containing a dialog to edit an atom.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
-public class AtomEditPanel extends ModalFormPanel<Atom> {
+public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
     /**
      * A data table.
      */
@@ -94,7 +95,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
      * @param container a container with data table controls.
      */
     public AtomEditPanel(DataTable<Atom, String> dataTable, WebMarkupContainer container) {
-        super("atomEditPanel");
+        super("atomEditPanel", Dimension.H_100, Orientation.TOP, Size.XL, DialogType.CONFIRM_CANCEL);
         this.dataTable = dataTable;
         this.container = container;
     }
@@ -106,7 +107,7 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
      * @param container a container with grid view controls.
      */
     public AtomEditPanel(GridView<IiifCard> gridView, WebMarkupContainer container) {
-        super("atomEditPanel");
+        super("atomEditPanel", Dimension.H_100, Orientation.TOP, Size.XL, DialogType.CONFIRM_CANCEL);
         this.gridView = gridView;
         this.container = container;
     }
@@ -133,53 +134,53 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         AjaxLink<Void> dating2EditLink = new DatingEditLink();
         DatingEditPanel dating2EditPanel = new DatingEditPanel(this);
         TextField<String> textPassageTextField = new TextField<>("textPassage");
-        TextArea<Sense> definitionTextArea = new SenseShortDefinitionAutoCompleteTextArea(getForm());
+        Form<?> form = getForm();
+        TextArea<Sense> definitionTextArea = new SenseShortDefinitionAutoCompleteTextArea(form);
         TextArea<String> notesTextArea = new TextArea<>("notes");
         XmlEditor langGeoXmlEditor = new XmlEditor("langGeoFootnote",
-                new PropertyModel<>(getForm().getDefaultModel(), "langGeoFootnote"));
-        XmlEditor formFootnoteXmlEditor = new XmlEditor("formFootnote", 
-                new PropertyModel<>(getForm().getDefaultModel(), "formFootnote"));
+                new PropertyModel<>(form.getDefaultModel(), "langGeoFootnote"), DocumentType.Type.FOOTNOTE);
+        XmlEditor formFootnoteXmlEditor = new XmlEditor("formFootnote",
+                new PropertyModel<>(form.getDefaultModel(), "formFootnote"), DocumentType.Type.FOOTNOTE);
         XmlEditor grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote", 
-                new PropertyModel<>(getForm().getDefaultModel(), "grammCatFootnote"));
+                new PropertyModel<>(form.getDefaultModel(), "grammCatFootnote"), DocumentType.Type.FOOTNOTE);
         XmlEditor siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote", 
-                new PropertyModel<>(getForm().getDefaultModel(), "siglumFootnote"));
+                new PropertyModel<>(form.getDefaultModel(), "siglumFootnote"), DocumentType.Type.FOOTNOTE);
         XmlEditor textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote", 
-                new PropertyModel<>(getForm().getDefaultModel(), "textPassageFootnote"));
+                new PropertyModel<>(form.getDefaultModel(), "textPassageFootnote"), DocumentType.Type.FOOTNOTE);
         XmlEditor atomFootnoteXmlEditor = new XmlEditor("atomFootnote", 
-                new PropertyModel<>(getForm().getDefaultModel(), "atomFootnote"));
+                new PropertyModel<>(form.getDefaultModel(), "atomFootnote"), DocumentType.Type.FOOTNOTE);
         cardColumn = new WebMarkupContainer("cardColumn");
-        WebMarkupContainer modalWindow = (WebMarkupContainer) get("modalWindow");
 
-        getForm().add(feedbackPanel);
-        getForm().add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
-        getForm().add(orderForm1TextField);
-        getForm().add(orderForm2TextField);
-        getForm().add(diaphasiaDropChoice.setOutputMarkupId(true));
-        getForm().add(grammCatDropChoice.setRequired(true).setOutputMarkupId(true));
-        getForm().add(langGeoDropChoice.setOutputMarkupId(true));
-        getForm().add(datingDropChoice.setOutputMarkupId(true));
-        getForm().add(bibliographyTextField.setEnabled(false));
-        getForm().add(bibliographySearchLink);
-        getForm().add(dating2TextField.setEnabled(false));
-        getForm().add(dating2EditLink);
-        getForm().add(textPassageTextField);
-        getForm().add(definitionTextArea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
+        form.add(feedbackPanel);
+        form.add(formTextField.setLabel(new ResourceModel("AtomEditPanel.formOfAtom")));
+        form.add(orderForm1TextField);
+        form.add(orderForm2TextField);
+        form.add(diaphasiaDropChoice.setOutputMarkupId(true));
+        form.add(grammCatDropChoice.setRequired(true).setOutputMarkupId(true));
+        form.add(langGeoDropChoice.setOutputMarkupId(true));
+        form.add(datingDropChoice.setOutputMarkupId(true));
+        form.add(bibliographyTextField.setEnabled(false));
+        form.add(bibliographySearchLink);
+        form.add(dating2TextField.setEnabled(false).setOutputMarkupId(true));
+        form.add(dating2EditLink);
+        form.add(textPassageTextField);
+        form.add(definitionTextArea.setLabel(new ResourceModel("AtomEditPanel.definitionOfAtom"))
                 .setRequired(true));
         cardColumn.add(new Label("card"));
-        getForm().add(cardColumn.setOutputMarkupId(true));
-        getForm().add(notesTextArea);
-        //getForm().add(langGeoFootnoteTextarea);
-        getForm().add(langGeoXmlEditor);
-        getForm().add(formFootnoteXmlEditor);
-        getForm().add(grammCatFootnoteXmlEditor);
-        getForm().add(siglumFootnoteXmlEditor);
-        getForm().add(textPassageFootnoteXmlEditor);
-        getForm().add(atomFootnoteXmlEditor);
+        form.add(cardColumn.setOutputMarkupId(true));
+        form.add(notesTextArea);
+        //form.add(langGeoFootnoteTextarea);
+        form.add(langGeoXmlEditor);
+        form.add(formFootnoteXmlEditor);
+        form.add(grammCatFootnoteXmlEditor);
+        form.add(siglumFootnoteXmlEditor);
+        form.add(textPassageFootnoteXmlEditor);
+        form.add(atomFootnoteXmlEditor);
         add(dating2EditPanel);
 
         // check if bibliographyDatum is null
         form.add(new BibliographyValidator(bibliographyTextField));
-        modalWindow.add(new CloneButton(form));
+        getFooter().add(new CloneButton(form));
     }
 
     /**
@@ -286,8 +287,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
         }
 
         target.add(feedbackPanel);
-        // make sure to remove all backdrops
-        target.appendJavaScript("jQuery('.modal-backdrop').remove();");
     }
 
     /**
@@ -361,10 +360,9 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            BibliographySearchPanel bibliographySearchPanel = (BibliographySearchPanel) AtomEditPanel.this.getParent()
-                    .get("bibliographySearchPanel");
+            BibliographySearchPanel bibliographySearchPanel = (BibliographySearchPanel) AtomEditPanel.this
+                    .getParent().get("bibliographySearchPanel");
 
-            AtomEditPanel.this.hide(target);
             bibliographySearchPanel.show(target, new CompoundPropertyModel<>(new CompositeBibliography()));
         }
     }
@@ -473,7 +471,6 @@ public class AtomEditPanel extends ModalFormPanel<Atom> {
             Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
             DatingEditPanel datingEditPanel = (DatingEditPanel) AtomEditPanel.this.get("datingEditPanel1");
 
-            AtomEditPanel.this.hide(target);
             datingEditPanel.setAtomModel(Model.of(atom));
             datingEditPanel.show(target, new CompoundPropertyModel<>(atom.getAlternativeDating()));
         }
