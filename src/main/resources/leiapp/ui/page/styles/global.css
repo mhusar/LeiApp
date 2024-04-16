@@ -144,6 +144,35 @@ body {
     padding-top: 80px;
 }
 
+.offcanvas-w-sm {
+    margin: 0 auto;
+    width: 500px;
+}
+
+.offcanvas-w-md {
+    margin: 0 auto;
+    width: 800px;
+}
+
+.offcanvas-w-lg {
+    margin: 0 auto;
+    width: 1140px;
+}
+
+.offcanvas-w-xl {
+    margin: 0 auto;
+    width: 1380px;
+}
+
+.offcanvas-w-xxl {
+    margin: 0 auto;
+    width: 1880px;
+}
+
+.offcanvas-form .offcanvas-body {
+    flex-grow: 0;
+}
+
 .noRecordsPanel td {
     border-bottom-color: white;
     border-left-color: white;
