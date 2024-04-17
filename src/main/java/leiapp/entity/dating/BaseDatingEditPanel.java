@@ -365,7 +365,6 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
     /**
      * A validator for the dating form of the parent panel.
      */
-    // TODO: Make sure that a modifier is selected
     private class FormValidator extends AbstractFormValidator {
         /**
          * Returns the dependent form components.
