@@ -282,7 +282,7 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         public DatingModifierDropDownChoice(String id,
                                             IModel<? extends List<? extends DatingModifier.Modifier>> choices,
                                             IChoiceRenderer<? super DatingModifier.Modifier> renderer) {
-            super(id, choices, renderer);
+            super(id, null, choices, renderer);
         }
     }
 
@@ -300,7 +300,7 @@ public class BaseDatingEditPanel extends ModalFormPanel<Dating> {
         public DatingPreModifierDropDownChoice(String id,
                                                IModel<? extends List<? extends DatingModifier.PreModifier>> choices,
                                                IChoiceRenderer<? super DatingModifier.PreModifier> renderer) {
-            super(id, choices, renderer);
+            super(id, null, choices, renderer);
         }
     }
 
