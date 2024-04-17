@@ -35,46 +35,38 @@ public class DatingFormValidator {
                     Map.entry(DatingModifier.Modifier.CENTURY_QUARTER, 2));
 
     /**
-     * Check if the number of parameters is valid.
+     * Checks if the number of parameters is valid.
      *
      * @param form               a form
      * @param singleDatingNumber the single dating which is validated
      * @param numberOfParams allowed number of params
      * @param param1             a parameter value
      * @param param2             a parameter value
-     * @return True if the number of parameters is valid.
      */
-    private static boolean isNumberOfParametersValid(Form<Dating> form, int singleDatingNumber, int numberOfParams,
-                                                     Integer param1, Integer param2) {
+    private static void checkNumberOfParameters(Form<Dating> form, int singleDatingNumber, int numberOfParams,
+                                                   Integer param1, Integer param2) {
         if (numberOfParams == 0) {
             if (param1 != null || param2 != null) {
                 form.error(new StringResourceModel("DatingFormValidator.noParamsNeeded")
                         .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
             }
         } else if (numberOfParams == 1) {
             if (param1 == null) {
                 form.error(new StringResourceModel("DatingFormValidator.param1IsMissing")
                         .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
             } else if (param2 != null) {
                 form.error(new StringResourceModel("DatingFormValidator.param2IsNotNeeded")
                         .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
             }
         } else if (numberOfParams == 2) {
             if (param1 == null) {
                 form.error(new StringResourceModel("DatingFormValidator.param1IsMissing")
                         .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
             } else if (param2 == null) {
                 form.error(new StringResourceModel("DatingFormValidator.param2IsMissing")
                         .setParameters(singleDatingNumber).getString());
-                return Boolean.FALSE;
             }
         }
-
-        return Boolean.TRUE;
     }
 
     /**
@@ -113,31 +105,20 @@ public class DatingFormValidator {
     public static void validateSingleDating(Form<Dating> form, int singleDatingNumber,
                                             DatingModifier.PreModifier preModifier, DatingModifier.Modifier modifier,
                                             Integer param1, Integer param2) {
-        if (modifier == null) {
+        if (preModifier == null && modifier == null && param1 == null && param2 == null) {
             return;
         }
 
-        switch (numberOfParams.get(modifier)) {
-            case 0:
-                if (isNumberOfParametersValid(form, singleDatingNumber, 0, param1, param2)) {
-                    return;
-                }
-
-                break;
-            case 1:
-                if (isNumberOfParametersValid(form, singleDatingNumber, 1, param1, param2)) {
-                    return;
-                }
-
-                break;
-            case 2:
-                if (isNumberOfParametersValid(form, singleDatingNumber, 2, param1, param2)) {
-                    return;
-                }
-
-                break;
-            default:
-                throw new IllegalStateException();
+        if (modifier != null) {
+            if (numberOfParams.get(modifier) != null) {
+                checkNumberOfParameters(form, singleDatingNumber, numberOfParams.get(modifier), param1, param2);
+            } else {
+                form.error(new StringResourceModel("DatingFormValidator.modifierIsUnknown")
+                        .setParameters(singleDatingNumber).getString());
+            }
+        } else {
+            form.error(new StringResourceModel("DatingFormValidator.modifierIsMissing")
+                    .setParameters(singleDatingNumber).getString());
         }
     }
 }
