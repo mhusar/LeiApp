@@ -165,6 +165,8 @@
     <entry key="DatingEditPanel.param2">Param. 2</entry>
     <entry key="DatingEditPanel.title">Edit dating</entry>
     <entry key="DatingEditPanel.to">To</entry>
+    <entry key="DatingFormValidator.modifierIsMissing">Line {0}: Modifier is missing.</entry>
+    <entry key="DatingFormValidator.modifierIsUnknown">Line {0}: Modifier is unknown.</entry>
     <entry key="DatingFormValidator.noParamsNeeded">Line {0}: No parameters needed.</entry>
     <entry key="DatingFormValidator.param1IsMissing">Line {0}: Parameter 1 is missing.</entry>
     <entry key="DatingFormValidator.param2IsMissing">Line {0}: Parameter 2 is missing.</entry>
