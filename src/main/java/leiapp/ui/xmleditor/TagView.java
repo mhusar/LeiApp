@@ -1,5 +1,6 @@
 package leiapp.ui.xmleditor;
 
+import leiapp.entity.xml.attribute.AttributeService;
 import leiapp.entity.xml.document.Document;
 import leiapp.entity.xml.document.DocumentService;
 import leiapp.entity.xml.document.DocumentType;
@@ -28,10 +29,16 @@ public class TagView extends RefreshingView<Tag> {
     private final DocumentType.Type documentType;
 
     /**
+     * The parent XML editor.
+     */
+    private final XmlEditor xmlEditor;
+
+    /**
      * Creates a view for tags.
      */
-    public TagView(DocumentType.Type documentType) {
+    public TagView(XmlEditor xmlEditor, DocumentType.Type documentType) {
         super("tagView");
+        this.xmlEditor = xmlEditor;
         this.documentType = documentType;
     }
 
@@ -73,7 +80,7 @@ public class TagView extends RefreshingView<Tag> {
     /**
      * A link embedded in a view item.
      */
-    public static class Link extends AjaxLink<Tag> {
+    public class Link extends AjaxLink<Tag> {
         /**
          * Creates a link.
          *
@@ -90,6 +97,11 @@ public class TagView extends RefreshingView<Tag> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
+            Tag tag = getModelObject();
+
+            if (new AttributeService(tag).getAll().isEmpty()) {
+                xmlEditor.insertTag(tag, target);
+            }
         }
     }
 }

@@ -1,6 +1,8 @@
 package leiapp.ui.xmleditor;
 
 import leiapp.entity.xml.document.DocumentType;
+import leiapp.entity.xml.tag.Tag;
+import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
@@ -74,7 +76,7 @@ public class XmlEditor extends FormComponentPanel<String> {
 
         this.height = height;
         this.textArea = new TextArea<>("textarea", model);
-        TagView tagView = new TagView(documentType);
+        TagView tagView = new TagView(this, documentType);
 
         add(textArea.setOutputMarkupId(true));
         add(tagView);
@@ -116,5 +118,20 @@ public class XmlEditor extends FormComponentPanel<String> {
         OnDomReadyHeaderItem codeMirrorHeaderItem = new OnDomReadyHeaderItem(javaScript);
 
         response.render(codeMirrorHeaderItem);
+    }
+
+    /**
+     * Inserts a tag into the XML editor.
+     *
+     * @param tag    a tag object
+     * @param target request target
+     */
+    public void insertTag(Tag tag, AjaxRequestTarget target) {
+        String openText = String.format("<%s>", tag.getName());
+        String closeText = String.format("</%s>", tag.getName());
+        String javaScript = String.format("XmlEditor.insertTag('%s', '%s', '%s');", textArea.getMarkupId(), openText,
+                closeText);
+
+        target.appendJavaScript(javaScript);
     }
 }

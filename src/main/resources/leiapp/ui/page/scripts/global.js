@@ -424,6 +424,37 @@ const SpecialCharactersState = (function() {
     };
 })();
 
+const XmlEditor = (function() {
+    const insertTag = function(textareaId, openText, closeText) {
+        const textarea = document.getElementById(textareaId);
+        const editor = jQuery(textarea).next('.CodeMirror')[0].CodeMirror;
+        const doc = editor.getDoc();
+
+        if (doc.somethingSelected()) {
+            doc.replaceSelection(openText + doc.getSelection() + closeText);
+        } else {
+            doc.replaceRange(openText + closeText, editor.getCursor());
+        }
+    };
+
+    const insertText = function(textareaId, text) {
+        const textarea = document.getElementById(textareaId);
+        const editor = jQuery(textarea).next('.CodeMirror')[0].CodeMirror;
+        const doc = editor.getDoc();
+
+        if (doc.somethingSelected()) {
+            doc.replaceSelection(text);
+        } else {
+            doc.replaceRange(text, editor.getCursor());
+        }
+    };
+
+    return {
+        insertTag: insertTag,
+        insertText: insertText
+    };
+})();
+
 jQuery(document).ready(function() {
     jQuery(document).on('keydown', 'input[type=text], textarea', function(event) {
         if (jQuery(event.target).closest('.CodeMirror').length) {
