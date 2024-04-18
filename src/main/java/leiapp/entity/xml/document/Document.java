@@ -40,29 +40,35 @@ public class Document implements Serializable {
     private Long version;
 
     /**
+     * Closing tag of root element.
+     */
+    @Column(name = "closing_tag", nullable = false)
+    private String closingTag;
+
+    /**
      * Name of a document.
      */
     @Column(name = "name", nullable = false, unique = true)
     private String name;
 
     /**
-     * Root element of a document.
+     * Opening tag of root element with attributes.
      */
-    @Column(name = "root_element", nullable = false)
-    private String rootElement;
+    @Column(name = "opening_tag", nullable = false)
+    private String openingTag;
+
+    /**
+     * Profile of a document.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "profile", nullable = false, unique = true)
+    DocumentProfile.Profile profile;
 
     /**
      * A schema string which describes the structure of a document.
      */
     @Column(name = "schema", nullable = false)
     private String schema;
-
-    /**
-     * Type of document.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false, unique = true)
-    DocumentType.Type type;
 
     /**
      * Tags of a document.
@@ -81,17 +87,19 @@ public class Document implements Serializable {
     /**
      * Creates an instance of a document.
      *
-     * @param type  identifier of a document
-     * @param name        name of a document
-     * @param rootElement root element of a document
-     * @param schema      schema string of a document
+     * @param profile    profile of a document
+     * @param closingTag closing tag of a document
+     * @param name       name of a document
+     * @param openingTag opening tag of a document
+     * @param schema     schema string of a document
      */
-    public Document(DocumentType.Type type, String name, String rootElement, String schema) {
+    public Document(DocumentProfile.Profile profile, String closingTag, String name, String openingTag, String schema) {
         uuid = UUID.randomUUID().toString();
+        this.closingTag = closingTag;
         this.name = name;
-        this.rootElement = rootElement;
+        this.openingTag = openingTag;
         this.schema = schema;
-        this.type = type;
+        this.profile = profile;
     }
 
     /**
@@ -153,6 +161,24 @@ public class Document implements Serializable {
     }
 
     /**
+     * Returns the closing tag of an XML document.
+     *
+     * @return A string.
+     */
+    public String getClosingTag() {
+        return closingTag;
+    }
+
+    /**
+     * Sets the closing tag of an XML document.
+     *
+     * @param closingTag a string
+     */
+    public void setClosingTag(String closingTag) {
+        this.closingTag = closingTag;
+    }
+
+    /**
      * Returns the name of a document.
      *
      * @return A name string.
@@ -170,23 +196,40 @@ public class Document implements Serializable {
         this.name = name;
     }
 
-
     /**
-     * Return the root element of a document.
+     * Returns the opening tag of an XML document.
      *
-     * @return Root element of a document.
+     * @return A string.
      */
-    public String getRootElement() {
-        return rootElement;
+    public String getOpeningTag() {
+        return openingTag;
     }
 
     /**
-     * Sets the root element of a document.
+     * Sets the opening tag of an XML document.
      *
-     * @param rootElement root element of a document
+     * @param openingTag a string
      */
-    public void setRootElement(String rootElement) {
-        this.rootElement = rootElement;
+    public void setOpeningTag(String openingTag) {
+        this.openingTag = openingTag;
+    }
+
+    /**
+     * Returns the profile of a document.
+     *
+     * @return Profile of a document.
+     */
+    public DocumentProfile.Profile getProfile() {
+        return profile;
+    }
+
+    /**
+     * Sets the profile of a document.
+     *
+     * @param profile profile of a document
+     */
+    public void setProfile(DocumentProfile.Profile profile) {
+        this.profile = profile;
     }
 
     /**
@@ -205,24 +248,6 @@ public class Document implements Serializable {
      */
     public void setSchema(String schema) {
         this.schema = schema;
-    }
-
-    /**
-     * Returns the identifier of a document.
-     *
-     * @return Identifier of a document.
-     */
-    public DocumentType.Type getType() {
-        return type;
-    }
-
-    /**
-     * Sets the identifier of a document.
-     *
-     * @param type identifier of a document
-     */
-    public void setType(DocumentType.Type type) {
-        this.type = type;
     }
 
     /**
@@ -272,10 +297,11 @@ public class Document implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("closingTag='" + closingTag + "'")
                 .add("name='" + name + "'")
-                .add("rootElement='" + rootElement + "'")
+                .add("openingTag='" + openingTag + "'")
+                .add("profile=" + profile)
                 .add("schema='" + schema + "'")
-                .add("type='" + type + "'")
                 .toString();
     }
 }

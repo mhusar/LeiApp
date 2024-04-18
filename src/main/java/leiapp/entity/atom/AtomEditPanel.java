@@ -15,7 +15,7 @@ import leiapp.entity.grammcat.GrammCat;
 import leiapp.entity.grammcat.GrammCatService;
 import leiapp.entity.sense.Sense;
 import leiapp.entity.sense.SenseShortDefinitionAutoCompleteTextArea;
-import leiapp.entity.xml.document.DocumentType;
+import leiapp.entity.xml.document.DocumentProfile;
 import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.OffCanvasFormPanel;
@@ -138,17 +138,17 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         TextArea<Sense> definitionTextArea = new SenseShortDefinitionAutoCompleteTextArea(form);
         TextArea<String> notesTextArea = new TextArea<>("notes");
         XmlEditor langGeoXmlEditor = new XmlEditor("langGeoFootnote",
-                new PropertyModel<>(form.getDefaultModel(), "langGeoFootnote"), DocumentType.Type.FOOTNOTE);
+                new PropertyModel<>(form.getDefaultModel(), "langGeoFootnote"), DocumentProfile.Profile.FOOTNOTE);
         XmlEditor formFootnoteXmlEditor = new XmlEditor("formFootnote",
-                new PropertyModel<>(form.getDefaultModel(), "formFootnote"), DocumentType.Type.FOOTNOTE);
+                new PropertyModel<>(form.getDefaultModel(), "formFootnote"), DocumentProfile.Profile.FOOTNOTE);
         XmlEditor grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote", 
-                new PropertyModel<>(form.getDefaultModel(), "grammCatFootnote"), DocumentType.Type.FOOTNOTE);
+                new PropertyModel<>(form.getDefaultModel(), "grammCatFootnote"), DocumentProfile.Profile.FOOTNOTE);
         XmlEditor siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote", 
-                new PropertyModel<>(form.getDefaultModel(), "siglumFootnote"), DocumentType.Type.FOOTNOTE);
+                new PropertyModel<>(form.getDefaultModel(), "siglumFootnote"), DocumentProfile.Profile.FOOTNOTE);
         XmlEditor textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote", 
-                new PropertyModel<>(form.getDefaultModel(), "textPassageFootnote"), DocumentType.Type.FOOTNOTE);
+                new PropertyModel<>(form.getDefaultModel(), "textPassageFootnote"), DocumentProfile.Profile.FOOTNOTE);
         XmlEditor atomFootnoteXmlEditor = new XmlEditor("atomFootnote", 
-                new PropertyModel<>(form.getDefaultModel(), "atomFootnote"), DocumentType.Type.FOOTNOTE);
+                new PropertyModel<>(form.getDefaultModel(), "atomFootnote"), DocumentProfile.Profile.FOOTNOTE);
         cardColumn = new WebMarkupContainer("cardColumn");
 
         form.add(feedbackPanel);

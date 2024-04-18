@@ -1,6 +1,6 @@
 package leiapp.ui.xmleditor;
 
-import leiapp.entity.xml.document.DocumentType;
+import leiapp.entity.xml.document.DocumentProfile;
 import leiapp.entity.xml.tag.Tag;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.ComponentTag;
@@ -48,7 +48,7 @@ public class XmlEditor extends FormComponentPanel<String> {
      * @param model        model of the property
      * @param documentType type of XML document
      */
-    public XmlEditor(String id, IModel<String> model, DocumentType.Type documentType) {
+    public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentType) {
         this(id, model, documentType, Height.HEIGHT_75);
     }
 
@@ -66,17 +66,17 @@ public class XmlEditor extends FormComponentPanel<String> {
     /**
      * Creates an XML editor.
      *
-     * @param id           ID of the editor
-     * @param model        model of the property
-     * @param height       height of editor
-     * @param documentType type of XML document
+     * @param id              ID of the editor
+     * @param model           model of the property
+     * @param height          height of editor
+     * @param documentProfile profile of XML document
      */
-    public XmlEditor(String id, IModel<String> model, DocumentType.Type documentType, Height height) {
+    public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentProfile, Height height) {
         super(id, model);
 
         this.height = height;
         this.textArea = new TextArea<>("textarea", model);
-        TagView tagView = new TagView(this, documentType);
+        TagView tagView = new TagView(this, documentProfile);
 
         add(textArea.setOutputMarkupId(true));
         add(tagView);

@@ -25,10 +25,12 @@ class DocumentEditForm extends Form<Document> {
     protected void onInitialize() {
         super.onInitialize();
 
-        TextField<String> rootElementTextField = new RequiredTextField<>("rootElement");
+        TextField<String> openingTagTextField = new RequiredTextField<>("openingTag");
+        TextField<String> closingTagTextField = new RequiredTextField<>("closingTag");
         TextArea<String> schemaTextArea = new TextArea<>("schema");
 
-        add(rootElementTextField);
+        add(openingTagTextField);
+        add(closingTagTextField);
         add(schemaTextArea.setRequired(true));
         add(new CancelButton());
     }

@@ -16,7 +16,7 @@ public class DocumentService extends GenericService<Document> {
      * List of default documents.
      */
     private final List<Document> defaultDocuments = List.of(
-            new Document(DocumentType.Type.FOOTNOTE, "Footnote", "note", "")
+            new Document(DocumentProfile.Profile.FOOTNOTE, "<note place=\"foot\"", "Footnote", "</note>", "")
     );
 
     /**
@@ -39,8 +39,8 @@ public class DocumentService extends GenericService<Document> {
 
             for (Document document : defaultDocuments) {
                 TypedQuery<Document> query = getEntityManager()
-                        .createQuery("FROM Document WHERE type = :type", Document.class);
-                List<Document> resultList = query.setParameter("type", document.getType()).getResultList();
+                        .createQuery("FROM Document WHERE profile = :profile", Document.class);
+                List<Document> resultList = query.setParameter("profile", document.getProfile()).getResultList();
 
                 if (resultList.isEmpty()) {
                     entityManager.persist(document);
@@ -63,12 +63,12 @@ public class DocumentService extends GenericService<Document> {
     }
 
     /**
-     * Finds a document by its type.
+     * Finds a document by its profile.
      *
-     * @param type type
+     * @param profile profile
      * @return A list of Document objects.
      */
-    public List<Document> findByType(DocumentType.Type type) throws RuntimeException {
+    public List<Document> findByProfile(DocumentProfile.Profile profile) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
@@ -76,8 +76,8 @@ public class DocumentService extends GenericService<Document> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             TypedQuery<Document> query = getEntityManager()
-                    .createQuery("FROM Document WHERE type = :type", Document.class);
-            List<Document> resultList = query.setParameter("type", type).getResultList();
+                    .createQuery("FROM Document WHERE profile = :profile", Document.class);
+            List<Document> resultList = query.setParameter("profile", profile).getResultList();
             transaction.commit();
 
             return resultList;

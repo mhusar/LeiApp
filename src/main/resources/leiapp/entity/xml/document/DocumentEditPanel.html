@@ -16,10 +16,19 @@
   <form wicket:id="documentEditForm">
     <div class="row mb-3">
       <div class="col">
-        <label for="rootElement" class="form-label">
-          <wicket:message key="Document.rootElement"/>
+        <label for="openingTag" class="form-label">
+          <wicket:message key="Document.openingTag"/>
         </label>
-        <input type="text" wicket:id="rootElement" id="rootElement" class="form-control" required="required"
+        <input type="text" wicket:id="openingTag" id="openingTag" class="form-control" required="required"
+               maxlength="200"/>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col">
+        <label for="closingTag" class="form-label">
+          <wicket:message key="Document.closingTag"/>
+        </label>
+        <input type="text" wicket:id="closingTag" id="closingTag" class="form-control" required="required"
                maxlength="200"/>
       </div>
     </div>

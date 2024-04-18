@@ -3,7 +3,7 @@ package leiapp.ui.xmleditor;
 import leiapp.entity.xml.attribute.AttributeService;
 import leiapp.entity.xml.document.Document;
 import leiapp.entity.xml.document.DocumentService;
-import leiapp.entity.xml.document.DocumentType;
+import leiapp.entity.xml.document.DocumentProfile;
 import leiapp.entity.xml.tag.Tag;
 import leiapp.entity.xml.tag.TagService;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -24,9 +24,9 @@ import java.util.List;
  */
 public class TagView extends RefreshingView<Tag> {
     /**
-     * Type of XML document.
+     * Profile of XML document.
      */
-    private final DocumentType.Type documentType;
+    private final DocumentProfile.Profile documentProfile;
 
     /**
      * The parent XML editor.
@@ -36,10 +36,10 @@ public class TagView extends RefreshingView<Tag> {
     /**
      * Creates a view for tags.
      */
-    public TagView(XmlEditor xmlEditor, DocumentType.Type documentType) {
+    public TagView(XmlEditor xmlEditor, DocumentProfile.Profile documentProfile) {
         super("tagView");
         this.xmlEditor = xmlEditor;
-        this.documentType = documentType;
+        this.documentProfile = documentProfile;
     }
 
     /**
@@ -49,7 +49,7 @@ public class TagView extends RefreshingView<Tag> {
      */
     @Override
     protected Iterator<IModel<Tag>> getItemModels() {
-        List<Document> documents = new DocumentService().findByType(documentType);
+        List<Document> documents = new DocumentService().findByProfile(documentProfile);
 
         if (documents.isEmpty()) {
             return Collections.emptyIterator();
