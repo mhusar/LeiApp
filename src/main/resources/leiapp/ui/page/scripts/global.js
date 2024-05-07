@@ -515,6 +515,13 @@ const initXmlEditor = function(id) {
     });
 
     editor.refresh();
+
+    // problem solved: editor is refreshed only after it is clicked inside a bootstrap tab
+    // see: https://stackoverflow.com/a/40569014
+    $(document).on('shown.bs.tab', '[data-bs-toggle="tab"]', function() {
+        this.refresh();
+    }.bind(editor));
+
     editor.on('change', function() {
         textarea.value = editor.getDoc().getValue();
     });
