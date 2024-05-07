@@ -20,7 +20,7 @@ import java.util.UUID;
 @Table(name = "xml_attribute", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"name", "tag_id"})
 })
-public class Attribute implements Serializable {
+public class Attribute implements Comparable<Attribute>, Serializable {
     /**
      * ID associated with an attribute.
      */
@@ -42,6 +42,12 @@ public class Attribute implements Serializable {
     @Column(name = "version")
     @Version
     private Long version;
+
+    /**
+     * Java class of an attribute.
+     */
+    @Column(name = "attribute_class")
+    private Class<?> attributeClass;
 
     /**
      * Name of an attribute.
@@ -67,6 +73,17 @@ public class Attribute implements Serializable {
      */
     public Attribute() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Compares this attribute to another one.
+     *
+     * @param attribute another attribute
+     * @return A value.
+     */
+    @Override
+    public int compareTo(Attribute attribute) {
+        return getName().compareTo(attribute.getName());
     }
 
     /**
@@ -125,6 +142,24 @@ public class Attribute implements Serializable {
     @SuppressWarnings({"unused", "SameParameterValue"})
     void setVersion(Long version) {
         this.version = version;
+    }
+
+    /**
+     * Returns the Java class of an attribute.
+     *
+     * @return A Java class.
+     */
+    public Class<?> getAttributeClass() {
+        return attributeClass;
+    }
+
+    /**
+     * Sets the Java class of an attribute.
+     *
+     * @param attributeClass a Java class
+     */
+    public void setAttributeClass(Class<?> attributeClass) {
+        this.attributeClass = attributeClass;
     }
 
     /**
@@ -219,6 +254,7 @@ public class Attribute implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
+                .add("attributeClass='" + attributeClass + "'")
                 .add("name='" + name + "'")
                 .add("required=" + required)
                 .add("tag=" + tag)

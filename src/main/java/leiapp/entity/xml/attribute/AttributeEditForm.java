@@ -1,12 +1,10 @@
 package leiapp.entity.xml.attribute;
 
 import leiapp.entity.xml.tag.Tag;
+import leiapp.ui.xmleditor.FormComponentRegister;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.markup.html.form.CheckBox;
-import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.RequiredTextField;
-import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
@@ -41,9 +39,11 @@ class AttributeEditForm extends Form<Attribute> {
         super.onInitialize();
 
         TextField<String> nameTextField = new RequiredTextField<>("name");
+        DropDownChoice<Class<?>> attributeClassChoice = AttributeClassChoiceBuilder.build();
         CheckBox requiredCheckBox = new CheckBox("required");
 
         add(nameTextField.setOutputMarkupId(true));
+        add(attributeClassChoice.setRequired(true));
         add(requiredCheckBox);
         add(new CancelButton());
         add(new DeleteButton(getModel()));
@@ -158,6 +158,38 @@ class AttributeEditForm extends Form<Attribute> {
                     break;
                 }
             }
+        }
+    }
+
+    /**
+     * A builder class for dropdown choices of attribute classes.
+     */
+    private static class AttributeClassChoiceBuilder {
+        /**
+         * Returns a list of choices.
+         *
+         * @return List of choices.
+         */
+        private static List<Class<?>> getChoices() {
+            return FormComponentRegister.getAllowedClasses();
+        }
+
+        /**
+         * Returns a renderer for choices.
+         *
+         * @return A renderer.
+         */
+        private static IChoiceRenderer<Class<?>> getRenderer() {
+            return Class::getSimpleName;
+        }
+
+        /**
+         * Builds a dropdown choice for classes.
+         *
+         * @return A DropDownChoice component.
+         */
+        public static DropDownChoice<Class<?>> build() {
+            return new DropDownChoice<>("attributeClass", getChoices(), getRenderer());
         }
     }
 }

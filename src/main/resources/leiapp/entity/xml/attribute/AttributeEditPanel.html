@@ -24,6 +24,15 @@
     </div>
     <div class="row mb-3">
       <div class="col">
+        <label for="name" class="form-label">
+          <wicket:message key="Attribute.attributeClass"/>
+        </label>
+        <select wicket:id="attributeClass" class="form-select">
+        </select>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col">
         <div class="form-check">
           <input type="checkbox" wicket:id="required" id="required" class="form-check-input"/>
           <label for="required" class="form-check-label">

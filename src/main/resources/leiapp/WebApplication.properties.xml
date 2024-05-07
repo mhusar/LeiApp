@@ -65,6 +65,7 @@
     <entry key="AtomIndexTab.title-body">Body</entry>
     <entry key="AtomIndexTab.title-commentary">Commentary</entry>
     <entry key="AtomIndexTab.title-obsolete">Obsolete</entry>
+    <entry key="Attribute.attributeClass">Attribute class</entry>
     <entry key="Attribute.name">Name</entry>
     <entry key="Attribute.required">Required</entry>
     <entry key="AttributeEditForm.name-is-non-unique">An attribute with this name already exists.</entry>
