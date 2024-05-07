@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="modal" wicket:id="modalWindow" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle"><span wicket:id="modalTitle"></span></h5>
+          <button type="button" wicket:id="closeButton" class="btn-close" aria-label="Close"></button>
+        </div>
+        <div wicket:id="modalBody" class="modal-body">
+          <form wicket:id="form">
+            <div wicket:id="feedbackPanel"></div>
+            <div wicket:id="loop" class="container">
+              <div wicket:id="fragment" class="row mb-3"></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" wicket:id="cancelButton" class="btn btn-light float-end">
+            <wicket:message key="Action.cancel"/>
+          </button>
+          <button type="submit" wicket:id="confirmButton" class="btn btn-primary float-end ms-2">
+            <span wicket:id="modalConfirm">
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <wicket:fragment wicket:id="diaphasiaFragment">
+    <div class="col">
+      <label wicket:id="label" class="form-label"></label>
+      <select wicket:id="diaphasia" class="form-select"></select>
+    </div>
+  </wicket:fragment>
+  <wicket:fragment wicket:id="grammCatFragment">
+    <div class="col">
+      <label wicket:id="label" class="form-label"></label>
+      <select wicket:id="grammCat" class="form-select"></select>
+    </div>
+  </wicket:fragment>
+  <wicket:fragment wicket:id="integerFragment">
+    <div class="col">
+      <label wicket:id="label" class="form-label"></label>
+      <input wicket:id="integer" class="form-control" type="number"/>
+    </div>
+  </wicket:fragment>
+  <wicket:fragment wicket:id="stringFragment">
+    <div class="col">
+      <label wicket:id="label" class="form-label"></label>
+      <input wicket:id="string" class="form-control" type="text"/>
+    </div>
+  </wicket:fragment>
+</wicket:panel>
+</body>
+</html>

@@ -384,6 +384,7 @@
     <entry key="TagEditPage.addTag">Add tag</entry>
     <entry key="TagEditPage.header">Document tags</entry>
     <entry key="TagEditPanel.editAttributes">Edit attributes</entry>
+    <entry key="TagFormPanel.title">Configure tag</entry>
     <entry key="TitleLabel.branding">- LeiApp</entry>
     <entry key="Type.ARTESIA">Artesia</entry>
     <entry key="Type.ATLISOR">ATLiSOr</entry>
