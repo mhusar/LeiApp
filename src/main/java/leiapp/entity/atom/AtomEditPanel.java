@@ -9,10 +9,10 @@ import leiapp.entity.card.IiifCard;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.DatingEditPanel;
 import leiapp.entity.diaphasia.Diaphasia;
-import leiapp.entity.diaphasia.DiaphasiaService;
+import leiapp.entity.diaphasia.DiaphasiaChoiceBuilder;
 import leiapp.entity.geography.LangGeo;
 import leiapp.entity.grammcat.GrammCat;
-import leiapp.entity.grammcat.GrammCatService;
+import leiapp.entity.grammcat.GrammCatChoiceBuilder;
 import leiapp.entity.sense.Sense;
 import leiapp.entity.sense.SenseShortDefinitionAutoCompleteTextArea;
 import leiapp.entity.xml.document.DocumentProfile;
@@ -89,6 +89,36 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
     private DropDownChoice<LangGeo> langGeoDropChoice;
 
     /**
+     * An XML editor for a language geography footnote.
+     */
+    private XmlEditor langGeoFootnoteXmlEditor;
+
+    /**
+     * An XML editor for a form footnote.
+     */
+    private XmlEditor formFootnoteXmlEditor;
+
+    /**
+     * An XML editor for a grammatical category footnote.
+     */
+    private XmlEditor grammCatFootnoteXmlEditor;
+
+    /**
+     * An XML editor for a siglum footnote.
+     */
+    private XmlEditor siglumFootnoteXmlEditor;
+
+    /**
+     * An XML editor for a text passage footnote.
+     */
+    private XmlEditor textPassageFootnoteXmlEditor;
+
+    /**
+     * An XML editor for an atom footnote.
+     */
+    private XmlEditor atomFootnoteXmlEditor;
+
+    /**
      * Creates a panel.
      *
      * @param dataTable data table that is refreshed
@@ -123,10 +153,14 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         TextField<String> formTextField = new RequiredTextField<>("form");
         TextField<String> orderForm1TextField = new TextField<>("orderForm1");
         TextField<String> orderForm2TextField = new TextField<>("orderForm2");
+        IModel<Diaphasia> diaphasiaModel = new PropertyModel<>(getForm().getDefaultModel(), "diaphasia");
+        IModel<GrammCat> grammCatModel = new PropertyModel<>(getForm().getDefaultModel(), "grammCat");
+
         datingDropChoice = new DatingChoiceBuilder().build();
-        diaphasiaDropChoice = new DiaphasiaChoiceBuilder().build();
-        grammCatDropChoice = new GrammCatChoiceBuilder().build();
+        diaphasiaDropChoice = new DiaphasiaChoiceBuilder("diaphasia", diaphasiaModel).build();
+        grammCatDropChoice = new GrammCatChoiceBuilder("grammCat", grammCatModel).build();
         langGeoDropChoice = new LangGeoChoiceBuilder().build();
+
         BibliographyDatumAutoCompleteTextField bibliographyTextField =
                 new BibliographyDatumAutoCompleteTextField("bibliographyDatum");
         AjaxLink<Void> bibliographySearchLink = new BibliographySearchLink();
@@ -137,17 +171,18 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         Form<?> form = getForm();
         TextArea<Sense> definitionTextArea = new SenseShortDefinitionAutoCompleteTextArea(form);
         TextArea<String> notesTextArea = new TextArea<>("notes");
-        XmlEditor langGeoXmlEditor = new XmlEditor("langGeoFootnote",
+
+        langGeoFootnoteXmlEditor = new XmlEditor("langGeoFootnote",
                 new PropertyModel<>(form.getDefaultModel(), "langGeoFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        XmlEditor formFootnoteXmlEditor = new XmlEditor("formFootnote",
+        formFootnoteXmlEditor = new XmlEditor("formFootnote",
                 new PropertyModel<>(form.getDefaultModel(), "formFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        XmlEditor grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote", 
+        grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote",
                 new PropertyModel<>(form.getDefaultModel(), "grammCatFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        XmlEditor siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote", 
+        siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote",
                 new PropertyModel<>(form.getDefaultModel(), "siglumFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        XmlEditor textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote", 
+        textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote",
                 new PropertyModel<>(form.getDefaultModel(), "textPassageFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        XmlEditor atomFootnoteXmlEditor = new XmlEditor("atomFootnote", 
+        atomFootnoteXmlEditor = new XmlEditor("atomFootnote",
                 new PropertyModel<>(form.getDefaultModel(), "atomFootnote"), DocumentProfile.Profile.FOOTNOTE);
         cardColumn = new WebMarkupContainer("cardColumn");
 
@@ -169,8 +204,7 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         cardColumn.add(new Label("card"));
         form.add(cardColumn.setOutputMarkupId(true));
         form.add(notesTextArea);
-        //form.add(langGeoFootnoteTextarea);
-        form.add(langGeoXmlEditor);
+        form.add(langGeoFootnoteXmlEditor);
         form.add(formFootnoteXmlEditor);
         form.add(grammCatFootnoteXmlEditor);
         form.add(siglumFootnoteXmlEditor);
@@ -195,6 +229,12 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         diaphasiaDropChoice.setModel(new PropertyModel<>(model, "diaphasia"));
         grammCatDropChoice.setModel(new PropertyModel<>(model, "grammCat"));
         langGeoDropChoice.setModel(new PropertyModel<>(model, "langGeo"));
+        langGeoFootnoteXmlEditor.setModel(new PropertyModel<>(model, "langGeoFootnote"));
+        formFootnoteXmlEditor.setModel(new PropertyModel<>(model, "formFootnote"));
+        grammCatFootnoteXmlEditor.setModel(new PropertyModel<>(model, "grammCatFootnote"));
+        siglumFootnoteXmlEditor.setModel(new PropertyModel<>(model, "siglumFootnote"));
+        textPassageFootnoteXmlEditor.setModel(new PropertyModel<>(model, "textPassageFootnote"));
+        atomFootnoteXmlEditor.setModel(new PropertyModel<>(model, "atomFootnote"));
 
         if (model != null && model.getObject().getCard() instanceof IiifCard) {
             viewer.replaceWith(new IiifViewer("card", new PropertyModel<>(model, "card")));
@@ -299,7 +339,7 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
 
     /**
      * Validates if the bibliography datum of an atom is null.
-     *
+     * <p>
      * To use just setRequired(true) does not work. Maybe because the field is disabled.
      */
     private static class BibliographyValidator extends AbstractFormValidator {
@@ -473,86 +513,6 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
 
             datingEditPanel.setAtomModel(Model.of(atom));
             datingEditPanel.show(target, new CompoundPropertyModel<>(atom.getAlternativeDating()));
-        }
-    }
-
-    /**
-     * A builder class for dropdown choices of diaphasia.
-     */
-    private class DiaphasiaChoiceBuilder implements Serializable {
-        /**
-         * Returns a list of choices.
-         *
-         * @return List of choices.
-         */
-        private List<Diaphasia> getChoices() {
-            return new DiaphasiaService().getAll();
-        }
-
-        /**
-         * Returns a renderer for choices.
-         *
-         * @return A renderer.
-         */
-        private IChoiceRenderer<Diaphasia> getRenderer() {
-            return Diaphasia::getAbbreviation;
-        }
-
-        /**
-         * Builds a dropdown choice for diaphasia.
-         *
-         * @return A DropDownChoice component.
-         */
-        public DropDownChoice<Diaphasia> build() {
-            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
-
-            return new DropDownChoice<>("diaphasia", new PropertyModel<>(atom, "diaphasia"),
-                    new LoadableDetachableModel<>() {
-                        @Override
-                        protected List<Diaphasia> load() {
-                            return getChoices();
-                        }
-                    }, getRenderer());
-        }
-    }
-
-    /**
-     * A builder class for dropdown choices of grammatical categories.
-     */
-    private class GrammCatChoiceBuilder implements Serializable {
-        /**
-         * Returns a list of choices.
-         *
-         * @return List of choices.
-         */
-        private List<GrammCat> getChoices() {
-            return new GrammCatService().getAll();
-        }
-
-        /**
-         * Returns a renderer for choices.
-         *
-         * @return A renderer.
-         */
-        private IChoiceRenderer<GrammCat> getRenderer() {
-            return GrammCat::getAbbreviation;
-        }
-
-        /**
-         * Builds a dropdown choice for grammatical categories.
-         *
-         * @return A DropDownChoice component.
-         */
-        public DropDownChoice<GrammCat> build() {
-            Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
-
-            return new DropDownChoice<>("grammCat", new PropertyModel<>(atom, "grammCat"),
-                    new LoadableDetachableModel<>() {
-                        @Override
-                        protected List<GrammCat> load() {
-                            return getChoices();
-                        }
-                    }, getRenderer());
         }
     }
 
