@@ -1,5 +1,6 @@
 package leiapp.ui.xmleditor;
 
+import leiapp.entity.xml.attribute.Attribute;
 import leiapp.entity.xml.document.DocumentProfile;
 import leiapp.entity.xml.tag.Tag;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -9,6 +10,10 @@ import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.markup.html.form.FormComponentPanel;
 import org.apache.wicket.markup.html.form.TextArea;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.PropertyModel;
+
+import java.util.Map;
+import java.util.StringJoiner;
 
 /**
  * A textarea enhanced with CodeMirror.
@@ -30,6 +35,11 @@ public class XmlEditor extends FormComponentPanel<String> {
      * The maximum height of the editor.
      */
     private final Height height;
+
+    /**
+     * Text of textarea.
+     */
+    private String text;
 
     /**
      * Creates an XML editor.
@@ -75,7 +85,7 @@ public class XmlEditor extends FormComponentPanel<String> {
         super(id, model);
 
         this.height = height;
-        this.textArea = new TextArea<>("textarea", model);
+        this.textArea = new TextArea<>("textarea", new PropertyModel<>(this, "text"));
         TagView tagView = new TagView(this, documentProfile);
 
         add(textArea.setOutputMarkupId(true));
@@ -114,10 +124,20 @@ public class XmlEditor extends FormComponentPanel<String> {
      */
     @Override
     public void renderHead(IHeaderResponse response) {
+        textArea.setModelObject((String) getDefaultModelObject());
+
         String javaScript = String.format("initXmlEditor('%s');", textArea.getMarkupId());
         OnDomReadyHeaderItem codeMirrorHeaderItem = new OnDomReadyHeaderItem(javaScript);
 
         response.render(codeMirrorHeaderItem);
+    }
+
+    /**
+     * Converts input of panel.
+     */
+    @Override
+    public void convertInput() {
+        setConvertedInput(textArea.getConvertedInput());
     }
 
     /**
@@ -127,8 +147,46 @@ public class XmlEditor extends FormComponentPanel<String> {
      * @param target request target
      */
     public void insertTag(Tag tag, AjaxRequestTarget target) {
-        String openText = String.format("<%s>", tag.getName());
-        String closeText = String.format("</%s>", tag.getName());
+        String openText, closeText;
+
+        if (tag.getSelfClosing()) {
+            openText = String.format("<%s/>", tag.getName());
+            closeText = "";
+        } else {
+            openText = String.format("<%s>", tag.getName());
+            closeText = String.format("</%s>", tag.getName());
+        }
+
+        String javaScript = String.format("XmlEditor.insertTag('%s', '%s', '%s');", textArea.getMarkupId(), openText,
+                closeText);
+
+        target.appendJavaScript(javaScript);
+    }
+
+    /**
+     * Inserts a tag into the XML editor.
+     *
+     * @param tag                a tag object
+     * @param attributeValuesMap a map of attributes and their values
+     * @param target             request target
+     */
+    public void insertTag(Tag tag, Map<Attribute, String> attributeValuesMap, AjaxRequestTarget target) {
+        String openText, closeText;
+        StringJoiner stringJoiner;
+
+        if (tag.getSelfClosing()) {
+            stringJoiner = new StringJoiner(" ", String.format("<%s ", tag.getName()), "/>");
+            closeText = "";
+        } else {
+            stringJoiner = new StringJoiner(" ", String.format("<%s ", tag.getName()), ">");
+            closeText = String.format("</%s>", tag.getName());
+        }
+
+        for (Attribute attribute : attributeValuesMap.keySet()) {
+            stringJoiner.add(String.format("%s=\"%s\"", attribute.getName(), attributeValuesMap.get(attribute)));
+        }
+
+        openText = stringJoiner.toString();
         String javaScript = String.format("XmlEditor.insertTag('%s', '%s', '%s');", textArea.getMarkupId(), openText,
                 closeText);
 
