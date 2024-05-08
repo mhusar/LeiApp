@@ -1,5 +1,6 @@
 package leiapp.ui.xmleditor;
 
+import leiapp.entity.xml.attribute.Attribute;
 import leiapp.entity.xml.attribute.AttributeService;
 import leiapp.entity.xml.document.Document;
 import leiapp.entity.xml.document.DocumentService;
@@ -12,9 +13,11 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.RefreshingView;
 import org.apache.wicket.markup.repeater.util.ModelIteratorAdapter;
+import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
@@ -101,6 +104,20 @@ public class TagView extends RefreshingView<Tag> {
 
             if (new AttributeService(tag).getAll().isEmpty()) {
                 xmlEditor.insertTag(tag, target);
+            } else {
+                TagFormPanel tagFormPanel = (TagFormPanel) getPage().get("tagFormPanel");
+                List<Attribute> attributes = new AttributeService(tag).getAll();
+                TagFormPanel.FormData formData;
+
+                try {
+                    formData = new TagFormPanel.FormData(tag, attributes);
+
+                    tagFormPanel.setXmlEditor(xmlEditor);
+                    tagFormPanel.show(target, new CompoundPropertyModel<>(formData));
+                } catch (NoSuchMethodException | InvocationTargetException | InstantiationException
+                        | IllegalAccessException e) {
+                    e.printStackTrace();
+                }
             }
         }
     }

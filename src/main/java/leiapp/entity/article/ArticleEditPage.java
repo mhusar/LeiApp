@@ -12,6 +12,7 @@ import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.EmptyBasePage;
 import leiapp.ui.panel.HeaderPanel;
 import leiapp.ui.panel.TabbedPanel;
+import leiapp.ui.xmleditor.TagFormPanel;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.devutils.debugbar.DebugBar;
 import org.apache.wicket.extensions.markup.html.tabs.ITab;
@@ -43,6 +44,7 @@ public class ArticleEditPage extends EmptyBasePage {
         super(model);
         new ArticleService().refresh(model.getObject());
         add(new TabbedPanel<>("tabbedPanel", getTabs()));
+        add(new TagFormPanel());
     }
 
     /**
