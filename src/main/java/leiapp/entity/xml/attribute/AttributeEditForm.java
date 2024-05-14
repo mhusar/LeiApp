@@ -1,7 +1,8 @@
 package leiapp.entity.xml.attribute;
 
+import leiapp.entity.diaphasia.Diaphasia;
+import leiapp.entity.geography.LangGeo;
 import leiapp.entity.xml.tag.Tag;
-import leiapp.ui.xmleditor.FormComponentRegister;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.form.*;
@@ -10,6 +11,7 @@ import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.ValidationError;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -171,7 +173,7 @@ class AttributeEditForm extends Form<Attribute> {
          * @return List of choices.
          */
         private static List<Class<?>> getChoices() {
-            return FormComponentRegister.getAllowedClasses();
+            return Arrays.asList(Diaphasia.class, LangGeo.class, Integer.class, String.class);
         }
 
         /**
