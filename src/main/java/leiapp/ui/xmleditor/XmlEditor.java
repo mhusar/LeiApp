@@ -27,14 +27,19 @@ public class XmlEditor extends FormComponentPanel<String> {
     }
 
     /**
-     * A textarea.
+     * Profile of XML document.
      */
-    private final TextArea<String> textArea;
+    private final DocumentProfile.Profile documentProfile;
 
     /**
      * The maximum height of the editor.
      */
     private final Height height;
+
+    /**
+     * A textarea.
+     */
+    private final TextArea<String> textArea;
 
     /**
      * Text of textarea.
@@ -54,12 +59,12 @@ public class XmlEditor extends FormComponentPanel<String> {
     /**
      * Creates an XML editor.
      *
-     * @param id           ID of the editor
-     * @param model        model of the property
-     * @param documentType type of XML document
+     * @param id              ID of the editor
+     * @param model           model of the property
+     * @param documentProfile profile of XML document
      */
-    public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentType) {
-        this(id, model, documentType, Height.HEIGHT_75);
+    public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentProfile) {
+        this(id, model, documentProfile, Height.HEIGHT_75);
     }
 
     /**
@@ -84,6 +89,7 @@ public class XmlEditor extends FormComponentPanel<String> {
     public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentProfile, Height height) {
         super(id, model);
 
+        this.documentProfile = documentProfile;
         this.height = height;
         this.textArea = new TextArea<>("textarea", new PropertyModel<>(this, "text"));
         TagView tagView = new TagView(this, documentProfile);
@@ -138,6 +144,15 @@ public class XmlEditor extends FormComponentPanel<String> {
     @Override
     public void convertInput() {
         setConvertedInput(textArea.getConvertedInput());
+    }
+
+    /**
+     * Returns the document profile of the XML editor.
+     *
+     * @return A document profile.
+     */
+    public DocumentProfile.Profile getDocumentProfile() {
+        return documentProfile;
     }
 
     /**
