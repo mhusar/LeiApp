@@ -131,14 +131,21 @@ public class XmlEditor extends FormComponentPanel<String> {
     }
 
     /**
+     * Called on configure.
+     */
+    @Override
+    protected void onConfigure() {
+        super.onConfigure();
+        textArea.setModelObject((String) getDefaultModelObject());
+    }
+
+    /**
      * Renders header items to the web response.
      *
      * @param response the response object
      */
     @Override
     public void renderHead(IHeaderResponse response) {
-        textArea.setModelObject((String) getDefaultModelObject());
-
         String javaScript = String.format("initXmlEditor('%s');", textArea.getMarkupId());
         OnDomReadyHeaderItem codeMirrorHeaderItem = new OnDomReadyHeaderItem(javaScript);
 
