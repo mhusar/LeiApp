@@ -1,6 +1,7 @@
 package leiapp.entity.xml.document;
 
 import leiapp.ui.xmleditor.XmlEditor;
+import leiapp.ui.xmleditor.XmlEditorValidator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.form.*;
@@ -30,7 +31,7 @@ class DocumentEditForm extends Form<Document> {
         TextField<String> openingTagTextField = new RequiredTextField<>("openingTag");
         TextField<String> closingTagTextField = new RequiredTextField<>("closingTag");
         XmlEditor templateXmlEditor = new XmlEditor("template", getString("Document.template"),
-                new PropertyModel<>(getDefaultModel(), "template"), XmlEditor.Height.HEIGHT_225);
+                new PropertyModel<>(getDefaultModel(), "template"), XmlEditor.Height.HEIGHT_300);
 
         add(openingTagTextField);
         add(closingTagTextField);
