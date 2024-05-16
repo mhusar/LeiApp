@@ -40,22 +40,10 @@ public class Document implements Serializable {
     private Long version;
 
     /**
-     * Closing tag of root element.
-     */
-    @Column(name = "closing_tag", nullable = false)
-    private String closingTag;
-
-    /**
      * Name of a document.
      */
     @Column(name = "name", nullable = false, unique = true)
     private String name;
-
-    /**
-     * Opening tag of root element with attributes.
-     */
-    @Column(name = "opening_tag", nullable = false)
-    private String openingTag;
 
     /**
      * Profile of a document.
@@ -88,17 +76,12 @@ public class Document implements Serializable {
      * Creates an instance of a document.
      *
      * @param profile    profile of a document
-     * @param closingTag closing tag of a document
      * @param name       name of a document
-     * @param openingTag opening tag of a document
      * @param template   template of a document
      */
-    public Document(DocumentProfile.Profile profile, String closingTag, String name, String openingTag,
-                    String template) {
+    public Document(DocumentProfile.Profile profile, String name, String template) {
         uuid = UUID.randomUUID().toString();
-        this.closingTag = closingTag;
         this.name = name;
-        this.openingTag = openingTag;
         this.template = template;
         this.profile = profile;
     }
@@ -162,24 +145,6 @@ public class Document implements Serializable {
     }
 
     /**
-     * Returns the closing tag of an XML document.
-     *
-     * @return A string.
-     */
-    public String getClosingTag() {
-        return closingTag;
-    }
-
-    /**
-     * Sets the closing tag of an XML document.
-     *
-     * @param closingTag a string
-     */
-    public void setClosingTag(String closingTag) {
-        this.closingTag = closingTag;
-    }
-
-    /**
      * Returns the name of a document.
      *
      * @return A name string.
@@ -195,24 +160,6 @@ public class Document implements Serializable {
      */
     public void setName(String name) {
         this.name = name;
-    }
-
-    /**
-     * Returns the opening tag of an XML document.
-     *
-     * @return A string.
-     */
-    public String getOpeningTag() {
-        return openingTag;
-    }
-
-    /**
-     * Sets the opening tag of an XML document.
-     *
-     * @param openingTag a string
-     */
-    public void setOpeningTag(String openingTag) {
-        this.openingTag = openingTag;
     }
 
     /**
@@ -298,9 +245,7 @@ public class Document implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("closingTag='" + closingTag + "'")
                 .add("name='" + name + "'")
-                .add("openingTag='" + openingTag + "'")
                 .add("profile=" + profile)
                 .add("template='" + template + "'")
                 .toString();

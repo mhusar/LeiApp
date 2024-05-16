@@ -29,13 +29,9 @@ class DocumentEditForm extends Form<Document> {
     protected void onInitialize() {
         super.onInitialize();
 
-        TextField<String> openingTagTextField = new RequiredTextField<>("openingTag");
-        TextField<String> closingTagTextField = new RequiredTextField<>("closingTag");
         XmlEditor templateXmlEditor = new XmlEditor("template", getString("Document.template"),
                 new PropertyModel<>(getDefaultModel(), "template"), XmlEditor.Height.HEIGHT_300);
 
-        add(openingTagTextField);
-        add(closingTagTextField);
         add(templateXmlEditor.setRequired(true));
         add(new CancelButton());
 

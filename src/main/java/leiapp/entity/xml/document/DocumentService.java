@@ -16,7 +16,7 @@ public class DocumentService extends GenericService<Document> {
      * List of default documents.
      */
     private final List<Document> defaultDocuments = List.of(
-            new Document(DocumentProfile.Profile.FOOTNOTE, "<note place=\"foot\"", "Footnote", "</note>", "")
+            new Document(DocumentProfile.Profile.FOOTNOTE, "Footnote", "")
     );
 
     /**
