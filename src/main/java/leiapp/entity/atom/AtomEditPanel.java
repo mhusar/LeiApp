@@ -20,6 +20,7 @@ import leiapp.ui.iiif.IiifViewer;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.OffCanvasFormPanel;
 import leiapp.ui.xmleditor.XmlEditor;
+import leiapp.ui.xmleditor.XmlEditorValidator;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -172,17 +173,17 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         TextArea<Sense> definitionTextArea = new SenseShortDefinitionAutoCompleteTextArea(form);
         TextArea<String> notesTextArea = new TextArea<>("notes");
 
-        langGeoFootnoteXmlEditor = new XmlEditor("langGeoFootnote",
+        langGeoFootnoteXmlEditor = new XmlEditor("langGeoFootnote", getString("Atom.langGeoFootnote"),
                 new PropertyModel<>(form.getDefaultModel(), "langGeoFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        formFootnoteXmlEditor = new XmlEditor("formFootnote",
+        formFootnoteXmlEditor = new XmlEditor("formFootnote", getString("Atom.formFootnote"),
                 new PropertyModel<>(form.getDefaultModel(), "formFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote",
+        grammCatFootnoteXmlEditor = new XmlEditor("grammCatFootnote", getString("Atom.grammCatFootnote"),
                 new PropertyModel<>(form.getDefaultModel(), "grammCatFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote",
+        siglumFootnoteXmlEditor = new XmlEditor("siglumFootnote", getString("Atom.siglumFootnote"),
                 new PropertyModel<>(form.getDefaultModel(), "siglumFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote",
+        textPassageFootnoteXmlEditor = new XmlEditor("textPassageFootnote", getString("Atom.textPassageFootnote"),
                 new PropertyModel<>(form.getDefaultModel(), "textPassageFootnote"), DocumentProfile.Profile.FOOTNOTE);
-        atomFootnoteXmlEditor = new XmlEditor("atomFootnote",
+        atomFootnoteXmlEditor = new XmlEditor("atomFootnote", getString("Atom.atomFootnote"),
                 new PropertyModel<>(form.getDefaultModel(), "atomFootnote"), DocumentProfile.Profile.FOOTNOTE);
         cardColumn = new WebMarkupContainer("cardColumn");
 
@@ -214,6 +215,13 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
 
         // check if bibliographyDatum is null
         form.add(new BibliographyValidator(bibliographyTextField));
+        // validate XML editors
+        form.add(new XmlEditorValidator(langGeoFootnoteXmlEditor));
+        form.add(new XmlEditorValidator(formFootnoteXmlEditor));
+        form.add(new XmlEditorValidator(grammCatFootnoteXmlEditor));
+        form.add(new XmlEditorValidator(siglumFootnoteXmlEditor));
+        form.add(new XmlEditorValidator(textPassageFootnoteXmlEditor));
+        form.add(new XmlEditorValidator(atomFootnoteXmlEditor));
         getFooter().add(new CloneButton(form));
     }
 
