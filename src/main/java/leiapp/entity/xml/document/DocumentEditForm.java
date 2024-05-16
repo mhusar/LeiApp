@@ -2,6 +2,7 @@ package leiapp.entity.xml.document;
 
 import leiapp.ui.xmleditor.XmlEditor;
 import leiapp.ui.xmleditor.XmlEditorValidator;
+import leiapp.ui.xmleditor.XmlTemplateValidator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.form.*;
@@ -40,6 +41,7 @@ class DocumentEditForm extends Form<Document> {
 
         // validate XML editor
         add(new XmlEditorValidator(templateXmlEditor));
+        add(new XmlTemplateValidator(templateXmlEditor));
     }
 
     /**

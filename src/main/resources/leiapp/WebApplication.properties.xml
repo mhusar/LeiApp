@@ -421,5 +421,6 @@
     <entry key="WikidataEntityEditPage.header">Wikidata entities of {0}</entry>
     <entry key="WikidataEntityEditPanel.createTitle">Create Wikidata entity</entry>
     <entry key="WikidataEntityEditPanel.editTitle">Edit Wikidata entity</entry>
+    <entry key="XmlTemplateValidator.placeholder-not-found">No line with placeholder text "%s" was found.</entry>
     <entry key="datatable.no-records-found">No records found</entry>
 </properties>
