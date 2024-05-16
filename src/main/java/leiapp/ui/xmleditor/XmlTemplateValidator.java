@@ -4,6 +4,8 @@ import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.FormComponent;
 import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
 
+import java.util.regex.Pattern;
+
 /**
  * A validator for XML editors.
  */
@@ -46,12 +48,19 @@ public class XmlTemplateValidator extends AbstractFormValidator {
             if (convertedInput.contains("%s")) {
                 String[] templateLines = convertedInput.split("\\r?\\n");
 
+                if (Pattern.compile("%s").matcher(convertedInput).results().count() > 1) {
+                    form.error(form.getString("XmlTemplateValidator.placeholder-found-multiple-times"));
+                    return;
+                }
+
                 for (String templateLine : templateLines) {
                     if (templateLine.equals("%s")) {
                         return;
                     }
                 }
 
+                form.error(form.getString("XmlTemplateValidator.placeholder-not-found"));
+            } else {
                 form.error(form.getString("XmlTemplateValidator.placeholder-not-found"));
             }
         }
