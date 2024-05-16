@@ -37,6 +37,9 @@ class DocumentEditForm extends Form<Document> {
         add(closingTagTextField);
         add(templateXmlEditor.setRequired(true));
         add(new CancelButton());
+
+        // validate XML editor
+        add(new XmlEditorValidator(templateXmlEditor));
     }
 
     /**
