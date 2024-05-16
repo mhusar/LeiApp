@@ -10,6 +10,7 @@ import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.markup.html.form.FormComponentPanel;
 import org.apache.wicket.markup.html.form.TextArea;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 
 import java.util.Map;
@@ -50,44 +51,50 @@ public class XmlEditor extends FormComponentPanel<String> {
      * Creates an XML editor.
      *
      * @param id    ID of the editor
+     * @param label label string
      * @param model model of the property
      */
-    public XmlEditor(String id, IModel<String> model) {
-        this(id, model, Height.HEIGHT_75);
+    public XmlEditor(String id, String label, IModel<String> model) {
+        this(id, label, model, Height.HEIGHT_75);
     }
 
     /**
      * Creates an XML editor.
      *
      * @param id              ID of the editor
+     * @param label           label string
      * @param model           model of the property
      * @param documentProfile profile of XML document
      */
-    public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentProfile) {
-        this(id, model, documentProfile, Height.HEIGHT_75);
+    public XmlEditor(String id, String label, IModel<String> model, DocumentProfile.Profile documentProfile) {
+        this(id, label, model, documentProfile, Height.HEIGHT_75);
     }
 
     /**
      * Creates an XML editor.
      *
      * @param id     ID of the editor
+     * @param label  label string
      * @param model  model of the property
      * @param height height of editor
      */
-    public XmlEditor(String id, IModel<String> model, Height height) {
-        this(id, model, null, height);
+    public XmlEditor(String id, String label, IModel<String> model, Height height) {
+        this(id, label, model, null, height);
     }
 
     /**
      * Creates an XML editor.
      *
      * @param id              ID of the editor
+     * @param label           label string
      * @param model           model of the property
      * @param height          height of editor
      * @param documentProfile profile of XML document
      */
-    public XmlEditor(String id, IModel<String> model, DocumentProfile.Profile documentProfile, Height height) {
+    public XmlEditor(String id, String label, IModel<String> model, DocumentProfile.Profile documentProfile,
+                     Height height) {
         super(id, model);
+        setLabel(Model.of(label));
 
         this.documentProfile = documentProfile;
         this.height = height;
