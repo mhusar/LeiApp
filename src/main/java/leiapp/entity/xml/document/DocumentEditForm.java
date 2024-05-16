@@ -27,11 +27,11 @@ class DocumentEditForm extends Form<Document> {
 
         TextField<String> openingTagTextField = new RequiredTextField<>("openingTag");
         TextField<String> closingTagTextField = new RequiredTextField<>("closingTag");
-        TextArea<String> schemaTextArea = new TextArea<>("schema");
+        TextArea<String> templateTextArea = new TextArea<>("template");
 
         add(openingTagTextField);
         add(closingTagTextField);
-        add(schemaTextArea.setRequired(true));
+        add(templateTextArea.setRequired(true));
         add(new CancelButton());
     }
 

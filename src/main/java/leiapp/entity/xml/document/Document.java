@@ -65,10 +65,10 @@ public class Document implements Serializable {
     DocumentProfile.Profile profile;
 
     /**
-     * A schema string which describes the structure of a document.
+     * A template string which describes the structure of a surrounding document.
      */
-    @Column(name = "schema", nullable = false)
-    private String schema;
+    @Column(name = "template", nullable = false)
+    private String template;
 
     /**
      * Tags of a document.
@@ -91,14 +91,15 @@ public class Document implements Serializable {
      * @param closingTag closing tag of a document
      * @param name       name of a document
      * @param openingTag opening tag of a document
-     * @param schema     schema string of a document
+     * @param template   template of a document
      */
-    public Document(DocumentProfile.Profile profile, String closingTag, String name, String openingTag, String schema) {
+    public Document(DocumentProfile.Profile profile, String closingTag, String name, String openingTag,
+                    String template) {
         uuid = UUID.randomUUID().toString();
         this.closingTag = closingTag;
         this.name = name;
         this.openingTag = openingTag;
-        this.schema = schema;
+        this.template = template;
         this.profile = profile;
     }
 
@@ -233,21 +234,21 @@ public class Document implements Serializable {
     }
 
     /**
-     * Returns the schema of a document.
+     * Returns a template string which describes the structure of a surrounding document.
      *
-     * @return Schema of a document.
+     * @return Template of a document.
      */
-    public String getSchema() {
-        return schema;
+    public String getTemplate() {
+        return template;
     }
 
     /**
-     * Sets the schema of a document.
+     * Sets a template string which describes the structure of a surrounding document.
      *
-     * @param schema schema of a document
+     * @param template template of a document
      */
-    public void setSchema(String schema) {
-        this.schema = schema;
+    public void setTemplate(String template) {
+        this.template = template;
     }
 
     /**
@@ -301,7 +302,7 @@ public class Document implements Serializable {
                 .add("name='" + name + "'")
                 .add("openingTag='" + openingTag + "'")
                 .add("profile=" + profile)
-                .add("schema='" + schema + "'")
+                .add("template='" + template + "'")
                 .toString();
     }
 }

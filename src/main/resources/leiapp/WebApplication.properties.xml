@@ -206,7 +206,7 @@
     <entry key="DiaphasiaIndexPage.header">Diaphasia</entry>
     <entry key="Document.closingTag">Closing tag</entry>
     <entry key="Document.openingTag">Opening tag</entry>
-    <entry key="Document.schema">Schema</entry>
+    <entry key="Document.template">Template</entry>
     <entry key="DocumentEditPage.header">Document structures</entry>
     <entry key="DocumentEditPanel.editTags">Edit tags</entry>
     <entry key="EditableAuthorIndexPage.create">Create author</entry>
