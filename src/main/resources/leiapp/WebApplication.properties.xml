@@ -209,6 +209,10 @@
     <entry key="Document.template">Template</entry>
     <entry key="DocumentEditPage.header">Document structures</entry>
     <entry key="DocumentEditPanel.editTags">Edit tags</entry>
+    <entry key="DocumentEditPanel.example">Example</entry>
+    <entry key="DocumentEditPanel.explanation">A template needs a single line with text "%s". No text before or after is
+        allowed.
+    </entry>
     <entry key="EditableAuthorIndexPage.create">Create author</entry>
     <entry key="EditableAuthorIndexPage.header">Authors</entry>
     <entry key="ExceptionErrorPage.header">Action not possible</entry>
