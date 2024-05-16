@@ -86,7 +86,6 @@ public class XmlEditorValidator extends AbstractFormValidator {
                     } catch (IOException e) {
                         e.printStackTrace();
                     } catch (SAXException e) {
-                        System.err.println(xmlString);
                         SAXParseException saxParseException = (SAXParseException) e;
                         String id = xmlEditor.getId();
                         String label = xmlEditor.getLabel().getObject();
