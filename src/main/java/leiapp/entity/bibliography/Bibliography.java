@@ -70,6 +70,7 @@ public class Bibliography extends DatedEntity implements Serializable {
      * Bibliography data of a bibliography entity.
      */
     @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, mappedBy = "bibliography")
+    @OrderBy("sourceSiglum, id")
     private final List<BibliographyDatum> bibliographyData = new ArrayList<>();
 
     /**
