@@ -18,6 +18,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
      * Creates a data view.
      *
      * @param dataProvider a data provider
+     * @param itemsPerPage items per page
      */
     protected BibliographyDataView(IDataProvider<CompositeBibliography> dataProvider, long itemsPerPage) {
         super("bibliographyDataView", dataProvider, itemsPerPage);
@@ -99,6 +100,7 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
      * Called when a model is selected.
      *
      * @param target target that produces an Ajax response
+     * @param button a select button
      * @param model  the selected model
      */
     protected void onSelect(AjaxRequestTarget target, SelectButton button, IModel<CompositeBibliography> model) {
