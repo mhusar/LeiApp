@@ -130,6 +130,16 @@
     <entry key="BibliographyBibliographyMessagePanel.message">{0}</entry>
     <entry key="BibliographyBibliographyMessagePanel.noInformation">No information available.</entry>
     <entry key="BibliographyBibliographyMessagePanel.title">Bibliography</entry>
+    <entry key="BibliographyDatum.endPage">End page</entry>
+    <entry key="BibliographyDatum.hyperlink">Hyperlink</entry>
+    <entry key="BibliographyDatum.notes">Notes</entry>
+    <entry key="BibliographyDatum.pageNumberInformation">Page number information</entry>
+    <entry key="BibliographyDatum.pageNumberNeeded">Page number needed</entry>
+    <entry key="BibliographyDatum.siglumDated">Is Siglum dated</entry>
+    <entry key="BibliographyDatum.siglumLocation">Siglum location</entry>
+    <entry key="BibliographyDatum.sourceSiglumTagged">Source siglum</entry>
+    <entry key="BibliographyDatum.startPage">Start page</entry>
+    <entry key="BibliographyEditPage.header">Edit bibliography</entry>
     <entry key="BibliographyIndexPage.header">Bibliography</entry>
     <entry key="BibliographyInformation.datings">Datings</entry>
     <entry key="BibliographyInformation.definitions">Definitions</entry>

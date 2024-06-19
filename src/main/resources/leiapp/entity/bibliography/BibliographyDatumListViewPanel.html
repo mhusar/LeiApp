@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="accordion">
+    <wicket:container wicket:id="bibliographyDatumListView" id="bibliographyDatumListView">
+      <div wicket:id="itemContainer" class="accordion-item">
+        <h2 wicket:id="header" class="accordion-header">
+          <button wicket:id="accordionButton" class="accordion-button" type="button" data-bs-toggle="collapse">
+            <span wicket:id="label"></span>
+          </button>
+        </h2>
+        <div wicket:id="bodyWrapper" class="accordion-collapse collapse show">
+          <div wicket:id="body" class="accordion-body">
+            <form wicket:id="form">
+              <div wicket:id="feedbackPanel"></div>
+              <div class="row mb-3">
+                <div class="col">
+                  <label for="sourceSiglumTagged" class="form-label">
+                    <wicket:message key="BibliographyDatum.sourceSiglumTagged"/>
+                  </label>
+                  <input type="text" wicket:id="sourceSiglumTagged" id="sourceSiglumTagged" class="form-control"
+                         maxlength="200" autofocus="autofocus"/>
+                </div>
+                <div class="col">
+                  <label for="siglumLocation" class="form-label">
+                    <wicket:message key="BibliographyDatum.siglumLocation"/>
+                  </label>
+                  <input type="text" wicket:id="siglumLocation" id="siglumLocation" class="form-control"
+                         maxlength="200"/>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col">
+                  <label for="hyperlink" class="form-label">
+                    <wicket:message key="BibliographyDatum.hyperlink"/>
+                  </label>
+                  <input type="url" wicket:id="hyperlink" id="hyperlink" class="form-control"/>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col">
+                  <label for="startPage" class="form-label">
+                    <wicket:message key="BibliographyDatum.startPage"/>
+                  </label>
+                  <input type="number" wicket:id="startPage" id="startPage" class="form-control"/>
+                </div>
+                <div class="col">
+                  <label for="endPage" class="form-label">
+                    <wicket:message key="BibliographyDatum.endPage"/>
+                  </label>
+                  <input type="number" wicket:id="endPage" id="endPage" class="form-control"/>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col">
+                  <label for="notes" class="form-label">
+                    <wicket:message key="BibliographyDatum.notes"/>
+                  </label>
+                  <textarea wicket:id="notes" id="notes" class="form-control">
+                  </textarea>
+                </div>
+                <div class="col">
+                  <label for="pageNumberInformation" class="form-label">
+                    <wicket:message key="BibliographyDatum.pageNumberInformation"/>
+                  </label>
+                  <textarea wicket:id="pageNumberInformation" id="pageNumberInformation" class="form-control">
+                  </textarea>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col">
+                  <div class="form-check">
+                    <label for="pageNumberNeeded" class="form-check-label">
+                      <wicket:message key="BibliographyDatum.pageNumberNeeded"/>
+                    </label>
+                    <input type="checkbox" wicket:id="pageNumberNeeded" id="pageNumberNeeded" class="form-check-input"/>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="form-check">
+                    <label for="siglumDated" class="form-check-label">
+                      <wicket:message key="BibliographyDatum.siglumDated"/>
+                    </label>
+                    <input type="checkbox" wicket:id="siglumDated" id="siglumDated" class="form-check-input"/>
+                  </div>
+                </div>
+              </div>
+              <div class="row-mb-3">
+                <div class="col clearfix">
+                  <div class="btn-group float-end" role="group">
+                    <button type="button" wicket:id="cancelButton" class="btn btn-light">
+                      <wicket:message key="Action.cancel"/>
+                    </button>
+                    <button type="submit" wicket:id="confirmButton" class="btn btn-primary">
+                      <wicket:message key="Action.save"/>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </wicket:container>
+  </div>
+</wicket:panel>
+</body>
+</html>
