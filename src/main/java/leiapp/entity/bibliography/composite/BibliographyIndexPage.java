@@ -2,9 +2,7 @@ package leiapp.entity.bibliography.composite;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import leiapp.entity.bibliography.BibliographyDatum;
-import leiapp.entity.bibliography.BibliographyDatumService;
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.*;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import leiapp.ui.page.EmptyBasePage;
@@ -12,6 +10,8 @@ import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
+import org.apache.wicket.authorization.Action;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
@@ -24,6 +24,8 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
@@ -102,13 +104,7 @@ public class BibliographyIndexPage extends BasePage {
         sortParams.add(new SortParam<>("stampText", true));
 
         dataProvider = new BibliographyDataProvider(sortParams);
-        BibliographyDataView dataView = new BibliographyDataView(dataProvider, 12) {
-            @Override
-            protected void onSelect(AjaxRequestTarget target, SelectButton button,
-                                    IModel<CompositeBibliography> model) {
-                BibliographyIndexPage.this.onSelect(target, button, model);
-            }
-        };
+        BibliographyDataView dataView = new EditButtonBibliographyDataView(dataProvider, 12);
         WebMarkupContainer container = new WebMarkupContainer("container");
         form = new Form<>("form");
         navigationContainer = new WebMarkupContainer("navigationContainer");
@@ -321,7 +317,74 @@ public class BibliographyIndexPage extends BasePage {
     }
 
     /**
-     *A guide link.
+     * An edit button for composite bibliography objects.
+     */
+    @AuthorizeAction(action = Action.RENDER, roles = {"ADMIN"})
+    private static class EditButton extends AjaxLink<CompositeBibliography> {
+        /**
+         * Creates a button.
+         *
+         * @param model model of row
+         */
+        public EditButton(IModel<CompositeBibliography> model) {
+            super("editButton", model);
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            CompositeBibliography modelObject = (CompositeBibliography) getDefaultModelObject();
+            Integer bibliographyId = modelObject.getBibliographyId();
+            Bibliography bibliography = new BibliographyService().find(bibliographyId);
+
+            setResponsePage(new BibliographyEditPage(Model.of(bibliography)));
+        }
+    }
+
+    /**
+     * A bibliography data view with an edit button.
+     */
+    private class EditButtonBibliographyDataView extends BibliographyDataView {
+        /**
+         * Creates a data view.
+         *
+         * @param dataProvider a data provider
+         * @param itemsPerPage items per page
+         */
+        protected EditButtonBibliographyDataView(IDataProvider<CompositeBibliography> dataProvider, long itemsPerPage) {
+            super(dataProvider, itemsPerPage);
+        }
+
+        /**
+         * Called on select.
+         *
+         * @param target target that produces an Ajax response
+         * @param button a select button
+         * @param model  the selected model
+         */
+        @Override
+        protected void onSelect(AjaxRequestTarget target, SelectButton button, IModel<CompositeBibliography> model) {
+            BibliographyIndexPage.this.onSelect(target, button, model);
+        }
+
+        /**
+         * Populates a row of the data view.
+         *
+         * @param item row item of the data view
+         */
+        @Override
+        protected void populateItem(Item<CompositeBibliography> item) {
+            super.populateItem(item);
+            item.add(new EditButton(item.getModel()));
+        }
+    }
+
+    /**
+     * A guide link.
      */
     private class GuideLink extends WebMarkupContainer {
         /**
