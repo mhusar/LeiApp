@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <title wicket:id="title"></title>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:extend>
+  <div class="container mb-2">
+    <div class="row">
+      <div class="col-md-auto">
+        <h1>
+          <wicket:message key="BibliographyEditPage.header"/>
+        </h1>
+      </div>
+    </div>
+  </div>
+  <div class="container mb-3">
+    <form wicket:id="form">
+      <div class="row mb-3">
+        <div class="col">
+          <div class="row mb-3">
+            <div class="col">
+              <label for="siglum" class="form-label">
+                <wicket:message key="Bibliography.siglum"/>
+              </label>
+              <input type="text" wicket:id="siglum" id="siglum" class="form-control" maxlength="200"
+                     autofocus="autofocus"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <label for="bibliographyType" class="form-label">
+                <wicket:message key="Bibliography.type"/>
+              </label>
+              <select wicket:id="bibliographyType" id="bibliographyType" class="form-select"></select>
+            </div>
+            <div class="col">
+              <label for="cardCategory" class="form-label">
+                <wicket:message key="Bibliography.category"/>
+              </label>
+              <select wicket:id="cardCategory" id="cardCategory" class="form-select"></select>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <label for="description" class="form-label">
+            <wicket:message key="Bibliography.description"/>
+          </label>
+          <textarea wicket:id="description" id="description" class="form-control" rows="5"></textarea>
+        </div>
+      </div>
+      <div class="row-mb-3">
+        <div class="col clearfix">
+          <div class="btn-group float-end" role="group">
+            <button type="button" wicket:id="cancelButton" class="btn btn-light">
+              <wicket:message key="Action.cancel"/>
+            </button>
+            <button type="submit" wicket:id="confirmButton" class="btn btn-primary">
+              <wicket:message key="Action.save"/>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="container">
+    <div wicket:id="bibliographyDatumListViewPanel"></div>
+  </div>
+</wicket:extend>
+</body>
+</html>

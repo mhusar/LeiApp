@@ -111,6 +111,7 @@
     <entry key="AuthorNameEditPanel.editTitle">Edit author name</entry>
     <entry key="AuthorNameEditPanel.firstNameOrLastNameRequired">An author name needs at least a first name or a last name.</entry>
     <entry key="Bibliography.bibliography">Biblio</entry>
+    <entry key="Bibliography.category">Card category</entry>
     <entry key="Bibliography.dating">Dating</entry>
     <entry key="Bibliography.description">Description</entry>
     <entry key="Bibliography.endPage">End</entry>
