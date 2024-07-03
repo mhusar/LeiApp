@@ -18,7 +18,7 @@ import java.util.UUID;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "dating")
-public class Dating extends DatedEntity implements Cloneable, Serializable {
+public class Dating extends DatedEntity implements Cloneable, Comparable<Dating>, Serializable {
     /**
      * ID associated with a dating.
      */
@@ -123,6 +123,17 @@ public class Dating extends DatedEntity implements Cloneable, Serializable {
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
         }
+    }
+
+    /**
+     * Compares this dating to another one.
+     *
+     * @param dating another dating
+     * @return A value.
+     */
+    @Override
+    public int compareTo(Dating dating) {
+        return getOrderString().compareTo(dating.getOrderString());
     }
 
     /**

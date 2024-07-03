@@ -10,6 +10,7 @@ import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -83,10 +84,16 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             List<Dating> datings = new ArrayList<>();
 
             for (DatingMapping datingMapping : datingMappings) {
-                datings.add(datingMapping.getDating());
+                Dating dating = datingMapping.getDating();
+
+                if (dating != null) {
+                    datings.add(dating);
+                }
             }
 
             transaction.commit();
+            // make sure, the order of datings is right
+            Collections.sort(datings);
             return datings;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
