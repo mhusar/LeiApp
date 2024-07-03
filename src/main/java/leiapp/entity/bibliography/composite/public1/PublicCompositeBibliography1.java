@@ -91,10 +91,11 @@ SELECT DISTINCT CONCAT_WS('#', su.id, d.dating_string, lg.id) AS id,
        lg.lang_geo_string
 FROM bibliography b
 JOIN bibliography_datum bd ON b.id = bd.bibliography_id
-LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
-LEFT JOIN dating d ON bd__d.dating_id = d.id
-LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
-LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+LEFT JOIN bibliography_datum__dating_mapping bd_dm ON bd.id = bd_dm.bibliography_datum_id
+LEFT JOIN dating_mapping dm ON bd_dm.dating_mapping_id = dm.id
+LEFT JOIN dating d ON dm.dating_id = d.id
+LEFT JOIN dating_mapping__lang_geo dm_lg ON dm.id = dm_lg.dating_mapping_id
+LEFT JOIN lang_geo lg ON dm_lg.lang_geo_id = lg.id
 JOIN supplement su ON b.supplement_id = su.id
 WHERE su.type != 'CARD'
 
@@ -110,19 +111,21 @@ SELECT DISTINCT CONCAT_WS('#', su.id, d.dating_string, lg.id) AS id,
        lg.lang_geo_string
 FROM bibliography b
 JOIN bibliography_datum bd ON b.id = bd.bibliography_id
-LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
-LEFT JOIN dating d ON bd__d.dating_id = d.id
-LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
-LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+LEFT JOIN bibliography_datum__dating_mapping bd_dm ON bd.id = bd_dm.bibliography_datum_id
+LEFT JOIN dating_mapping dm ON bd_dm.dating_mapping_id = dm.id
+LEFT JOIN dating d ON dm.dating_id = d.id
+LEFT JOIN dating_mapping__lang_geo dm_lg ON dm.id = dm_lg.dating_mapping_id
+LEFT JOIN lang_geo lg ON dm_lg.lang_geo_id = lg.id
 JOIN supplement su ON b.supplement_id = su.id
 WHERE su.id IN (
 SELECT DISTINCT su.id
 FROM bibliography b
 JOIN bibliography_datum bd ON b.id = bd.bibliography_id
-LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
-LEFT JOIN dating d ON bd__d.dating_id = d.id
-LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
-LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+LEFT JOIN bibliography_datum__dating_mapping bd_dm ON bd.id = bd_dm.bibliography_datum_id
+LEFT JOIN dating_mapping dm ON bd_dm.dating_mapping_id = dm.id
+LEFT JOIN dating d ON dm.dating_id = d.id
+LEFT JOIN dating_mapping__lang_geo dm_lg ON dm.id = dm_lg.dating_mapping_id
+LEFT JOIN lang_geo lg ON dm_lg.lang_geo_id = lg.id
 JOIN supplement su ON b.supplement_id = su.id
 WHERE su.type = 'CARD' GROUP BY su.id HAVING COUNT(DISTINCT d.dating_string) <= 1 AND COUNT(lg.id) <= 1)
 
@@ -142,10 +145,11 @@ WHERE su.id IN (
 SELECT DISTINCT su.id
 FROM bibliography b
 JOIN bibliography_datum bd ON b.id = bd.bibliography_id
-LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
-LEFT JOIN dating d ON bd__d.dating_id = d.id
-LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
-LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id
+LEFT JOIN bibliography_datum__dating_mapping bd_dm ON bd.id = bd_dm.bibliography_datum_id
+LEFT JOIN dating_mapping dm ON bd_dm.dating_mapping_id = dm.id
+LEFT JOIN dating d ON dm.dating_id = d.id
+LEFT JOIN dating_mapping__lang_geo dm_lg ON dm.id = dm_lg.dating_mapping_id
+LEFT JOIN lang_geo lg ON dm_lg.lang_geo_id = lg.id
 JOIN supplement su ON b.supplement_id = su.id
 WHERE su.type = 'CARD' GROUP BY su.id HAVING COUNT(DISTINCT d.dating_string) > 1 OR COUNT(lg.id) > 1)
 

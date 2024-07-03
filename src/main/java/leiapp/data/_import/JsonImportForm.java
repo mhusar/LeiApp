@@ -12,6 +12,7 @@ import leiapp.entity.author.authorname.AuthorName;
 import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.bibliography.BibliographyDatum;
 import leiapp.entity.bibliography.BibliographyService;
+import leiapp.entity.bibliography.DatingMapping;
 import leiapp.entity.bibliography.supplement.Supplement;
 import leiapp.entity.bibliography.supplement.SupplementService;
 import leiapp.entity.card.IiifCard;
@@ -308,29 +309,33 @@ public class JsonImportForm extends Form<Void> {
                 bibliography.setSupplement(supplement);
 
                 for (BibliographyDatum bibliographyDatum : bibliography.getBibliographyData()) {
-                    List<Dating> datings = bibliographyDatum.getDatings();
-                    List<LangGeo> langGeos = bibliographyDatum.getLangGeos();
+                    List<DatingMapping> datingMappings = bibliographyDatum.getDatingMappings();
 
                     bibliographyDatum.setBibliography(bibliography);
 
-                    for (Dating dating : datings) {
-                        DatingUtil.applyDatingString(dating);
-                        DatingUtil.applyOrderString(dating);
-                    }
+                    for (DatingMapping datingMapping : datingMappings) {
+                        Dating dating = datingMapping.getDating();
+                        List<LangGeo> langGeos = datingMapping.getLangGeos();
 
-                    for (int i = 0; i < langGeos.size(); i++) {
-                        LangGeo langGeo = langGeos.get(i);
-                        List<LangGeo> persistentLangGeos = langGeoService.findByAreasAndPoint(langGeo.getArea(),
-                                langGeo.getSubarea(), langGeo.getSubsubarea(), langGeo.getPoint());
+                        if (dating != null) {
+                            DatingUtil.applyDatingString(dating);
+                            DatingUtil.applyOrderString(dating);
+                        }
 
-                        if (persistentLangGeos.size() != 1) {
-                            String message = String.format("%d LangGeo objects found by %s, %s, %s, %s.",
-                                    persistentLangGeos.size(), langGeo.getArea(), langGeo.getSubarea(),
-                                    langGeo.getSubsubarea(), langGeo.getPoint());
+                        for (int i = 0; i < langGeos.size(); i++) {
+                            LangGeo langGeo = langGeos.get(i);
+                            List<LangGeo> persistentLangGeos = langGeoService.findByAreasAndPoint(langGeo.getArea(),
+                                    langGeo.getSubarea(), langGeo.getSubsubarea(), langGeo.getPoint());
 
-                            throw new IllegalArgumentException(message);
-                        } else {
-                            langGeos.set(i, persistentLangGeos.get(0));
+                            if (persistentLangGeos.size() != 1) {
+                                String message = String.format("%d LangGeo objects found by %s, %s, %s, %s.",
+                                        persistentLangGeos.size(), langGeo.getArea(), langGeo.getSubarea(),
+                                        langGeo.getSubsubarea(), langGeo.getPoint());
+
+                                throw new IllegalArgumentException(message);
+                            } else {
+                                langGeos.set(i, persistentLangGeos.get(0));
+                            }
                         }
                     }
                 }

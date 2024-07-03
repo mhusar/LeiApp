@@ -34,11 +34,12 @@ SELECT CONCAT_WS('#', b.id, bd.id, d.id, lg.id) AS id,
        bi.id AS bibliography_information_id
 FROM bibliography b
 JOIN bibliography_datum bd ON b.id = bd.bibliography_id
-LEFT JOIN bibliography_datum__dating bd__d ON bd.id = bd__d.bibliography_datum_id
-LEFT JOIN dating d ON bd__d.dating_id = d.id
-LEFT JOIN bibliography_information bi ON bi.id = bd.information_id
-LEFT JOIN bibliography_datum__lang_geo bd__lg ON bd.id = bd__lg.bibliography_datum_id
-LEFT JOIN lang_geo lg ON bd__lg.lang_geo_id = lg.id;
+LEFT JOIN bibliography_datum__dating_mapping bd_dm ON bd.id = bd_dm.bibliography_datum_id
+LEFT JOIN dating_mapping dm ON bd_dm.dating_mapping_id = dm.id
+LEFT JOIN dating d ON dm.dating_id = d.id
+LEFT JOIN dating_mapping__lang_geo dm_lg ON dm.id = dm_lg.dating_mapping_id
+LEFT JOIN lang_geo lg ON dm_lg.lang_geo_id = lg.id
+LEFT JOIN bibliography_information bi ON bi.id = bd.information_id;
 
 ALTER MATERIALIZED VIEW public_composite_bibliography2 OWNER TO leiapp;
 

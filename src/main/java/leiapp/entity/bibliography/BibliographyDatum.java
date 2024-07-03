@@ -3,8 +3,6 @@ package leiapp.entity.bibliography;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
-import leiapp.entity.dating.Dating;
-import leiapp.entity.geography.LangGeo;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
 import org.hibernate.annotations.OptimisticLocking;
@@ -129,14 +127,13 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     private BibliographyInformation information;
 
     /**
-     * Datings of a bibliography datum.
+     * Datings of a bibliography datum mapped to language geography objects.
      */
     @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
-    @JoinTable(name = "bibliography_datum__dating",
+    @JoinTable(name = "bibliography_datum__dating_mapping",
             joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
-            inverseJoinColumns = {@JoinColumn(name = "dating_id")})
-    @OrderBy("orderString")
-    private final List<Dating> datings = new ArrayList<>();
+            inverseJoinColumns = {@JoinColumn(name = "dating_mapping_id")})
+    private final List<DatingMapping> datingMappings = new ArrayList<>();
 
     /**
      * A list of hyperlinks.
@@ -157,16 +154,6 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @SortNatural
     private final List<String> ids = new ArrayList<>();
-
-    /**
-     * Language geography objects of a bibliography datum.
-     */
-    @ManyToMany(cascade = { CascadeType.MERGE }, fetch = FetchType.LAZY)
-    @JoinTable(name = "bibliography_datum__lang_geo",
-            joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
-            inverseJoinColumns = {@JoinColumn(name = "lang_geo_id")})
-    @OrderBy("code, area, subarea, point")
-    private final List<LangGeo> langGeos = new ArrayList<>();
 
     /**
      * Creates an instance of a bibliography datum.
@@ -475,12 +462,12 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns datings of a bibliography datum.
+     * Returns datings of a bibliography datum mapped to language geography objects.
      *
-     * @return A list of datings.
+     * @return A list of dating mappings.
      */
-    public List<Dating> getDatings() {
-        return datings;
+    public List<DatingMapping> getDatingMappings() {
+        return datingMappings;
     }
 
     /**
@@ -499,15 +486,6 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
      */
     public List<String> getIds() {
         return ids;
-    }
-
-    /**
-     * Returns the language geography objects of a bibliography datum.
-     *
-     * @return A list of language geography objects.
-     */
-    public List<LangGeo> getLangGeos() {
-        return langGeos;
     }
 
     /**

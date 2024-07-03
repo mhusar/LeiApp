@@ -9,6 +9,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import javax.persistence.TypedQuery;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -61,22 +62,32 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     /**
      * Returns the dating objects of a bibliography datum.
      *
-     * @param entity a bibliography datum
+     * @param bibliographyDatum a bibliography datum
      * @return A list of dating objects.
      */
-    public List<Dating> getDatings(BibliographyDatum entity) {
+    public List<Dating> getDatings(BibliographyDatum bibliographyDatum) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH bd.datings WHERE bd.id = :id";
-            TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
-            BibliographyDatum bibliographyDatum= query.setParameter("id", entity.getId()).getSingleResult();
-            transaction.commit();
 
-            return bibliographyDatum.getDatings();
+            String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
+                    + "bd.datingMappings WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+                    .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
+            BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
+                    .setParameter("id", bibliographyDatum.getId()).getSingleResult();
+            List<DatingMapping> datingMappings = fetchedBibliographyDatum.getDatingMappings();
+            List<Dating> datings = new ArrayList<>();
+
+            for (DatingMapping datingMapping : datingMappings) {
+                datings.add(datingMapping.getDating());
+            }
+
+            transaction.commit();
+            return datings;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -127,22 +138,89 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     /**
      * Returns the language geography objects of a bibliography datum.
      *
-     * @param entity a bibliography datum
+     * @param bibliographyDatum a bibliography datum
      * @return A list of language geography objects.
      */
-    public List<LangGeo> getLangGeos(BibliographyDatum entity) {
+    public List<LangGeo> getLangGeos(BibliographyDatum bibliographyDatum) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH bd.langGeos WHERE bd.id = :id";
-            TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
-            BibliographyDatum bibliographyDatum= query.setParameter("id", entity.getId()).getSingleResult();
-            transaction.commit();
 
-            return bibliographyDatum.getLangGeos();
+            String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
+                    + "bd.datingMappings WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+                    .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
+            BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
+                    .setParameter("id", bibliographyDatum.getId()).getSingleResult();
+            List<DatingMapping> datingMappings = fetchedBibliographyDatum.getDatingMappings();
+            List<LangGeo> langGeos = new ArrayList<>();
+
+            for (DatingMapping datingMapping : datingMappings) {
+                String datingMappingQueryString = "SELECT dm FROM DatingMapping dm LEFT JOIN FETCH dm.langGeos " +
+                        "WHERE dm.id = :id";
+                TypedQuery<DatingMapping> datingMappingQuery = getEntityManager()
+                        .createQuery(datingMappingQueryString, DatingMapping.class);
+                DatingMapping fetchedDatingMapping = datingMappingQuery.setParameter("id", datingMapping.getId())
+                        .getSingleResult();
+                langGeos.addAll(fetchedDatingMapping.getLangGeos());
+            }
+
+            transaction.commit();
+            return langGeos;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Returns the language geography objects of a bibliography datum with a specific dating.
+     *
+     * @param bibliographyDatum a bibliography datum
+     * @param dating a dating
+     * @return A list of language geography objects.
+     */
+    public List<LangGeo> getLangGeos(BibliographyDatum bibliographyDatum, Dating dating) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
+                    + "bd.datingMappings dm WHERE bd.id = :id AND dm.dating.id = :datingId";
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+                    .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
+            BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
+                    .setParameter("id", bibliographyDatum.getId()).setParameter("datingId", dating.getId())
+                    .getSingleResult();
+            List<DatingMapping> datingMappings = fetchedBibliographyDatum.getDatingMappings();
+            List<LangGeo> langGeos = new ArrayList<>();
+
+            for (DatingMapping datingMapping : datingMappings) {
+                String datingMappingQueryString = "SELECT dm FROM DatingMapping dm LEFT JOIN FETCH dm.langGeos " +
+                        "WHERE dm.id = :id";
+                TypedQuery<DatingMapping> datingMappingQuery = getEntityManager()
+                        .createQuery(datingMappingQueryString, DatingMapping.class);
+                DatingMapping fetchedDatingMapping = datingMappingQuery.setParameter("id", datingMapping.getId())
+                        .getSingleResult();
+                langGeos.addAll(fetchedDatingMapping.getLangGeos());
+            }
+
+            transaction.commit();
+            return langGeos;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 

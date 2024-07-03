@@ -536,8 +536,8 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         private List<LangGeo> getChoices() {
             Atom atom = (Atom) AtomEditPanel.this.getForm().getDefaultModelObject();
 
-            if (atom != null && atom.getBibliographyDatum() != null) {
-                return new BibliographyDatumService().getLangGeos(atom.getBibliographyDatum());
+            if (atom != null && atom.getBibliographyDatum() != null && atom.getDating() != null) {
+                return new BibliographyDatumService().getLangGeos(atom.getBibliographyDatum(), atom.getDating());
             } else {
                 return new ArrayList<>();
             }

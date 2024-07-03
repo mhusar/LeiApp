@@ -12,6 +12,7 @@
         <class>leiapp.entity.bibliography.Bibliography</class>
         <class>leiapp.entity.bibliography.BibliographyDatum</class>
         <class>leiapp.entity.bibliography.BibliographyInformation</class>
+        <class>leiapp.entity.bibliography.DatingMapping</class>
         <class>leiapp.entity.bibliography.composite.CompositeBibliography</class>
         <class>leiapp.entity.bibliography.composite.public1.PublicCompositeBibliography1</class>
         <class>leiapp.entity.bibliography.composite.public2.PublicCompositeBibliography2</class>
@@ -55,8 +56,8 @@
             <property name="hibernate.order_inserts" value="true"/>
             <property name="hibernate.order_updates" value="true"/>
             <property name="hibernate.jdbc.batch_versioned_data" value="true"/>
-            <property name="hibernate.show_sql" value="false"/>
-            <property name="hibernate.format_sql" value="false"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>
 </persistence>
