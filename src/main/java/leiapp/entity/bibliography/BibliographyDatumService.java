@@ -12,6 +12,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * A bibliography datum service for data access.
@@ -176,7 +177,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             }
 
             transaction.commit();
-            return langGeos;
+            return langGeos.stream().distinct().sorted().collect(Collectors.toList());
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
@@ -227,7 +228,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             }
 
             transaction.commit();
-            return langGeos;
+            return langGeos.stream().distinct().sorted().collect(Collectors.toList());
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
