@@ -28,7 +28,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
      * Finds a siglum by a string its name starts with.
      *
      * @param siglumStart a siglum string
-     * @param maxResults maximum number of results
+     * @param maxResults  maximum number of results
      * @return A list of bibliography datum entries.
      */
     public List<BibliographyDatum> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
@@ -39,7 +39,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM BibliographyDatum WHERE bibliography.siglum LIKE :siglum "
-                + "ORDER BY bibliography.siglum";
+                    + "ORDER BY bibliography.siglum";
             TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
             List<BibliographyDatum> resultList = query.setParameter("siglum", siglumStart + "%")
                     .setMaxResults(maxResults).getResultList();
@@ -124,7 +124,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             transaction.begin();
             String queryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH bd.hyperlinks WHERE bd.id = :id";
             TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
-            BibliographyDatum bibliographyDatum= query.setParameter("id", entity.getId()).getSingleResult();
+            BibliographyDatum bibliographyDatum = query.setParameter("id", entity.getId()).getSingleResult();
             transaction.commit();
 
             return bibliographyDatum.getHyperlinks();
@@ -195,7 +195,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
      * Returns the language geography objects of a bibliography datum with a specific dating.
      *
      * @param bibliographyDatum a bibliography datum
-     * @param dating a dating
+     * @param dating            a dating
      * @return A list of language geography objects.
      */
     public List<LangGeo> getLangGeos(BibliographyDatum bibliographyDatum, Dating dating) {
