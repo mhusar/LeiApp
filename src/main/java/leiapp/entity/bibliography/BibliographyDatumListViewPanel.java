@@ -2,6 +2,7 @@ package leiapp.entity.bibliography;
 
 import leiapp.auth.UserRoles;
 import leiapp.ui.panel.FeedbackPanel;
+import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -132,6 +133,8 @@ public class BibliographyDatumListViewPanel extends Panel {
             form.add(hyperlinkTextField);
             form.add(pageNumberNeededCheckBox);
             form.add(siglumDatedCheckBox);
+            form.add(new EditDatingMappingsButton(form));
+            form.add(new EditAuthorsButton(form));
             form.add(new CancelButton());
             form.add(new ConfirmButton(form));
             body.add(form);
@@ -184,6 +187,69 @@ public class BibliographyDatumListViewPanel extends Panel {
 
             new BibliographyDatumService().merge(bibliographyDatum);
             target.add(BibliographyDatumListViewPanel.this);
+        }
+    }
+
+    /**
+     * A button which opens a panel to edit authors.
+     */
+    private static class EditAuthorsButton extends AjaxLink<Void> {
+        /**
+         * The parent form.
+         */
+        private final Form<?> form;
+
+        /**
+         * Creates a button.
+         */
+        public EditAuthorsButton(Form<?> form) {
+            super("editAuthorsButton");
+            this.form = form;
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        @SuppressWarnings("unchecked")
+        public void onClick(AjaxRequestTarget target) {
+            IModel<BibliographyDatum> model = (IModel<BibliographyDatum>) form.getDefaultModel();
+        }
+    }
+
+    /**
+     * A button which opens a panel to edit dating mappings.
+     */
+    private static class EditDatingMappingsButton extends AjaxLink<Void> {
+        /**
+         * The parent form.
+         */
+        private final Form<?> form;
+
+        /**
+         * Creates a button.
+         */
+        public EditDatingMappingsButton(Form<?> form) {
+            super("editDatingMappingsButton");
+            this.form = form;
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        @SuppressWarnings("unchecked")
+        public void onClick(AjaxRequestTarget target) {
+            IModel<BibliographyDatum> model = (IModel<BibliographyDatum>) form.getDefaultModel();
+
+            getPage().visitChildren(DatingMappingIndexPanel.class, (component, iVisit) -> {
+                OffCanvasPanel<BibliographyDatum> panel = (DatingMappingIndexPanel) component;
+                panel.show(target, new CompoundPropertyModel<>(model));
+            });
         }
     }
 }
