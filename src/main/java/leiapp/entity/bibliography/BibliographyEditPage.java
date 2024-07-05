@@ -57,6 +57,7 @@ public class BibliographyEditPage extends BasePage {
         form.add(new ConfirmButton(form));
         add(new TitleLabel(getString("BibliographyEditPage.header")));
         add(form);
+        add(new DatingMappingIndexPanel());
         add(new BibliographyDatumListViewPanel(model));
     }
 
