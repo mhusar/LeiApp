@@ -22,7 +22,7 @@ import java.util.*;
 @Table(name = "lang_geo", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"area", "subarea", "subsubarea", "point"})
 })
-public class LangGeo extends DatedEntity implements Serializable {
+public class LangGeo extends DatedEntity implements Comparable<LangGeo>, Serializable {
     /**
      * ID associated with an entity.
      */
@@ -171,6 +171,17 @@ public class LangGeo extends DatedEntity implements Serializable {
      */
     public LangGeo() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Compares this language geography object to another one.
+     *
+     * @param langGeo another language geography object
+     * @return A value.
+     */
+    @Override
+    public int compareTo(LangGeo langGeo) {
+        return getCode().compareTo(langGeo.getCode());
     }
 
     /**
