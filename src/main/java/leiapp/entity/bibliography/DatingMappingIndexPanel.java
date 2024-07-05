@@ -1,0 +1,172 @@
+package leiapp.entity.bibliography;
+
+import leiapp.entity.dating.Dating;
+import leiapp.entity.geography.LangGeo;
+import leiapp.ui.panel.OffCanvasPanel;
+import org.apache.wicket.MarkupContainer;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.authorization.Action;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
+import org.apache.wicket.markup.html.WebMarkupContainer;
+import org.apache.wicket.markup.html.basic.Label;
+import org.apache.wicket.markup.html.list.ListItem;
+import org.apache.wicket.markup.html.list.ListView;
+import org.apache.wicket.markup.repeater.Item;
+import org.apache.wicket.markup.repeater.data.DataView;
+import org.apache.wicket.markup.repeater.data.IDataProvider;
+import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.IModel;
+
+import java.util.Iterator;
+import java.util.List;
+
+/**
+ * A panel containing a dialog to edit an atom.
+ */
+@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
+public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
+    /**
+     * Creates a panel.
+     */
+    public DatingMappingIndexPanel() {
+        super("datingMappingIndexPanel", Dimension.W_25, Orientation.END, Size.NONE);
+
+        MarkupContainer container = new WebMarkupContainer("container");
+        DataView<DatingMapping> dataView = new DatingMappingDataView();
+
+        getBody().add(container);
+        container.add(dataView);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void show(AjaxRequestTarget target, CompoundPropertyModel<BibliographyDatum> model) {
+        super.show(target, model);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getTitleString() {
+        return getString("DatingMappingIndexPanel.editTitle");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void updateContent() {
+    }
+
+    /**
+     * A data provider for dating mappings.
+     */
+    private class DatingMappingDataProvider implements IDataProvider<DatingMapping> {
+        /**
+         * Returns an iterator for a subset of total data.
+         *
+         * @param first first row of data
+         * @param count minimum number of rows retrieved
+         * @return Iterator capable of iterating over row data.
+         */
+        @Override
+        public Iterator<? extends DatingMapping> iterator(long first, long count) {
+            BibliographyDatum bibliographyDatum = (BibliographyDatum) DatingMappingIndexPanel.this
+                    .getDefaultModelObject();
+
+            if (bibliographyDatum == null) {
+                throw new IllegalStateException();
+            } else {
+                List<DatingMapping> datingMappings = new BibliographyDatumService()
+                        .getDatingMappings(bibliographyDatum);
+
+                return datingMappings.subList((int) first, (int) (first + count)).iterator();
+            }
+        }
+
+        /**
+         * Returns the total number of items in the collection represented by the DataProvider.
+         *
+         * @return Total number of items.
+         */
+        @Override
+        public long size() {
+            BibliographyDatum bibliographyDatum = (BibliographyDatum) DatingMappingIndexPanel.this
+                    .getDefaultModelObject();
+
+            if (bibliographyDatum == null) {
+                return 0L;
+            } else {
+                return new BibliographyDatumService().getDatingMappings(bibliographyDatum).size();
+            }
+        }
+
+        /**
+         * Wraps objects retrieved from an iterator as models.
+         *
+         * @param datingMapping object that needs to be wrapped
+         * @return The model representation of an object.
+         */
+        @Override
+        public IModel<DatingMapping> model(DatingMapping datingMapping) {
+            return () -> datingMapping;
+        }
+    }
+
+    /**
+     * A data view for dating mappings.
+     */
+    private class DatingMappingDataView extends DataView<DatingMapping> {
+        /**
+         * Creates a data view.
+         */
+        protected DatingMappingDataView() {
+            super("datingMappingDataView", new DatingMappingDataProvider());
+        }
+
+        /**
+         * Populates data view items.
+         *
+         * @param item a data view item
+         */
+        @Override
+        protected void populateItem(Item<DatingMapping> item) {
+            DatingMapping datingMapping = item.getModelObject();
+            Dating dating = datingMapping.getDating();
+            List<LangGeo> langGeos = datingMapping.getLangGeos();
+            MarkupContainer datingCell = new WebMarkupContainer("datingCell");
+            MarkupContainer langGeoCell = new WebMarkupContainer("langGeoCell");
+            Label datingLabel = new Label("datingLabel", (dating != null) ? dating.getDatingString() : "∅");
+
+            item.add(datingCell);
+            item.add(langGeoCell);
+            datingCell.add(datingLabel);
+            langGeoCell.add(new LangGeoListView(langGeos));
+        }
+    }
+
+    /**
+     * A list view displaying language geography objects of a dating mapping.
+     */
+    private static class LangGeoListView extends ListView<LangGeo> {
+        /**
+         * Creates a list view.
+         *
+         * @param langGeos a list of language geography objects
+         */
+        public LangGeoListView(List<LangGeo> langGeos) {
+            super("langGeoListView", langGeos);
+        }
+
+        @Override
+        protected void populateItem(ListItem listItem) {
+            LangGeo langGeo = (LangGeo) listItem.getModelObject();
+            Label langGeoLabel = new Label("langGeoLabel", langGeo.getLangGeoString());
+
+            listItem.add(langGeoLabel);
+        }
+    }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="offcanvas" wicket:id="offCanvasPanel" tabindex="-1" aria-labelledby="offcanvasLabel">
+    <div class="offcanvas-header" wicket:id="header">
+      <h5 class="offcanvas-title" wicket:id="title"></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" wicket:id="body">
+      <table class="table table-sm">
+        <thead>
+        <tr>
+          <th>
+            <wicket:message key="DatingMapping.dating"/>
+          </th>
+          <th>
+            <wicket:message key="DatingMapping.langGeos"/>
+          </th>
+          <th>
+          </th>
+        </tr>
+        </thead>
+        <tbody wicket:id="container">
+        <tr wicket:id="datingMappingDataView">
+          <td wicket:id="datingCell"><span wicket:id="datingLabel"></span></td>
+          <td wicket:id="langGeoCell">
+            <table>
+              <tr wicket:id="langGeoListView">
+                <td><span wicket:id="langGeoLabel"></span></td>
+              </tr>
+            </table>
+          </td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
