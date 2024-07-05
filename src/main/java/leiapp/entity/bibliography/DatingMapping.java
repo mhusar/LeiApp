@@ -21,7 +21,7 @@ import static javax.persistence.CascadeType.PERSIST;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "dating_mapping")
-public class DatingMapping extends DatedEntity implements Serializable {
+public class DatingMapping extends DatedEntity implements Comparable<DatingMapping>, Serializable {
     /**
      * ID associated with a mapping.
      */
@@ -66,6 +66,20 @@ public class DatingMapping extends DatedEntity implements Serializable {
      */
     public DatingMapping() {
         uuid = UUID.randomUUID().toString();
+    }
+
+    /**
+     * Compares this dating mapping to another one.
+     *
+     * @param datingMapping another dating mapping
+     * @return A value.
+     */
+    @Override
+    public int compareTo(DatingMapping datingMapping) {
+        Dating dating = getDating();
+        Dating otherDating = datingMapping.getDating();
+
+        return Comparator.nullsFirst(Comparator.<Dating>naturalOrder()).compare(dating, otherDating);
     }
 
     /**
