@@ -111,6 +111,43 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     }
 
     /**
+     * Returns the dating objects of a bibliography datum.
+     *
+     * @param bibliographyDatum a bibliography datum
+     * @return A list of dating objects.
+     */
+    public List<DatingMapping> getDatingMappings(BibliographyDatum bibliographyDatum) {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
+                    + "bd.datingMappings WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+                    .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
+            BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
+                    .setParameter("id", bibliographyDatum.getId()).getSingleResult();
+
+            transaction.commit();
+            return fetchedBibliographyDatum.getDatingMappings().stream().sorted().collect(Collectors.toList());
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Returns the hyperlinks of a bibliography datum.
      *
      * @param entity a bibliography datum
