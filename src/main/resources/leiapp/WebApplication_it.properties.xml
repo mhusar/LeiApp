@@ -37,6 +37,8 @@
     <entry key="IiifCardMappingTab.title">Schede</entry>
     <entry key="MoleculeNodeMappingTab.title">Struttura</entry>
     <entry key="NavigatorLabel">Mostra risultati da ${from} a ${to} di ${of}</entry>
+    <entry key="Origin.CARD">Schedario</entry>
+    <entry key="Origin.NONE">Tutti</entry>
     <entry key="PagingNavigator.firstItem">Primo</entry>
     <entry key="PagingNavigator.lastItem">Ultimo</entry>
     <entry key="PagingNavigator.nextItem">Prossimo</entry>
@@ -45,7 +47,5 @@
     <entry key="PublicBibliographyIndexPage.lastModified">Ultimo aggiornamento: {0}.</entry>
     <entry key="SenseMappingTab.title">Semantica</entry>
     <entry key="Stamp.stamp">Timbro</entry>
-    <entry key="Type.CARD">Schedario</entry>
-    <entry key="Type.NONE">Tutti</entry>
     <entry key="datatable.no-records-found">Nessun record trovato</entry>
 </properties>
