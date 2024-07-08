@@ -1,7 +1,7 @@
 package leiapp.entity.bibliography.composite.public1;
 
 import leiapp.data.MultiSortableDataProvider;
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.BibliographyOrigin;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 
@@ -43,10 +43,10 @@ public class PublicFilterUpdatingBehavior extends AjaxFormComponentUpdatingBehav
 
         if (input != null && input.length() > 0) {
             if (property.equals("type")) {
-                BibliographyType.Type type = BibliographyType.Type.valueOf(input);
+                BibliographyOrigin.Origin type = BibliographyOrigin.Origin.valueOf(input);
 
-                if (type != BibliographyType.Type.NONE) {
-                    filter.put(property, BibliographyType.Type.valueOf(input));
+                if (type != BibliographyOrigin.Origin.NONE) {
+                    filter.put(property, BibliographyOrigin.Origin.valueOf(input));
                 }
             } else {
                 filter.put(property, input);

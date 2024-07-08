@@ -16,7 +16,9 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "bibliography", uniqueConstraints = {@UniqueConstraint(columnNames = {"description", "siglum", "type"})})
+@Table(name = "bibliography", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"description", "siglum", "origin"})
+})
 public class Bibliography extends DatedEntity implements Serializable {
     /**
      * ID associated with a bibliography entity.
@@ -54,17 +56,17 @@ public class Bibliography extends DatedEntity implements Serializable {
     private String description;
 
     /**
+     * Origin of bibliography entity.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "origin", nullable = false)
+    private BibliographyOrigin.Origin origin;
+
+    /**
      * A LEI siglum.
      */
     @Column(name = "siglum", nullable = false)
     private String siglum;
-
-    /**
-     * Type of bibliography entity.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false)
-    private BibliographyType.Type type;
 
     /**
      * Bibliography data of a bibliography entity.
@@ -182,6 +184,24 @@ public class Bibliography extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the bibliography entity origin.
+     *
+     * @return A bibliography entity origin.
+     */
+    public BibliographyOrigin.Origin getOrigin() {
+        return origin;
+    }
+
+    /**
+     * Sets a bibliography entity origin.
+     *
+     * @param origin a bibliography entity origin
+     */
+    public void setOrigin(BibliographyOrigin.Origin origin) {
+        this.origin = origin;
+    }
+
+    /**
      * Returns the LEI siglum.
      *
      * @return An siglum string.
@@ -197,24 +217,6 @@ public class Bibliography extends DatedEntity implements Serializable {
      */
     public void setSiglum(String siglum) {
         this.siglum = siglum;
-    }
-
-    /**
-     * Returns the bibliography entity type.
-     *
-     * @return A bibliography entity type.
-     */
-    public BibliographyType.Type getType() {
-        return type;
-    }
-
-    /**
-     * Sets a bibliography entity type.
-     *
-     * @param type a bibliography entity type
-     */
-    public void setType(BibliographyType.Type type) {
-        this.type = type;
     }
 
     /**
@@ -284,8 +286,8 @@ public class Bibliography extends DatedEntity implements Serializable {
                 .add("version=" + version)
                 .add("category=" + category)
                 .add("description='" + description + "'")
+                .add("origin=" + origin)
                 .add("siglum='" + siglum + "'")
-                .add("type=" + type)
                 .toString();
     }
 }

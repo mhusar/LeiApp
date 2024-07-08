@@ -1,6 +1,6 @@
 package leiapp.entity.bibliography.composite;
 
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.BibliographyOrigin;
 import org.hibernate.annotations.Immutable;
 
 import javax.persistence.*;
@@ -14,7 +14,7 @@ SELECT CONCAT_WS('#', b.id, bd.id, d.id, lg.id, st.id) AS id,
        b.id AS bibliography_id,
        b.description,
        b.siglum AS siglum,
-       b.type,
+       b.origin,
        bd.id AS bibliography_datum_id,
        bd.end_page,
        bd.page_numbers,
@@ -58,7 +58,7 @@ CREATE INDEX c_siglum_index ON composite_bibliography (siglum);
 CREATE INDEX c_source_siglum_index ON composite_bibliography (source_siglum);
 CREATE INDEX c_stamp_text_index ON composite_bibliography (stamp_text);
 CREATE INDEX c_start_page_index ON composite_bibliography (start_page);
-CREATE INDEX c_type_index ON composite_bibliography (type);
+CREATE INDEX c_origin_index ON composite_bibliography (origin);
 
 To refresh materialized view:
 REFRESH MATERIALIZED VIEW CONCURRENTLY composite_bibliography;
@@ -170,6 +170,13 @@ public class CompositeBibliography implements Serializable {
     private String langGeoString;
 
     /**
+     * Origin of bibliography entry.
+     */
+    @Column(name = "origin")
+    @Enumerated(EnumType.STRING)
+    private BibliographyOrigin.Origin origin;
+
+    /**
      * Text representation of start page and end page.
      */
     @Column(name = "page_numbers")
@@ -216,13 +223,6 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "start_page")
     private Integer startPage;
-
-    /**
-     * Type of bibliography entry.
-     */
-    @Column(name = "type")
-    @Enumerated(EnumType.STRING)
-    private BibliographyType.Type type;
 
     /**
      * Constructs a composite bibliography object.
@@ -500,6 +500,24 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
+     * Returns the origin of bibliography entry.
+     *
+     * @return A bibliography origin.
+     */
+    public BibliographyOrigin.Origin getOrigin() {
+        return origin;
+    }
+
+    /**
+     * Sets the origin of bibliography entry.
+     *
+     * @param origin a bibliography origin
+     */
+    public void setOrigin(BibliographyOrigin.Origin origin) {
+        this.origin = origin;
+    }
+
+    /**
      * Returns the text representation of start page and end page.
      *
      * @return A page number string.
@@ -605,24 +623,6 @@ public class CompositeBibliography implements Serializable {
      */
     public void setStartPage(Integer startPage) {
         this.startPage = startPage;
-    }
-
-    /**
-     * Returns the type of bibliography entry.
-     *
-     * @return A bibliography type.
-     */
-    public BibliographyType.Type getType() {
-        return type;
-    }
-
-    /**
-     * Sets the type of bibliography entry.
-     *
-     * @param type a bibliography type
-     */
-    public void setType(BibliographyType.Type type) {
-        this.type = type;
     }
 
     /**

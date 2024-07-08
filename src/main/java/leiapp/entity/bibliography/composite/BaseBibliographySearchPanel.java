@@ -1,6 +1,6 @@
 package leiapp.entity.bibliography.composite;
 
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.BibliographyOrigin;
 import leiapp.ui.panel.ModalFormPanel;
 import leiapp.ui.table.PagingNavigator;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -52,9 +52,9 @@ public class BaseBibliographySearchPanel extends ModalFormPanel<CompositeBibliog
     public BaseBibliographySearchPanel(String id) {
         super(id, DialogType.CANCEL);
 
-        List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
-        DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
-                Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
+        List<BibliographyOrigin.Origin> origins = new ArrayList<>(Arrays.asList(BibliographyOrigin.Origin.values()));
+        DropDownChoice<BibliographyOrigin.Origin> originDropDownChoice = new DropDownChoice<>("origin",
+                Model.of(BibliographyOrigin.Origin.NONE), new ListModel<>(origins), new EnumChoiceRenderer<>());
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
@@ -70,7 +70,7 @@ public class BaseBibliographySearchPanel extends ModalFormPanel<CompositeBibliog
         filterTextFields.add(langGeoStringTextField);
         filterTextFields.add(stampTextTextField);
 
-        sortParams.add(new SortParam<>("type", true));
+        sortParams.add(new SortParam<>("origin", true));
         sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("sourceSiglum", true));
         sortParams.add(new SortParam<>("startPage", true));
@@ -92,7 +92,7 @@ public class BaseBibliographySearchPanel extends ModalFormPanel<CompositeBibliog
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
 
-        getForm().add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
+        getForm().add(originDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         getForm().add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));

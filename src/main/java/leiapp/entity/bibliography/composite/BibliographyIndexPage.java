@@ -76,9 +76,9 @@ public class BibliographyIndexPage extends BasePage {
      * Creates a bibliography index page.
      */
     public BibliographyIndexPage() {
-        List<BibliographyType.Type> types = new ArrayList<>(Arrays.asList(BibliographyType.Type.values()));
-        DropDownChoice<BibliographyType.Type> typeDropDownChoice = new DropDownChoice<>("type",
-                Model.of(BibliographyType.Type.NONE), new ListModel<>(types), new EnumChoiceRenderer<>());
+        List<BibliographyOrigin.Origin> origins = new ArrayList<>(Arrays.asList(BibliographyOrigin.Origin.values()));
+        DropDownChoice<BibliographyOrigin.Origin> originDropDownChoice = new DropDownChoice<>("origin",
+                Model.of(BibliographyOrigin.Origin.NONE), new ListModel<>(origins), new EnumChoiceRenderer<>());
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextField<String> sourceSiglumTextField = new TextField<>("sourceSiglum");
         TextField<String> pageNumbersTextField = new TextField<>("pageNumbers");
@@ -94,7 +94,7 @@ public class BibliographyIndexPage extends BasePage {
         filterTextFields.add(langGeoStringTextField);
         filterTextFields.add(stampTextTextField);
 
-        sortParams.add(new SortParam<>("type", true));
+        sortParams.add(new SortParam<>("origin", true));
         sortParams.add(new SortParam<>("siglum", true));
         sortParams.add(new SortParam<>("sourceSiglum", true));
         sortParams.add(new SortParam<>("startPage", true));
@@ -114,7 +114,7 @@ public class BibliographyIndexPage extends BasePage {
 
         add(guideLink.setOutputMarkupId(true));
         add(new FeedbackPanel());
-        form.add(typeDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
+        form.add(originDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(pageNumbersTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
@@ -200,7 +200,7 @@ public class BibliographyIndexPage extends BasePage {
         }
 
         StringJoiner stringJoiner = new StringJoiner("\t", "", "")
-                .add(bibliography.getType().toString())
+                .add(bibliography.getOrigin().toString())
                 .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
                 .add(Objects.toString(bibliographyDatum.getSourceSiglum(), ""))
                 .add(siglumString)

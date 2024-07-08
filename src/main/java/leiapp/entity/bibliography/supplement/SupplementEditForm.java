@@ -1,7 +1,7 @@
 package leiapp.entity.bibliography.supplement;
 
 import leiapp.entity.bibliography.Bibliography;
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.BibliographyOrigin;
 import leiapp.entity.stamp.Stamp;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalMessagePanel;
@@ -70,8 +70,8 @@ class SupplementEditForm extends Form<Supplement> {
         Supplement supplement = getModelObject();
 
         // set type always to CARD
-        if (supplement.getType() == null) {
-            supplement.setType(BibliographyType.Type.CARD);
+        if (supplement.getOrigin() == null) {
+            supplement.setOrigin(BibliographyOrigin.Origin.CARD);
         }
 
         if (supplementService.isTransient(supplement)) {
@@ -199,7 +199,7 @@ class SupplementEditForm extends Form<Supplement> {
         public void validate(Form<?> form) {
             TextField<String> siglumTextField = (TextField<String>) components[0];
             TextArea<String> descriptionTextArea = (TextArea<String>) components[1];
-            BibliographyType.Type type = BibliographyType.Type.CARD; // type is always CARD
+            BibliographyOrigin.Origin type = BibliographyOrigin.Origin.CARD; // type is always CARD
             String siglum = siglumTextField.getInput();
             String description = descriptionTextArea.getInput();
 

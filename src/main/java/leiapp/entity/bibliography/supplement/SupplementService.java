@@ -3,7 +3,7 @@ package leiapp.entity.bibliography.supplement;
 import leiapp.data.ExceptionHandler;
 import leiapp.data.GenericService;
 import leiapp.entity.bibliography.Bibliography;
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.BibliographyOrigin;
 import leiapp.entity.stamp.Stamp;
 
 import javax.persistence.EntityManager;
@@ -31,7 +31,7 @@ public class SupplementService extends GenericService<Supplement> {
      * @param description a description
      * @return A list of supplements.
      */
-    public List<Supplement> findByTypeSiglumAndDescription(BibliographyType.Type type, String siglum,
+    public List<Supplement> findByTypeSiglumAndDescription(BibliographyOrigin.Origin type, String siglum,
                                                            String description) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;

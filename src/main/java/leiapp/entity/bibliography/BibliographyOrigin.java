@@ -1,46 +1,46 @@
 package leiapp.entity.bibliography;
 
 /**
- * Class defining allowed types for BiG data.
+ * Class defining allowed origins for BiG data.
  */
-public class BibliographyType {
+public class BibliographyOrigin {
     /**
-     * A type for Artesia.
+     * An origin for Artesia.
      */
     public static final String ARTESIA = "ARTESIA";
 
     /**
-     * A type for ATLiSOr.
+     * An origin for ATLiSOr.
      */
     public static final String ATLISOR = "ATLISOR";
 
     /**
-     * A type for Battaglia.
+     * An origin for Battaglia.
      */
     public static final String BATTAGLIA = "BATTAGLIA";
 
     /**
-     * A type for cards.
+     * An origin for cards.
      */
     public static final String CARD = "CARD";
 
     /**
-     * A type for ChVa.
+     * An origin for ChVa.
      */
     public static final String CHVA = "CHVA";
 
     /**
-     * A type for Datini.
+     * An origin for Datini.
      */
     public static final String DATINI = "DATINI";
 
     /**
-     * A type for DiVo.
+     * An origin for DiVo.
      */
     public static final String DIVO = "DIVO";
 
     /**
-     * A type for ItalArt.
+     * An origin for ItalArt.
      */
     public static final String ITALART = "ITALART";
 
@@ -55,24 +55,24 @@ public class BibliographyType {
     public static final String PRE_BATTAGLIA = "PRE_BATTAGLIA";
 
     /**
-     * A type for ReMediA.
+     * An origin for ReMediA.
      */
     public static final String REMEDIA = "REMEDIA";
 
     /**
-     * A type for OVI.
+     * An origin for OVI.
      */
     public static final String OVI = "OVI";
 
     /**
-     * A type for VEV.
+     * An origin for VEV.
      */
     public static final String VEV = "VEV";
 
     /**
-     * Allowed types for Big data.
+     * Allowed origins for Big data.
      */
-    public enum Type {
+    public enum Origin {
         BATTAGLIA, OVI, CARD, ARTESIA, ATLISOR, CHVA, DATINI, DIVO, ITALART, PRE_BATTAGLIA, REMEDIA, VEV, NONE
     }
 }

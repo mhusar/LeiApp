@@ -3,7 +3,7 @@ package leiapp.entity.bibliography.supplement;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import leiapp.data.DatedEntity;
 import leiapp.entity.bibliography.Bibliography;
-import leiapp.entity.bibliography.BibliographyType;
+import leiapp.entity.bibliography.BibliographyOrigin;
 import leiapp.entity.stamp.Stamp;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
@@ -18,7 +18,7 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "supplement", uniqueConstraints = {@UniqueConstraint(columnNames = {"description", "siglum", "type"})})
+@Table(name = "supplement", uniqueConstraints = {@UniqueConstraint(columnNames = {"description", "siglum", "origin"})})
 public class Supplement extends DatedEntity implements Serializable {
     /**
      * ID associated with a supplement entity.
@@ -49,17 +49,17 @@ public class Supplement extends DatedEntity implements Serializable {
     private String description;
 
     /**
+     * Origin of supplement entity.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "origin", nullable = false)
+    private BibliographyOrigin.Origin origin;
+
+    /**
      * A LEI siglum.
      */
     @Column(name = "siglum", nullable = false)
     private String siglum;
-
-    /**
-     * Type of supplement entity.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false)
-    private BibliographyType.Type type;
 
     /**
      * Bibliography entities of a supplement.
@@ -163,6 +163,24 @@ public class Supplement extends DatedEntity implements Serializable {
     }
 
     /**
+     * Returns the supplement entity type.
+     *
+     * @return A supplement entity type.
+     */
+    public BibliographyOrigin.Origin getOrigin() {
+        return origin;
+    }
+
+    /**
+     * Sets a supplement entity type.
+     *
+     * @param origin a supplement entity type
+     */
+    public void setOrigin(BibliographyOrigin.Origin origin) {
+        this.origin = origin;
+    }
+
+    /**
      * Returns the LEI siglum.
      *
      * @return An siglum string.
@@ -178,24 +196,6 @@ public class Supplement extends DatedEntity implements Serializable {
      */
     public void setSiglum(String siglum) {
         this.siglum = siglum;
-    }
-
-    /**
-     * Returns the supplement entity type.
-     *
-     * @return A supplement entity type.
-     */
-    public BibliographyType.Type getType() {
-        return type;
-    }
-
-    /**
-     * Sets a supplement entity type.
-     *
-     * @param type a supplement entity type
-     */
-    public void setType(BibliographyType.Type type) {
-        this.type = type;
     }
 
     /**
@@ -255,8 +255,8 @@ public class Supplement extends DatedEntity implements Serializable {
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("description='" + description + "'")
+                .add("origin=" + origin)
                 .add("siglum='" + siglum + "'")
-                .add("type=" + type)
                 .toString();
     }
 }

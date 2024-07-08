@@ -15,11 +15,11 @@
     <entry key="Bibliography.langGeoPoint">Punto</entry>
     <entry key="Bibliography.langGeoString">Geosigla</entry>
     <entry key="Bibliography.rowId">ID-BiG</entry>
+    <entry key="Bibliography.origin">Provenienza</entry>
     <entry key="Bibliography.siglum">Sigla LEI</entry>
     <entry key="Bibliography.siglumOnPaper">Timbro</entry>
     <entry key="Bibliography.sourceSiglum">Sigla in fonte</entry>
     <entry key="Bibliography.startPage">Pagina iniziale</entry>
-    <entry key="Bibliography.type">Provenienza</entry>
     <entry key="BibliographyIndexPage.header">BiG</entry>
     <entry key="BibliographyInformationMessagePanel.title">Meta</entry>
     <entry key="BibliographySearchPanel.title">Trova la sigla LEI</entry>

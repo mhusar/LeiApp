@@ -44,14 +44,14 @@ public class BibliographyEditPage extends BasePage {
         Form<Bibliography> form = new Form<>("form");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextArea<String> descriptionTextArea = new TextArea<>("description");
-        DropDownChoice<BibliographyType.Type> bibliographyTypeDropDownChoice = new BibliographyTypeChoiceBuilder()
+        DropDownChoice<BibliographyOrigin.Origin> bibliographyOriginDropDownChoice = new BibliographyOriginChoiceBuilder()
                 .build();
         DropDownChoice<CardCategory.Category> cardCategoryDropDownChoice = new CardCategoryChoiceBuilder().build();
 
         form.setDefaultModel(new CompoundPropertyModel<>(model));
         form.add(siglumTextField);
         form.add(descriptionTextArea);
-        form.add(bibliographyTypeDropDownChoice);
+        form.add(bibliographyOriginDropDownChoice);
         form.add(cardCategoryDropDownChoice);
         form.add(new CancelButton());
         form.add(new ConfirmButton(form));
@@ -102,16 +102,16 @@ public class BibliographyEditPage extends BasePage {
     }
 
     /**
-     * A builder class for dropdown choices of bibliography types.
+     * A builder class for dropdown choices of bibliography origins.
      */
-    private class BibliographyTypeChoiceBuilder implements Serializable {
+    private class BibliographyOriginChoiceBuilder implements Serializable {
         /**
          * Returns a list of choices.
          *
          * @return List of choices.
          */
-        private List<BibliographyType.Type> getChoices() {
-            return Arrays.asList(BibliographyType.Type.values());
+        private List<BibliographyOrigin.Origin> getChoices() {
+            return Arrays.asList(BibliographyOrigin.Origin.values());
         }
 
         /**
@@ -119,22 +119,22 @@ public class BibliographyEditPage extends BasePage {
          *
          * @return A renderer.
          */
-        private IChoiceRenderer<BibliographyType.Type> getRenderer() {
-            return BibliographyType.Type::name;
+        private IChoiceRenderer<BibliographyOrigin.Origin> getRenderer() {
+            return BibliographyOrigin.Origin::name;
         }
 
         /**
-         * Builds a dropdown choice for bibliography types.
+         * Builds a dropdown choice for bibliography origins.
          *
          * @return A DropDownChoice component.
          */
-        public DropDownChoice<BibliographyType.Type> build() {
+        public DropDownChoice<BibliographyOrigin.Origin> build() {
             Bibliography bibliography = (Bibliography) BibliographyEditPage.this.getDefaultModelObject();
 
-            return new DropDownChoice<>("bibliographyType", new PropertyModel<>(bibliography, "type"),
+            return new DropDownChoice<>("bibliographyOrigin", new PropertyModel<>(bibliography, "origin"),
                     new LoadableDetachableModel<>() {
                         @Override
-                        protected List<BibliographyType.Type> load() {
+                        protected List<BibliographyOrigin.Origin> load() {
                             return getChoices();
                         }
                     }, getRenderer());
