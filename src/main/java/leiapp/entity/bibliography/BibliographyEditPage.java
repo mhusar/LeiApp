@@ -44,15 +44,15 @@ public class BibliographyEditPage extends BasePage {
         Form<Bibliography> form = new Form<>("form");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextArea<String> descriptionTextArea = new TextArea<>("description");
-        DropDownChoice<BibliographyOrigin.Origin> bibliographyOriginDropDownChoice = new BibliographyOriginChoiceBuilder()
+        DropDownChoice<BibliographyOrigin.Origin> bibliographyOriginChoice = new BibliographyOriginChoiceBuilder(form)
                 .build();
-        DropDownChoice<CardCategory.Category> cardCategoryDropDownChoice = new CardCategoryChoiceBuilder().build();
+        DropDownChoice<CardCategory.Category> cardCategoryChoice = new CardCategoryChoiceBuilder().build();
 
         form.setDefaultModel(new CompoundPropertyModel<>(model));
         form.add(siglumTextField);
         form.add(descriptionTextArea);
-        form.add(bibliographyOriginDropDownChoice);
-        form.add(cardCategoryDropDownChoice);
+        form.add(bibliographyOriginChoice);
+        form.add(cardCategoryChoice);
         form.add(new CancelButton());
         form.add(new ConfirmButton(form));
         add(new TitleLabel(getString("BibliographyEditPage.header")));
@@ -95,46 +95,6 @@ public class BibliographyEditPage extends BasePage {
                     new LoadableDetachableModel<>() {
                         @Override
                         protected List<CardCategory.Category> load() {
-                            return getChoices();
-                        }
-                    }, getRenderer());
-        }
-    }
-
-    /**
-     * A builder class for dropdown choices of bibliography origins.
-     */
-    private class BibliographyOriginChoiceBuilder implements Serializable {
-        /**
-         * Returns a list of choices.
-         *
-         * @return List of choices.
-         */
-        private List<BibliographyOrigin.Origin> getChoices() {
-            return Arrays.asList(BibliographyOrigin.Origin.values());
-        }
-
-        /**
-         * Returns a renderer for choices.
-         *
-         * @return A renderer.
-         */
-        private IChoiceRenderer<BibliographyOrigin.Origin> getRenderer() {
-            return BibliographyOrigin.Origin::name;
-        }
-
-        /**
-         * Builds a dropdown choice for bibliography origins.
-         *
-         * @return A DropDownChoice component.
-         */
-        public DropDownChoice<BibliographyOrigin.Origin> build() {
-            Bibliography bibliography = (Bibliography) BibliographyEditPage.this.getDefaultModelObject();
-
-            return new DropDownChoice<>("bibliographyOrigin", new PropertyModel<>(bibliography, "origin"),
-                    new LoadableDetachableModel<>() {
-                        @Override
-                        protected List<BibliographyOrigin.Origin> load() {
                             return getChoices();
                         }
                     }, getRenderer());
