@@ -2,6 +2,7 @@ package leiapp.entity.bibliography.supplement;
 
 import leiapp.entity.bibliography.Bibliography;
 import leiapp.entity.bibliography.BibliographyOrigin;
+import leiapp.entity.bibliography.BibliographyOriginChoiceBuilder;
 import leiapp.entity.stamp.Stamp;
 import leiapp.ui.panel.FeedbackPanel;
 import leiapp.ui.panel.ModalMessagePanel;
@@ -43,9 +44,12 @@ class SupplementEditForm extends Form<Supplement> {
         this.nextPageClass = nextPageClass;
         TextField<String> siglumTextField = new RequiredTextField<>("siglum");
         TextArea<String> descriptionTextArea = new TextArea<>("description");
+        DropDownChoice<BibliographyOrigin.Origin> bibliographyOriginChoice = new BibliographyOriginChoiceBuilder(this)
+                .build();
 
         add(siglumTextField);
         add(descriptionTextArea.setRequired(true));
+        add(bibliographyOriginChoice);
         add(new CancelButton());
         add(new DeleteButton(model).setVisible(!(isSupplementTransient(model))));
         add(new SupplementValidator(siglumTextField, descriptionTextArea));
@@ -69,6 +73,7 @@ class SupplementEditForm extends Form<Supplement> {
         SupplementService supplementService = new SupplementService();
         Supplement supplement = getModelObject();
 
+        // TODO: this might change
         // set type always to CARD
         if (supplement.getOrigin() == null) {
             supplement.setOrigin(BibliographyOrigin.Origin.CARD);

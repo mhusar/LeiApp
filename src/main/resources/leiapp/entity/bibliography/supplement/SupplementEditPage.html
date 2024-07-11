@@ -18,22 +18,31 @@
     </div>
     <div class="container">
         <form wicket:id="supplementEditForm">
-            <div class="row">
-                <div class="col">
-                    <label for="siglum" class="form-label">
-                        <wicket:message key="Supplement.siglum"/>
-                    </label>
-                    <input type="text" wicket:id="siglum" id="siglum" class="form-control" maxlength="200"
-                           autofocus="autofocus"/>
-                </div>
-            </div>
             <div class="row mb-3">
+                <div class="col">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label for="siglum" class="form-label">
+                                <wicket:message key="Supplement.siglum"/>
+                            </label>
+                            <input type="text" wicket:id="siglum" id="siglum" class="form-control" maxlength="200"
+                                   autofocus="autofocus"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label for="origin" class="form-label">
+                                <wicket:message key="Supplement.origin"/>
+                            </label>
+                            <select wicket:id="origin" id="origin" class="form-select"></select>
+                        </div>
+                    </div>
+                </div>
                 <div class="col">
                     <label for="description" class="form-label">
                         <wicket:message key="Supplement.description"/>
                     </label>
-                    <textarea wicket:id="description" id="description" class="form-control" maxlength="3000"
-                              rows="10"></textarea>
+                    <textarea wicket:id="description" id="description" class="form-control" rows="5"></textarea>
                 </div>
             </div>
             <div class="row">

@@ -395,6 +395,7 @@
     <entry key="StampEditPanel.createTitle">Create stamp</entry>
     <entry key="StampEditPanel.editTitle">Edit stamp</entry>
     <entry key="Supplement.description">Description</entry>
+    <entry key="Supplement.origin">Origin</entry>
     <entry key="Supplement.siglum">Siglum</entry>
     <entry key="SupplementActionPanelColumn.editStamps">Edit stamps</entry>
     <entry key="SupplementActionPanelColumn.supplement-has-bibliography-objects">A supplement with bibliography objects cannot be deleted.</entry>
