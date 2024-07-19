@@ -24,26 +24,61 @@ public class SupplementService extends GenericService<Supplement> {
     }
 
     /**
-     * Finds supplement objects by type, siglum and description.
+     * Finds supplement objects by origin, siglum and description.
      *
-     * @param type a bibliography type
+     * @param origin a bibliography origin
      * @param siglum a siglum
      * @param description a description
      * @return A list of supplements.
      */
-    public List<Supplement> findByTypeSiglumAndDescription(BibliographyOrigin.Origin type, String siglum,
-                                                           String description) {
+    public List<Supplement> findByOriginSiglumAndDescription(BibliographyOrigin.Origin origin, String siglum,
+                                                             String description) {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            String queryString = "FROM Supplement WHERE type = :type AND siglum = :siglum "
+            String queryString = "FROM Supplement WHERE origin = :origin AND siglum = :siglum "
                 + "AND description = :description";
             TypedQuery<Supplement> query = getEntityManager().createQuery(queryString, Supplement.class);
-            List<Supplement> resultList = query.setParameter("type", type).setParameter("siglum", siglum)
+            List<Supplement> resultList = query.setParameter("origin", origin).setParameter("siglum", siglum)
                     .setParameter("description", description).getResultList();
+            transaction.commit();
+
+            return resultList;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
+     * Finds a siglum by a string its name starts with.
+     *
+     * @param siglumStart a siglum string
+     * @param maxResults  maximum number of results
+     * @return A list of bibliography datum entries.
+     */
+    public List<Supplement> findBySiglumStart(String siglumStart, int maxResults) throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+            String queryString = "FROM Supplement WHERE siglum LIKE :siglum ORDER BY siglum";
+            TypedQuery<Supplement> query = getEntityManager().createQuery(queryString, Supplement.class);
+            List<Supplement> resultList = query.setParameter("siglum", siglumStart + "%")
+                    .setMaxResults(maxResults).getResultList();
             transaction.commit();
 
             return resultList;

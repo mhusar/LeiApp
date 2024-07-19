@@ -74,7 +74,7 @@ class SupplementEditForm extends Form<Supplement> {
         Supplement supplement = getModelObject();
 
         // TODO: this might change
-        // set type always to CARD
+        // set origin always to CARD
         if (supplement.getOrigin() == null) {
             supplement.setOrigin(BibliographyOrigin.Origin.CARD);
         }
@@ -204,7 +204,7 @@ class SupplementEditForm extends Form<Supplement> {
         public void validate(Form<?> form) {
             TextField<String> siglumTextField = (TextField<String>) components[0];
             TextArea<String> descriptionTextArea = (TextArea<String>) components[1];
-            BibliographyOrigin.Origin type = BibliographyOrigin.Origin.CARD; // type is always CARD
+            BibliographyOrigin.Origin origin = BibliographyOrigin.Origin.CARD; // origin is always CARD
             String siglum = siglumTextField.getInput();
             String description = descriptionTextArea.getInput();
 
@@ -218,7 +218,7 @@ class SupplementEditForm extends Form<Supplement> {
                 SupplementService supplementService = new SupplementService();
 
                 List<Supplement> foundSupplements = supplementService
-                        .findByTypeSiglumAndDescription(type, siglum, description);
+                        .findByOriginSiglumAndDescription(origin, siglum, description);
 
                 if (supplementService.isTransient(supplement)) {
                     if (foundSupplements.size() > 0) {
