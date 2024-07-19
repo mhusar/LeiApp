@@ -42,7 +42,7 @@ public class FilterUpdatingBehavior extends AjaxFormComponentUpdatingBehavior {
         filter.remove(property);
 
         if (input != null && input.length() > 0) {
-            if (property.equals("type")) {
+            if (property.equals("origin")) {
                 BibliographyOrigin.Origin type = BibliographyOrigin.Origin.valueOf(input);
 
                 if (type != BibliographyOrigin.Origin.NONE) {
