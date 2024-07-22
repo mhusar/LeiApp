@@ -26,11 +26,20 @@
     <div wicket:id="feedbackPanel"></div>
   </div>
   <div class="container">
-    <form wicket:id="form">
-      <div wicket:id="navigationContainer" class="float-end mb-2">
-        <div wicket:id="navigatorLabel"></div>
-        <div wicket:id="pagingNavigator"></div>
+    <div class="row mb-3">
+      <div class="col-md align-self-end">
+        <a wicket:id="new" class="btn btn-secondary">
+          <wicket:message key="BibliographyIndexPage.create"/>
+        </a>
       </div>
+      <div class="col-md-auto">
+        <div wicket:id="navigationContainer">
+          <div wicket:id="navigatorLabel"></div>
+          <div wicket:id="pagingNavigator"></div>
+        </div>
+      </div>
+    </div>
+    <form wicket:id="form">
       <table class="table table-sm table-striped table-fixed mb-0">
         <thead>
         <tr>

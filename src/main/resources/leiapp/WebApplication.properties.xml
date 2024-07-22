@@ -144,6 +144,7 @@
     <entry key="BibliographyEditPage.addData">Add data</entry>
     <entry key="BibliographyEditPage.header">Edit bibliography</entry>
     <entry key="BibliographyIndexPage.header">Bibliography</entry>
+    <entry key="BibliographyIndexPage.create">Create bibliography</entry>
     <entry key="BibliographyInformation.datings">Datings</entry>
     <entry key="BibliographyInformation.definitions">Definitions</entry>
     <entry key="BibliographyInformation.lexicography">Lexicography</entry>

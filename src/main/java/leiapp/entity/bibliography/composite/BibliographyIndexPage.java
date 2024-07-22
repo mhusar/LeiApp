@@ -24,6 +24,7 @@ import org.apache.wicket.markup.html.form.DropDownChoice;
 import org.apache.wicket.markup.html.form.EnumChoiceRenderer;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.CompoundPropertyModel;
@@ -114,6 +115,10 @@ public class BibliographyIndexPage extends BasePage {
 
         add(guideLink.setOutputMarkupId(true));
         add(new FeedbackPanel());
+        add(new NewButton());
+        navigationContainer.add(pagingNavigator);
+        navigationContainer.add(navigatorLabel);
+        add(navigationContainer.setOutputMarkupId(true));
         form.add(originDropDownChoice.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(siglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
         form.add(sourceSiglumTextField.add(new CompositeFilterUpdatingBehavior(dataView)));
@@ -124,9 +129,6 @@ public class BibliographyIndexPage extends BasePage {
         form.add(selectAllButton);
         form.add(new ClearAllButton());
         add(form);
-        navigationContainer.add(pagingNavigator);
-        navigationContainer.add(navigatorLabel);
-        form.add(navigationContainer.setOutputMarkupId(true));
         container.add(dataView);
         container.add(new DescriptionOffCanvasPanel());
         container.add(new InformationOffCanvasPanel());
@@ -408,6 +410,33 @@ public class BibliographyIndexPage extends BasePage {
             String contentString = new StringResourceModel("guidePopoverContent", BibliographyIndexPage.this)
                     .setParameters(new Object[]{urlCharSequence.toString()}).getString();
             tag.put("data-bs-content", contentString);
+        }
+    }
+
+    /**
+     * A button which runs a bibliography edit page to create a new bibliography object.
+     */
+    private static class NewButton extends Link<Void> {
+        /**
+         * Creates a button.
+         */
+        public NewButton() {
+            super("new");
+        }
+
+        /**
+         * Called on button click.
+         */
+        @Override
+        public void onClick() {
+            Bibliography bibliography = new Bibliography();
+            BibliographyDatum bibliographyDatum = new BibliographyDatum();
+
+            bibliographyDatum.setBibliography(bibliography);
+            bibliographyDatum.setPageNumberNeeded(false);
+            bibliographyDatum.setSiglumDated(false);
+            bibliography.getBibliographyData().add(bibliographyDatum);
+            setResponsePage(new BibliographyEditPage(Model.of(bibliography)));
         }
     }
 
