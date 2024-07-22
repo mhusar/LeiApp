@@ -128,6 +128,7 @@
     <entry key="Bibliography.siglumOnPaper">Stamp</entry>
     <entry key="Bibliography.sourceSiglum">Source siglum</entry>
     <entry key="Bibliography.startPage">Start</entry>
+    <entry key="Bibliography.supplement">Supplement</entry>
     <entry key="BibliographyBibliographyMessagePanel.message">{0}</entry>
     <entry key="BibliographyBibliographyMessagePanel.noInformation">No information available.</entry>
     <entry key="BibliographyBibliographyMessagePanel.title">Bibliography</entry>
@@ -140,6 +141,7 @@
     <entry key="BibliographyDatum.siglumLocation">Siglum location</entry>
     <entry key="BibliographyDatum.sourceSiglumTagged">Source siglum</entry>
     <entry key="BibliographyDatum.startPage">Start page</entry>
+    <entry key="BibliographyEditPage.addData">Add data</entry>
     <entry key="BibliographyEditPage.header">Edit bibliography</entry>
     <entry key="BibliographyIndexPage.header">Bibliography</entry>
     <entry key="BibliographyInformation.datings">Datings</entry>

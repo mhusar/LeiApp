@@ -30,6 +30,14 @@
                      autofocus="autofocus"/>
             </div>
           </div>
+          <div class="row mb-3">
+            <div class="col">
+              <label for="supplement" class="form-label">
+                <wicket:message key="Bibliography.supplement"/>
+              </label>
+              <input type="text" wicket:id="supplement" id="supplement" class="form-control" maxlength="200"/>
+            </div>
+          </div>
           <div class="row">
             <div class="col">
               <label for="origin" class="form-label">
@@ -38,10 +46,10 @@
               <select wicket:id="origin" id="origin" class="form-select"></select>
             </div>
             <div class="col">
-              <label for="cardCategory" class="form-label">
+              <label for="category" class="form-label">
                 <wicket:message key="Bibliography.category"/>
               </label>
-              <select wicket:id="cardCategory" id="cardCategory" class="form-select"></select>
+              <select wicket:id="category" id="category" class="form-select"></select>
             </div>
           </div>
         </div>
@@ -52,9 +60,14 @@
           <textarea wicket:id="description" id="description" class="form-control" rows="5"></textarea>
         </div>
       </div>
-      <div class="row-mb-3">
-        <div class="col clearfix">
-          <div class="btn-group float-end" role="group">
+      <div class="row mb-4">
+        <div class="col-md">
+          <button type="button" wicket:id="addDataButton" class="btn btn-secondary">
+            <wicket:message key="BibliographyEditPage.addData"/>
+          </button>
+        </div>
+        <div class="col-md-auto">
+          <div class="btn-group" role="group">
             <button type="button" wicket:id="cancelButton" class="btn btn-light">
               <wicket:message key="Action.cancel"/>
             </button>
@@ -64,14 +77,12 @@
           </div>
         </div>
       </div>
-    </form>
-  </div>
-  <div class="container">
-    <div class="row">
-      <div class="col">
-        <div wicket:id="bibliographyDatumListViewPanel"></div>
+      <div class="row">
+        <div class="col">
+          <div wicket:id="bibliographyDatumListViewPanel"></div>
+        </div>
       </div>
-    </div>
+    </form>
   </div>
 </wicket:extend>
 </body>

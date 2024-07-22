@@ -1,16 +1,15 @@
 package leiapp.entity.bibliography;
 
+import leiapp.entity.bibliography.supplement.SupplementAutoCompleteTextField;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.markup.html.form.*;
-import org.apache.wicket.model.CompoundPropertyModel;
-import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.LoadableDetachableModel;
-import org.apache.wicket.model.PropertyModel;
+import org.apache.wicket.model.*;
 
+import javax.persistence.Persistence;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.List;
@@ -20,9 +19,19 @@ import java.util.List;
  */
 public class BibliographyEditPage extends BasePage {
     /**
+     * A list view panel for bibliography data.
+     */
+    private BibliographyDatumListViewPanel bibliographyDatumListViewPanel;
+
+    /**
+     * A bibliography form.
+     */
+    private Form<Bibliography> form;
+
+    /**
      * A bibliography model.
      */
-    private final IModel<Bibliography> model;
+    private IModel<Bibliography> model;
 
     /**
      * Creates a bibliography edit page.
@@ -30,8 +39,16 @@ public class BibliographyEditPage extends BasePage {
      * @param model a bibliography model.
      */
     public BibliographyEditPage(IModel<Bibliography> model) {
-        super(model);
-        this.model = model;
+        super();
+        Bibliography bibliography = model.getObject();
+
+        if (bibliography.getId() == null
+                || Persistence.getPersistenceUtil().isLoaded(bibliography, "bibliographyData")) {
+            this.model = model;
+        } else {
+            Bibliography refreshedBibliography = new BibliographyService().refreshBibliographyData(bibliography);
+            this.model = Model.of(refreshedBibliography);
+        }
     }
 
     /**
@@ -41,30 +58,60 @@ public class BibliographyEditPage extends BasePage {
     protected void onInitialize() {
         super.onInitialize();
 
-        Form<Bibliography> form = new Form<>("form");
+        form = new Form<>("form");
+        form.setDefaultModel(new CompoundPropertyModel<>(model));
+
+        SupplementAutoCompleteTextField supplementTextField = new SupplementAutoCompleteTextField("supplement");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextArea<String> descriptionTextArea = new TextArea<>("description");
         DropDownChoice<BibliographyOrigin.Origin> bibliographyOriginChoice = new BibliographyOriginChoiceBuilder(form)
                 .build();
-        DropDownChoice<CardCategory.Category> cardCategoryChoice = new CardCategoryChoiceBuilder().build();
+        DropDownChoice<CardCategory.Category> cardCategoryChoice = new CardCategoryChoiceBuilder(form).build();
+        bibliographyDatumListViewPanel = new BibliographyDatumListViewPanel(model);
 
-        form.setDefaultModel(new CompoundPropertyModel<>(model));
+        add(new TitleLabel(getString("BibliographyEditPage.header")));
+        form.add(supplementTextField);
         form.add(siglumTextField);
         form.add(descriptionTextArea);
         form.add(bibliographyOriginChoice);
         form.add(cardCategoryChoice);
+        form.add(new AddDataButton());
         form.add(new CancelButton());
         form.add(new ConfirmButton(form));
-        add(new TitleLabel(getString("BibliographyEditPage.header")));
+        form.add(bibliographyDatumListViewPanel);
         add(form);
         add(new DatingMappingIndexPanel());
-        add(new BibliographyDatumListViewPanel(model));
+    }
+
+    /**
+     * Updates the bibliography model.
+     *
+     * @param model a bibliography model.
+     */
+    protected void updateModel(IModel<Bibliography> model) {
+        this.model = model;
+        form.setDefaultModel(new CompoundPropertyModel<>(model));
+        bibliographyDatumListViewPanel.setDefaultModel(model);
     }
 
     /**
      * A builder class for dropdown choices of card categories.
      */
-    private class CardCategoryChoiceBuilder implements Serializable {
+    private static class CardCategoryChoiceBuilder implements Serializable {
+        /**
+         * The parent form.
+         */
+        private final Form<?> form;
+
+        /**
+         * Creates a choice builder.
+         *
+         * @param form the parent form
+         */
+        public CardCategoryChoiceBuilder(Form<?> form) {
+            this.form = form;
+        }
+
         /**
          * Returns a list of choices.
          *
@@ -89,15 +136,43 @@ public class BibliographyEditPage extends BasePage {
          * @return A DropDownChoice component.
          */
         public DropDownChoice<CardCategory.Category> build() {
-            Bibliography bibliography = (Bibliography) BibliographyEditPage.this.getDefaultModelObject();
-
-            return new DropDownChoice<>("cardCategory", new PropertyModel<>(bibliography, "category"),
+            return new DropDownChoice<>("category", new PropertyModel<>(form.getDefaultModel(), "category"),
                     new LoadableDetachableModel<>() {
                         @Override
                         protected List<CardCategory.Category> load() {
                             return getChoices();
                         }
                     }, getRenderer());
+        }
+    }
+
+    /**
+     * A button which adds bibliography data.
+     */
+    private class AddDataButton extends AjaxLink<Void> {
+        /**
+         * Creates a button.
+         */
+        public AddDataButton() {
+            super("addDataButton");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            Bibliography bibliography = (Bibliography) bibliographyDatumListViewPanel.getDefaultModelObject();
+            BibliographyDatum bibliographyDatum = new BibliographyDatum();
+
+            bibliographyDatum.setBibliography(bibliography);
+            bibliographyDatum.setPageNumberNeeded(false);
+            bibliographyDatum.setSiglumDated(false);
+
+            bibliography.getBibliographyData().add(bibliographyDatum);
+            target.add(bibliographyDatumListViewPanel);
         }
     }
 
@@ -143,10 +218,16 @@ public class BibliographyEditPage extends BasePage {
          */
         @Override
         public void onSubmit(AjaxRequestTarget target) {
-            Bibliography bibliography = (Bibliography) getForm().getDefaultModelObject();
-            Bibliography mergedBibliography = new BibliographyService().merge(bibliography);
+            Bibliography bibliography = model.getObject();
+            BibliographyService bibliographyService = new BibliographyService();
 
-            getForm().setDefaultModel(new CompoundPropertyModel<>(mergedBibliography));
+            if (bibliographyService.isTransient(bibliography)) {
+                bibliographyService.persist(bibliography);
+            } else {
+                Bibliography mergedBibliography = bibliographyService.merge(bibliography);
+                BibliographyEditPage.this.updateModel(Model.of(mergedBibliography));
+            }
+
             target.add(BibliographyEditPage.this);
         }
     }

@@ -6,7 +6,6 @@ import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -34,9 +33,9 @@ public class BibliographyDatumListViewPanel extends Panel {
      * @param bibliographyModel model of a bibliography object
      */
     public BibliographyDatumListViewPanel(IModel<Bibliography> bibliographyModel) {
-        super("bibliographyDatumListViewPanel");
+        super("bibliographyDatumListViewPanel", bibliographyModel);
 
-        add(new BibliographyDatumListView(bibliographyModel));
+        add(new BibliographyDatumListView());
         setOutputMarkupId(true);
     }
 
@@ -45,18 +44,10 @@ public class BibliographyDatumListViewPanel extends Panel {
      */
     public class BibliographyDatumListView extends RefreshingView<BibliographyDatum> {
         /**
-         * A bibliography model.
-         */
-        private final IModel<Bibliography> bibliographyModel;
-
-        /**
          * Creates a tag list view.
-         *
-         * @param bibliographyModel model of active tag
          */
-        public BibliographyDatumListView(IModel<Bibliography> bibliographyModel) {
+        public BibliographyDatumListView() {
             super("bibliographyDatumListView");
-            this.bibliographyModel = bibliographyModel;
         }
 
         /**
@@ -66,8 +57,8 @@ public class BibliographyDatumListViewPanel extends Panel {
          */
         @Override
         protected Iterator<IModel<BibliographyDatum>> getItemModels() {
-            Iterator<BibliographyDatum> iterator = new BibliographyService()
-                    .getBibliographyData(bibliographyModel.getObject().getId()).iterator();
+            Bibliography bibliography = (Bibliography) BibliographyDatumListViewPanel.this.getDefaultModelObject();
+            Iterator<BibliographyDatum> iterator = bibliography.getBibliographyData().iterator();
 
             return new ModelIteratorAdapter<>(iterator) {
                 @Override
@@ -135,21 +126,33 @@ public class BibliographyDatumListViewPanel extends Panel {
             form.add(siglumDatedCheckBox);
             form.add(new EditDatingMappingsButton(form));
             form.add(new EditAuthorsButton(form));
-            form.add(new CancelButton());
-            form.add(new ConfirmButton(form));
+            form.add(new RemoveButton(item));
             body.add(form);
         }
     }
 
     /**
-     * A button which cancels editing.
+     * A button which remove a bibliography datum.
      */
-    private class CancelButton extends AjaxLink<Void> {
+    private class RemoveButton extends AjaxLink<Void> {
+        /**
+         * The parent item.
+         */
+        private final Item<BibliographyDatum> item;
+
         /**
          * Creates a button.
+         *
+         * @param item the parent list item
          */
-        public CancelButton() {
-            super("cancelButton");
+        public RemoveButton(Item<BibliographyDatum> item) {
+            super("removeButton");
+            this.item = item;
+            Bibliography bibliography = (Bibliography) BibliographyDatumListViewPanel.this.getDefaultModelObject();
+
+            if (item.getIndex() == 0 && bibliography.getBibliographyData().size() == 1) {
+                setEnabled(false);
+            }
         }
 
         /**
@@ -159,33 +162,9 @@ public class BibliographyDatumListViewPanel extends Panel {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            target.add(BibliographyDatumListViewPanel.this);
-        }
-    }
+            Bibliography bibliography = (Bibliography) BibliographyDatumListViewPanel.this.getDefaultModelObject();
 
-    /**
-     * A button which confirms editing.
-     */
-    private class ConfirmButton extends AjaxButton {
-        /**
-         * Creates a button.
-         *
-         * @param form a form
-         */
-        public ConfirmButton(Form<?> form) {
-            super("confirmButton", form);
-        }
-
-        /**
-         * Called on submit.
-         *
-         * @param target target that produces an Ajax response
-         */
-        @Override
-        public void onSubmit(AjaxRequestTarget target) {
-            BibliographyDatum bibliographyDatum = (BibliographyDatum) getForm().getDefaultModelObject();
-
-            new BibliographyDatumService().merge(bibliographyDatum);
+            bibliography.getBibliographyData().remove(item.getModelObject());
             target.add(BibliographyDatumListViewPanel.this);
         }
     }
@@ -201,6 +180,8 @@ public class BibliographyDatumListViewPanel extends Panel {
 
         /**
          * Creates a button.
+         *
+         * @param form the parent form
          */
         public EditAuthorsButton(Form<?> form) {
             super("editAuthorsButton");
@@ -230,6 +211,8 @@ public class BibliographyDatumListViewPanel extends Panel {
 
         /**
          * Creates a button.
+         *
+         * @param form the parent form
          */
         public EditDatingMappingsButton(Form<?> form) {
             super("editDatingMappingsButton");
