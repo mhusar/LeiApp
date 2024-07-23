@@ -161,6 +161,11 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
             super("langGeoListView", langGeos);
         }
 
+        /**
+         * Populates a list item.
+         *
+         * @param listItem a list item
+         */
         @Override
         protected void populateItem(ListItem listItem) {
             LangGeo langGeo = (LangGeo) listItem.getModelObject();
