@@ -1,6 +1,7 @@
 package leiapp.entity.xml.document;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import leiapp.entity.xml.tag.Tag;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
@@ -16,7 +17,7 @@ import java.util.*;
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
 @Table(name = "xml_document")
-public class Document implements Serializable {
+public class Document extends DatedEntity implements Serializable {
     /**
      * ID associated with a document.
      */
