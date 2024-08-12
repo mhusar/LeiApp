@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownAttribute, HtmlUnknownTag -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:wicket="http://wicket.apache.org">
+<head>
+  <meta charset="utf-8"/>
+</head>
+<body>
+<wicket:panel>
+  <div class="row">
+    <div class="col">
+      <form wicket:id="form">
+        <div class="input-group">
+          <input type="text" wicket:id="available" id="available" class="form-control"/>
+          <button type="button" wicket:id="addButton" class="btn btn-outline-secondary">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="col">
+      <div class="list-group">
+        <wicket:container wicket:id="list" id="list">
+          <div class="list-group-item">
+            <span wicket:id="label"></span>
+          </div>
+        </wicket:container>
+      </div>
+    </div>
+  </div>
+</wicket:panel>
+</body>
+</html>
