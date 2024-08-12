@@ -78,7 +78,8 @@ public class MoleculeNodeMappingPanel extends Panel {
         this.model = model;
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("baseAtom.form", true));
-        sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
+        sortParams.add(new SortParam<>("baseAtom.langGeo.code1", true));
+        sortParams.add(new SortParam<>("baseAtom.langGeo.code2", true));
         sortParams.add(new SortParam<>("baseAtom.dating", true));
 
         ISelectableTreeProvider<MoleculeNode> treeProvider = new MoleculeNodeTreeProvider(model);
@@ -141,6 +142,7 @@ public class MoleculeNodeMappingPanel extends Panel {
      *
      * @return A list of columns.
      */
+    // TODO: Fix code1!
     private List<IColumn<Molecule, String>> getColumns() {
         List<IColumn<Molecule, String>> columns = new ArrayList<>();
 
@@ -152,7 +154,7 @@ public class MoleculeNodeMappingPanel extends Panel {
                 "baseAtom.grammCat.abbreviation"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "baseAtom.sense.definition",
                 "baseAtom.sense.definition", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "baseAtom.langGeo.code",
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "baseAtom.langGeo.code1",
                 "baseAtom.langGeo.langGeoString"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "baseAtom.dating.orderString",
                 "baseAtom.dating.datingString"));

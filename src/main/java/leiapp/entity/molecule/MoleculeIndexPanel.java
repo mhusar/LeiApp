@@ -37,9 +37,11 @@ public class MoleculeIndexPanel extends Panel {
     public MoleculeIndexPanel(String id, IModel<Article> model) {
         super(id);
 
+        // TODO: Show a combined code!
         List<SortParam<String>> sortParams = new ArrayList<>();
         sortParams.add(new SortParam<>("baseAtom.form", true));
-        sortParams.add(new SortParam<>("baseAtom.langGeo.code", true));
+        sortParams.add(new SortParam<>("baseAtom.langGeo.code1", true));
+        sortParams.add(new SortParam<>("baseAtom.langGeo.code2", true));
         sortParams.add(new SortParam<>("baseAtom.dating.orderString", true));
         sortParams.add(new SortParam<>("baseAtom.sense.definition", true));
 
@@ -66,6 +68,7 @@ public class MoleculeIndexPanel extends Panel {
      *
      * @return A list of columns.
      */
+    // TODO: Sorting by code1 alone won’t work. Fix this.
     private List<IColumn<Molecule, String>> getColumns() {
         List<IColumn<Molecule, String>> columns = new ArrayList<>();
 
@@ -75,7 +78,7 @@ public class MoleculeIndexPanel extends Panel {
                 "baseAtom.grammCat.abbreviation"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "baseAtom.sense.definition",
                 "baseAtom.sense.definition", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "baseAtom.langGeo.code",
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "baseAtom.langGeo.code1",
                 "baseAtom.langGeo.langGeoString"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "baseAtom.dating.orderString",
                 "baseAtom.dating.datingString"));

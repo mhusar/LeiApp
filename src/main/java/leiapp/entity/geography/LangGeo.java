@@ -52,10 +52,16 @@ public class LangGeo extends DatedEntity implements Comparable<LangGeo>, Seriali
     private String area;
 
     /**
-     * Current code of an entity.
+     * Primary code of an entity.
      */
-    @Column(name = "code", nullable = false)
-    private String code;
+    @Column(name = "code_1", nullable = false)
+    private Integer code1;
+
+    /**
+     * Secondary code of an entity.
+     */
+    @Column(name = "code_2")
+    private Integer code2;
 
     /**
      * Comment of an entity.
@@ -181,7 +187,10 @@ public class LangGeo extends DatedEntity implements Comparable<LangGeo>, Seriali
      */
     @Override
     public int compareTo(LangGeo langGeo) {
-        return getCode().compareTo(langGeo.getCode());
+        Comparator<LangGeo> comparator = Comparator.comparing(LangGeo::getCode1).thenComparing(LangGeo::getCode2)
+                .thenComparing(LangGeo::getArea).thenComparing(LangGeo::getSubarea)
+                .thenComparing(LangGeo::getSubsubarea).thenComparing(LangGeo::getPoint);
+        return Comparator.nullsFirst(comparator).compare(this, langGeo);
     }
 
     /**
@@ -261,21 +270,39 @@ public class LangGeo extends DatedEntity implements Comparable<LangGeo>, Seriali
     }
 
     /**
-     * Returns the code of an entity.
+     * Returns the primary code of an entity.
      *
-     * @return Code of an entity.
+     * @return Primary code of an entity.
      */
-    public String getCode() {
-        return code;
+    public Integer getCode1() {
+        return code1;
     }
 
     /**
-     * Sets the code of an entity.
+     * Sets the primary code of an entity.
      *
-     * @param code code of an entity.
+     * @param code1 primary code of an entity
      */
-    public void setCode(String code) {
-        this.code = code;
+    public void setCode1(Integer code1) {
+        this.code1 = code1;
+    }
+
+    /**
+     * Returns the secondary code of an entity.
+     *
+     * @return Secondary code of an entity.
+     */
+    public Integer getCode2() {
+        return code2;
+    }
+
+    /**
+     * Sets the secondary code of an entity.
+     *
+     * @param code2 secondary code of an entity
+     */
+    public void setCode2(Integer code2) {
+        this.code2 = code2;
     }
 
     /**
@@ -631,7 +658,8 @@ public class LangGeo extends DatedEntity implements Comparable<LangGeo>, Seriali
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
                 .add("area='" + area + "'")
-                .add("code='" + code + "'")
+                .add("code1=" + code1)
+                .add("code2=" + code2)
                 .add("comment='" + comment + "'")
                 .add("languageName='" + languageName + "'")
                 .add("languageName2009='" + languageName2009 + "'")

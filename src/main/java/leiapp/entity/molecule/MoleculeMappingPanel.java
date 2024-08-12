@@ -80,7 +80,8 @@ public class MoleculeMappingPanel extends Panel {
         Form<Molecule> moleculeForm = new Form<>("moleculeForm");
         List<SortParam<String>> atomSortParams = new ArrayList<>();
         atomSortParams.add(new SortParam<>("form", true));
-        atomSortParams.add(new SortParam<>("langGeo.code", true));
+        atomSortParams.add(new SortParam<>("langGeo.code1", true));
+        atomSortParams.add(new SortParam<>("langGeo.code2", true));
         atomSortParams.add(new SortParam<>("dating.orderString", true));
         AtomDataProviderForMolecules atomDataProvider = new AtomDataProviderForMolecules(Model.of(defaultMolecule),
                 atomSortParams);
@@ -110,6 +111,7 @@ public class MoleculeMappingPanel extends Panel {
      *
      * @return A list of columns.
      */
+    // TODO: Sorting by code1 alone won’t work. Fix this.
     private List<IColumn<Atom, String>> getColumns() {
         List<IColumn<Atom, String>> columns = new ArrayList<>();
 
@@ -119,7 +121,7 @@ public class MoleculeMappingPanel extends Panel {
                 "grammCat.abbreviation"));
         columns.add(new CssPropertyColumn<>(new ResourceModel("Atom.definition"), "sense.shortDefinition",
                 "sense.shortDefinition", "shrinkable"));
-        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code",
+        columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.langGeoCode"), "langGeo.code1",
                 "langGeo.langGeoString"));
         columns.add(new PropertyColumn<>(new ResourceModel("Bibliography.dating"), "dating.orderString",
                 "dating.datingString"));

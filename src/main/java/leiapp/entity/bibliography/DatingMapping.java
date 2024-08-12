@@ -58,8 +58,8 @@ public class DatingMapping extends DatedEntity implements Comparable<DatingMappi
     @JoinTable(name = "dating_mapping__lang_geo",
             joinColumns = {@JoinColumn(name = "dating_mapping_id")},
             inverseJoinColumns = {@JoinColumn(name = "lang_geo_id")})
-    @OrderBy("code, area, subarea, point")
-    private final List<LangGeo> langGeos = new ArrayList<>();
+    @OrderBy("code1, code2, area, subarea, point")
+    private List<LangGeo> langGeos = new ArrayList<>();
 
     /**
      * Creates an instance of a dating mapping.

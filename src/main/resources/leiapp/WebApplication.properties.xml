@@ -285,7 +285,8 @@
     <entry key="InventoryIndexTab.title">Inventories</entry>
     <entry key="LangGeo.area">Area</entry>
     <entry key="LangGeo.bibliography">Bibliography</entry>
-    <entry key="LangGeo.code">Code</entry>
+    <entry key="LangGeo.primaryCode">Code 1</entry>
+    <entry key="LangGeo.secondaryCode">Code 2</entry>
     <entry key="LangGeo.comment">Comment</entry>
     <entry key="LangGeo.languageName">Language name</entry>
     <entry key="LangGeo.languageName2009">Language name (LibroGiallo2009)</entry>

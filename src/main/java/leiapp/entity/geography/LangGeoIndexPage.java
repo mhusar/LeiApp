@@ -69,7 +69,8 @@ public class LangGeoIndexPage extends BasePage {
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.area"), "area", "area"));
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.point"), "point", "point"));
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.originalCode"), "originalCode", "originalCode"));
-        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "code", "code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.primaryCode"), "code1", "code1"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.secondaryCode"), "code2", "code2"));
         columns.add(new LangGeoActionPanelColumn(Model.of("")));
 
         return columns;

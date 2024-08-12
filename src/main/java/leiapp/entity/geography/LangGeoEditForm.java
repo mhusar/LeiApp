@@ -4,10 +4,7 @@ import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
-import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.RequiredTextField;
-import org.apache.wicket.markup.html.form.TextArea;
-import org.apache.wicket.markup.html.form.TextField;
+import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.validation.IValidatable;
 import org.apache.wicket.validation.IValidator;
@@ -39,7 +36,8 @@ class LangGeoEditForm extends Form<LangGeo> {
 
         add(areaTextField);
         add(new TextArea<>("bibliography"));
-        add(new RequiredTextField<>("code"));
+        add(new NumberTextField<>("code1").setRequired(true));
+        add(new NumberTextField<>("code2"));
         add(new TextArea<>("comment"));
         add(new TextField<>("languageName"));
         add(new TextArea<>("languageName2009"));

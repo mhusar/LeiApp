@@ -185,6 +185,7 @@ public class BibliographyIndexPage extends BasePage {
         BibliographyDatum bibliographyDatum = new BibliographyDatumService().find(bibliographyDatumId);
         Map<String, Object> bibliographyDatumMap = new HashMap<>();
         String siglumString = "";
+        String combinedCode = null;
 
         bibliographyDatumMap.put("endPage", bibliographyDatum.getEndPage());
         bibliographyDatumMap.put("siglumDated", bibliographyDatum.getSiglumDated());
@@ -201,6 +202,14 @@ public class BibliographyIndexPage extends BasePage {
             }
         }
 
+        if (bibliography.getLangGeoCode1() != null) {
+            if (bibliography.getLangGeoCode2() != null) {
+                combinedCode = String.format("%s.%s", bibliography.getLangGeoCode1(), bibliography.getLangGeoCode2());
+            } else {
+                combinedCode = String.format("%s", bibliography.getLangGeoCode1());
+            }
+        }
+
         StringJoiner stringJoiner = new StringJoiner("\t", "", "")
                 .add(bibliography.getOrigin().toString())
                 .add(new ObjectMapper().writeValueAsString(bibliographyDatumMap))
@@ -208,7 +217,7 @@ public class BibliographyIndexPage extends BasePage {
                 .add(siglumString)
                 .add("")
                 .add(Objects.toString(bibliography.getDatingStartYear(), ""))
-                .add(Objects.toString(bibliography.getLangGeoCode(), ""))
+                .add(Objects.toString(combinedCode, ""))
                 .add(Objects.toString(bibliography.getLangGeoArea(), ""))
                 .add(Objects.toString(bibliography.getLangGeoPoint(), ""));
 

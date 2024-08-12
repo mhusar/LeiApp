@@ -68,10 +68,16 @@
                     <input type="text" wicket:id="originalCode" id="originalCode" class="form-control" maxlength="200"/>
                 </div>
                 <div class="col">
-                    <label for="code" class="form-label">
-                        <wicket:message key="LangGeo.code"/>
+                    <label for="code1" class="form-label">
+                        <wicket:message key="LangGeo.primaryCode"/>
                     </label>
-                    <input type="text" wicket:id="code" id="code" class="form-control" maxlength="200"/>
+                    <input type="number" wicket:id="code1" id="code1" class="form-control"/>
+                </div>
+                <div class="col">
+                    <label for="code2" class="form-label">
+                        <wicket:message key="LangGeo.secondaryCode"/>
+                    </label>
+                    <input type="number" wicket:id="code2" id="code2" class="form-control"/>
                 </div>
                 <div class="col">
                     <label for="oldCode1" class="form-label">

@@ -63,7 +63,8 @@ public class SectorMappingPanel extends Panel {
     public SectorMappingPanel() {
         super("sectorMappingPanel");
         List<SortParam<String>> sortParams = new ArrayList<>();
-        sortParams.add(new SortParam<>("code", true));
+        sortParams.add(new SortParam<>("code1", true));
+        sortParams.add(new SortParam<>("code2", true));
 
         ISelectableTreeProvider<Sector> treeProvider = new SectorTreeProvider();
         IModel<Sector> defaultSectorModel = treeProvider.getDefaultSelected();
@@ -123,6 +124,7 @@ public class SectorMappingPanel extends Panel {
      *
      * @return A list of columns.
      */
+    // TODO: Show a combined code.
     private List<IColumn<LangGeo, String>> getColumns() {
         List<IColumn<LangGeo, String>> columns = new ArrayList<>();
 
@@ -130,7 +132,8 @@ public class SectorMappingPanel extends Panel {
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.languageName"), "languageName", "languageName"));
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.area"), "area", "area"));
         columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.point"), "point", "point"));
-        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.code"), "code", "code"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.primaryCode"), "code1", "code1"));
+        columns.add(new PropertyColumn<>(new ResourceModel("LangGeo.secondaryCode"), "code2", "code2"));
         columns.add(new SelectedStatePropertyColumn<>());
 
         return columns;

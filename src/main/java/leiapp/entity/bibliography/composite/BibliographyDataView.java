@@ -74,10 +74,17 @@ class BibliographyDataView extends DataView<CompositeBibliography> {
         ResourceModel typeResourceModel = new ResourceModel(String.format("%s.%s", originClassName, originString));
         String sourceSiglum = (compositeBibliography.getSourceSiglumTagged() != null)
                 ? tagSourceSiglum(compositeBibliography.getSourceSiglumTagged()) : null;
-        String langGeoTitle = (compositeBibliography.getLangGeoCode() != null
-                && compositeBibliography.getLangGeoString() != null) ?
-                String.format("[%s] %s", compositeBibliography.getLangGeoCode(),
-                        compositeBibliography.getLangGeoString()) : "";
+        String langGeoTitle = "";
+
+        if (compositeBibliography.getLangGeoCode1() != null && compositeBibliography.getLangGeoString() != null) {
+            if (compositeBibliography.getLangGeoCode2() != null) {
+                langGeoTitle = String.format("%s [%s.%s]", compositeBibliography.getLangGeoString(),
+                        compositeBibliography.getLangGeoCode1(), compositeBibliography.getLangGeoCode2());
+            } else {
+                langGeoTitle = String.format("%s [%s]", compositeBibliography.getLangGeoString(),
+                        compositeBibliography.getLangGeoCode1());
+            }
+        }
 
         item.add(new TitleAttributeLabel("type", typeResourceModel, typeResourceModel.getObject()));
         item.add(new TitleAttributeLabel("siglum", compositeBibliography.getSiglum(),

@@ -28,7 +28,10 @@ SELECT CONCAT_WS('#', b.id, bd.id, d.id, lg.id, st.id) AS id,
        d.dating_string,
        lg.id AS lang_geo_id,
        lg.area AS lang_geo_area,
-       lg.code AS lang_geo_code,
+       lg.subarea AS lang_geo_subarea,
+       lg.subsubarea AS lang_geo_subsubarea,
+       lg.code_1 AS lang_geo_code_1,
+       lg.code_2 AS lang_geo_code_2,
        lg.point AS lang_geo_point,
        lg.lang_geo_string,
        bi.id AS bibliography_information_id,
@@ -154,8 +157,14 @@ public class CompositeBibliography implements Serializable {
     /**
      * A language geography code.
      */
-    @Column(name = "lang_geo_code")
-    private String langGeoCode;
+    @Column(name = "lang_geo_code_1")
+    private Integer langGeoCode1;
+
+    /**
+     * A language geography code.
+     */
+    @Column(name = "lang_geo_code_2")
+    private Integer langGeoCode2;
 
     /**
      * A language geography point.
@@ -168,6 +177,18 @@ public class CompositeBibliography implements Serializable {
      */
     @Column(name = "lang_geo_string")
     private String langGeoString;
+
+    /**
+     * Subarea of a language geography object.
+     */
+    @Column(name = "lang_geo_subarea")
+    private String langGeoSubarea;
+
+    /**
+     * Subsubarea of a language geography object.
+     */
+    @Column(name = "lang_geo_subsubarea")
+    private String langGeoSubsubarea;
 
     /**
      * Origin of bibliography entry.
@@ -446,21 +467,39 @@ public class CompositeBibliography implements Serializable {
     }
 
     /**
-     * Returns the code of a language geography object.
+     * Returns the primary code of a language geography object.
      *
      * @return A language geography code.
      */
-    public String getLangGeoCode() {
-        return langGeoCode;
+    public Integer getLangGeoCode1() {
+        return langGeoCode1;
     }
 
     /**
-     * Sets the code of a language geography object.
+     * Sets the primary code of a language geography object.
      *
-     * @param langGeoCode language geography code
+     * @param langGeoCode1 language geography code
      */
-    public void setLangGeoCode(String langGeoCode) {
-        this.langGeoCode = langGeoCode;
+    public void setLangGeoCode1(Integer langGeoCode1) {
+        this.langGeoCode1 = langGeoCode1;
+    }
+
+    /**
+     * Returns the secondary code of a language geography object.
+     *
+     * @return A language geography code.
+     */
+    public Integer getLangGeoCode2() {
+        return langGeoCode2;
+    }
+
+    /**
+     * Sets the secondary code of a language geography object.
+     *
+     * @param langGeoCode2 language geography code
+     */
+    public void setLangGeoCode2(Integer langGeoCode2) {
+        this.langGeoCode2 = langGeoCode2;
     }
 
     /**
@@ -497,6 +536,42 @@ public class CompositeBibliography implements Serializable {
      */
     public void setLangGeoString(String langGeoString) {
         this.langGeoString = langGeoString;
+    }
+
+    /**
+     * Returns the subarea of a language geography object.
+     *
+     * @return An area string.
+     */
+    public String getLangGeoSubarea() {
+        return langGeoSubarea;
+    }
+
+    /**
+     * Sets the subarea of a language geography object.
+     *
+     * @param langGeoSubarea an area string
+     */
+    public void setLangGeoSubarea(String langGeoSubarea) {
+        this.langGeoSubarea = langGeoSubarea;
+    }
+
+    /**
+     * Returns the subsubarea of a language geography object.
+     *
+     * @return An area string.
+     */
+    public String getLangGeoSubsubarea() {
+        return langGeoSubsubarea;
+    }
+
+    /**
+     * Sets the subsubarea of a language geography object.
+     *
+     * @param langGeoSubsubarea an area string
+     */
+    public void setLangGeoSubsubarea(String langGeoSubsubarea) {
+        this.langGeoSubsubarea = langGeoSubsubarea;
     }
 
     /**
