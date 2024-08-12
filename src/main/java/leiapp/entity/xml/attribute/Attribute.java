@@ -1,6 +1,7 @@
 package leiapp.entity.xml.attribute;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import leiapp.data.DatedEntity;
 import leiapp.entity.xml.tag.Tag;
 import org.hibernate.annotations.NaturalId;
 import org.hibernate.annotations.OptimisticLockType;
@@ -20,7 +21,7 @@ import java.util.UUID;
 @Table(name = "xml_attribute", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"name", "tag_id"})
 })
-public class Attribute implements Comparable<Attribute>, Serializable {
+public class Attribute extends DatedEntity implements Comparable<Attribute>, Serializable {
     /**
      * ID associated with an attribute.
      */
