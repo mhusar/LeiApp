@@ -168,6 +168,15 @@ public class DatingMapping extends DatedEntity implements Comparable<DatingMappi
     }
 
     /**
+     * Sets the language geography objects of a mapping.
+     *
+     * @param langGeos a list of language geography objects
+     */
+    public void setLangGeos(List<LangGeo> langGeos) {
+        this.langGeos = langGeos;
+    }
+
+    /**
      * Indicates if some other object is equal to this one.
      *
      * @param object the reference object with which to compare
