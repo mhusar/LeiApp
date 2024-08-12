@@ -35,7 +35,7 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
         MarkupContainer container = new WebMarkupContainer("container");
         DataView<DatingMapping> dataView = new DatingMappingDataView();
 
-        getBody().add(container);
+        getBody().add(container.setOutputMarkupId(true));
         container.add(dataView);
     }
 

@@ -62,7 +62,8 @@ public class BibliographyEditPage extends BasePage {
         form = new Form<>("form");
         form.setDefaultModel(new CompoundPropertyModel<>(model));
 
-        DatingMappingEditPanel datingMappingEditPanel = new DatingMappingEditPanel();
+        DatingMappingIndexPanel datingMappingIndexPanel = new DatingMappingIndexPanel();
+        DatingMappingEditPanel datingMappingEditPanel = new DatingMappingEditPanel(datingMappingIndexPanel);
         SupplementAutoCompleteTextField supplementTextField = new SupplementAutoCompleteTextField("supplement");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextArea<String> descriptionTextArea = new TextArea<>("description");
@@ -84,7 +85,7 @@ public class BibliographyEditPage extends BasePage {
         add(form);
         add(new DatingEditPanel(datingMappingEditPanel));
         add(datingMappingEditPanel);
-        add(new DatingMappingIndexPanel());
+        add(datingMappingIndexPanel);
     }
 
     /**

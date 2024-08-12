@@ -24,9 +24,9 @@ import java.util.ArrayList;
 @AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
 public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
     /**
-     * A feedback panel.
+     * An index panel for dating mappings.
      */
-    private final FeedbackPanel feedbackPanel;
+    private final DatingMappingIndexPanel datingMappingIndexPanel;
 
     /**
      * An auto-complete palette for language geography objects.
@@ -39,10 +39,18 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
     private DatingMapping backupDatingMapping = null;
 
     /**
-     * Creates a panel.
+     * A feedback panel.
      */
-    public DatingMappingEditPanel() {
+    private final FeedbackPanel feedbackPanel;
+
+    /**
+     * Creates a panel.
+     *
+     * @param datingMappingIndexPanel an index panel for dating mappings
+     */
+    public DatingMappingEditPanel(DatingMappingIndexPanel datingMappingIndexPanel) {
         super("datingMappingEditPanel");
+        this.datingMappingIndexPanel = datingMappingIndexPanel;
 
         // set initial data
         DatingMapping datingMapping = new DatingMapping();
@@ -121,6 +129,7 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
         DatingMapping datingMapping = (DatingMapping) getForm().getDefaultModelObject();
 
         new DatingMappingService().merge(datingMapping);
+        target.add(datingMappingIndexPanel.get("offCanvasPanel:body:container"));
         target.add(feedbackPanel);
     }
 
