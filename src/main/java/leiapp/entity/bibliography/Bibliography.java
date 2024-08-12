@@ -50,9 +50,11 @@ public class Bibliography extends DatedEntity implements Serializable {
     private CardCategory.Category category;
 
     /**
-     * Description of a bibliography entity.
+     * Description of a bibliography entity. May be null.
+     *
+     * TODO: Use description of supplement if description is null.
      */
-    @Column(name = "description", length = 3000, nullable = false)
+    @Column(name = "description", length = 3000)
     private String description;
 
     /**

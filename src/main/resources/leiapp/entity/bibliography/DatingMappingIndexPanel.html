@@ -27,15 +27,19 @@
         </thead>
         <tbody wicket:id="container">
         <tr wicket:id="datingMappingDataView">
-          <td wicket:id="datingCell"><span wicket:id="datingLabel"></span></td>
+          <td wicket:id="datingCell" class="align-top"><span wicket:id="datingLabel"></span></td>
           <td wicket:id="langGeoCell">
             <table>
               <tr wicket:id="langGeoListView">
-                <td><span wicket:id="langGeoLabel"></span></td>
+                <td class="align-top"><span wicket:id="langGeoLabel"></span></td>
               </tr>
             </table>
           </td>
-          <td></td>
+          <td class="align-top">
+            <a wicket:id="datingMappingEditLink">
+              <i class="bi bi-pencil-fill"></i>
+            </a>
+          </td>
         </tr>
         </tbody>
       </table>

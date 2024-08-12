@@ -1,6 +1,7 @@
 package leiapp.entity.bibliography;
 
 import leiapp.entity.bibliography.supplement.SupplementAutoCompleteTextField;
+import leiapp.entity.dating.DatingEditPanel;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -61,6 +62,7 @@ public class BibliographyEditPage extends BasePage {
         form = new Form<>("form");
         form.setDefaultModel(new CompoundPropertyModel<>(model));
 
+        DatingMappingEditPanel datingMappingEditPanel = new DatingMappingEditPanel();
         SupplementAutoCompleteTextField supplementTextField = new SupplementAutoCompleteTextField("supplement");
         TextField<String> siglumTextField = new TextField<>("siglum");
         TextArea<String> descriptionTextArea = new TextArea<>("description");
@@ -80,6 +82,8 @@ public class BibliographyEditPage extends BasePage {
         form.add(new ConfirmButton(form));
         form.add(bibliographyDatumListViewPanel);
         add(form);
+        add(new DatingEditPanel(datingMappingEditPanel));
+        add(datingMappingEditPanel);
         add(new DatingMappingIndexPanel());
     }
 

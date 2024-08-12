@@ -5,6 +5,7 @@ import leiapp.entity.geography.LangGeo;
 import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -140,11 +141,38 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
             MarkupContainer datingCell = new WebMarkupContainer("datingCell");
             MarkupContainer langGeoCell = new WebMarkupContainer("langGeoCell");
             Label datingLabel = new Label("datingLabel", (dating != null) ? dating.getDatingString() : "∅");
+            DatingMappingEditLink datingMappingEditLink = new DatingMappingEditLink(item.getModel());
 
             item.add(datingCell);
             item.add(langGeoCell);
+            item.add(datingMappingEditLink);
             datingCell.add(datingLabel);
             langGeoCell.add(new LangGeoListView(langGeos));
+        }
+    }
+
+    /**
+     * Creates a link which opens a DatingMappingEditPanel.
+     */
+    private class DatingMappingEditLink extends AjaxLink<DatingMapping> {
+        /**
+         * Creates a link.
+         */
+        public DatingMappingEditLink(IModel<DatingMapping> model) {
+            super("datingMappingEditLink", model);
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            DatingMappingEditPanel datingMappingEditPanel = (DatingMappingEditPanel) DatingMappingIndexPanel.this
+                    .getPage().get("datingMappingEditPanel");
+
+            datingMappingEditPanel.show(target, new CompoundPropertyModel<>(getModel()));
         }
     }
 
