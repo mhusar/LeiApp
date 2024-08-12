@@ -5,6 +5,7 @@ import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTe
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.DefaultCssAutoCompleteTextField;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.util.convert.ConversionException;
 import org.apache.wicket.util.convert.IConverter;
@@ -20,9 +21,10 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
      * Creates a text field for language geography objects.
      *
      * @param id    ID of the text field
+     * @param model model of text field
      */
-    public LangGeoAutoCompleteTextField(String id) {
-        super(id, LangGeo.class, new LangGeoChoiceRenderer());
+    public LangGeoAutoCompleteTextField(String id, IModel<LangGeo> model) {
+        super(id, model, new LangGeoChoiceRenderer());
     }
 
     /**
@@ -75,7 +77,7 @@ public class LangGeoAutoCompleteTextField extends AutoCompleteTextField<LangGeo>
          */
         @Override
         protected String getTextValue(LangGeo langGeo) {
-           return langGeo.getLangGeoString();
+            return langGeo.getLangGeoString();
         }
     }
 
