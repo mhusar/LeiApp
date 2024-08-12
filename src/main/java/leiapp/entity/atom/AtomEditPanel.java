@@ -553,7 +553,7 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         }
 
         /**
-         * Builds a dropdown choice for grammatical categories.
+         * Builds a dropdown choice for language geography objects.
          *
          * @return A DropDownChoice component.
          */
