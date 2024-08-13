@@ -1,6 +1,8 @@
 package leiapp.entity.geography;
 
 import leiapp.ui.panel.AutoCompletePalette;
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTextField;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
@@ -62,6 +64,39 @@ public class LangGeoAutoCompletePalette extends AutoCompletePalette<LangGeo> {
         @Override
         protected void populateItem(ListItem<LangGeo> listItem) {
             listItem.add(new Label("label", listItem.getModelObject().getLangGeoString()));
+            listItem.add(new RemoveButton(listItem.getModel(), LangGeoListView.this));
+        }
+    }
+
+    /**
+     * A button removing items from a list view.
+     */
+    private static class RemoveButton extends AjaxLink<LangGeo> {
+        /**
+         * The parent list view.
+         */
+        private final ListView<LangGeo> listView;
+
+        /**
+         * Creates a button.
+         *
+         * @param model    model of a list item
+         * @param listView the parent list view
+         */
+        public RemoveButton(IModel<LangGeo> model, ListView<LangGeo> listView) {
+            super("removeButton", model);
+            this.listView = listView;
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            listView.getModelObject().remove(getModelObject());
+            target.add(listView.getParent());
         }
     }
 }
