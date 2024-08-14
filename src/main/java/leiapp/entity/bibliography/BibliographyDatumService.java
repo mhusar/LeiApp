@@ -26,6 +26,48 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     }
 
     /**
+     * Adds a transient dating mapping to bibliography datum and merges it.
+     *
+     * @param bibliographyDatum a bibliography datum
+     * @param datingMapping a dating mapping
+     * @return The merged bibliography datum.
+     */
+    public BibliographyDatum addDatingMappingAndMerge(BibliographyDatum bibliographyDatum, DatingMapping datingMapping)
+            throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
+                    + "bd.datingMappings WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+                    .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
+            BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
+                    .setParameter("id", bibliographyDatum.getId()).getSingleResult();
+
+            entityManager.persist(datingMapping);
+            fetchedBibliographyDatum.getDatingMappings().add(datingMapping);
+            BibliographyDatum mergedBibliographyDatum = entityManager.merge(fetchedBibliographyDatum);
+            transaction.commit();
+            return mergedBibliographyDatum;
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
+
+    /**
      * Finds a siglum by a string its name starts with.
      *
      * @param siglumStart a siglum string
