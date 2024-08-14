@@ -1,6 +1,7 @@
 package leiapp.entity.bibliography;
 
 import leiapp.entity.dating.Dating;
+import leiapp.entity.dating.SingleDating;
 import leiapp.entity.geography.LangGeo;
 import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.MarkupContainer;
@@ -18,6 +19,7 @@ import org.apache.wicket.markup.repeater.data.IDataProvider;
 import org.apache.wicket.model.CompoundPropertyModel;
 import org.apache.wicket.model.IModel;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -35,6 +37,7 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
         MarkupContainer container = new WebMarkupContainer("container");
         DataView<DatingMapping> dataView = new DatingMappingDataView();
 
+        getBody().add(new DatingMappingAddButton());
         getBody().add(container.setOutputMarkupId(true));
         container.add(dataView);
     }
@@ -118,6 +121,40 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
     }
 
     /**
+     * Creates a link which opens a DatingMappingEditPanel.
+     */
+    private class DatingMappingAddButton extends AjaxLink<DatingMapping> {
+        /**
+         * Creates a link.
+         */
+        public DatingMappingAddButton() {
+            super("datingMappingAddButton");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            DatingMappingEditPanel datingMappingEditPanel = (DatingMappingEditPanel) DatingMappingIndexPanel.this
+                    .getPage().get("datingMappingEditPanel");
+            DatingMapping datingMapping = new DatingMapping();
+            datingMapping.setLangGeos(new ArrayList<>());
+            Dating dating = new Dating();
+
+            dating.setIsUncertain(false);
+            dating.setStart1(new SingleDating());
+            dating.setStart2(new SingleDating());
+            dating.setEnd1(new SingleDating());
+            dating.setEnd2(new SingleDating());
+            datingMapping.setDating(dating);
+            datingMappingEditPanel.show(target, new CompoundPropertyModel<>(datingMapping));
+        }
+    }
+
+    /**
      * A data view for dating mappings.
      */
     private class DatingMappingDataView extends DataView<DatingMapping> {
@@ -141,11 +178,11 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
             MarkupContainer datingCell = new WebMarkupContainer("datingCell");
             MarkupContainer langGeoCell = new WebMarkupContainer("langGeoCell");
             Label datingLabel = new Label("datingLabel", (dating != null) ? dating.getDatingString() : "∅");
-            DatingMappingEditLink datingMappingEditLink = new DatingMappingEditLink(item.getModel());
+            DatingMappingEditButton datingMappingEditButton = new DatingMappingEditButton(item.getModel());
 
             item.add(datingCell);
             item.add(langGeoCell);
-            item.add(datingMappingEditLink);
+            item.add(datingMappingEditButton);
             datingCell.add(datingLabel);
             langGeoCell.add(new LangGeoListView(langGeos));
         }
@@ -154,12 +191,14 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
     /**
      * Creates a link which opens a DatingMappingEditPanel.
      */
-    private class DatingMappingEditLink extends AjaxLink<DatingMapping> {
+    private class DatingMappingEditButton extends AjaxLink<DatingMapping> {
         /**
          * Creates a link.
+         *
+         * @param model a dating mapping model
          */
-        public DatingMappingEditLink(IModel<DatingMapping> model) {
-            super("datingMappingEditLink", model);
+        public DatingMappingEditButton(IModel<DatingMapping> model) {
+            super("datingMappingEditButton", model);
         }
 
         /**

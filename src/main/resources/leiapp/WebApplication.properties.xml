@@ -191,6 +191,7 @@
     <entry key="DatingMapping.langGeos">Languages</entry>
     <entry key="DatingMappingEditPanel.createTitle">Create mapping</entry>
     <entry key="DatingMappingEditPanel.editTitle">Edit mapping</entry>
+    <entry key="DatingMappingIndexPanel.addMapping">Add mapping</entry>
     <entry key="DatingMappingIndexPanel.editTitle">Edit mappings</entry>
     <entry key="DatingModifier.ACCORDING_TO_SOURCE">[secondo fonte]</entry>
     <entry key="DatingModifier.AFTER">dopo il</entry>

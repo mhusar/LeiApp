@@ -12,37 +12,48 @@
       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body" wicket:id="body">
-      <table class="table table-sm">
-        <thead>
-        <tr>
-          <th>
-            <wicket:message key="DatingMapping.dating"/>
-          </th>
-          <th>
-            <wicket:message key="DatingMapping.langGeos"/>
-          </th>
-          <th>
-          </th>
-        </tr>
-        </thead>
-        <tbody wicket:id="container">
-        <tr wicket:id="datingMappingDataView">
-          <td wicket:id="datingCell" class="align-top"><span wicket:id="datingLabel"></span></td>
-          <td wicket:id="langGeoCell">
-            <table>
-              <tr wicket:id="langGeoListView">
-                <td class="align-top"><span wicket:id="langGeoLabel"></span></td>
-              </tr>
-            </table>
-          </td>
-          <td class="align-top">
-            <a wicket:id="datingMappingEditLink">
-              <i class="bi bi-pencil-fill"></i>
-            </a>
-          </td>
-        </tr>
-        </tbody>
-      </table>
+      <div class="row mb-3">
+        <div class="col-md">
+          <button type="button" wicket:id="datingMappingAddButton" class="btn btn-secondary">
+            <wicket:message key="DatingMappingIndexPanel.addMapping"/>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md">
+          <table class="table table-sm">
+            <thead>
+            <tr>
+              <th>
+                <wicket:message key="DatingMapping.dating"/>
+              </th>
+              <th>
+                <wicket:message key="DatingMapping.langGeos"/>
+              </th>
+              <th>
+              </th>
+            </tr>
+            </thead>
+            <tbody wicket:id="container">
+            <tr wicket:id="datingMappingDataView">
+              <td wicket:id="datingCell" class="align-top"><span wicket:id="datingLabel"></span></td>
+              <td wicket:id="langGeoCell">
+                <table>
+                  <tr wicket:id="langGeoListView">
+                    <td class="align-top"><span wicket:id="langGeoLabel"></span></td>
+                  </tr>
+                </table>
+              </td>
+              <td class="align-top">
+                <a wicket:id="datingMappingEditButton">
+                  <i class="bi bi-pencil-fill"></i>
+                </a>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </wicket:panel>

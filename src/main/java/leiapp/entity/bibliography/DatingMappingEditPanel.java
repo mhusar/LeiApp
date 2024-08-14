@@ -64,7 +64,7 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
                 new PropertyModel<>(getForm().getDefaultModel(), "langGeos"));
 
         getForm().add(feedbackPanel);
-        getForm().add(datingTextField.setOutputMarkupId(true));
+        getForm().add(datingTextField.setEnabled(false).setOutputMarkupId(true));
         getForm().add(datingEditLink);
         getForm().add(langGeoAutoCompletePalette);
     }
@@ -89,7 +89,7 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
         DatingMapping datingMapping = (DatingMapping) getForm().getDefaultModelObject();
         String titleString;
 
-        if (datingMapping == null || new DatingMappingService().isTransient(datingMapping)) {
+        if (new DatingMappingService().isTransient(datingMapping)) {
             titleString = getString("DatingMappingEditPanel.createTitle");
         } else {
             titleString = getString("DatingMappingEditPanel.editTitle");
@@ -126,9 +126,16 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
      */
     @Override
     public void onConfirm(AjaxRequestTarget target, Form<?> form) {
+        DatingMappingService datingMappingService = new DatingMappingService();
         DatingMapping datingMapping = (DatingMapping) getForm().getDefaultModelObject();
+        BibliographyDatum bibliographyDatum = (BibliographyDatum) datingMappingIndexPanel.getDefaultModelObject();
 
-        new DatingMappingService().merge(datingMapping);
+        if (datingMappingService.isTransient(datingMapping)) {
+            new BibliographyDatumService().addDatingMappingAndMerge(bibliographyDatum, datingMapping);
+        } else {
+            datingMappingService.merge(datingMapping);
+        }
+
         target.add(datingMappingIndexPanel.get("offCanvasPanel:body:container"));
         target.add(feedbackPanel);
     }
