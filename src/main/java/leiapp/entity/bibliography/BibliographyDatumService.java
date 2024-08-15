@@ -335,4 +335,43 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     public Boolean isTransient(BibliographyDatum entity) {
         return entity.getId() == null;
     }
+
+    /**
+     * Removes a dating mapping from bibliography datum and merges it.
+     *
+     * @param bibliographyDatum a bibliography datum
+     * @param datingMapping a dating mapping
+     */
+    public void removeDatingMappingAndMerge(BibliographyDatum bibliographyDatum, DatingMapping datingMapping)
+            throws RuntimeException {
+        EntityManager entityManager = getEntityManager();
+        EntityTransaction transaction = null;
+
+        try {
+            transaction = entityManager.getTransaction();
+            transaction.begin();
+
+            String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
+                    + "bd.datingMappings WHERE bd.id = :id";
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+                    .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
+            BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
+                    .setParameter("id", bibliographyDatum.getId()).getSingleResult();
+
+            fetchedBibliographyDatum.getDatingMappings().remove(datingMapping);
+            entityManager.merge(fetchedBibliographyDatum);
+            transaction.commit();
+        } catch (RuntimeException e) {
+            ExceptionHandler.logException(e);
+
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            ExceptionHandler.handleException(e);
+            throw e;
+        } finally {
+            entityManager.close();
+        }
+    }
 }

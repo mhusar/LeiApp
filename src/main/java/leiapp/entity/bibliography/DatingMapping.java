@@ -47,7 +47,7 @@ public class DatingMapping extends DatedEntity implements Comparable<DatingMappi
     /**
      * A dating.
      */
-    @OneToOne(cascade = { MERGE, PERSIST }, fetch = FetchType.EAGER)
+    @OneToOne(cascade = { MERGE, PERSIST }, fetch = FetchType.EAGER, orphanRemoval = true)
     @JoinColumn(name = "dating_id")
     private Dating dating;
 
@@ -186,11 +186,11 @@ public class DatingMapping extends DatedEntity implements Comparable<DatingMappi
     public final boolean equals(Object object) {
         if (this == object)
             return true;
-        if (!(object instanceof BibliographyDatum))
+        if (!(object instanceof DatingMapping))
             return false;
 
-        BibliographyDatum bibliographyDatum = (BibliographyDatum) object;
-        return Objects.equals(uuid, bibliographyDatum.getUuid());
+        DatingMapping datingMapping = (DatingMapping) object;
+        return Objects.equals(uuid, datingMapping.getUuid());
     }
 
     /**

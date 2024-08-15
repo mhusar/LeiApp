@@ -129,7 +129,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Datings of a bibliography datum mapped to language geography objects.
      */
-    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY)
+    @OneToMany(cascade = { CascadeType.MERGE, CascadeType.PERSIST }, fetch = FetchType.LAZY, orphanRemoval = true)
     @JoinTable(name = "bibliography_datum__dating_mapping",
             joinColumns = {@JoinColumn(name = "bibliography_datum_id")},
             inverseJoinColumns = {@JoinColumn(name = "dating_mapping_id")})
