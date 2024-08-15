@@ -30,7 +30,7 @@
         <maven.surefire.plugin.version>2.22.2</maven.surefire.plugin.version>
         <maven.war.plugin.version>3.3.2</maven.war.plugin.version>
         <mockito.version>5.2.0</mockito.version>
-        <postgresql.version>42.5.4</postgresql.version>
+        <postgresql.version>42.7.3</postgresql.version>
         <slf4j.version>2.0.5</slf4j.version>
         <tify.version>0.28.1</tify.version>
         <wicket.version>9.12.0</wicket.version>
