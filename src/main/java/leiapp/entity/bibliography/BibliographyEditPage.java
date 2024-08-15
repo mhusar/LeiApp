@@ -18,6 +18,7 @@ import java.util.List;
 /**
  * A page with forms editing bibliography objects and their children.
  */
+@AuthorizeInstantiation({"ADMIN"})
 public class BibliographyEditPage extends BasePage {
     /**
      * A list view panel for bibliography data.

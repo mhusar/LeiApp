@@ -21,7 +21,7 @@ import java.util.ArrayList;
 /**
  * A panel containing a modal window dialog to edit an dating mapping.
  */
-@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
+@AuthorizeAction(action = Action.RENDER, roles = {"ADMIN"})
 public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
     /**
      * An index panel for dating mappings.

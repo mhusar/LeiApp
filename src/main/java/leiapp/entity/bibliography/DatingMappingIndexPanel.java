@@ -26,7 +26,7 @@ import java.util.List;
 /**
  * A panel containing a dialog to edit an atom.
  */
-@AuthorizeAction(action = Action.RENDER, roles = {"SIGNED_IN"})
+@AuthorizeAction(action = Action.RENDER, roles = {"ADMIN"})
 public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
     /**
      * Creates a panel.
