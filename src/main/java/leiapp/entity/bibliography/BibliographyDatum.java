@@ -122,7 +122,7 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Information about bibliography entries.
      */
-    @OneToOne(cascade = { CascadeType.MERGE, CascadeType.PERSIST })
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     @JoinColumn(name = "information_id")
     private BibliographyInformation information;
 
@@ -138,8 +138,8 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * A list of hyperlinks.
      */
-    @CollectionTable(name="bibliography_datum__hyperlink", joinColumns = {@JoinColumn(name = "bibliography_datum_id")})
-    @Column(name="hyperlink", length = 1000)
+    @CollectionTable(name = "bibliography_datum__hyperlink", joinColumns = {@JoinColumn(name = "bibliography_datum_id")})
+    @Column(name = "hyperlink", length = 1000)
     @ElementCollection(fetch = FetchType.LAZY)
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @SortNatural
@@ -148,8 +148,8 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
     /**
      * Bibliographical IDs used to link external data.
      */
-    @CollectionTable(name="bibliography_datum__id", joinColumns = {@JoinColumn(name = "bibliography_datum_id")})
-    @Column(name="id")
+    @CollectionTable(name = "bibliography_datum__id", joinColumns = {@JoinColumn(name = "bibliography_datum_id")})
+    @Column(name = "id")
     @ElementCollection(fetch = FetchType.LAZY)
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     @SortNatural
