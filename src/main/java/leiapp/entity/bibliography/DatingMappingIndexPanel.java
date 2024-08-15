@@ -179,10 +179,12 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
             MarkupContainer langGeoCell = new WebMarkupContainer("langGeoCell");
             Label datingLabel = new Label("datingLabel", (dating != null) ? dating.getDatingString() : "∅");
             DatingMappingEditButton datingMappingEditButton = new DatingMappingEditButton(item.getModel());
+            DatingMappingRemoveButton datingMappingRemoveButton = new DatingMappingRemoveButton(item.getModel());
 
             item.add(datingCell);
             item.add(langGeoCell);
             item.add(datingMappingEditButton);
+            item.add(datingMappingRemoveButton);
             datingCell.add(datingLabel);
             langGeoCell.add(new LangGeoListView(langGeos));
         }
@@ -212,6 +214,35 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
                     .getPage().get("datingMappingEditPanel");
 
             datingMappingEditPanel.show(target, new CompoundPropertyModel<>(getModel()));
+        }
+    }
+
+    /**
+     * Creates a link which removes a dating mapping.
+     */
+    private class DatingMappingRemoveButton extends AjaxLink<DatingMapping> {
+        /**
+         * Creates a link.
+         *
+         * @param model a dating mapping model
+         */
+        public DatingMappingRemoveButton(IModel<DatingMapping> model) {
+            super("datingMappingRemoveButton", model);
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            BibliographyDatum bibliographyDatum = (BibliographyDatum) DatingMappingIndexPanel.this
+                    .getDefaultModelObject();
+            DatingMapping datingMapping = (DatingMapping) getDefaultModelObject();
+
+            new BibliographyDatumService().removeDatingMappingAndMerge(bibliographyDatum, datingMapping);
+            target.add(DatingMappingIndexPanel.this.get("offCanvasPanel:body:container"));
         }
     }
 
