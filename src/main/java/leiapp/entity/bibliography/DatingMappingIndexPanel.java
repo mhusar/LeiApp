@@ -3,6 +3,7 @@ package leiapp.entity.bibliography;
 import leiapp.entity.dating.Dating;
 import leiapp.entity.dating.SingleDating;
 import leiapp.entity.geography.LangGeo;
+import leiapp.ui.panel.ModalMessagePanel;
 import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -24,7 +25,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * A panel containing a dialog to edit an atom.
+ * A panel displaying dating mappings of a bibliography datum.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"ADMIN"})
 public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
@@ -220,7 +221,7 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
     /**
      * Creates a link which removes a dating mapping.
      */
-    private class DatingMappingRemoveButton extends AjaxLink<DatingMapping> {
+    private static class DatingMappingRemoveButton extends AjaxLink<DatingMapping> {
         /**
          * Creates a link.
          *
@@ -237,12 +238,10 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
-            BibliographyDatum bibliographyDatum = (BibliographyDatum) DatingMappingIndexPanel.this
-                    .getDefaultModelObject();
-            DatingMapping datingMapping = (DatingMapping) getDefaultModelObject();
+            ModalMessagePanel datingMappingDeleteConfirmPanel = (ModalMessagePanel) getPage()
+                    .get("datingMappingDeleteConfirmPanel");
 
-            new BibliographyDatumService().removeDatingMappingAndMerge(bibliographyDatum, datingMapping);
-            target.add(DatingMappingIndexPanel.this.get("offCanvasPanel:body:container"));
+            datingMappingDeleteConfirmPanel.show(target, getDefaultModel());
         }
     }
 

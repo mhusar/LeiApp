@@ -7,6 +7,7 @@ import leiapp.ui.page.BasePage;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
+import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.form.*;
 import org.apache.wicket.model.*;
 
@@ -85,6 +86,7 @@ public class BibliographyEditPage extends BasePage {
         form.add(bibliographyDatumListViewPanel);
         add(form);
         add(new DatingEditPanel(datingMappingEditPanel));
+        add(new DatingMappingDeleteConfirmPanel(datingMappingIndexPanel));
         add(datingMappingEditPanel);
         add(datingMappingIndexPanel);
     }

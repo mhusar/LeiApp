@@ -189,6 +189,9 @@
     <entry key="DatingFormValidator.param3IsNotNeeded">Line {0}: Parameter 3 is not needed.</entry>
     <entry key="DatingMapping.dating">Dating</entry>
     <entry key="DatingMapping.langGeos">Languages</entry>
+    <entry key="DatingMappingDeleteConfirmPanel.message">Are you sure you want to delete the mapping with dating {0}?
+    </entry>
+    <entry key="DatingMappingDeleteConfirmPanel.title">Delete mapping</entry>
     <entry key="DatingMappingEditPanel.createTitle">Create mapping</entry>
     <entry key="DatingMappingEditPanel.editTitle">Edit mapping</entry>
     <entry key="DatingMappingIndexPanel.addMapping">Add mapping</entry>
