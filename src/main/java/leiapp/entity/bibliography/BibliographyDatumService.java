@@ -26,7 +26,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     }
 
     /**
-     * Adds a transient dating mapping to bibliography datum and merges it.
+     * Adds a transient dating mapping to a bibliography datum and merges it.
      *
      * @param bibliographyDatum a bibliography datum
      * @param datingMapping a dating mapping
@@ -337,7 +337,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
     }
 
     /**
-     * Removes a dating mapping from bibliography datum and merges it.
+     * Removes a dating mapping from a bibliography datum and merges it.
      *
      * @param bibliographyDatum a bibliography datum
      * @param datingMapping a dating mapping
