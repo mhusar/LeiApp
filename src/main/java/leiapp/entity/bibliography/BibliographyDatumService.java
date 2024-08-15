@@ -30,9 +30,8 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
      *
      * @param bibliographyDatum a bibliography datum
      * @param datingMapping a dating mapping
-     * @return The merged bibliography datum.
      */
-    public BibliographyDatum addDatingMappingAndMerge(BibliographyDatum bibliographyDatum, DatingMapping datingMapping)
+    public void addDatingMappingAndMerge(BibliographyDatum bibliographyDatum, DatingMapping datingMapping)
             throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
@@ -50,9 +49,8 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
 
             entityManager.persist(datingMapping);
             fetchedBibliographyDatum.getDatingMappings().add(datingMapping);
-            BibliographyDatum mergedBibliographyDatum = entityManager.merge(fetchedBibliographyDatum);
+            entityManager.merge(fetchedBibliographyDatum);
             transaction.commit();
-            return mergedBibliographyDatum;
         } catch (RuntimeException e) {
             ExceptionHandler.logException(e);
 
