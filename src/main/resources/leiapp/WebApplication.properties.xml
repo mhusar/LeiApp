@@ -304,6 +304,7 @@
     <entry key="LangGeo.point">Point</entry>
     <entry key="LangGeo.sources">Sources</entry>
     <entry key="LangGeoActionPanelColumn.editWikidataEntities">Edit Wikidata entities</entry>
+    <entry key="LangGeoAutoCompletePalette.placeholder">No data yet.</entry>
     <entry key="LangGeoDeleteConfirmPanel.message">Are you sure you want to delete the language geography entity “{0}”?</entry>
     <entry key="LangGeoDeleteConfirmPanel.title">Delete language geography entity</entry>
     <entry key="LangGeoEditForm.area-is-non-unique">A language geography entity with this area already exists.</entry>

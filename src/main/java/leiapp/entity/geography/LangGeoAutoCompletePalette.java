@@ -1,9 +1,11 @@
 package leiapp.entity.geography;
 
 import leiapp.ui.panel.AutoCompletePalette;
+import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTextField;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.list.ListItem;
 import org.apache.wicket.markup.html.list.ListView;
@@ -43,9 +45,21 @@ public class LangGeoAutoCompletePalette extends AutoCompletePalette<LangGeo> {
     }
 
     /**
+     * {@inheritDoc}
+     */
+    @Override
+    public MarkupContainer createPlaceholderItem(String id) {
+        WebMarkupContainer placeholderItem = new WebMarkupContainer(id);
+        Label label = new Label("label", getString("LangGeoAutoCompletePalette.placeholder"));
+
+        placeholderItem.add(label);
+        return placeholderItem;
+    }
+
+    /**
      * A list view for language geography objects.
      */
-    private static class LangGeoListView extends ListView<LangGeo> {
+    private class LangGeoListView extends ListView<LangGeo> {
         /**
          * Creates a list view.
          *
@@ -71,7 +85,7 @@ public class LangGeoAutoCompletePalette extends AutoCompletePalette<LangGeo> {
     /**
      * A button removing items from a list view.
      */
-    private static class RemoveButton extends AjaxLink<LangGeo> {
+    private class RemoveButton extends AjaxLink<LangGeo> {
         /**
          * The parent list view.
          */
@@ -95,8 +109,12 @@ public class LangGeoAutoCompletePalette extends AutoCompletePalette<LangGeo> {
          */
         @Override
         public void onClick(AjaxRequestTarget target) {
+            MarkupContainer placeholderItem = LangGeoAutoCompletePalette.this.placeholderItem;
+
             listView.getModelObject().remove(getModelObject());
+            placeholderItem.setVisible(listView.getModelObject().isEmpty());
             target.add(listView.getParent());
+            target.add(placeholderItem);
         }
     }
 }

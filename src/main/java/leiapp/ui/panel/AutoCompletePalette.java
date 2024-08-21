@@ -1,5 +1,6 @@
 package leiapp.ui.panel;
 
+import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteTextField;
@@ -28,9 +29,14 @@ public abstract class AutoCompletePalette<T extends Comparable<T>> extends FormC
     protected ListView<T> listView;
 
     /**
+     * A placeholder item for the list view.
+     */
+    protected MarkupContainer placeholderItem;
+
+    /**
      * Creates a text field for language geography objects.
      *
-     * @param id        ID of the text field
+     * @param id    ID of the text field
      * @param model model of selected objects
      */
     public AutoCompletePalette(String id, IModel<List<T>> model) {
@@ -46,12 +52,14 @@ public abstract class AutoCompletePalette<T extends Comparable<T>> extends FormC
     private void init() {
         this.autoCompleteTextField = createAutoCompleteTextField("available");
         this.listView = createListView("list", getModel());
+        this.placeholderItem = createPlaceholderItem("placeholderItem");
         Form<T> form = new Form<>("form");
 
         form.add(autoCompleteTextField);
         form.add(new AddButton());
         add(form);
         add(listView);
+        add(placeholderItem.setOutputMarkupId(true));
     }
 
     /**
@@ -60,6 +68,7 @@ public abstract class AutoCompletePalette<T extends Comparable<T>> extends FormC
     @Override
     protected void onBeforeRender() {
         listView.setModel(getModel());
+        placeholderItem.setVisible(listView.getModelObject().isEmpty());
         super.onBeforeRender();
     }
 
@@ -90,6 +99,14 @@ public abstract class AutoCompletePalette<T extends Comparable<T>> extends FormC
     public abstract ListView<T> createListView(String id, IModel<List<T>> model);
 
     /**
+     * Creates a placeholder item.
+     *
+     * @param id ID of the item
+     * @return A markup container.
+     */
+    public abstract MarkupContainer createPlaceholderItem(String id);
+
+    /**
      * A button which adds objects from the auto-complete text field to the list view.
      */
     private class AddButton extends AjaxButton {
@@ -113,7 +130,10 @@ public abstract class AutoCompletePalette<T extends Comparable<T>> extends FormC
                 listView.getModelObject().add(convertedInput);
                 Collections.sort(listView.getModelObject());
                 autoCompleteTextField.setModelObject(null);
+                placeholderItem.setVisible(listView.getModelObject().isEmpty());
+
                 target.add(AutoCompletePalette.this);
+                target.add(placeholderItem);
             }
         }
     }
