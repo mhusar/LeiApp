@@ -35,7 +35,6 @@ class LangGeoEditForm extends Form<LangGeo> {
         TextField<String> pointTextField = new TextField<>("point");
 
         add(areaTextField);
-        add(new TextArea<>("bibliography"));
         add(new NumberTextField<>("code1").setRequired(true));
         add(new NumberTextField<>("code2"));
         add(new TextArea<>("comment"));
