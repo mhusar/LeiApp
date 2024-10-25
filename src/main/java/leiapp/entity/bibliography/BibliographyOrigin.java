@@ -20,6 +20,11 @@ public class BibliographyOrigin {
     public static final String BATTAGLIA = "BATTAGLIA";
 
     /**
+     * An origin for BIZ.
+     */
+    public static final String BIZ = "BIZ";
+
+    /**
      * An origin for cards.
      */
     public static final String CARD = "CARD";
@@ -73,6 +78,6 @@ public class BibliographyOrigin {
      * Allowed origins for Big data.
      */
     public enum Origin {
-        BATTAGLIA, OVI, CARD, ARTESIA, ATLISOR, CHVA, DATINI, DIVO, ITALART, PRE_BATTAGLIA, REMEDIA, VEV, NONE
+        BATTAGLIA, BIZ, ARTESIA, ATLISOR, CARD, CHVA, DATINI, DIVO, ITALART, NONE, OVI, PRE_BATTAGLIA, REMEDIA, VEV
     }
 }
