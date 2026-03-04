@@ -28,7 +28,8 @@ SELECT CONCAT_WS('#', b.id, bd.id, d.id, lg.id) AS id,
        d.dating_string,
        lg.id AS lang_geo_id,
        lg.area AS lang_geo_area,
-       lg.code AS lang_geo_code,
+       lg.code_1 AS lang_geo_code_1,
+       lg.code_2 AS lang_geo_code_2,
        lg.point AS lang_geo_point,
        lg.lang_geo_string,
        bi.id AS bibliography_information_id
@@ -145,8 +146,14 @@ public class PublicCompositeBibliography2 implements Serializable {
     /**
      * A language geography code.
      */
-    @Column(name = "lang_geo_code")
-    private String langGeoCode;
+    @Column(name = "lang_geo_code_1")
+    private Integer langGeoCode1;
+
+    /**
+     * A language geography code.
+     */
+    @Column(name = "lang_geo_code_2")
+    private Integer langGeoCode2;
 
     /**
      * A language geography point.
@@ -425,21 +432,39 @@ public class PublicCompositeBibliography2 implements Serializable {
     }
 
     /**
-     * Returns the code of a language geography object.
+     * Returns the primary code of a language geography object.
      *
      * @return A language geography code.
      */
-    public String getLangGeoCode() {
-        return langGeoCode;
+    public Integer getLangGeoCode1() {
+        return langGeoCode1;
     }
 
     /**
-     * Sets the code of a language geography object.
+     * Sets the primary code of a language geography object.
      *
-     * @param langGeoCode language geography code
+     * @param langGeoCode1 language geography code
      */
-    public void setLangGeoCode(String langGeoCode) {
-        this.langGeoCode = langGeoCode;
+    public void setLangGeoCode1(Integer langGeoCode1) {
+        this.langGeoCode1 = langGeoCode1;
+    }
+
+    /**
+     * Returns the secondary code of a language geography object.
+     *
+     * @return A language geography code.
+     */
+    public Integer getLangGeoCode2() {
+        return langGeoCode2;
+    }
+
+    /**
+     * Sets the secondary code of a language geography object.
+     *
+     * @param langGeoCode2 language geography code
+     */
+    public void setLangGeoCode2(Integer langGeoCode2) {
+        this.langGeoCode2 = langGeoCode2;
     }
 
     /**
