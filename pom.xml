@@ -69,6 +69,7 @@
                 <db.hbm2ddl.auto>update</db.hbm2ddl.auto>
                 <db.dialect>org.hibernate.dialect.PostgreSQL10Dialect</db.dialect>
                 <db.driver>org.postgresql.Driver</db.driver>
+                <skipITs>false</skipITs>
             </properties>
             <activation>
                 <activeByDefault>true</activeByDefault>
