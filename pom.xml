@@ -12,28 +12,29 @@
         <bootstrap.version>5.3.3</bootstrap.version>
         <bootstrap.icons.version>1.11.3</bootstrap.icons.version>
         <codemirror.version>5.65.6</codemirror.version>
-        <el.version>3.0.3</el.version>
+        <el.version>3.0.4</el.version>
         <equalsverifier.version>3.14.1</equalsverifier.version>
-        <hibernate.version>5.6.7.Final</hibernate.version>
+        <hibernate.version>5.6.15.Final</hibernate.version>
         <hibernate.validator.version>6.2.3.Final</hibernate.validator.version>
         <jackson.version>2.15.1</jackson.version>
         <java.version>11</java.version>
         <javax.json.version>1.1.4</javax.json.version>
         <javax.servlet.api.version>4.0.1</javax.servlet.api.version>
-        <jetty.version>11.0.14</jetty.version>
+        <jetty.version>11.0.26</jetty.version>
         <jetty.maven.plugin.version>10.0.7</jetty.maven.plugin.version>
         <junit.version>5.9.2</junit.version>
-        <logback.version>1.4.7</logback.version>
+        <logback.version>1.5.25</logback.version>
         <maven.compiler.plugin.version>3.9.0</maven.compiler.plugin.version>
         <maven.failsafe.plugin.version>2.22.2</maven.failsafe.plugin.version>
         <maven.resources.plugin.version>3.2.0</maven.resources.plugin.version>
         <maven.surefire.plugin.version>2.22.2</maven.surefire.plugin.version>
         <maven.war.plugin.version>3.3.2</maven.war.plugin.version>
-        <mockito.version>5.2.0</mockito.version>
+        <mockito.version>5.21.0</mockito.version>
+        <net.bytebuddy.experimental>true</net.bytebuddy.experimental>
         <postgresql.version>42.7.3</postgresql.version>
         <slf4j.version>2.0.5</slf4j.version>
         <tify.version>0.28.1</tify.version>
-        <wicket.version>9.12.0</wicket.version>
+        <wicket.version>9.22.0</wicket.version>
         <!-- properties for src/test/resources/META-INF/persistence.xml -->
         <db.username.test>leiapp</db.username.test>
         <db.password.test>leiapp</db.password.test>
@@ -133,6 +134,11 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <!-- skips unit tests if the value of skipTests or skip.unit.tests property is true -->
+                <configuration>
+                <systemPropertyVariables>
+                    <net.bytebuddy.experimental>${net.bytebuddy.experimental}</net.bytebuddy.experimental>
+                </systemPropertyVariables>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -313,6 +319,12 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-subclass</artifactId>
             <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
