@@ -187,9 +187,13 @@ public class LangGeo extends DatedEntity implements Comparable<LangGeo>, Seriali
      */
     @Override
     public int compareTo(LangGeo langGeo) {
-        Comparator<LangGeo> comparator = Comparator.comparing(LangGeo::getCode1).thenComparing(LangGeo::getCode2)
-                .thenComparing(LangGeo::getArea).thenComparing(LangGeo::getSubarea)
-                .thenComparing(LangGeo::getSubsubarea).thenComparing(LangGeo::getPoint);
+        Comparator<LangGeo> comparator = Comparator
+                .comparing(LangGeo::getCode1)
+                .thenComparing(LangGeo::getCode2, Comparator.nullsFirst(Comparator.naturalOrder()))
+                .thenComparing(LangGeo::getArea)
+                .thenComparing(LangGeo::getSubarea, Comparator.nullsFirst(Comparator.naturalOrder()))
+                .thenComparing(LangGeo::getSubsubarea, Comparator.nullsFirst(Comparator.naturalOrder()))
+                .thenComparing(LangGeo::getPoint, Comparator.nullsFirst(Comparator.naturalOrder()));
         return Comparator.nullsFirst(comparator).compare(this, langGeo);
     }
 
