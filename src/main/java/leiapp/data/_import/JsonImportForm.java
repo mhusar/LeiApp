@@ -227,7 +227,7 @@ public class JsonImportForm extends Form<Void> {
             transaction = entityManager.getTransaction();
             transaction.begin();
 
-            if (roots.size() > 0) {
+            if (!roots.isEmpty()) {
                 Sector root = roots.get(0);
                 Sector _default = defaults.get(0);
 
