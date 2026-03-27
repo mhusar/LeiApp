@@ -71,7 +71,7 @@ public class SectorService extends GenericService<Sector> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM Sector WHERE abbreviation = :abbreviation";
-            TypedQuery<Sector> query = getEntityManager().createQuery(queryString, Sector.class);
+            TypedQuery<Sector> query = entityManager.createQuery(queryString, Sector.class);
             Sector result = query.setParameter("abbreviation", abbreviationString).getSingleResult();
             transaction.commit();
 
@@ -137,7 +137,7 @@ public class SectorService extends GenericService<Sector> {
             transaction.begin();
 
             String queryString = "FROM Sector WHERE type = :type";
-            TypedQuery<Sector> query = getEntityManager().createQuery(queryString, Sector.class);
+            TypedQuery<Sector> query = entityManager.createQuery(queryString, Sector.class);
             List<Sector> resultList = query.setParameter("type", Sector.Type.DEFAULT).getResultList();
             transaction.commit();
 
@@ -209,7 +209,7 @@ public class SectorService extends GenericService<Sector> {
             transaction.begin();
 
             String queryString = "FROM Sector WHERE type = :type";
-            TypedQuery<Sector> query = getEntityManager().createQuery(queryString, Sector.class);
+            TypedQuery<Sector> query = entityManager.createQuery(queryString, Sector.class);
             List<Sector> resultList = query.setParameter("type", Sector.Type.ROOT).getResultList();
             transaction.commit();
 

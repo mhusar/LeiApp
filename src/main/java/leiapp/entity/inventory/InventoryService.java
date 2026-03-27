@@ -33,7 +33,7 @@ public class InventoryService extends GenericService<Inventory> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM Inventory WHERE name = :name";
-            TypedQuery<Inventory> query = getEntityManager().createQuery(queryString, Inventory.class);
+            TypedQuery<Inventory> query = entityManager.createQuery(queryString, Inventory.class);
             Inventory result = query.setParameter("name", nameString).getSingleResult();
             transaction.commit();
 
@@ -67,7 +67,7 @@ public class InventoryService extends GenericService<Inventory> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM Inventory WHERE name LIKE :name ORDER BY name";
-            TypedQuery<Inventory> query = getEntityManager().createQuery(queryString, Inventory.class);
+            TypedQuery<Inventory> query = entityManager.createQuery(queryString, Inventory.class);
             List<Inventory> resultList = query.setParameter("name", nameStart + "%").setMaxResults(maxResults)
                     .getResultList();
             transaction.commit();

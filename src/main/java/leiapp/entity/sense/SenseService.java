@@ -54,7 +54,7 @@ public class SenseService extends GenericService<Sense> {
 
             String queryString = "FROM Sense WHERE shortDefinition = :shortDefinition AND article = :article "
                     + "ORDER BY shortDefinition";
-            TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
+            TypedQuery<Sense> query = entityManager.createQuery(queryString, Sense.class);
             List<Sense> definitions = query.setParameter("shortDefinition", definitionString)
                     .setParameter("article", article).getResultList();
 
@@ -98,7 +98,7 @@ public class SenseService extends GenericService<Sense> {
 
             String queryString = "FROM Sense WHERE shortDefinition LIKE :shortDefinition AND article = :article "
                     + "ORDER BY shortDefinition";
-            TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
+            TypedQuery<Sense> query = entityManager.createQuery(queryString, Sense.class);
             List<Sense> definitions = query.setParameter("shortDefinition", definitionStart + "%")
                     .setParameter("article", article).getResultList();
 
@@ -145,7 +145,7 @@ public class SenseService extends GenericService<Sense> {
 
             // find default sense
             queryString = "FROM Sense WHERE article = :article AND type = :type";
-            TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
+            TypedQuery<Sense> query = entityManager.createQuery(queryString, Sense.class);
             Sense defaultSense = query.setParameter("article", sense.getArticle())
                     .setParameter("type", Sense.Type.DEFAULT).getSingleResult();
 

@@ -41,7 +41,7 @@ public class SupplementService extends GenericService<Supplement> {
             transaction.begin();
             String queryString = "FROM Supplement WHERE origin = :origin AND siglum = :siglum "
                 + "AND description = :description";
-            TypedQuery<Supplement> query = getEntityManager().createQuery(queryString, Supplement.class);
+            TypedQuery<Supplement> query = entityManager.createQuery(queryString, Supplement.class);
             List<Supplement> resultList = query.setParameter("origin", origin).setParameter("siglum", siglum)
                     .setParameter("description", description).getResultList();
             transaction.commit();
@@ -76,7 +76,7 @@ public class SupplementService extends GenericService<Supplement> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM Supplement WHERE siglum LIKE :siglum ORDER BY siglum";
-            TypedQuery<Supplement> query = getEntityManager().createQuery(queryString, Supplement.class);
+            TypedQuery<Supplement> query = entityManager.createQuery(queryString, Supplement.class);
             List<Supplement> resultList = query.setParameter("siglum", siglumStart + "%")
                     .setMaxResults(maxResults).getResultList();
             transaction.commit();

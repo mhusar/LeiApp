@@ -42,7 +42,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
 
             String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
                     + "bd.datingMappings WHERE bd.id = :id";
-            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = entityManager
                     .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
             BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
                     .setParameter("id", bibliographyDatum.getId()).getSingleResult();
@@ -81,7 +81,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
             transaction.begin();
             String queryString = "FROM BibliographyDatum WHERE bibliography.siglum LIKE :siglum "
                     + "ORDER BY bibliography.siglum";
-            TypedQuery<BibliographyDatum> query = getEntityManager().createQuery(queryString, BibliographyDatum.class);
+            TypedQuery<BibliographyDatum> query = entityManager.createQuery(queryString, BibliographyDatum.class);
             List<BibliographyDatum> resultList = query.setParameter("siglum", siglumStart + "%")
                     .setMaxResults(maxResults).getResultList();
             transaction.commit();
@@ -117,7 +117,7 @@ public class BibliographyDatumService extends GenericService<BibliographyDatum> 
 
             String bibliographyDatumQueryString = "SELECT bd FROM BibliographyDatum bd LEFT JOIN FETCH "
                     + "bd.datingMappings WHERE bd.id = :id";
-            TypedQuery<BibliographyDatum> bibliographyDatumQuery = getEntityManager()
+            TypedQuery<BibliographyDatum> bibliographyDatumQuery = entityManager
                     .createQuery(bibliographyDatumQueryString, BibliographyDatum.class);
             BibliographyDatum fetchedBibliographyDatum = bibliographyDatumQuery
                     .setParameter("id", bibliographyDatum.getId()).getSingleResult();

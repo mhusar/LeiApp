@@ -33,7 +33,7 @@ public class DiaphasiaService extends GenericService<Diaphasia> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM Diaphasia WHERE name = :name ORDER BY name";
-            TypedQuery<Diaphasia> query = getEntityManager().createQuery(queryString, Diaphasia.class);
+            TypedQuery<Diaphasia> query = entityManager.createQuery(queryString, Diaphasia.class);
             List<Diaphasia> resultList = query.setParameter("name", nameString).getResultList();
             transaction.commit();
 
@@ -67,7 +67,7 @@ public class DiaphasiaService extends GenericService<Diaphasia> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM Diaphasia WHERE name LIKE :name ORDER BY name";
-            TypedQuery<Diaphasia> query = getEntityManager().createQuery(queryString, Diaphasia.class);
+            TypedQuery<Diaphasia> query = entityManager.createQuery(queryString, Diaphasia.class);
             List<Diaphasia> resultList = query.setParameter("name", nameStart + "%").setMaxResults(maxResults)
                     .getResultList();
             transaction.commit();

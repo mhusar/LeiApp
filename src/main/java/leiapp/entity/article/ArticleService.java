@@ -39,7 +39,7 @@ public class ArticleService extends GenericService<Article> {
             transaction.begin();
 
             String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.authors au WHERE a.id = :id";
-            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            TypedQuery<Article> query = entityManager.createQuery(queryString, Article.class);
             Article fetchedArticle = query.setParameter("id", article.getId()).getSingleResult();
             List<Author> articleAuthors = fetchedArticle.getAuthors();
 
@@ -118,7 +118,7 @@ public class ArticleService extends GenericService<Article> {
             transaction.begin();
 
             String queryString = "FROM Molecule WHERE article = :article AND type = :type";
-            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            TypedQuery<Molecule> query = entityManager.createQuery(queryString, Molecule.class);
             Molecule molecule = query.setParameter("article", article).setParameter("type", Molecule.Type.DEFAULT)
                     .getSingleResult();
             transaction.commit();
@@ -153,7 +153,7 @@ public class ArticleService extends GenericService<Article> {
             transaction.begin();
 
             String queryString = "FROM Sense WHERE article = :article AND type = :type";
-            TypedQuery<Sense> query = getEntityManager().createQuery(queryString, Sense.class);
+            TypedQuery<Sense> query = entityManager.createQuery(queryString, Sense.class);
             Sense sense = query.setParameter("article", article).setParameter("type", Sense.Type.DEFAULT)
                     .getSingleResult();
             transaction.commit();
@@ -271,7 +271,7 @@ public class ArticleService extends GenericService<Article> {
             transaction.begin();
 
             String queryString = "SELECT a FROM Article a LEFT JOIN FETCH a.authors au WHERE a.id = :id";
-            TypedQuery<Article> query = getEntityManager().createQuery(queryString, Article.class);
+            TypedQuery<Article> query = entityManager.createQuery(queryString, Article.class);
             Article fetchedArticle = query.setParameter("id", article.getId()).getSingleResult();
             List<Author> articleAuthors = fetchedArticle.getAuthors();
 

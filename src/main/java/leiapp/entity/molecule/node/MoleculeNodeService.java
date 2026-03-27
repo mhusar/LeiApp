@@ -161,7 +161,7 @@ public class MoleculeNodeService extends GenericService<MoleculeNode> {
             transaction.begin();
 
             String queryString = "FROM MoleculeNode WHERE article = :article AND type = :type";
-            TypedQuery<MoleculeNode> query = getEntityManager().createQuery(queryString, MoleculeNode.class);
+            TypedQuery<MoleculeNode> query = entityManager.createQuery(queryString, MoleculeNode.class);
             List<MoleculeNode> resultList = query.setParameter("article", article)
                     .setParameter("type", MoleculeNode.Type.ROOT).getResultList();
             transaction.commit();
@@ -328,7 +328,7 @@ public class MoleculeNodeService extends GenericService<MoleculeNode> {
 
             // find default node
             queryString = "FROM MoleculeNode WHERE article = :article AND type = :type";
-            TypedQuery<MoleculeNode> query = getEntityManager().createQuery(queryString, MoleculeNode.class);
+            TypedQuery<MoleculeNode> query = entityManager.createQuery(queryString, MoleculeNode.class);
             MoleculeNode defaultNode = query.setParameter("article", node.getArticle())
                     .setParameter("type", MoleculeNode.Type.DEFAULT).getSingleResult();
 

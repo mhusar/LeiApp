@@ -50,7 +50,7 @@ public class IiifInventoryService extends GenericService<IiifInventory> {
 
             String inventoryQueryString = "FROM IiifInventory WHERE synced IS FALSE ORDER BY sector, langGeo," +
                     "reconstructed, name";
-            TypedQuery<IiifInventory> inventoryQuery = getEntityManager().createQuery(inventoryQueryString,
+            TypedQuery<IiifInventory> inventoryQuery = entityManager.createQuery(inventoryQueryString,
                     IiifInventory.class);
             List<IiifInventory> inventories = inventoryQuery.getResultList();
             Map<String, List<IiifInventory>> groupedInventories = new HashMap<>();
@@ -72,7 +72,7 @@ public class IiifInventoryService extends GenericService<IiifInventory> {
 
             for (String articleString : groupedInventories.keySet()) {
                 String articleQueryString = "FROM Article WHERE articleString = :articleString";
-                TypedQuery<Article> articleQuery = getEntityManager().createQuery(articleQueryString, Article.class);
+                TypedQuery<Article> articleQuery = entityManager.createQuery(articleQueryString, Article.class);
                 List<Article> articles = articleQuery.setParameter("articleString", articleString).getResultList();
                 Article article;
 

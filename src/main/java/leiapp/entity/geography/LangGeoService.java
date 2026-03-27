@@ -109,7 +109,7 @@ public class LangGeoService extends GenericService<LangGeo> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM LangGeo WHERE lang_geo_string = :langGeoString";
-            TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
+            TypedQuery<LangGeo> query = entityManager.createQuery(queryString, LangGeo.class);
             List<LangGeo> resultList = query.setParameter("langGeoString", langGeoString).getResultList();
             transaction.commit();
 
@@ -147,7 +147,7 @@ public class LangGeoService extends GenericService<LangGeo> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "FROM LangGeo WHERE lang_geo_string LIKE :langGeoString";
-            TypedQuery<LangGeo> query = getEntityManager().createQuery(queryString, LangGeo.class);
+            TypedQuery<LangGeo> query = entityManager.createQuery(queryString, LangGeo.class);
             List<LangGeo> resultList = query.setParameter("langGeoString", langGeoString + "%")
                     .setMaxResults(maxResults).getResultList();
             transaction.commit();

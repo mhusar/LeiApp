@@ -34,7 +34,7 @@ public class CardService extends GenericService<Card> {
             transaction = entityManager.getTransaction();
             transaction.begin();
             String queryString = "SELECT c FROM Card c LEFT JOIN FETCH c.atoms a WHERE c.id = :id";
-            TypedQuery<Card> query = getEntityManager().createQuery(queryString, Card.class);
+            TypedQuery<Card> query = entityManager.createQuery(queryString, Card.class);
             Card fetchedCard = query.setParameter("id", card.getId()).getSingleResult();
             List<Atom> atoms = fetchedCard.getAtoms();
 

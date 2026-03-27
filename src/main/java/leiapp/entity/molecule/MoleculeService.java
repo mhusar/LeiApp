@@ -131,7 +131,7 @@ public class MoleculeService extends GenericService<Molecule> {
 
             // find default molecule
             queryString = "FROM Molecule WHERE article = :article AND type = :type";
-            TypedQuery<Molecule> query = getEntityManager().createQuery(queryString, Molecule.class);
+            TypedQuery<Molecule> query = entityManager.createQuery(queryString, Molecule.class);
             Molecule defaultMolecule = query.setParameter("article", molecule.getArticle())
                     .setParameter("type", Molecule.Type.DEFAULT).getSingleResult();
 
