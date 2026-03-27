@@ -20,26 +20,21 @@ public class StampService extends GenericService<Stamp> {
     }
 
     /**
-     * Finds a stamp by its identifier and text properties.
+     * Finds a stamp by its text property.
      *
-     * @param identifier an identifier
      * @param text       a string
      * @return A list of stamp objects.
      */
-    public List<Stamp> findByIdentifierAndText(String identifier, String text)
-            throws RuntimeException {
+    public List<Stamp> findByText(String text) throws RuntimeException {
         EntityManager entityManager = getEntityManager();
         EntityTransaction transaction = null;
 
         try {
             transaction = entityManager.getTransaction();
             transaction.begin();
-            TypedQuery<Stamp> query = getEntityManager()
-                    .createQuery("FROM Stamp WHERE text = :text "
-                            + "AND ((identifier IS NULL AND :identifier IS NULL) or identifier = :identifier) "
-                            + "ORDER BY text, identifier", Stamp.class);
-            List<Stamp> resultList = query.setParameter("identifier", identifier).setParameter("text", text)
-                    .getResultList();
+            TypedQuery<Stamp> query = entityManager
+                    .createQuery("FROM Stamp WHERE text = :text ORDER BY text", Stamp.class);
+            List<Stamp> resultList = query.setParameter("text", text).getResultList();
             transaction.commit();
 
             return resultList;

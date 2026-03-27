@@ -343,8 +343,7 @@ public class JsonImportForm extends Form<Void> {
 
             for (int i = 0; i < stamps.size(); i++) {
                 Stamp stamp = stamps.get(i);
-                List<Stamp> persistentStamps = stampService.findByIdentifierAndText(stamp.getIdentifier(),
-                        stamp.getText());
+                List<Stamp> persistentStamps = stampService.findByText(stamp.getText());
 
                 if (persistentStamps.size() != 1) {
                     throw new IllegalArgumentException();
