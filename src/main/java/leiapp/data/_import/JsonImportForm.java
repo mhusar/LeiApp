@@ -586,7 +586,7 @@ public class JsonImportForm extends Form<Void> {
                     fileItems = multipartRequest.getFiles().get(fileInput.getId());
                     entityType = (Class<?>) entityChoice.getDefaultModelObject();
 
-                    if (fileItems != null && fileItems.size() > 0) {
+                    if (fileItems != null && !fileItems.isEmpty()) {
                         if (entityType.equals(IiifInventory.class)) {
                             importIiifInventories(fileItems.get(0));
                         } else if (entityType.equals(Molecule.class)) {
