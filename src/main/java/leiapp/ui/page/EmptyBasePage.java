@@ -1,5 +1,6 @@
 package leiapp.ui.page;
 
+import leiapp.WebApplication;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -18,6 +19,8 @@ import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.util.string.StringValue;
+
+import javax.servlet.ServletContext;
 
 /**
  * An empty base page without any panel.
@@ -84,24 +87,28 @@ public class EmptyBasePage extends WebPage {
         PackageResourceReference globalScript = new JavaScriptResourceReference(EmptyBasePage.class,
                 "scripts/global.js");
 
+        ServletContext servletContext = WebApplication.get().getServletContext();
+        String contextPath = servletContext.getContextPath();
+        String webjarsBasePath = contextPath.equals("/") ? "/webjars" : contextPath + "/webjars";
+
         HeaderItem bootstrapStyleItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap/5.3.3/css/bootstrap.min.css");
+                .forUrl(webjarsBasePath + "/bootstrap/5.3.8/css/bootstrap.min.css");
         HeaderItem bootStrapIconItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css");
+                .forUrl(webjarsBasePath + "/bootstrap-icons/1.13.1/font/bootstrap-icons.css");
         CssHeaderItem globalStyleItem = CssHeaderItem.forReference(globalStyle);
         HeaderItem bootstrapScriptItem = JavaScriptUrlReferenceHeaderItem
-                .forUrl("/webjars/bootstrap/5.3.3/js/bootstrap.bundle.js");
+                .forUrl(webjarsBasePath + "/bootstrap/5.3.8/js/bootstrap.bundle.js");
         JavaScriptHeaderItem globalScriptItem = JavaScriptHeaderItem.forReference(globalScript);
         HeaderItem codeMirrorStyleItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/codemirror/5.65.6/lib/codemirror.css");
+                .forUrl(webjarsBasePath + "/codemirror/5.65.20/lib/codemirror.css");
         JavaScriptHeaderItem codeMirrorScriptItem = JavaScriptHeaderItem
-                .forUrl("/webjars/codemirror/5.65.6/lib/codemirror.js");
+                .forUrl(webjarsBasePath + "/codemirror/5.65.20/lib/codemirror.js");
         JavaScriptHeaderItem codeMirrorXmlModelScriptItem = JavaScriptHeaderItem
-                .forUrl("/webjars/codemirror/5.65.6/mode/xml/xml.js");
+                .forUrl(webjarsBasePath + "/codemirror/5.65.20/mode/xml/xml.js");
         HeaderItem tifyStyleItem = CssUrlReferenceHeaderItem
-                .forUrl("/webjars/tify/0.28.1/dist/tify.css");
+                .forUrl(webjarsBasePath + "/tify/0.28.1/dist/tify.css");
         JavaScriptHeaderItem tifyScriptItem = JavaScriptHeaderItem
-                .forUrl("/webjars/tify/0.28.1/dist/tify.js");
+                .forUrl(webjarsBasePath + "/tify/0.28.1/dist/tify.js");
 
         // to enforce the order of script items, add a jQuery header item
         JavaScriptHeaderItem jQueryHeaderItem = JavaScriptHeaderItem
