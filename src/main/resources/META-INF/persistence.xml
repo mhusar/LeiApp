@@ -17,7 +17,7 @@
         <class>leiapp.entity.bibliography.composite.public1.PublicCompositeBibliography1</class>
         <class>leiapp.entity.bibliography.composite.public2.PublicCompositeBibliography2</class>
         <class>leiapp.entity.bibliography.supplement.Supplement</class>
-        <class>leiapp.entity.card.fCard</class>
+        <class>leiapp.entity.card.Card</class>
         <class>leiapp.entity.card.IiifCard</class>
         <class>leiapp.entity.dating.Dating</class>
         <class>leiapp.entity.dating.SingleDating</class>
