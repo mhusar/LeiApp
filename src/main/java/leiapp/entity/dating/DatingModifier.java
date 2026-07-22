@@ -126,12 +126,9 @@ public class DatingModifier {
                 Modifier.YEAR_AND_FOLLOWING, Modifier.CENTURY_EXACT, Modifier.CENTURY_NOT_BEFORE,
                 Modifier.CENTURY_DOUBLE, Modifier.CENTURY_START, Modifier.CENTURY_FIRST_DECADES,
                 Modifier.CENTURY_MIDDLE, Modifier.CENTURY_END, Modifier.CENTURY_LAST_DECADES, Modifier.CENTURY_DECADE,
-                Modifier.CENTURY_DOUBLE_DECADE, Modifier.CENTURY_QUARTER, Modifier.CENTURY_HALF));
-        // these modifiers are removed from the list:
-        // Modifier.NO_DATING
-        // Modifier.NOT_CLEAR
-        // Modifier.ACCORDING_TO_SOURCE
-
+                Modifier.CENTURY_DOUBLE_DECADE, Modifier.CENTURY_QUARTER, Modifier.CENTURY_HALF,
+                Modifier.NO_DATING, Modifier.NOT_CLEAR, Modifier.ACCORDING_TO_SOURCE
+        ));
         preModifiersOrdered.addAll(Arrays.asList(PreModifier.BEFORE1, PreModifier.BEFORE2, PreModifier.AFTER));
 
         modifiers.add(CENTURY_MIDDLE); // the middle of a century is on the edge between 50 and 51
