@@ -44,7 +44,7 @@ public class StampEditPage extends BasePage {
      */
     public StampEditPage(IModel<Supplement> model) {
         this.model = model;
-        StampDataProvider dataProvider = new StampDataProvider(model, new SortParam<>("identifier", true));
+        StampDataProvider dataProvider = new StampDataProvider(model, new SortParam<>("text", true));
         GenericDataTable<Stamp> dataTable = new GenericDataTable<>("stampDataTable", getColumns(), dataProvider);
 
         WebMarkupContainer container = new ControlsContainer(dataTable);
@@ -74,9 +74,8 @@ public class StampEditPage extends BasePage {
     private List<IColumn<Stamp, String>> getColumns() {
         List<IColumn<Stamp, String>> columns = new ArrayList<>();
 
-        columns.add(new PropertyColumn<>(new ResourceModel("Stamp.identifier"), "identifier", "identifier"));
         columns.add(new PropertyColumn<>(new ResourceModel("Stamp.text"), "text", "text"));
-        columns.add(new StampActionPanelColumn(Model.of("")));
+        columns.add(new StampActionPanelColumn(Model.of(""), model));
 
         return columns;
     }
@@ -114,7 +113,12 @@ public class StampEditPage extends BasePage {
             Supplement initializedSupplement = new SupplementService().initialize(supplement.getId());
             initializedSupplement.getStamps().add(stamp);
 
-            CompoundPropertyModel<Stamp> model = new CompoundPropertyModel<>(stamp);
+            CompoundPropertyModel<Stamp> model = new CompoundPropertyModel<>(stamp) {
+                @Override
+                public IModel<?> getChainedModel() {
+                    return StampEditPage.this.model;
+                }
+            };
             StampEditPanel stampEditPanel = (StampEditPanel) getPage().get("stampEditPanel");
             stampEditPanel.show(target, model);
         }

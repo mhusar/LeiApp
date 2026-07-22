@@ -16,7 +16,6 @@ import java.util.*;
  */
 @Entity
 @OptimisticLocking(type = OptimisticLockType.VERSION)
-@Table(name = "stamp", uniqueConstraints = {@UniqueConstraint(columnNames = {"identifier", "text"})})
 public class Stamp extends DatedEntity implements Serializable {
     /**
      * ID associated with a stamp.
@@ -41,15 +40,9 @@ public class Stamp extends DatedEntity implements Serializable {
     private Long version;
 
     /**
-     * Identifier of a stamp.
-     */
-    @Column(name = "identifier")
-    private String identifier;
-
-    /**
      * Text of a stamp.
      */
-    @Column(name = "text", nullable = false)
+    @Column(name = "text", nullable = false, unique = true)
     private String text;
 
     /**
@@ -124,24 +117,6 @@ public class Stamp extends DatedEntity implements Serializable {
     }
 
     /**
-     * Returns the identifier of a stamp.
-     *
-     * @return An identifier string.
-     */
-    public String getIdentifier() {
-        return identifier;
-    }
-
-    /**
-     * Sets the identifier of a stamp.
-     *
-     * @param identifier an identifier string
-     */
-    public void setIdentifier(String identifier) {
-        this.identifier = identifier;
-    }
-
-    /**
      * Returns the text of a stamp
      *
      * @return A string.
@@ -206,7 +181,6 @@ public class Stamp extends DatedEntity implements Serializable {
                 .add("id=" + id)
                 .add("uuid='" + uuid + "'")
                 .add("version=" + version)
-                .add("identifier='" + identifier + "'")
                 .add("text='" + text + "'")
                 .toString();
     }

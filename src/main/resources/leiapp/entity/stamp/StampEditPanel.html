@@ -9,19 +9,11 @@
     <div wicket:id="feedbackPanel"></div>
     <div class="row mb-3">
         <div class="col">
-            <text for="identifier" class="form-text">
-                <wicket:message key="Stamp.identifier"/>
-            </text>
-            <input type="text" wicket:id="identifier" id="identifier" class="form-control" maxlength="200"
-                   autofocus="autofocus"/>
-        </div>
-    </div>
-    <div class="row mb-3">
-        <div class="col">
             <text for="text" class="form-text">
                 <wicket:message key="Stamp.text"/>
             </text>
-            <textarea type="text" wicket:id="text" id="text" class="form-control" rows="5"></textarea>
+            <textarea type="text" wicket:id="text" id="text" class="form-control" rows="5"
+                      autofocus="autofocus"></textarea>
         </div>
     </div>
 </wicket:extend>

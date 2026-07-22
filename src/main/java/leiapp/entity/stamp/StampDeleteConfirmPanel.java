@@ -54,7 +54,7 @@ public class StampDeleteConfirmPanel extends ModalMessagePanel {
     public StringResourceModel getMessageModel() {
         Stamp stamp = (Stamp) getDefaultModelObject();
         return new StringResourceModel("StampDeleteConfirmPanel.message", this, getDefaultModel())
-                .setParameters(stamp.getIdentifier());
+                .setParameters(stamp.getText());
     }
 
     /**
@@ -88,8 +88,8 @@ public class StampDeleteConfirmPanel extends ModalMessagePanel {
             IModel<?> chainedModel = chainingModel.getChainedModel();
             Stamp stamp = (Stamp) chainingModel.getObject();
             Supplement supplement = (Supplement) chainedModel.getObject();
-
             Supplement initializedSupplement = supplementService.initialize(supplement.getId());
+
             initializedSupplement.getStamps().remove(stamp);
             supplementService.merge(initializedSupplement);
 

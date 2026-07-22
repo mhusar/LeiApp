@@ -49,7 +49,6 @@ public class StampEditPanel extends ModalFormPanel<Stamp> {
         feedbackPanel = new FeedbackPanel();
 
         getForm().add(feedbackPanel);
-        getForm().add(new RequiredTextField<>("identifier"));
         getForm().add(new TextArea<>("text").setRequired(true));
     }
 
@@ -92,7 +91,7 @@ public class StampEditPanel extends ModalFormPanel<Stamp> {
     }
 
     /**
-     * Persists or merges the stamp of the parent supplement object.
+     * Persists or merges a stamp of the parent supplement object.
      *
      * @param target target that produces an Ajax response
      */
@@ -100,16 +99,21 @@ public class StampEditPanel extends ModalFormPanel<Stamp> {
     @SuppressWarnings("unused")
     public void onConfirm(AjaxRequestTarget target, Form<?> form) {
         StampService stampService = new StampService();
-        IModel<?> defaultModel = getDefaultModel();
+        IModel<?> defaultModel = form.getDefaultModel();
 
+        // fix this problem: save and update
         if (defaultModel instanceof ChainingModel) {
             ChainingModel<?> chainingModel = (ChainingModel<?>) defaultModel;
             IModel<?> chainedModel = chainingModel.getChainedModel();
             Stamp stamp = (Stamp) chainingModel.getObject();
             Supplement supplement = (Supplement) chainedModel.getObject();
+            SupplementService supplementService = new SupplementService();
 
             if (stampService.isTransient(stamp)) {
-                new SupplementService().merge(supplement);
+                Supplement initializedSupplement = supplementService.initialize(supplement.getId());
+
+                initializedSupplement.getStamps().add(stamp);
+                supplementService.merge(initializedSupplement);
             } else {
                 stampService.merge(stamp);
             }
