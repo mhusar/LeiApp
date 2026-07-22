@@ -1,5 +1,7 @@
 package leiapp.entity.geography;
 
+import leiapp.entity.sector.Sector;
+import leiapp.entity.sector.SectorChoiceBuilder;
 import leiapp.ui.panel.ModalMessagePanel;
 import org.apache.wicket.Page;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -31,9 +33,11 @@ class LangGeoEditForm extends Form<LangGeo> {
         super("langGeoEditForm", model);
         this.nextPageClass = nextPageClass;
 
+        DropDownChoice<Sector> sectorChoice = new SectorChoiceBuilder(this).build();
         RequiredTextField<String> areaTextField = new RequiredTextField<>("area");
         TextField<String> pointTextField = new TextField<>("point");
 
+        add(sectorChoice);
         add(areaTextField);
         add(new NumberTextField<>("code1").setRequired(true));
         add(new NumberTextField<>("code2"));
