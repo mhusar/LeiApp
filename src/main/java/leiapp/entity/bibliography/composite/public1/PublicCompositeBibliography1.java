@@ -84,7 +84,7 @@ siglum, origin, siglum_dated, dating_order_string, dating_string, lang_geo_strin
 SELECT DISTINCT CONCAT_WS('#', su.id, d.dating_string, lg.id) AS id,
        su.description,
        su.origin,
-       su.siglum AS siglum,
+       su.siglum,
        bd.siglum_dated,
        d.order_string AS dating_order_string,
        d.dating_string,
@@ -104,7 +104,7 @@ UNION ALL
 SELECT DISTINCT CONCAT_WS('#', su.id, d.dating_string, lg.id) AS id,
        su.description,
        su.origin,
-       su.siglum AS siglum,
+       su.siglum,
        bd.siglum_dated,
        d.order_string AS dating_order_string,
        d.dating_string,
@@ -133,8 +133,8 @@ UNION ALL
 
 SELECT DISTINCT CONCAT_WS('#', su.id, NULL, NULL) AS id,
        su.description,
-       su.siglum AS siglum,
        su.origin,
+       su.siglum,
        FALSE AS siglum_dated,
        NULL AS dating_order_string,
        NULL AS dating_string,
@@ -157,8 +157,8 @@ UNION ALL
 
 SELECT DISTINCT CONCAT_WS('#', su.id, NULL, NULL) AS id,
        su.description,
-       su.siglum AS siglum,
        su.origin,
+       su.siglum,
        FALSE AS siglum_dated,
        NULL AS dating_order_string,
        NULL AS dating_string,
@@ -178,8 +178,8 @@ CREATE INDEX pc2_dating_order_string_index ON public_composite_bibliography1 (da
 CREATE INDEX pc2_dating_string_index ON public_composite_bibliography1 (dating_string);
 CREATE INDEX pc2_description_index ON public_composite_bibliography1 (description);
 CREATE INDEX pc2_lang_geo_string_index ON public_composite_bibliography1 (lang_geo_string);
-CREATE INDEX pc2_siglum_index ON public_composite_bibliography1 (siglum);
 CREATE INDEX pc2_origin_index ON public_composite_bibliography1 (origin);
+CREATE INDEX pc2_siglum_index ON public_composite_bibliography1 (siglum);
 
 To refresh materialized view:
 REFRESH MATERIALIZED VIEW CONCURRENTLY public_composite_bibliography1;
