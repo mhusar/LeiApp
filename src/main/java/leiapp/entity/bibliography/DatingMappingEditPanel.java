@@ -13,16 +13,23 @@ import org.apache.wicket.core.util.lang.WicketObjects;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.CompoundPropertyModel;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
- * A panel containing a modal window dialog to edit an dating mapping.
+ * A panel containing a modal window dialog to edit a dating mapping.
  */
 @AuthorizeAction(action = Action.RENDER, roles = {"ADMIN"})
 public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
+    /**
+     * A model of the bibliography entity.
+     */
+    private IModel<Bibliography> bibliographyModel;
+
     /**
      * An index panel for dating mappings.
      */
@@ -128,16 +135,28 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
      */
     @Override
     public void onConfirm(AjaxRequestTarget target, Form<?> form) {
-        DatingMappingService datingMappingService = new DatingMappingService();
         DatingMapping datingMapping = (DatingMapping) getForm().getDefaultModelObject();
+        DatingMappingService datingMappingService = new DatingMappingService();
         BibliographyDatum bibliographyDatum = (BibliographyDatum) datingMappingIndexPanel.getDefaultModelObject();
+        BibliographyDatum mergedBibliographyDatum;
+        BibliographyDatumService bibliographyDatumService = new BibliographyDatumService();
 
         if (datingMappingService.isTransient(datingMapping)) {
-            new BibliographyDatumService().addDatingMappingAndMerge(bibliographyDatum, datingMapping);
+            mergedBibliographyDatum = bibliographyDatumService
+                    .addDatingMappingAndMerge(bibliographyDatum, datingMapping);
         } else {
-            datingMappingService.merge(datingMapping);
+            mergedBibliographyDatum = bibliographyDatumService
+                    .mergeDatingMappingAndMerge(bibliographyDatum, datingMapping);
         }
 
+        List<BibliographyDatum> bibliographyData = bibliographyModel.getObject().getBibliographyData();
+        int index = bibliographyData.indexOf(bibliographyDatum);
+
+        if (index != -1) {
+            bibliographyData.set(index, mergedBibliographyDatum);
+        }
+
+        datingMappingIndexPanel.setDefaultModelObject(mergedBibliographyDatum);
         target.add(datingMappingIndexPanel.get("offCanvasPanel:body:container"));
         target.add(feedbackPanel);
     }
@@ -148,6 +167,10 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
     @Override
     protected void onError(AjaxRequestTarget target, Form<?> form) {
         target.add(feedbackPanel);
+    }
+
+    public void setBibliographyModel(IModel<Bibliography> bibliographyModel) {
+        this.bibliographyModel = bibliographyModel;
     }
 
     /**
