@@ -23,7 +23,7 @@ import java.util.*;
                 "bibliography_id", "end_page", "siglum_dated", "siglum_location", "source_siglum_tagged", "start_page"
         })
 })
-public class BibliographyDatum extends DatedEntity implements Serializable {
+public class BibliographyDatum extends DatedEntity implements Cloneable, Serializable {
     /**
      * ID associated with a bibliography datum.
      */
@@ -486,6 +486,22 @@ public class BibliographyDatum extends DatedEntity implements Serializable {
      */
     public List<String> getIds() {
         return ids;
+    }
+
+    /**
+     * Clones the bibliography entity.
+     *
+     * @return A clone of the object.
+     * @throws CloneNotSupportedException If cloning is not supported.
+     */
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        BibliographyDatum bibliographyDatumClone = (BibliographyDatum) super.clone();
+        bibliographyDatumClone.id = null;
+        bibliographyDatumClone.uuid = UUID.randomUUID().toString();
+        bibliographyDatumClone.version = null;
+
+        return bibliographyDatumClone;
     }
 
     /**
