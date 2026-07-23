@@ -2,7 +2,6 @@ package leiapp.entity.bibliography;
 
 import leiapp.auth.UserRoles;
 import leiapp.ui.panel.FeedbackPanel;
-import leiapp.ui.panel.OffCanvasPanel;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
