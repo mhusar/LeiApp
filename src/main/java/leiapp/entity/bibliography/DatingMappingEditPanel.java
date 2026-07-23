@@ -89,7 +89,9 @@ public class DatingMappingEditPanel extends ModalFormPanel<DatingMapping> {
         DatingMapping datingMapping = (DatingMapping) getForm().getDefaultModelObject();
         String titleString;
 
-        if (new DatingMappingService().isTransient(datingMapping)) {
+        if (datingMapping == null) { // if no dating mapping is set
+            titleString = "";
+        } else if (new DatingMappingService().isTransient(datingMapping)) {
             titleString = getString("DatingMappingEditPanel.createTitle");
         } else {
             titleString = getString("DatingMappingEditPanel.editTitle");
