@@ -2,6 +2,7 @@ package leiapp.entity.bibliography.composite;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import leiapp.data.ExceptionHandler;
 import leiapp.entity.bibliography.*;
 import leiapp.ui.label.TitleLabel;
 import leiapp.ui.page.BasePage;
@@ -14,6 +15,7 @@ import org.apache.wicket.authorization.Action;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeAction;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.behavior.Behavior;
+import org.apache.wicket.extensions.ajax.markup.html.IndicatingAjaxLink;
 import org.apache.wicket.extensions.markup.html.repeater.data.table.NavigatorLabel;
 import org.apache.wicket.extensions.markup.html.repeater.util.SortParam;
 import org.apache.wicket.markup.ComponentTag;
@@ -36,6 +38,9 @@ import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.resource.PackageResourceReference;
 import org.apache.wicket.request.resource.ResourceReference;
 
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import javax.persistence.Query;
 import java.util.*;
 
 /**
@@ -112,8 +117,10 @@ public class BibliographyIndexPage extends BasePage {
         NavigatorLabel navigatorLabel = new NavigatorLabel("navigatorLabel", dataView);
         PagingNavigator pagingNavigator = new PagingNavigator("pagingNavigator", dataView, navigationContainer);
         guideLink = new GuideLink();
+        WebMarkupContainer refreshLink = new RefreshLink();
 
         add(guideLink.setOutputMarkupId(true));
+        add(refreshLink.setOutputMarkupId(true));
         add(new FeedbackPanel());
         add(new NewButton());
         navigationContainer.add(pagingNavigator);
@@ -446,6 +453,50 @@ public class BibliographyIndexPage extends BasePage {
             bibliographyDatum.setSiglumDated(false);
             bibliography.getBibliographyData().add(bibliographyDatum);
             setResponsePage(new BibliographyEditPage(Model.of(bibliography)));
+        }
+    }
+
+    /**
+     * A link which refreshes the composite bibliography table on click.
+     */
+    private static class RefreshLink extends IndicatingAjaxLink<Void> {
+        /**
+         * Creates a refresh button.
+         */
+        public RefreshLink() {
+            super("refreshLink");
+        }
+
+        /**
+         * Called on click.
+         *
+         * @param target target that produces an Ajax response
+         */
+        @Override
+        public void onClick(AjaxRequestTarget target) {
+            BibliographyService bibliographyService = new BibliographyService();
+            EntityManager entityManager = bibliographyService.getEntityManager();
+            EntityTransaction transaction = null;
+
+            try {
+                transaction = entityManager.getTransaction();
+                transaction.begin();
+
+                String queryString = "REFRESH MATERIALIZED VIEW CONCURRENTLY composite_bibliography";
+                Query query = entityManager.createNativeQuery(queryString);
+
+                query.executeUpdate();
+                transaction.commit();
+            } catch (RuntimeException e) {
+                ExceptionHandler.logException(e);
+
+                if (transaction != null && transaction.isActive()) {
+                    transaction.rollback();
+                }
+
+                ExceptionHandler.handleException(e);
+                throw e;
+            }
         }
     }
 
