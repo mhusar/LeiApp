@@ -202,7 +202,7 @@ public class BibliographyDatumListViewPanel extends Panel {
     /**
      * A button which opens a panel to edit dating mappings.
      */
-    private static class EditDatingMappingsButton extends AjaxLink<Void> {
+    private class EditDatingMappingsButton extends AjaxLink<Void> {
         /**
          * The parent form.
          */
@@ -226,11 +226,14 @@ public class BibliographyDatumListViewPanel extends Panel {
         @Override
         @SuppressWarnings("unchecked")
         public void onClick(AjaxRequestTarget target) {
-            IModel<BibliographyDatum> model = (IModel<BibliographyDatum>) form.getDefaultModel();
+            IModel<Bibliography> bibliographyModel = (IModel<Bibliography>) BibliographyDatumListViewPanel.this
+                    .getDefaultModel();
+            IModel<BibliographyDatum> bibliographyDatumModel = (IModel<BibliographyDatum>) form.getDefaultModel();
 
             getPage().visitChildren(DatingMappingIndexPanel.class, (component, iVisit) -> {
-                OffCanvasPanel<BibliographyDatum> panel = (DatingMappingIndexPanel) component;
-                panel.show(target, new CompoundPropertyModel<>(model));
+                DatingMappingIndexPanel panel = (DatingMappingIndexPanel) component;
+                panel.show(target, new CompoundPropertyModel<>(bibliographyDatumModel));
+                panel.setBibliographyModel(bibliographyModel);
             });
         }
     }
