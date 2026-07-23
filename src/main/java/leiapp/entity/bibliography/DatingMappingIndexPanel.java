@@ -30,6 +30,11 @@ import java.util.List;
 @AuthorizeAction(action = Action.RENDER, roles = {"ADMIN"})
 public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
     /**
+     * A model of the bibliography entity.
+     */
+    private IModel<Bibliography> bibliographyModel;
+
+    /**
      * Creates a panel.
      */
     public DatingMappingIndexPanel() {
@@ -41,6 +46,10 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
         getBody().add(new DatingMappingAddButton());
         getBody().add(container.setOutputMarkupId(true));
         container.add(dataView);
+    }
+
+    public void setBibliographyModel(IModel<Bibliography> bibliographyModel) {
+        this.bibliographyModel = bibliographyModel;
     }
 
     /**
@@ -85,9 +94,7 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
             if (bibliographyDatum == null) {
                 throw new IllegalStateException();
             } else {
-                List<DatingMapping> datingMappings = new BibliographyDatumService()
-                        .getDatingMappings(bibliographyDatum);
-
+                List<DatingMapping> datingMappings = new BibliographyDatumService().getDatingMappings(bibliographyDatum);
                 return datingMappings.subList((int) first, (int) (first + count)).iterator();
             }
         }
@@ -214,6 +221,7 @@ public class DatingMappingIndexPanel extends OffCanvasPanel<BibliographyDatum> {
             DatingMappingEditPanel datingMappingEditPanel = (DatingMappingEditPanel) DatingMappingIndexPanel.this
                     .getPage().get("datingMappingEditPanel");
 
+            datingMappingEditPanel.setBibliographyModel(bibliographyModel);
             datingMappingEditPanel.show(target, new CompoundPropertyModel<>(getModel()));
         }
     }
