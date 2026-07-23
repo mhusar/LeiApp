@@ -16,7 +16,7 @@
         <equalsverifier.version>3.14.1</equalsverifier.version>
         <hibernate.version>5.6.15.Final</hibernate.version>
         <hibernate.validator.version>6.2.3.Final</hibernate.validator.version>
-        <jackson.version>2.15.1</jackson.version>
+        <jackson.version>2.22.1</jackson.version>
         <java.version>11</java.version>
         <javax.json.version>1.1.4</javax.json.version>
         <javax.servlet.api.version>4.0.1</javax.servlet.api.version>
@@ -34,7 +34,7 @@
         <postgresql.version>42.7.3</postgresql.version>
         <slf4j.version>2.0.5</slf4j.version>
         <tify.version>0.28.1</tify.version>
-        <wicket.version>9.22.0</wicket.version>
+        <wicket.version>9.23.0</wicket.version>
         <!-- properties for src/test/resources/META-INF/persistence.xml -->
         <db.username.test>leiapp</db.username.test>
         <db.password.test>leiapp</db.password.test>
