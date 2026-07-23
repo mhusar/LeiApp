@@ -19,7 +19,7 @@ import java.util.*;
 @Table(name = "bibliography", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"description", "siglum", "origin"})
 })
-public class Bibliography extends DatedEntity implements Serializable {
+public class Bibliography extends DatedEntity implements Cloneable, Serializable {
     /**
      * ID associated with a bibliography entity.
      */
@@ -247,6 +247,30 @@ public class Bibliography extends DatedEntity implements Serializable {
      */
     public void setSupplement(Supplement supplement) {
         this.supplement = supplement;
+    }
+
+    /**
+     * Clones the bibliography entity.
+     *
+     * @return A clone of the object.
+     * @throws CloneNotSupportedException If cloning is not supported.
+     */
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        Bibliography bibliographyClone = (Bibliography) super.clone();
+        bibliographyClone.id = null;
+        bibliographyClone.uuid = UUID.randomUUID().toString();
+        bibliographyClone.version = null;
+
+        List<BibliographyDatum> data = bibliographyClone.bibliographyData;
+
+        for (int i = 0; i < data.size(); i++) {
+            BibliographyDatum bibliographyDatumClone = (BibliographyDatum) data.get(i).clone();
+
+            data.set(i, bibliographyDatumClone);
+        }
+
+        return bibliographyClone;
     }
 
     /**
