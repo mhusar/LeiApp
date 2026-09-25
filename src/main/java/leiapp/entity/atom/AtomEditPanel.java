@@ -384,7 +384,7 @@ public class AtomEditPanel extends OffCanvasFormPanel<Atom> {
         public void validate(Form<?> form) {
             final FormComponent<?> formComponent0 = components[0];
 
-            if (formComponent0.getValue().equals("")) {
+            if (formComponent0.getValue().isEmpty()) {
                 form.error(form.getString("AtomEditPanel.bibliography-datum-is-null"));
             }
         }
